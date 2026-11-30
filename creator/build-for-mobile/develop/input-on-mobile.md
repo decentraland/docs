@@ -16,19 +16,20 @@ Every `InputAction` that exists on desktop is also available on the mobile clien
 
 The on-screen controls map as follows:
 
-* **On-screen joystick** — drives `IA_FORWARD` / `IA_BACKWARD` / `IA_LEFT` / `IA_RIGHT` and avatar movement.
+* **On-screen joystick** — drives `IA_FORWARD` / `IA_BACKWARD` / `IA_LEFT` / `IA_RIGHT` and avatar movement. It starts wherever the thumb lands inside its touch area, the lower-left part of the screen, not only on its resting spot.
 * **Interaction button (bottom right)** — fires `IA_POINTER` (the left mouse button on desktop) against whatever the player is aiming at.
 * **E button** — fires `IA_PRIMARY` (the `E` key on desktop).
 * **F button** — fires `IA_SECONDARY` (the `F` key on desktop). Hidden by default (see below).
 * **Jump button** — fires `IA_JUMP` (the `Space` key on desktop). This is the largest button on the HUD and is always easy to reach.
 * **1 / 2 / 3 / 4 buttons** — fire `IA_ACTION_3` / `IA_ACTION_4` / `IA_ACTION_5` / `IA_ACTION_6` respectively. Hidden by default (see below).
 * **Camera drag** — rotates the camera; not exposed as an `InputAction`.
+* **Pinch** — switches between first and third person; not exposed as an `InputAction`. Players can also switch in **Settings** > **Gameplay**. Neither works while your scene forces the camera mode, for example with a [`CameraModeArea`](../../sdk7/3d-essentials/camera.md).
 
 ## Controls Customization
 
 Scenes can reconfigure the on-screen controls — hide the joystick or crosshair, hide any button (including jump), change what the central button does, swap button icons, or replace the native controls entirely with custom UI. See [On-screen Controls](../../sdk7/interactivity/touch-screen-controls.md) and [UI Input Binding](../../sdk7/2d-ui/ui_input_binding.md).
 
-<figure><img src="../../images/touch-controls/custom-main-action.webp" alt="Customized on-screen controls"><figcaption><p>A customized HUD: a re-iconed central button mapped to a different action</p></figcaption></figure>
+<figure><img src="../../images/touch-controls/custom-main-action.webp" alt="Customized on-screen controls"><figcaption><p>A customized HUD: joystick hidden, F shown, and a custom icon on the central jump button</p></figcaption></figure>
 
 ## Inputs to avoid for key actions on mobile
 

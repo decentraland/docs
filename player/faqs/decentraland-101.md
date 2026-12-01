@@ -145,7 +145,7 @@ If you'd like to get snapshots of your favorite moments in Decentraland, just pr
 
 ![](../images/players/CameraHotKeys.webp)
 
-Your Gallery has space for up to 500 photos, from there you can easily share your images with a link or download them onto your computer.
+Your Gallery has space for up to 1000 photos, from there you can easily share your images with a link or download them onto your computer.
 
 {% hint style="info" %}
 **Pro tip:** Feature your favorite photos on your Decentraland Profile by toggling the 'Set as Public' option from the three dots menu in the upper right of your selected photo.

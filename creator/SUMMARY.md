@@ -244,6 +244,7 @@
   * [Deploying Your Transactions Server](sdk7/blockchain/deploying-your-own-transactions-server.md)
   * [Scene Blockchain Operations](sdk7/blockchain/scene-blockchain-operations.md)
   * [Second Layer](sdk7/blockchain/second-layer.md)
+  * [Sell Wearables and Emotes in Your Scene](sdk7/blockchain/sell-items.md)
 * [Libraries](sdk7/libraries/)
   * [Manage Dependencies](sdk7/libraries/manage-dependencies.md)
   * [Library Catalog](sdk7/libraries/libraries.md)

@@ -507,6 +507,7 @@
       * [Deploying Your Transactions Server](creator/sdk7/blockchain/deploying-your-own-transactions-server.md)
       * [Scene Blockchain Operations](creator/sdk7/blockchain/scene-blockchain-operations.md)
       * [Second Layer](creator/sdk7/blockchain/second-layer.md)
+      * [Sell Wearables and Emotes in Your Scene](creator/sdk7/blockchain/sell-items.md)
     * [Debugging](creator/sdk7/debugging/README.md)
       * [Debug in Preview](creator/sdk7/debugging/debug-in-preview.md)
       * [Debug in Production](creator/sdk7/debugging/debug-in-prod.md)

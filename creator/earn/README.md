@@ -13,7 +13,7 @@ Decentraland is a free social gaming world for adults, with no corporate parent 
 | [Wearables and Emotes](#sell-wearables-and-emotes)                      | 3D artists and animators                                                  | A share of every sale in the Shop, plus royalties when items are resold             |
 | [Creator Fund](#creator-fund-rewards-for-player-engagement)             | Owners of published scenes that already attract players                   | USDC rewards from the Season Pool, based on how players engage with your experience |
 | [Creator Success](#creator-success-staged-funding-for-game-developers)  | Independent game developers and small studios with a game ready to grow   | Staged funding, starting with up to USD 4,100 for a first playable version          |
-| [Player support](#let-players-support-your-game)                        | Any scene                                                                 | Tips from players, and custom in-scene purchases                                    |
+| [Player support](#let-players-support-your-game)                        | Any scene                                                                 | Tips, sales of your items inside your scene, and custom in-scene purchases          |
 
 ## Sell Wearables and Emotes
 
@@ -25,6 +25,8 @@ The path from an idea to a sale looks like this:
 2. **Create a collection and upload your items.** Collections group your items and set their rarity, which is how many copies can ever be sold. See [Creating a Collection](../wearables-and-emotes/manage-collections/creating-a-collection.md), [Uploading Wearables](../wearables-and-emotes/manage-collections/uploading-wearables.md) and [Uploading Emotes](../wearables-and-emotes/manage-collections/uploading-emotes.md).
 3. **Publish the collection.** Publishing has a fee per item, currently 25 USD, of which the Decentraland Foundation covers 20 USD for a limited time, so you pay 5 USD per item. The Curation Committee then reviews your items. See [Publishing Collections](../wearables-and-emotes/publishing/publishing-collections.md) and the [Curation Committee](../wearables-and-emotes/publishing/curation-committee.md).
 4. **Put your items on sale.** Once approved, set a price for each item and it goes on sale in the Shop. Each sale carries a 2.5% fee that goes to the Decentraland DAO, so you keep 97.5%. When a player resells your item in the [Marketplace](https://decentraland.org/marketplace), you receive royalties. See [Selling Items](../wearables-and-emotes/publishing/publishing-collections.md#selling-items).
+
+Players don't have to visit the Shop to buy your items: a scene can sell them in place. See [Let players support your game](#let-players-support-your-game).
 
 If you also write code, a Wearable can carry gameplay with it: a [smart wearable](../sdk7/projects/smart-wearables.md) runs a scene whenever a player puts it on, so a jetpack can fly or a fishing rod can fish anywhere in Genesis City.
 
@@ -54,7 +56,9 @@ The two programs are separate, and you can take part in both. A game you build t
 
 Players can already send you tips in MANA from inside your scene, and you keep 100% of every tip. A player needs MANA in their wallet to send one, so tips come mostly from players who already hold some. Add your wallet address in your scene settings to turn tipping on. See [Tipping](../scene-editor/configure/scene-settings.md#tipping).
 
-If you write code, you can also use the SDK to build your own blockchain transactions into your experience, for example entry fees, paid areas and unlocks, content for holders of a certain token, or an in-world shop for your Wearables and Emotes. See [Scene Blockchain Operations](../sdk7/blockchain/scene-blockchain-operations.md) to get started.
+If you write code, your scene can also sell your Wearables and Emotes directly. A click on a shop counter or a vending machine opens the purchase confirmation for an item, and the player pays with Credits without leaving your scene. Your scene learns whether they bought it, so it can hand out a reward. It is the same purchase as buying the item in the Shop, so you earn from it the same way. See [Sell Wearables and Emotes in Your Scene](../sdk7/blockchain/sell-items.md).
+
+For anything else, such as entry fees, paid areas and unlocks, or content for holders of a certain token, use the SDK to build your own blockchain transactions into your experience. See [Scene Blockchain Operations](../sdk7/blockchain/scene-blockchain-operations.md) to get started.
 
 More in-game purchase features for creators are planned for Q1 2027, to make it easier to earn directly from your games.
 

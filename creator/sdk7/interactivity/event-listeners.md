@@ -251,8 +251,8 @@ The `ExplorerUi` enum has the following values:
 * `EU_COMMUNITIES` (4)
 * `EU_PLACES` (5)
 * `EU_EVENTS` (6)
-* `EU_ITEM_PURCHASE` (7): the item-purchase confirmation modal. Unlike the other values, it is a modal rather than a fullscreen panel, and it needs the urn of the item to sell. See [Sell an item from your scene](#sell-an-item-from-your-scene).
-* `EU_SHOP` (8): the in-game shop, on its overview.
+* `EU_ITEM_PURCHASE` (7): the purchase confirmation for one Wearable or Emote. Unlike the other values, it is a small window rather than a fullscreen panel, and it needs the urn of the item. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
+* `EU_SHOP` (8): the in-game shop, on its overview. See [Open the in-game shop](#open-the-in-game-shop).
 * `EU_SHOP_NAMES` (9): the in-game shop, on its Names section, where the player can claim a NAME.
 
 {% hint style="warning" %}
@@ -427,114 +427,18 @@ Each event contains:
 **💡 Tip**: For a working example of everything in this section so far, see the [`80,-6-explorer-ui-events`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/80,-6-explorer-ui-events) test scene. It prints every verdict and every event to its own HUD, and covers the gesture gate, a panel already open, `requestId` correlation and each outcome of `openExplorerUiAndWait()`.
 {% endhint %}
 
-### Sell an item from your scene
-
-`EU_ITEM_PURCHASE` opens the Explorer's purchase confirmation for one wearable or emote, so players can buy it with Credits without leaving your scene. Your scene only passes the item's urn. The Explorer looks up the price, shows the confirmation, and handles the payment and the wallet. Your scene never sees a price, a balance or a transaction.
-
-{% hint style="warning" %}
-**Note:** In-scene purchases work in the Decentraland desktop client, but they aren't guaranteed to work in every client yet. Other clients, such as mobile, may not support them yet, and answer `REJECTED_FEATURE_DISABLED`. Always keep another way for players to get the item, as described in [Where it works](#where-it-works).
-{% endhint %}
-
-Pass the urn in `itemPurchase` and collect the `ItemPurchase` channel to learn how the purchase ended:
-
-```ts
-import { engine, InputAction, MeshCollider, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
-import { Vector3 } from '@dcl/sdk/math'
-import { ExplorerUi, ItemPurchase, openExplorerUiAndWait } from '@dcl/sdk/explorer-ui'
-
-const ITEM_URN = 'urn:decentraland:matic:collections-v2:0x1234567890abcdef1234567890abcdef12345678:0'
-
-const shop = engine.addEntity()
-Transform.create(shop, { position: Vector3.create(8, 1, 8) })
-MeshRenderer.setBox(shop)
-MeshCollider.setBox(shop)
-
-pointerEventsSystem.onPointerDown(
-	{ entity: shop, opts: { button: InputAction.IA_POINTER, hoverText: 'Buy' } },
-	() => {
-		// Call it first thing in the handler, never after an await
-		openExplorerUiAndWait(
-			{ ui: ExplorerUi.EU_ITEM_PURCHASE, itemPurchase: { urn: ITEM_URN } },
-			{ collect: [ItemPurchase], timeoutMs: 10 * 60 * 1000 }
-		)
-			.then((outcome) => {
-				if (outcome.$case === 'notOpened') {
-					console.log('Not opened:', outcome.openResult)
-					return
-				}
-				if (outcome.$case === 'timedOut') return
-
-				const result = outcome.events.find((e) => e.channel === 'itemPurchase')
-				switch (result?.event.status?.$case) {
-					case 'purchased':
-						console.log('Bought! Give the player their reward')
-						break
-					case 'dismissed':
-						console.log('The player closed the confirmation')
-						break
-					case 'failed':
-						console.log('The purchase could not be completed')
-						break
-				}
-			})
-			.catch((error) => console.log('The wait failed:', error))
-	}
-)
-```
-
-The Explorer reports the result of the purchase before it reports the confirmation as closed, so a `closed` outcome already holds the `itemPurchase` event in `outcome.events`.
-
-The purchase ends with one of three statuses:
-
-* `purchased`: the player confirmed and the item was bought.
-* `dismissed`: the player closed the confirmation. A purchase that is still being processed when the confirmation closes also reports `dismissed`, so don't treat it as proof that nothing was bought.
-* `failed`: the purchase couldn't be completed. The Explorer deliberately doesn't say why. A urn that doesn't name a buyable item reports `failed` without showing anything to the player.
-
-#### What can be sold
-
-* Wearables and emotes from a collection, with a urn in the form `urn:decentraland:<matic|amoy>:collections-v2:<contract>:<itemId>`.
-* The item needs a primary listing (sold by its creator) that can be paid with Credits.
-* Use `matic` urns in production, and `amoy` urns when testing against the `.zone` environment.
-
-{% hint style="warning" %}
-**Note:** Purchases are real: a confirmed purchase spends the player's Credits and mints the item. The same rules as for the other panels apply: the call must come from a player action, and the player must be standing in your scene. Each confirmation uses up the player action that opened it, so after a dismissal your scene needs a new click to ask again.
-{% endhint %}
-
-#### Read the result without the helper
-
-If you call `openExplorerUi` directly, pass `itemPurchase: { urn }` and read the `ExplorerItemPurchaseResult` component on `engine.RootEntity`. Like `ExplorerUiEventsResult`, it is a grow-only set, so filter it by `timestamp` or use `onChange()`. Each entry has `urn`, `timestamp`, `requestId` and `status` (`purchased`, `dismissed` or `failed`). Pass a `requestId` of 1 or higher on the call to match each result to the call that caused it.
-
-#### Where it works
-
-Not every client can make purchases yet. Where purchases aren't available, the call answers `REJECTED_FEATURE_DISABLED` and nothing opens. Check `openResult`, and keep another option in your scene, such as a link to the item in the Marketplace.
-
-{% hint style="info" %}
-**💡 Tip**: See the [`79,-5-item-purchase`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/79,-5-item-purchase) test scene for a complete example, with a wearable, an emote and an invalid urn.
-{% endhint %}
-
 ### Open the in-game shop
 
-`EU_SHOP` opens the in-game shop on its overview, and `EU_SHOP_NAMES` opens it on its Names section, where the player can claim a NAME. Unlike `EU_ITEM_PURCHASE`, they take no parameters: the player browses and buys inside the shop itself, and your scene isn't told what they bought.
+`EU_SHOP` opens the in-game shop on its overview, and `EU_SHOP_NAMES` opens it on its Names section, where the player can claim a NAME. Open them like any other panel, from a click handler:
 
 ```ts
-import { openExplorerUi } from '~system/RestrictedActions'
-import { engine, ExplorerUi, InputAction, MeshCollider, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
-import { Vector3 } from '@dcl/sdk/math'
-
-const namesBooth = engine.addEntity()
-Transform.create(namesBooth, { position: Vector3.create(8, 1, 8) })
-MeshRenderer.setBox(namesBooth)
-MeshCollider.setBox(namesBooth)
-
-pointerEventsSystem.onPointerDown(
-	{ entity: namesBooth, opts: { button: InputAction.IA_POINTER, hoverText: 'Claim a NAME' } },
-	() => {
-		void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
-	}
-)
+// Inside a click handler: send the player to the Names section of the shop
+void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
 ```
 
-Both follow the same rules as the other panels: a player action, the player standing in your scene, and `REJECTED_FEATURE_DISABLED` in clients that don't have the shop.
+The player browses and buys inside the shop itself, and your scene isn't told what they bought. In clients that don't have the shop, the call answers `REJECTED_FEATURE_DISABLED`.
+
+To sell one specific Wearable or Emote and learn whether the player bought it, open the purchase confirmation instead. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
 
 ### Practical uses
 
@@ -542,7 +446,7 @@ Opening Explorer panels directly from your scene's content removes friction for 
 
 * **Performance settings**: If your scene detects that the player is running at a low frame rate, show a UI prompt suggesting they lower their graphics settings, with a button that opens the settings panel. See [Help players adjust their settings](../optimizing/performance-optimization.md#help-players-adjust-their-settings) for a full example.
 * **Onboarding**: If your experience relies on wearables or emotes, add a mirror or wardrobe that opens the backpack panel so players can equip them without leaving the flow of your scene. Use `openExplorerUiAndWait()` to carry on once they close it.
-* **In-scene shops**: A vending machine or shop counter that opens the purchase confirmation for a wearable or emote, and rewards the player once the result is `purchased`. Or a sign that opens the in-game shop, or its Names section for players who don't have a NAME yet.
+* **In-scene shops**: A vending machine or shop counter that sells a Wearable or Emote and rewards the player once they buy it. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md). Or a sign that opens the in-game shop, or its Names section for players who don't have a NAME yet.
 * **Photo opportunities**: Next to a scenic photo spot, add a sign that opens the camera reel panel so players can review the pictures they've taken.
 * **Events and places**: In a lobby or hub scene, add a billboard that opens the events or places panel so players can find what to do next.
 

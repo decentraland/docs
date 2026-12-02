@@ -62,15 +62,20 @@ Your game idea should be easy to understand, replayable, built around progressio
 
 # When can you apply?
 
-**The first round of V0 applications is open until November 30, 2026.**
+**Applications are open on an ongoing basis and reviewed monthly.** The most promising game proposals from each month's applications are selected to progress into Creator Success.
 
-Applications are reviewed and accepted on a weekly basis, so you can apply as soon as your project is ready. You do not need to wait for the deadline.
+Depending on when you apply, you may need to wait up to a month to receive a decision.
 
-If your project is not selected, you can keep developing it and apply again. **You can reapply as many times as you like while applications are open.**
+**You can submit one application per month.** If your project is not selected, you can keep developing it and apply again the following month.
+
+You can also participate in the [Creator Fund](program-rules.md) while waiting for a decision. This will not affect your Creator Success application.
 
 Your first application is for **V0 funding,** $1,000 USD.
 
-Note: You must be over 18 years old to apply.
+To participate in Creator Success:
+
+- You must be over 18 years old.
+- You must have sufficient spoken English to participate in live playtests. Unfortunately, we are not currently able to offer Creator Success playtests in other languages.
 
 ---
 
@@ -207,7 +212,7 @@ You do not need a separate pitch deck. **Your repository, GDD and deployed test 
 
 # What happens next?
 
-We review your application against the Creator Success criteria, focusing on:
+Each month, we review the applications received against the Creator Success criteria, focusing on:
 
 **a clear game loop + meaningful social play + a credible reason to return**
 

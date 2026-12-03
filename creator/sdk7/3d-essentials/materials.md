@@ -549,6 +549,8 @@ The `transparencyMode` can have the following values:
 **📔 Note**: Always set `transparencyMode` yourself when you want a texture's own alpha channel to show through. On the desktop client, the default `MTM_AUTO` mode ignores the texture's alpha and only blends when the `albedoColor` alpha is below 1, so a transparent `.png` comes out fully opaque. With `MTM_ALPHA_BLEND` or `MTM_ALPHA_TEST`, transparency is the texture's alpha multiplied by the `albedoColor` alpha.
 {% endhint %}
 
+A material set to `MTM_ALPHA_BLEND` is always drawn as a transparent material, even when its alpha is 1. Only `MTM_AUTO` switches to opaque when the alpha is 1. If a material doesn't need to be see-through, set `MTM_OPAQUE` or leave the mode on `MTM_AUTO`.
+
 If you set the `transparencyMode` to `MaterialTransparencyMode.MTM_ALPHA_TEST`, you can fine tune the threshold used to determine if each pixel is transparent or not. Set the `alphaTest` property between _0_ and _1_. By default its value is _0.5_.
 
 ```ts

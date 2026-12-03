@@ -555,6 +555,7 @@
     * [Media](creator/sdk7/media/README.md)
       * [Audio Streaming](creator/sdk7/media/audio-streaming.md)
       * [Display a Certified NFT](creator/sdk7/media/display-a-certified-nft.md)
+      * [Live Stream and Cast in Code](creator/sdk7/media/stream-and-cast.md)
       * [Video Playing](creator/sdk7/media/video-playing.md)
     * [Networking](creator/sdk7/networking/README.md)
       * [Multiplayer Server](creator/sdk7/networking/authoritative-servers.md)

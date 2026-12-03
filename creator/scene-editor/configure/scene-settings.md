@@ -109,7 +109,9 @@ To build something to deploy to LAND parcels you own, make sure the shape of the
 <img src="../../images/editor/non-rectangular.webp" alt="" data-size="original">
 {% endhint %}
 
-If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/publishing/publishing-options.md#decentraland-worlds). In that case, you can use any layout of up to 300x300 parcels without needing to own them, but you will have a size limit in MB.
+If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/publishing/publishing-options.md#decentraland-worlds). In that case, you can use any layout without needing to own the parcels, but you will have a size limit in MB.
+
+A scene can be at most 100x100 parcels, in Genesis City or in a World: no more than 100 parcels from its westmost to its eastmost parcel, and the same from south to north.
 
 See [Kinds of project](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
 

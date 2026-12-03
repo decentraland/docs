@@ -102,6 +102,8 @@ For example, you might like to keep the Blender files for the 3D models in your 
 | What to ignore | Example     | Description                                                                             |
 | -------------- | ----------- | --------------------------------------------------------------------------------------- |
 | Specific files | `BACKUP.ts` | Ignores a specific file                                                                 |
-| Folders        | `drafts/`   | Ignores entire contents of a folder and its subfolders                                  |
+| Folders        | `/drafts`   | Ignores entire contents of the `drafts` folder at the root of your scene, and its subfolders |
 | Extensions     | `*.blend`   | Ignores all files with a given extension                                                |
 | Name sections  | `test*`     | Ignores all files with names that match the query. In this case, that start with _test_ |
+
+_.dclignore_ follows the same rules as a _.gitignore_ file, with one difference: it ignores upper and lower case, so `drafts` also matches `Drafts`. A pattern with no slash, or with only a trailing one, matches at any depth in the scene folder. For example, `wearables` or `wearables/` also ignores `assets/Wearables/`. To ignore only a folder at the root of your scene, start the pattern with a slash, like `/drafts`.

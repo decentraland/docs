@@ -30,7 +30,7 @@ Scenes published to a World must be accessed via a link.
 
 These scenes are linked to NAME tokens. NAME tokens can be bought in the [Marketplace](https://decentraland.org/marketplace/names/claim). You can claim any name you want as long as it's not claimed yet. Alternatively, you can use an [ENS domain](https://ens.domains) to create a World.
 
-Scenes published to a World have a parcel limitation of 300x300. The same [size limitations](../optimizing/scene-limitations.md) per parcel apply as in scenes published to LAND parcels, but you can add more parcels to your scene without any cost.
+Scenes published to a World can be up to 100x100 parcels, like any other scene. The same [size limitations](../optimizing/scene-limitations.md) per parcel apply as in scenes published to LAND parcels, but you can add more parcels to your scene without any cost.
 
 If it's a Multi-Scene WORLD, different Collaborators (addresses) can have publishing rights to specific parcels of the WORLD, defined by the World Owner (the address that claimed the World NAME). Also, access to a World can be **Public** or **Private**. More information in [Manage LANDs and Worlds](../../scene-editor/publish/manage-lands-and-worlds.md#manage-a-world).
 
@@ -67,7 +67,7 @@ However, Worlds granted by ENS domain ownership serve as the perfect first step 
 
 Worlds offer several advantages over LAND scenes:
 
-- No need to own LAND - add as many parcels as you want to your scene at no cost (up to 300x300)
+- No need to own LAND - add as many parcels as you want to your scene at no cost (up to 100x100)
 - Access via link - players can visit your World directly via URL
 - More storage capacity - especially for Decentraland NAME holders
 - Access control - you can allow only certain players to access your World

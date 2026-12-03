@@ -193,9 +193,9 @@ See [Components](../build/components.md) to learn more.
 
 ## Scene limitations
 
-Decentraland scenes need to follow certain limitations, to be able to run them one next to another. There is a maximum number of materials, textures, triangles, etc, that is proportional to the number of parcels in the scene. See [scene limitations](../../sdk7/optimizing/scene-limitations.md) for more details.
+Decentraland scenes run one next to another, so each scene has a suggested number of materials, textures, triangles, etc, proportional to the number of parcels in the scene. See [scene limitations](../../sdk7/optimizing/scene-limitations.md) for more details.
 
-If the content in your scene exceeds any of these limits, the Scene Editor will notify this on the bottom-left corner.
+If the content in your scene goes over any of these numbers, the Scene Editor shows a warning on the bottom-left corner. These numbers are performance guidelines, not hard limits: the scene still publishes and nothing is removed from it, but it may run slower for visitors.
 
 ![](../../images/editor/triangle-limit1.webp)
 
@@ -223,7 +223,7 @@ Keep your project tidy by removing assets that are no longer used. Open the **Lo
 
 ![](../../images/editor/brush-icon.webp)
 
-A dialog opens listing all assets in your scene and highlights those not referenced by any item.
+A dialog opens listing all assets in your scene and highlights those that nothing in your scene uses.
 
 ![](../../images/editor/clean-up-assets.webp)
 
@@ -231,8 +231,14 @@ Select the assets you want to delete using the checkboxes, then click **Remove S
 
 Deleting an item from the scene does not remove its files. Imported models, textures, or sounds remain in your project until you clean them up, so review unused assets periodically.
 
+### Assets your code uses
+
+The scan also reads your scene's code: the `.ts`, `.tsx`, `.js` and `.jsx` files in `src/`, and the script files in `assets/`. Any asset whose file name appears in that code counts as used, so it isn't marked as unused. The whole file name must appear, in any upper or lower case: `'assets/ui/' + 'button.png'` in your code counts as a use of `button.png`, but `red-button.png` doesn't count as one.
+
+If you tick a file that is in use, a warning icon shows next to it. Hover over the icon to see whether your scene or your code uses it. If you click **Remove Selected** with a file in use ticked, the dialog asks you to confirm first.
+
 {% hint style="warning" %}
-**Important:** If your scene contains code that references assets, some in-use assets may appear as unused. This dialog only detects assets referenced by components in the Creator Hub UI. After you click **Remove Selected**, the files are deleted from the project folder. If you removed something by mistake, press Ctrl+Z (Cmd+Z on Mac) to bring the files back.
+**Note:** The scan can't find a file whose name your code builds while it runs, like `'monster' + i + '.glb'`, or a file name your scene gets from a server. Those files still show as unused, so check the list before removing. After you click **Remove Selected**, the files are deleted from the project folder. If you removed something by mistake, press Ctrl+Z (Cmd+Z on Mac) to bring the files back.
 {% endhint %}
 
 ## Scene settings

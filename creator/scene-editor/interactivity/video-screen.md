@@ -21,6 +21,10 @@ The **Default Media Sources** dropdown lets you pick between two different kinds
 - **Video URL**: Fetch a video or a stream from a URL or local video file
 - **Live Stream**: Use Decentraland's free streaming infrastructure to display a stream. To use this, you must also include an [Admin tools](../live-ops/scene-admin.md) smart item in your scene.
 
+{% hint style="warning" %}
+**Note:** A newly placed Video Screen already has a demo `.m3u8` stream in its URL field, set to play, loop, and at full volume. If your scene has its own music, clear that URL so the screen stays silent until you or an admin start something.
+{% endhint %}
+
 ## Play Videos
 
 You can Play pre-recorded videos from either:

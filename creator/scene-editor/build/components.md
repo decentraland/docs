@@ -11,7 +11,7 @@ Select an item by clicking on it on the canvas or on the entity tree. You'll the
 Most non-interactive items have the following components:
 
 - **Transform**: Sets the position, rotation, and scale of the item. If the item is a child of another item on the [Entity Tree](../get-started/scene-editor-essentials.md#the-entity-tree), these values are relative to those of the parent's.
-- **GLTF**: What 3D model to load. It includes the local path to the file for this 3D model. It also includes some properties for configuring [colliders](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models) on the model.
+- **GLTF**: What 3D model to load. It includes the local path to the file for this 3D model. It also includes some properties for configuring [colliders](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models) on the model. See [GLTF collisions](#gltf-collisions).
 
 The items in your scene are all **Entities**. Everything in a scene is an Entity, they are the basic building blocks of scenes. Items are Entities that have at least a position and a visible shape.
 
@@ -78,6 +78,15 @@ Also note that an Entity can only hold **one** of each Component. It's not possi
 ## Settings worth knowing
 
 Most component fields map one to one onto the SDK page linked above. A few are easy to miss, or behave in a way that isn't obvious from the field name.
+
+### GLTF collisions
+
+The **GLTF** component has two collision layer fields. Hover the help icon next to each one for a reminder of what it costs.
+
+* **Invisible layer**: collisions for the model's invisible collider meshes, the ones with "collider" in their name. These are simple shapes made for collisions, so this is the cheap and recommended way to make a model solid or clickable.
+* **Visible layer**: collisions for the meshes you can see. Any value other than **None** copies the model's whole visible geometry to build the collider, which is expensive for performance. Keep it on **None** for detailed models, and give them a simpler collider instead.
+
+When the **Visible layer** is on and the model has more than 10,000 visible triangles, the component shows a warning with the model's triangle count. To fix it, set **Visible layer** to **None** and use a simpler collider mesh in the model, or add an [invisible wall](../interactivity/smart-items.md#invisible-walls) as a child entity. See [Colliders on 3D models](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models).
 
 ### Audio Source
 

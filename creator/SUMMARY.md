@@ -185,6 +185,7 @@
   * [Audio Analysis](sdk7/media/audio-analysis.md)
   * [Audio Streaming](sdk7/media/audio-streaming.md)
   * [Display a Certified NFT](sdk7/media/display-a-certified-nft.md)
+  * [Live Stream and Cast in Code](sdk7/media/stream-and-cast.md)
   * [Video Playing](sdk7/media/video-playing.md)
 * [Debugging](sdk7/debugging/)
   * [Debug in Preview](sdk7/debugging/debug-in-preview.md)

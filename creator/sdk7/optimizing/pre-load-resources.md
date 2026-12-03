@@ -20,10 +20,11 @@ AssetLoad.create(engine.RootEntity, {
 })
 ```
 
-The assets listed in the `AssetLoad` component are downloaded and added to memory, ensuring they are instantly available when the scene needs to load them.
+The assets listed in the `AssetLoad` component are downloaded and added to memory before the scene uses them. Pre-loading doesn't make a download faster, it starts it earlier. An asset whose pre-load has finished by the time the scene first uses it shows up right away, so start the pre-load a few seconds or more before the asset is needed.
 
 Some important considerations:
 
+- Pre-loading a `.png` or `.jpg` image doesn't help textures used by a `Material`, a `ParticleSystem` or a UI background (`uiBackground`). The explorer keeps those textures in its cache under a different key than the pre-loaded image, so it loads them again when they're first used.
 - You can place the `AssetLoad` component on any entity (not just the RootEntity), and you can use it on as many entities as needed. This can be helpful to handle separate load states for different levels or regions of your scene.
 - **Keep each `AssetLoad` entity to about 40 paths.** Split a longer list across several entities. See [Split long lists across entities](#split-long-lists-across-entities).
 - The `AssetLoad` component is used to add assets to memory, not to remove them. Removing an asset from the list in `AssetLoad.create` will not free memory.

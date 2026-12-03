@@ -103,11 +103,23 @@ Setup has two steps, in this order:
 
 Both steps need at least one of your experiences to be in the Program. Until setup is finished, a dot shows on **EARN** and on **Payouts**, and a **Set up your payout wallet** banner on the Earn pages takes you to the next step.
 
+### Follow your payouts
+
+The **Payouts** tab of the **Earn** section lists each ended Cycle in which at least one of your experiences was in the Program. Each Cycle, and each of your experiences in it, shows one status:
+
+- **Processing:** the Cycle's Rewards are still being calculated and paid.
+- **Paid:** the Reward was sent. The amount shows in USDC.
+- **Not Eligible:** the experience didn't have enough activity in that Cycle to reach the minimum payout, so nothing was paid for it. Hover the status to see the minimum in USDC; see **Minimum Reward** in [Payout Process](#payout-process).
+
+A Cycle shows **Processing** while any of its experiences is still processing. Each paid Cycle has one **View transaction** link, which opens the payment on Etherscan or Polygonscan. If a Cycle was paid in several transactions, only the first is linked.
+
+Before your first payout, the tab reads "Your first payout will be made after your first eligible cycle ends." While a Cycle that just ended is being paid, it also shows the date by which payouts will be made.
+
 ## Your dashboard and results
 
 Creator Hub shows your experience's metrics during the Cycle so you can follow how it is doing. These figures are for information only: Rewards are calculated after our review and further bot filtering, so the numbers used for your Reward may differ from your dashboard.
 
-After each Cycle we may publish rankings and leaderboards showing each experience's rank, metrics and Rewards. We don't publish wallet addresses. Your full results are available in the Creator Fund Payouts section of Creator Hub.
+After each Cycle we may publish rankings and leaderboards showing each experience's rank, metrics and Rewards. We don't publish wallet addresses. The **Leaderboard** tab of the **Earn** section lists only the ended Cycles whose leaderboard is published, newest first. Until the first one is published, that tab is called **Home**. Your full results are available on the **Payouts** tab, see [Follow your payouts](#follow-your-payouts).
 
 ## Real Players
 

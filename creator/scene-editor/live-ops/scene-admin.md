@@ -112,7 +112,7 @@ If your scene has multiple independent video screens, the **Screen** dropdown le
 
 A segmented control at the top of the video section lets you switch between three media sources. The currently active source is indicated by a pill label. Switching tabs only shows the settings for that source, it does not interrupt what's currently playing until you click **Activate**.
 
-- **Video URL**: Play a video from a URL. Paste a video URL into the field and click **Activate**. The video will start playing on the selected screen for all players. You can also stop, pause, restart, and adjust the volume.
+- **Video URL**: Play a video from a URL. Paste a video URL into the field and click **Activate**. The video will start playing on the selected screen for all players. You can also stop, pause, restart, and adjust the volume. **Restart** plays the video again from the start, and keeps the screen's other settings, such as its volume and loop.
 
   <img src="../../images/editor/admin/video-from-url.webp" alt="Scene name" width="300"/>
 

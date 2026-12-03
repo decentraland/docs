@@ -24,6 +24,16 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 
 ## SDK
 
+### 7.35.1 (Dec 1, 2026)
+
+* **Live stream and Cast from code**: the new `@dcl/sdk/cast` module follows the scene's live stream and DCL Cast presentation with `openCast(role)`, shows the stream on a screen that keeps the picture's shape, and lets admins and owners control presenters, slides and the stream key. See [Live Stream and Cast in Code](../media/stream-and-cast.md). [#2001](https://github.com/decentraland/dcl-one/pull/2001)
+* **Fixes**: the preview (`sdk-commands start`) no longer stops when a peer update is relayed, for example when the Creator Hub editor joins the scene's comms [#2848](https://github.com/decentraland/dcl-one/pull/2848).
+
+### 7.35.0 (Nov 27, 2026)
+
+* **`quests` command removed**: `sdk-commands quests` is gone, because the Quests service is deprecated. [#1269](https://github.com/decentraland/dcl-one/pull/1269)
+* **Fixes**: scenes that use the Admin Tools smart item build again with sdk-commands [#2535](https://github.com/decentraland/dcl-one/pull/2535).
+
 ### 7.34.0 (Nov 26, 2026)
 
 * **See which wearables are visible**: `AvatarEquippedData.wearables` tells your scene which items of a player's outfit actually show, after other items hide or replace them. Code that builds `AvatarEquippedData` by hand, for example in a test, now needs `wearables: []`. See [Read what the player wears](../interactivity/avatars/scene-wearables.md#read-what-the-player-wears). [#1668](https://github.com/decentraland/js-sdk-toolchain/pull/1668)
@@ -235,6 +245,15 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 * **Tags component**: label entities and query them by tag. [#1216](https://github.com/decentraland/js-sdk-toolchain/pull/1216)
 
 ## Creator Hub
+
+### 0.60.1 (Dec 2, 2026)
+
+* **Remove Unused Assets reads your code**: the cleanup dialog keeps any file whose name appears in your scene's code, and shows a warning icon when you tick a file that is in use. See [Clean up assets](../../scene-editor/get-started/scene-editor-essentials.md#clean-up-assets). [#1896](https://github.com/decentraland/dcl-one/pull/1896)
+* **Collision layer hints**: the **GLTF** component explains what each collision layer costs, and warns when a model with more than 10,000 triangles collides on its **Visible layer**. See [GLTF collisions](../../scene-editor/build/components.md#gltf-collisions). [#1896](https://github.com/decentraland/dcl-one/pull/1896)
+* **Scene limits are guidelines**: the scene optimization warning now says that going over the suggested numbers doesn't block publishing or remove anything from the scene. See [Scene limitations](../../scene-editor/get-started/scene-editor-essentials.md#scene-limitations). [#1896](https://github.com/decentraland/dcl-one/pull/1896)
+* **Particle System placeholder**: the Particle System smart item shows a sparkle model in the editor, so you can find, select and move it. The model doesn't show in the published scene. [#2334](https://github.com/decentraland/dcl-one/pull/2334)
+* **Creator Fund payout statuses**: the **Payouts** tab shows each Cycle and place as **Processing**, **Paid** or **Not Eligible**, with one transaction link per Cycle. The **Leaderboard** tab lists only Cycles with a published leaderboard, and the Creator Fund banner on the Home page no longer shows once you've joined. See [Follow your payouts](../../earn/program-rules.md#follow-your-payouts). [#2885](https://github.com/decentraland/dcl-one/pull/2885), [#2914](https://github.com/decentraland/dcl-one/pull/2914), [#3082](https://github.com/decentraland/dcl-one/pull/3082)
+* **Fixes**: scenes on `@dcl/sdk` 7.35.0 are updated to the latest SDK when you open them, and the editor no longer reloads them in a loop [#3059](https://github.com/decentraland/dcl-one/pull/3059); publishing no longer fails with `Could not resolve …/@dcl/ecs` after you update a scene's packages, and the editor picks up dependency changes without restarting the Creator Hub [#2720](https://github.com/decentraland/dcl-one/pull/2720); **Restart** in the Admin Tools video panel plays the video from the start without resetting the screen's settings [#2416](https://github.com/decentraland/dcl-one/pull/2416); deleting a chat from the AI Assistant history no longer crashes the editor [#2220](https://github.com/decentraland/dcl-one/pull/2220).
 
 ### 0.58.0 (Nov 24, 2026)
 

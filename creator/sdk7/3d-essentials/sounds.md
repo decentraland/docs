@@ -86,7 +86,7 @@ The following properties can be set:
 **💡 Tip**: To prevent a sound effect from becoming too repetitive during a game, it's useful to randomize some slight variations to the sound's pitch every time it plays.
 {% endhint %}
 
-* `currentTime`: _(optional)_ 0 by default. Set this value to avoid starting from the beginning of the sound file.
+* `currentTime`: _(optional)_ 0 by default. Set this value to avoid starting from the beginning of the sound file. It only sets where playback starts: the explorer never writes the live playback position back into it, and audio events don't report it either. To sync something to a sound, start your own timer when the sound starts playing. A `VideoPlayer`, on the other hand, reports its position in the `currentOffset` field of its [video events](../media/video-playing.md#video-events).
 
 Each entity can only have a single `AudioSource` component, that can only play a single clip at a time. This limitation can be easily overcome by modifying the audio source at the time of playing a new sound, or by including multiple invisible child entities, each with their own sound.
 

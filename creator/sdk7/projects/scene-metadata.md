@@ -410,7 +410,7 @@ To display multiple parcels in the scene preview, list as many parcels as you in
 ```
 
 {% hint style="warning" %}
-**📔 Note**: The largest scene size you can set is of 300 x 300 parcels (90,000 parcels total).
+**📔 Note**: The largest scene size you can set is 100 x 100 parcels (10,000 parcels total). The limit applies to each axis: the parcels must fit within 100 columns and 100 rows, in Genesis City and in Worlds.
 {% endhint %}
 
 ### Set parcels via the command line

@@ -125,7 +125,7 @@ Worlds are personal 3D spaces located beyond the boundaries of Genesis City, whi
 
 * **Access**: Worlds are accessed via link/URL, while LAND scenes are found at specific coordinates on the Genesis City map
 * **Size limits**: Worlds have dynamic storage capacity (based on your holdings for Decentraland NAMEs, or 36MB fixed for ENS domains), while LAND scenes have 15MB per parcel
-* **Parcel limitations**: Worlds can use any layout of up to 300x300 parcels without owning them, while LAND scenes are constrained to the adjacent parcels you own or have permissions on
+* **Parcel limitations**: Worlds can use any layout of up to 100x100 parcels without owning them, while LAND scenes are constrained to the adjacent parcels you own or have permissions on
 * **Cost**: A Decentraland NAME costs 100 MANA, which is typically much less than buying LAND parcels
 
 See [Publishing options](/creator/sdk7/publishing/publishing-options.md#decentraland-worlds) for more information.

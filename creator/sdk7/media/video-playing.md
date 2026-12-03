@@ -157,6 +157,8 @@ Material.setBasicMaterial(screen, {
 })
 ```
 
+To know from code whether a stream is live, keep the screen in the picture's shape, or control DCL Cast slides and the stream key, use the `@dcl/sdk/cast` module. See [Live Stream and Cast in Code](stream-and-cast.md).
+
 ## Video Materials
 
 Most of the time, you'll want to play videos on an unlit [Basic material](../3d-essentials/materials.md#unlit-materials), rather than a PBR material. This results in a much brighter and crisper image and is better for performance.

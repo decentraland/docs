@@ -251,7 +251,9 @@ The `ExplorerUi` enum has the following values:
 * `EU_COMMUNITIES` (4)
 * `EU_PLACES` (5)
 * `EU_EVENTS` (6)
-* `EU_ITEM_PURCHASE` (7): the item-purchase confirmation modal. The Explorer currently answers `REJECTED_FEATURE_DISABLED` for it.
+* `EU_ITEM_PURCHASE` (7): the purchase confirmation for one Wearable or Emote. Unlike the other values, it is a small window rather than a fullscreen panel, and it needs the urn of the item. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
+* `EU_SHOP` (8): the in-game shop, on its overview. See [Open the in-game shop](#open-the-in-game-shop).
+* `EU_SHOP_NAMES` (9): the in-game shop, on its Names section, where the player can claim a NAME.
 
 {% hint style="warning" %}
 **Note:** Like other restricted actions (`movePlayerTo`, `triggerEmote`), `openExplorerUi` only works while the player is standing inside the scene's parcels.
@@ -281,7 +283,7 @@ A panel opens only when the call is a direct response to something the player ju
 | -------------------------------- | ---------------------------------------------- |
 | `UNSPECIFIED` (0)                | No result was reported.                        |
 | `OPENED` (1)                     | The panel opened.                              |
-| `WAS_ALREADY_OPEN` (2)           | Another panel was already on screen. The panels share a single slot, so only one of them can be open at a time. |
+| `WAS_ALREADY_OPEN` (2)           | The place on screen this panel uses was already taken. Fullscreen panels share a single slot, so only one of them can be open at a time. The purchase confirmation has a slot of its own, so it can open over a fullscreen panel, but only one purchase confirmation can be open at a time. |
 | `REJECTED_NOT_CURRENT_SCENE` (3) | The player isn't standing in your scene.       |
 | `REJECTED_FEATURE_DISABLED` (4)  | The Explorer has that panel turned off, or the `ui` value isn't a panel it knows. |
 | `REJECTED_NO_USER_GESTURE` (5)   | The call wasn't a response to a player action. |
@@ -290,7 +292,7 @@ A panel opens only when the call is a direct response to something the player ju
 **Note:** If nothing opens and you see no error, check `openResult`. `REJECTED_NO_USER_GESTURE` (5) means your call ran outside a player action, usually because it sits in `main()`, in a timer, or after an `await`.
 {% endhint %}
 
-`WAS_ALREADY_OPEN` isn't only about your scene calling twice. The panels all occupy the same slot, so any one of them being on screen refuses any other, and the player may have opened that one by hand a moment earlier, with no involvement from your scene. Treat it as a normal outcome, not as a bug in your code. With `openExplorerUiAndWait()`, described below, the same situation arrives as a `notOpened` outcome.
+`WAS_ALREADY_OPEN` isn't only about your scene calling twice. The fullscreen panels all occupy the same slot, so any one of them being on screen refuses any other, and the player may have opened that one by hand a moment earlier, with no involvement from your scene. Treat it as a normal outcome, not as a bug in your code. With `openExplorerUiAndWait()`, described below, the same situation arrives as a `notOpened` outcome.
 
 ### Wait until the player closes a panel
 
@@ -425,12 +427,26 @@ Each event contains:
 **💡 Tip**: For a working example of everything in this section so far, see the [`80,-6-explorer-ui-events`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/80,-6-explorer-ui-events) test scene. It prints every verdict and every event to its own HUD, and covers the gesture gate, a panel already open, `requestId` correlation and each outcome of `openExplorerUiAndWait()`.
 {% endhint %}
 
+### Open the in-game shop
+
+`EU_SHOP` opens the in-game shop on its overview, and `EU_SHOP_NAMES` opens it on its Names section, where the player can claim a NAME. Open them like any other panel, from a click handler:
+
+```ts
+// Inside a click handler: send the player to the Names section of the shop
+void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
+```
+
+The player browses and buys inside the shop itself, and your scene isn't told what they bought. In clients that don't have the shop, the call answers `REJECTED_FEATURE_DISABLED`.
+
+To sell one specific Wearable or Emote and learn whether the player bought it, open the purchase confirmation instead. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
+
 ### Practical uses
 
 Opening Explorer panels directly from your scene's content removes friction for players who might not know where to find these menus. Some ideas:
 
 * **Performance settings**: If your scene detects that the player is running at a low frame rate, show a UI prompt suggesting they lower their graphics settings, with a button that opens the settings panel. See [Help players adjust their settings](../optimizing/performance-optimization.md#help-players-adjust-their-settings) for a full example.
 * **Onboarding**: If your experience relies on wearables or emotes, add a mirror or wardrobe that opens the backpack panel so players can equip them without leaving the flow of your scene. Use `openExplorerUiAndWait()` to carry on once they close it.
+* **In-scene shops**: A vending machine or shop counter that sells a Wearable or Emote and rewards the player once they buy it. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md). Or a sign that opens the in-game shop, or its Names section for players who don't have a NAME yet.
 * **Photo opportunities**: Next to a scenic photo spot, add a sign that opens the camera reel panel so players can review the pictures they've taken.
 * **Events and places**: In a lobby or hub scene, add a billboard that opens the events or places panel so players can find what to do next.
 

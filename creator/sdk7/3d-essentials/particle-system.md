@@ -181,6 +181,8 @@ ParticleSystem.create(emitter, {
 })
 ```
 
+If the particles still show as white squares, the texture failed to load. After a failed load, the explorer keeps the white squares and doesn't request the texture again until you change the texture's `src`, `wrapMode` or `filterMode`. Check that the path is exact, including upper and lower case, and that [.dclignore](../projects/scene-files.md#the-dclignore-file) doesn't exclude the file.
+
 ### Blend mode
 
 Controls how the particle color is composited with the scene behind it.

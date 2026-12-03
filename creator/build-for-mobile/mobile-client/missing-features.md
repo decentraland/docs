@@ -28,7 +28,6 @@ These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to t
 ## SDK Features Missing on Mobile
 
 - [`AvatarNametag` (scene-authored label above a player's nametag)](https://github.com/decentraland/godot-explorer/issues/2811) — No ETA
-- [Tween sequences (`TweenSequence`)](../../sdk7/3d-essentials/move-entities.md#tween-sequences) — not implemented; sequenced tweens don't animate — No ETA
 - [SDK7 UiBackground nine-slice tiles instead of stretching](https://github.com/decentraland/godot-explorer/issues/2060) — No ETA
 - Draco mesh compression (`KHR_draco_mesh_compression`) — the mobile app has no runtime Draco decoder. Draco-compressed `.gltf`/`.glb` models load only from the scene's optimized assets, where the asset server has already decompressed them. When a scene has no optimized assets, as in local preview, they fail to load without an error. Export your models without Draco compression to be safe. An error dialog for this case is tracked in [#2432](https://github.com/decentraland/godot-explorer/issues/2432) — No ETA
 - Smart Items — not officially supported on mobile
@@ -61,6 +60,7 @@ These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to t
   - Spawn, landing and jump animations, movement blending ([#1553](https://github.com/decentraland/godot-explorer/issues/1553), [#1554](https://github.com/decentraland/godot-explorer/issues/1554), [#2855](https://github.com/decentraland/godot-explorer/issues/2855), [#2856](https://github.com/decentraland/godot-explorer/issues/2856)) — fix in review, No ETA
 - [Some emotes from other clients don't play on mobile: scene-triggered emotes from Bevy Web players, and Unity players' emotes that arrive over LiveKit](https://github.com/decentraland/godot-explorer/issues/2986) — fix in review, No ETA
 - [In a Creator Hub mobile preview, the mobile player's avatar is not visible to desktop testers](https://github.com/decentraland/godot-explorer/issues/2773) — fix in progress, No ETA
+- [Tween sequences (`TweenSequence`)](../../sdk7/3d-essentials/move-entities.md#tween-sequences) play on mobile, including the empty-sequence back-and-forth loop. On mobile the SDK inside your scene starts each next leg once the app reports the previous one finished, so expect a short pause between legs and at the loop point. To run logic when a leg ends, use [`tweenSystem.tweenCompleted`](../../sdk7/3d-essentials/move-entities.md#on-tween-finished) instead of adding up durations, and test looping motion on a phone. App versions from before August 2026 also snapped a looping `Rotate` sequence backward at the loop point ([#2320](https://github.com/decentraland/godot-explorer/issues/2320)).
 - [Avatar teeth render dark/gray instead of white](https://github.com/decentraland/godot-explorer/issues/1994) — No ETA
 
 ## Input/Platform Constraints

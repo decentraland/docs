@@ -115,7 +115,7 @@ The role only limits what your code can send. The server still checks the player
 
 ## Control a presentation
 
-An `admin` or `owner` handle has a `send()` function. Each command is one object. The answer arrives as the next state, and a refusal arrives as `state.error`.
+An `admin` or `owner` handle has a `send()` function. Each command is one object. Slide and video commands (`slide`, `play`, `pause`, `stop`) go straight to the presentation and get no answer: the result shows up as the next slide information in `state.show`, and the only error they can produce is `forbidden`, when the handle's role can't send them. The other commands get an answer from the server, which arrives as the next state, or as `state.error` when it's refused.
 
 ```ts
 import { engine, InputAction, Material, MeshCollider, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
@@ -163,11 +163,12 @@ An `owner` handle can also manage the scene's stream key, the same key that the 
 - `{ do: 'generate' }`: create a stream key.
 - `{ do: 'reset' }`: replace the key with a new one.
 - `{ do: 'revoke' }`: cancel the key.
-- `{ do: 'link' }`: get the DCL Cast links. `state.key.key.links.stream` is the link for speakers and `state.key.key.links.watch` the link for viewers.
+- `{ do: 'link' }`: get the DCL Cast links. Once they arrive, `state.key.key.links?.stream` is the link for speakers and `state.key.key.links?.watch` the link for viewers. `links` is optional, and `state.key.key` only exists while `state.key.tag` is `active`, `expiring` or `replaced`, so check the tag first and use `?.` on `links`.
 - `{ do: 'present', file: 'https://...' }`: start a presentation from the URL of a presentation file. It needs a key in `state.key` first, otherwise the error code is `noKey`.
 
 `state.key.tag` is one of these values:
 
+- `hidden`: the handle isn't an `owner` handle, so it never reads the key.
 - `unknown`: the key hasn't been read yet.
 - `none`: the scene has no key.
 - `active`: the key works. `state.key.key` holds the key (`key`), when it ends (`endsAt`, a timestamp in milliseconds), and the streaming server URL (`url`) when the server sends one.
@@ -181,7 +182,7 @@ An `owner` handle can also manage the scene's stream key, the same key that the 
 
 ## Errors
 
-When the server refuses a request, or a request fails, `state.error` describes it:
+When the server refuses a request, or a request fails, `state.error` describes it. Slide and video commands only ever produce `forbidden` here:
 
 - `code`: what went wrong (see below).
 - `of`: which read or command it was about, for example `key`, `presenters` or `generate`.
@@ -195,7 +196,7 @@ The module tries its own reads again later. It never sends a command again for y
 | --- | --- |
 | `preview` | The scene runs in the local preview. The state is `unavailable`. |
 | `forbidden` | The player's wallet isn't allowed, or the handle's role can't send this command. |
-| `busy` | Another command is still waiting for its answer. Only one runs at a time. |
+| `busy` | Another command is still waiting for its answer. Only one runs at a time. Slide and video commands never get this code. |
 | `noKey` | `present` was sent without a stream key in `state.key`. |
 | `timeout` | A command got no answer within 30 seconds. |
 | `pending` | The server doesn't find your scene's place yet. The read is tried again. |

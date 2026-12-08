@@ -38,6 +38,7 @@
 	* [Tower of Madness](tutorials/examples/published-games/tower-of-madness.md)
 * [Gameplay and interaction](tutorials/examples/gameplay-interaction/README.md)
 	* [Input modifier](tutorials/examples/gameplay-interaction/input-modifier.md)
+	* [NPC navigation recipes](tutorials/examples/gameplay-interaction/ground-navigation-lab.md)
 	* [Particle system](tutorials/examples/gameplay-interaction/particle-system.md)
 	* [Pointer lock control](tutorials/examples/gameplay-interaction/pointer-lock-control.md)
 	* [Raycasting and collider layers](tutorials/examples/gameplay-interaction/raycasting-and-collider-layers.md)
@@ -72,6 +73,7 @@
 	* [Clap-to-claim dispenser](tutorials/examples/rewards/clap-to-claim-dispenser.md)
 	* [Reward claim dispenser](tutorials/examples/rewards/reward-claim-dispenser.md)
 <!-- example-navigation:end -->
+
 * [SDK & Editor Videos](tutorials/video.md)
 * [Emote Videos](tutorials/video-emotes.md)
 * [Wearable Tutorial Series](tutorials/creating-a-wearable-series.md)

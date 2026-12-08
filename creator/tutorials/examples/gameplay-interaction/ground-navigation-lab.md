@@ -1,8 +1,8 @@
 ---
 id: ground-navigation-lab
-name: Ground Navigation Lab
-description: Compare SDK7 NPC routes on stacked floors and changing layouts, then copy a navcat or
-  patched Detour starter into your scene.
+name: NPC navigation recipes
+description: Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, lifts,
+  changing geometry, and coordinated movement.
 tags: [ npc, movement, collision, performance ]
 source: https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation
 license:
@@ -28,13 +28,13 @@ highlights:
         url: https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/procedural/glb-round-scene.ts
 ---
 
-# Ground Navigation Lab
+# NPC navigation recipes
 
-Give an NPC a route around walls, up a ramp or to a goal on another floor. Ground Navigation Lab lets you compare two SDK7 navigation engines on the same level, then take the starter and recipe that fit your own scene.
+Make NPCs reach the right floor, reroute when a bridge breaks, wait for a lift, or help each other through a door. **Ground Navigation Lab** gives you playable SDK7 recipes, code you can adapt, and checks to run in your own scene.
 
-- [Play the shared test build in Zone](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11)
-- [Browse the navigation cookbook by gameplay problem](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#find-your-recipe)
-- [Choose an engine and copy a starter](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#choose-and-copy-a-navigation-kit)
+- [Start with your AI agent](#add-npc-navigation-with-an-ai-agent)
+- [Try the recipes in Explorer on Zone](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11)
+- [Browse the Cookbook by gameplay problem](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#find-your-recipe)
 
 <!-- example-context:start -->
 ## Project information
@@ -46,30 +46,41 @@ Give an NPC a route around walls, up a ramp or to a goal on another floor. Groun
 **License:** [MIT](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/LICENSE). Check upstream terms before reuse; code and assets may have different terms.
 <!-- example-context:end -->
 
-## Try it in Explorer
+## Add NPC navigation with an AI agent
 
-1. Open **Traversal tests → Two floors · navcat live**. Watch the yellow NPC reach the upper deck. The isolated platform should report **unreachable**. Both outcomes are part of the pass check.
-2. Switch to **Two floors · Detour live** and repeat. Both engines use the same test and follower. The panel reports a batch of 64 route queries.
-3. If your game places buildings between rounds, open **Procedural GLB buildings**. The ground NPC initially detours around a wall. Select **Remove wall and replan** to open the shortcut. Then select **Remove ramp and replan** to cut off the upper deck from the ground while preserving routes on the deck itself.
+Share this page with your coding agent and describe what your NPC needs to do. Include what can change during play and what the NPC should do when it gets stuck. For example:
 
-## Choose a recipe for your scene
+> Help my guards patrol two floors in my Decentraland scene. When a security door closes, they should take the stairs or wait on safe ground if the upper floor is cut off. Use the Ground Navigation Lab Cookbook to pick and adapt a recipe. Test that the guards reach the right floor and handle the blocked route safely.
 
-| What your NPC needs to do | Start here |
+Ask the agent to inspect your colliders and movement code, recommend a recipe, and explain what it will reuse. After integration, run the normal and blocked cases in your target Explorer.
+
+## Find a recipe for your scene
+
+| What you need | Recipe to try |
 | --- | --- |
-| Walk around static walls and reach the right floor | Copy the **navcat** starter for an all-JavaScript runtime. Run the two-floor check, then [bake your level's GLB colliders](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#use-your-own-glb-level). |
-| Use a Recast/Detour pipeline or a Detour-specific query | Try the **patched Detour** starter and verify WebAssembly startup on your target Explorer. [Engine selection and trade-offs](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#choose-an-engine) |
-| Walk through a generated or changing level | Compare a full round bake, prepared rooms joined by explicit transitions, and local updates. Use the same layout for Explorer entities and collision geometry supplied to the bake. [Procedural floor and GLB recipes](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md) |
-| Coordinate a route with another NPC | Try **Helper door delivery**. The HTN planner chooses a delivery method and the movement controller executes it. If the helper becomes unavailable, the planner can choose the ramp. [HTN and navigation walkthrough](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/htn-delivery.md) |
+| Keep NPCs out of walls and send them to the intended floor | **Two floors · navcat live** for a first route. Try [Click destination on stacked floors](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/recipes.md#recipe-click-floor) when two targets share the same horizontal position. |
+| Rebuild routes after buildings move or walkable geometry changes | [Procedural GLB buildings](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#procedural-glb-buildings) uses one layout for placing models and baking their collision geometry. |
+| Keep an NPC from following a stale route over a broken bridge | [Destructible bridge](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#wide-destructible-bridge) checks that the NPC stops before the missing support. |
+| Time a transfer between lifts | [Two timed lifts](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#timed-transfer-between-two-lifts) exercises boarding, waiting, and a ramp fallback when the landing is blocked. |
+| Have one NPC hold a door for another | [Helper door delivery](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/htn-delivery.md) shows how the planner can choose a ramp when the helper becomes unavailable. |
 
-Use the [performance and evidence guide](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/performance.md) to compare route queries, bake work and update latency. The recorded Node measurements use fixed lab fixtures. Measure your own geometry, agent count and target client before choosing. The copied kits include live SDK7 runtimes for navcat and patched Detour. Godot and landmass are covered by standalone comparisons and recorded scene replays.
+The [full Cookbook](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#find-your-recipe) also covers jumps, climbs, narrow passages, and crowds.
 
-## Add it with an AI agent
+## See how an NPC handles a changing level
 
-Share this page and the [scene cookbook](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md) with your agent. Describe what the NPC should do and how the level can change. For example:
+Open [Ground Navigation Lab in Explorer on Zone](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11), then choose **Traversal tests → Procedural GLB buildings**.
 
-> Give my guard a route from the ground floor to the upper deck. Use Ground Navigation Lab to pick a starter. Use my level's collider geometry and verify one reachable upper-floor target and one deliberately disconnected target.
+1. **Start with the intact layout.** The yellow NPC detours around a wall. The cyan NPC climbs the ramp to the upper deck.
+2. **Remove wall and replan.** The yellow NPC can take the shortcut through the opening.
+3. **Remove ramp and replan.** The cyan NPC waits on the ground. The upper deck still supports local routes, but it can no longer be reached from below.
 
-The starter provides route queries and an example follower. Your scene chooses goals, connects movement to gameplay and decides when a route needs to be updated. Check the [third-party notices](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/third-party-notices.txt) alongside the scene license when you copy a kit.
+For your own level, use the same layout transforms to place models and feed their collider triangles to the bake. Recheck affected routes when walkable geometry changes. [Adapt the procedural GLB recipe](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#spawn-move-or-remove-glbs-at-runtime)
+
+## Copy a starter
+
+Use **navcat** for a JavaScript-only first integration. Try **patched Detour** if you already use a Recast/Detour pipeline or need one of its specific queries. Both copy kits provide prepared-mesh route queries and a two-floor follower. Use the individual recipes to add gameplay such as lift boarding, coordination, or updates to the mesh.
+
+To compare the runtimes on the same fixture, run **Two floors · navcat live** and **Two floors · Detour live** in Explorer. Both check an upper-floor arrival and an isolated platform. Use the [performance guide](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/performance.md) to measure your own geometry, NPC count, and target client. [Copy a kit and bake your level](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#choose-and-copy-a-navigation-kit)
 
 <!-- example-highlights:start -->
 ## Explore the code

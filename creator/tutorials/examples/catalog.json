@@ -968,65 +968,6 @@
 			"fileName": "audio-video-environment/dynamic-lights.md"
 		},
 		{
-			"id": "ground-navigation-lab",
-			"name": "Ground Navigation Lab",
-			"description": "Compare SDK7 NPC routes on stacked floors and changing layouts, then copy a navcat or patched Detour starter into your scene.",
-			"category": "gameplay-interaction",
-			"tags": [
-				"npc",
-				"movement",
-				"collision",
-				"performance"
-			],
-			"maintainer": "decentraland",
-			"maintenance": "decentraland",
-			"source": "https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation",
-			"license": {
-				"status": "identified",
-				"name": "MIT",
-				"url": "https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/LICENSE"
-			},
-			"highlights": [
-				{
-					"title": "Compare the same two-floor route with both engines",
-					"description": "Open the prepared mesh for the selected backend and run the same SDK7 example against each one.",
-					"context": "The lab uses a shared fixture and follower. Its startup and timings depend on the target client.",
-					"tags": [
-						"npc",
-						"movement",
-						"performance"
-					],
-					"references": [
-						{
-							"label": "Two-floor backend wiring",
-							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/navmesh/examples/live-comparison.ts#L8-L19"
-						}
-					]
-				},
-				{
-					"title": "Share a generated layout between GLBs and the navigation bake",
-					"description": "Place collider templates with the same transforms used by the scene, then rebuild when a wall or ramp is removed.",
-					"context": "The example extracts triangles offline from known models. SDK raycasts check the loaded colliders in the live test.",
-					"tags": [
-						"npc",
-						"collision"
-					],
-					"references": [
-						{
-							"label": "Generated layout and collision templates",
-							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/procedural/glb-round-layout.ts#L19-L63"
-						},
-						{
-							"label": "SDK model placement and collider checks",
-							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/procedural/glb-round-scene.ts"
-						}
-					]
-				}
-			],
-			"page": "./gameplay-interaction/ground-navigation-lab.md",
-			"fileName": "gameplay-interaction/ground-navigation-lab.md"
-		},
-		{
 			"id": "input-modifier",
 			"name": "Input modifier",
 			"description": "Changing or constraining player movement input in part of a scene.",
@@ -1126,6 +1067,65 @@
 			"highlights": [],
 			"page": "./multiplayer-data-services/authoritative-server-leaderboard.md",
 			"fileName": "multiplayer-data-services/authoritative-server-leaderboard.md"
+		},
+		{
+			"id": "ground-navigation-lab",
+			"name": "NPC navigation recipes",
+			"description": "Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, lifts, changing geometry, and coordinated movement.",
+			"category": "gameplay-interaction",
+			"tags": [
+				"npc",
+				"movement",
+				"collision",
+				"performance"
+			],
+			"maintainer": "decentraland",
+			"maintenance": "decentraland",
+			"source": "https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation",
+			"license": {
+				"status": "identified",
+				"name": "MIT",
+				"url": "https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/LICENSE"
+			},
+			"highlights": [
+				{
+					"title": "Compare the same two-floor route with both engines",
+					"description": "Open the prepared mesh for the selected backend and run the same SDK7 example against each one.",
+					"context": "The lab uses a shared fixture and follower. Its startup and timings depend on the target client.",
+					"tags": [
+						"npc",
+						"movement",
+						"performance"
+					],
+					"references": [
+						{
+							"label": "Two-floor backend wiring",
+							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/navmesh/examples/live-comparison.ts#L8-L19"
+						}
+					]
+				},
+				{
+					"title": "Share a generated layout between GLBs and the navigation bake",
+					"description": "Place collider templates with the same transforms used by the scene, then rebuild when a wall or ramp is removed.",
+					"context": "The example extracts triangles offline from known models. SDK raycasts check the loaded colliders in the live test.",
+					"tags": [
+						"npc",
+						"collision"
+					],
+					"references": [
+						{
+							"label": "Generated layout and collision templates",
+							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/procedural/glb-round-layout.ts#L19-L63"
+						},
+						{
+							"label": "SDK model placement and collider checks",
+							"url": "https://github.com/decentraland/sdk7-test-scenes/blob/451e0f341ebd8111fb82c481f37703775a862ecd/scenes/95,-11-ground-navigation/src/procedural/glb-round-scene.ts"
+						}
+					]
+				}
+			],
+			"page": "./gameplay-interaction/ground-navigation-lab.md",
+			"fileName": "gameplay-interaction/ground-navigation-lab.md"
 		},
 		{
 			"id": "particle-system",

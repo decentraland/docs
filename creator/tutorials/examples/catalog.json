@@ -1071,7 +1071,7 @@
 		{
 			"id": "ground-navigation-lab",
 			"name": "NPC navigation recipes",
-			"description": "Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, lifts, changing geometry, and coordinated movement.",
+			"description": "Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, changing geometry, and server-owned movement in multiplayer.",
 			"category": "gameplay-interaction",
 			"tags": [
 				"npc",

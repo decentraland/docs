@@ -1,8 +1,8 @@
 ---
 id: ground-navigation-lab
 name: NPC navigation recipes
-description: Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, lifts,
-  changing geometry, and coordinated movement.
+description: Build ground navigation for SDK7 NPCs with playable recipes for stacked floors, changing
+  geometry, and server-owned movement in multiplayer.
 tags: [ npc, movement, collision, performance ]
 source: https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/95,-11-ground-navigation
 license:
@@ -30,10 +30,11 @@ highlights:
 
 # NPC navigation recipes
 
-Make NPCs reach the right floor, reroute when a bridge breaks, wait for a lift, or help each other through a door. **Ground Navigation Lab** gives you playable SDK7 recipes, code you can adapt, and checks to run in your own scene.
+Make NPCs reach the right floor, reroute when a bridge breaks, or move consistently for everyone in a multiplayer match. **Ground Navigation Lab** gives you playable SDK7 recipes, code you can adapt, and checks to run in your own scene.
 
 - [Start with your AI agent](#add-npc-navigation-with-an-ai-agent)
 - [Try the recipes in Explorer on Zone](https://decentraland.zone/jump/?dclenv=zone&realm=sdk7testscenes.dcl.eth&position=95,-11)
+- [Run shared NPCs on the Multiplayer Server](#run-shared-npcs-on-the-multiplayer-server)
 - [Browse the Cookbook by gameplay problem](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#find-your-recipe)
 
 <!-- example-context:start -->
@@ -52,6 +53,8 @@ Share this page with your coding agent and describe what your NPC needs to do. I
 
 > Help my guards patrol two floors in my Decentraland scene. When a security door closes, they should take the stairs or wait on safe ground if the upper floor is cut off. Use the Ground Navigation Lab Cookbook to pick and adapt a recipe. Test that the guards reach the right floor and handle the blocked route safely.
 
+If the NPCs are shared by all players, also say where their movement is owned. For an authoritative scene, tell the agent: “Use the server's collision geometry for these NPCs. Check that clients receive the server's position and that the NPC stops or takes a safe route when blocked.”
+
 Ask the agent to inspect your colliders and movement code, recommend a recipe, and explain what it will reuse. After integration, run the normal and blocked cases in your target Explorer.
 
 ## Find a recipe for your scene
@@ -59,12 +62,20 @@ Ask the agent to inspect your colliders and movement code, recommend a recipe, a
 | What you need | Recipe to try |
 | --- | --- |
 | Keep NPCs out of walls and send them to the intended floor | **Two floors · navcat live** for a first route. Try [Click destination on stacked floors](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/recipes.md#recipe-click-floor) when two targets share the same horizontal position. |
+| Have the server control NPCs and sync their positions to players | [Move an NPC on the Multiplayer Server](#run-shared-npcs-on-the-multiplayer-server) shows server-side routing, collision checks, and recovery when the NPC gets stuck. |
 | Rebuild routes after buildings move or walkable geometry changes | [Procedural GLB buildings](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#procedural-glb-buildings) uses one layout for placing models and baking their collision geometry. |
 | Keep an NPC from following a stale route over a broken bridge | [Destructible bridge](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#wide-destructible-bridge) checks that the NPC stops before the missing support. |
 | Time a transfer between lifts | [Two timed lifts](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#timed-transfer-between-two-lifts) exercises boarding, waiting, and a ramp fallback when the landing is blocked. |
 | Have one NPC hold a door for another | [Helper door delivery](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/htn-delivery.md) shows how the planner can choose a ramp when the helper becomes unavailable. |
 
 The [full Cookbook](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/README.md#find-your-recipe) also covers jumps, climbs, narrow passages, and crowds.
+
+## Run shared NPCs on the Multiplayer Server
+
+Use the **authoritative server recipe** when the server decides where NPCs move and sends their accepted positions to clients. A separate SDK7 preview runs navcat and checks each movement step against the server's current collision geometry. The lab verified eight cases on a local Bevy Multiplayer Server with a separate Bevy client receiving the results.
+
+- **Bake from the same boxes the server uses for collision.** Check narrow doors, low rails, and corners with your actual NPC size. Cell size and bake radius together can close a doorway that the body should fit through. [Bake a box blockout](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/blockout-navigation.md)
+- **Recover when a bot stops making progress.** Check that the NPC's full body can clear its next step. If it gets stuck, try a bounded local repair to the same goal. If recovery fails, let HTN pick another goal or stop the NPC safely. The example checks progress every movement tick and shares a repair budget across NPCs. [Run the separate server preview](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/authoritative-navigation.md#run-it)
 
 ## See how an NPC handles a changing level
 
@@ -74,7 +85,7 @@ Open [Ground Navigation Lab in Explorer on Zone](https://decentraland.zone/jump/
 2. **Remove wall and replan.** The yellow NPC can take the shortcut through the opening.
 3. **Remove ramp and replan.** The cyan NPC waits on the ground. The upper deck still supports local routes, but it can no longer be reached from below.
 
-For your own level, use the same layout transforms to place models and feed their collider triangles to the bake. Recheck affected routes when walkable geometry changes. [Adapt the procedural GLB recipe](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#spawn-move-or-remove-glbs-at-runtime)
+**When should you rebake after spawning a GLB?** Update navigation when a model changes walkable support or clearance. For buildings you rearrange between rounds, extract their collider triangles once. Use the same layout transforms to place the models and their collision templates, then bake before releasing the NPCs. Use raycasts to check walls and support after the models load. [Adapt the procedural GLB recipe](https://github.com/decentraland/sdk7-test-scenes/blob/main/scenes/95,-11-ground-navigation/docs/procedural.md#spawn-move-or-remove-glbs-at-runtime)
 
 ## Copy a starter
 

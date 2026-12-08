@@ -13,7 +13,7 @@ Decentraland is a free social gaming world for adults, with no corporate parent 
 | [Wearables and Emotes](#sell-wearables-and-emotes)                      | 3D artists and animators                                                  | A share of every sale in the Shop, plus royalties when items are resold             |
 | [Creator Fund](#creator-fund-rewards-for-player-engagement)             | Owners of published scenes that already attract players                   | USDC rewards from the Season Pool, based on how players engage with your experience |
 | [Creator Success](#creator-success-staged-funding-for-game-developers)  | Independent game developers and small studios with a game ready to grow   | Staged funding, starting with up to USD 4,100 for a first playable version          |
-| [Player support](#let-players-support-your-game)                        | Any scene                                                                 | Tips from players, and custom in-scene purchases                                    |
+| [Player support](#let-players-support-your-game)                        | Any scene                                                                 | Tips, sales of your items inside your scene, and custom in-scene purchases          |
 
 ## Sell Wearables and Emotes
 
@@ -26,6 +26,8 @@ The path from an idea to a sale looks like this:
 3. **Publish the collection.** Publishing has a fee per item, currently 25 USD, of which the Decentraland Foundation covers 20 USD for a limited time, so you pay 5 USD per item. The Curation Committee then reviews your items. See [Publishing Collections](../wearables-and-emotes/publishing/publishing-collections.md) and the [Curation Committee](../wearables-and-emotes/publishing/curation-committee.md).
 4. **Put your items on sale.** Once approved, set a price for each item and it goes on sale in the Shop. Each sale carries a 2.5% fee that goes to the Decentraland DAO, so you keep 97.5%. When a player resells your item in the [Marketplace](https://decentraland.org/marketplace), you receive royalties. See [Selling Items](../wearables-and-emotes/publishing/publishing-collections.md#selling-items).
 
+Players don't have to visit the Shop to buy your items: a scene can sell them in place. See [Let players support your game](#let-players-support-your-game).
+
 If you also write code, a Wearable can carry gameplay with it: a [smart wearable](../sdk7/projects/smart-wearables.md) runs a scene whenever a player puts it on, so a jetpack can fly or a fishing rod can fish anywhere in Genesis City.
 
 ## Creator Fund: rewards for player engagement
@@ -35,7 +37,7 @@ The **Creator Fund** is a rewards program for creators whose published experienc
 - **The Season Pool:** the Beta Season runs from November 15 to December 31, 2026, with a Season Pool of USD 30,000, paid in USDC, split over three Cycles. Each month has two reward Cycles.
 - **Who can join:** you must be 18 or older and own the LAND, NAME or World where your scene is deployed. Opt in from the **Earn** tab in [Creator Hub](https://decentraland.org/download/creator-hub) by signing the Program Terms with that wallet. Opt-in opens on November 11, 2026. One opt-in covers your eligible experiences, and scenes you publish later join the next time you open the **Earn** tab.
 - **What counts:** scenes in Genesis City and Worlds that follow the Decentraland Terms of Use and Content Policy, with no gambling or other 18+ restricted content. Only real players using the official Decentraland desktop and mobile apps count. Rewards follow the new Decentraland players you bring in, active playtime, and players who come back on the days after their first visit.
-- **Payouts:** in USDC, within 14 days after each Cycle ends, to the Payout Wallet you set on the **Payouts** tab of the **Earn** section in Creator Hub. You verify your email first, then add the wallet. See [Set up your Payout Wallet](program-rules.md#set-up-your-payout-wallet). If you haven't set one within 7 days after a Cycle ends, you won't receive the Reward for that Cycle. Rewards under USD 5 per Cycle, across all your experiences, are not paid out.
+- **Payouts:** in USDC, within 14 days after each Cycle ends, to the Payout Wallet you set on the **Payouts** tab of the **Earn** section in Creator Hub. You verify your email first, then add the wallet. See [Set up your Payout Wallet](program-rules.md#set-up-your-payout-wallet). If you haven't set one within 7 days after a Cycle ends, you won't receive the Reward for that Cycle. Rewards under USD 5 per Cycle, across all your experiences, are not paid out. The same tab shows each Cycle as **Processing**, **Paid** or **Not Eligible**, with a link to the payment. See [Follow your payouts](program-rules.md#follow-your-payouts).
 - **Your results:** Creator Hub shows your scenes' metrics during the Cycle, such as the **Total Playtime** players spent in each place over the last 30 days. These figures are for information only: final Rewards are calculated after review and bot filtering. After each Cycle, we may publish leaderboards of the top experiences and their Rewards.
 
 Read the full eligibility rules, the Cycle dates and the payout process in [Creator Fund: Program Rules](program-rules.md).
@@ -54,7 +56,9 @@ The two programs are separate, and you can take part in both. A game you build t
 
 Players can already send you tips in MANA from inside your scene, and you keep 100% of every tip. A player needs MANA in their wallet to send one, so tips come mostly from players who already hold some. Add your wallet address in your scene settings to turn tipping on. See [Tipping](../scene-editor/configure/scene-settings.md#tipping).
 
-If you write code, you can also use the SDK to build your own blockchain transactions into your experience, for example entry fees, paid areas and unlocks, content for holders of a certain token, or an in-world shop for your Wearables and Emotes. See [Scene Blockchain Operations](../sdk7/blockchain/scene-blockchain-operations.md) to get started.
+If you write code, your scene can also sell your Wearables and Emotes directly. A click on a shop counter or a vending machine opens the purchase confirmation for an item, and the player pays with Credits without leaving your scene. Your scene learns whether they bought it, so it can hand out a reward. It is the same purchase as buying the item in the Shop, so you earn from it the same way. See [Sell Wearables and Emotes in Your Scene](../sdk7/blockchain/sell-items.md).
+
+For anything else, such as entry fees, paid areas and unlocks, or content for holders of a certain token, use the SDK to build your own blockchain transactions into your experience. See [Scene Blockchain Operations](../sdk7/blockchain/scene-blockchain-operations.md) to get started.
 
 More in-game purchase features for creators are planned for Q1 2027, to make it easier to earn directly from your games.
 

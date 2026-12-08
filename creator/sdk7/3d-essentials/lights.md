@@ -183,16 +183,15 @@ pointerEventsSystem.onPointerDown(
 
 Light sources can have a pretty big impact on the performance of your scene. For this reason, the engine will automatically optimize the scene by disabling some of the lights or their shadows, starting with the ones that are further away.
 
-The number allowed active lights in a scene is capped at one per parcel, and beyond that it depends on the user´s selected quality settings.
+The number of active lights in a scene is capped at one per parcel, with a maximum of 4 lights per scene. The player's quality settings also matter:
 
 - Low quality: no scene lights at all
-- Medium quality: Maximum 6 lights (in a scene with enough parcels)
-- High quality: Maximum 10 lights (in a scene with enough parcels)
+- Medium and High quality: the per-scene cap above applies. These presets also set a separate rendering limit (6 on Medium, 10 on High), but it doesn't raise the per-scene cap.
 - Mobile: the app has its own presets, from no scene lights on Very Low up to 8 lights on High. See [Lights and particles on mobile](../../build-for-mobile/develop/optimize-performance.md#lights-and-particles).
 
-The quality settings slider can lower a preset's cap further.
+The quality settings slider can lower a preset's rendering limit further.
 
-If there are more lights than allowed, the engine will automatically disable lights based on proximity of the light source to the player. As the player moves, the engine will re-enable lights that are close enough to the player.
+If there are more lights than allowed, the engine automatically turns off the lights furthest from the camera. As the camera moves, the engine turns lights back on when they are close enough. In normal play the camera follows the player, so in practice these are the lights nearest the player.
 
 {% hint style="warning" %}
 **📔 Note**: On the Low quality preset, scene lights are switched off completely. A correctly built `LightSource` then shows nothing, and no amount of intensity, range or material tuning changes that. If a light "doesn't work", check the quality setting before anything else. Treat Medium as the lowest setting your scene supports, rather than requiring High.
@@ -202,15 +201,14 @@ An emissive material that glows is not proof that a light is working. A glowing 
 
 Because some players see no scene lights at all (Low quality on desktop, Very Low on mobile), make sure your scene still works without them. Anything players need to see, like the path forward or an object they can interact with, should stand out through emissive materials, textures or the skybox. Use `LightSource` as an extra, not as the only cue. The same goes for shadows: don't make a shadow the only way to tell where an object is.
 
-In all cases, the engine will only render shadows for up to 3 light sources. If there are more lights with shadows than 3, the engine will automatically disable shadows for the remaining lights that are further away.
+In all cases, the engine renders shadows for at most 3 lights: the 3 spot lights nearest the camera. This count includes spot lights that have `shadow` turned off. Spot lights further away still light the scene, but without shadows. Point lights never cast shadows.
 
-Besides the maximum number of allowed lights, shadows also depend on distance from the player. The exact distances vary with the light type and the player's quality settings, but as a general rule:
+Shadows also depend on distance from the camera. On desktop, a spot light with `shadow` enabled behaves the same on the Medium and High presets:
 
-- Less than 10 meters away: Shadows are rendered as soft shadows (high quality)
-- Between 10 and 20 meters away: Shadows are rendered as hard shadows (low quality)
-- More than 20 meters away: Shadows aren't rendered
+- Less than 20 meters away: the light casts hard-edged shadows. Desktop never renders soft shadows for scene lights.
+- More than 20 meters away: the light still shines, but casts no shadows.
 
-The light sources themselves keep illuminating the scene at much larger distances: they are only disabled when the player is more than 160 meters away (10 parcels). This makes lights suitable for large-scale setups like stage lighting at live events, where most of the audience is far from the light sources.
+The light sources themselves keep illuminating the scene at much larger distances: they are only disabled when they are more than 160 meters (10 parcels) from the camera. This makes lights suitable for large-scale setups like stage lighting at live events, where most of the audience is far from the light sources.
 
 It's also important to note that lights are only rendered if the player is standing inside the scene. If the player is outside the scene, the lights will not be rendered.
 

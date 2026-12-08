@@ -228,6 +228,7 @@ AvatarShape.createOrReplace(engine.PlayerEntity, {
 | Profile items the player forced to show | Not kept whenever your `wearables` list isn't empty, including when you add on top of `wearableUrns`. Kept when you only set colors or the body shape. |
 | Several scenes | Only the scene that the local player stands in applies its outfits. Portable experiences and smart wearables can't dress players. |
 | NPCs | They accept the same `.glb` paths in their `wearables`. See [NPC Avatars](npc-avatars.md). |
+| Extra bones | A scene wearable has no [spring bone](../../../wearables-and-emotes/wearables/spring-bones.md) settings. Every bone beyond the avatar skeleton sways with the same fixed values, which you can't tune, so dangling parts move loosely. Skin parts that must stay rigid to a bone of the avatar skeleton. |
 
 {% hint style="info" %}
 **💡 Tip**: For a working example, see the [`4,25-scene-wearables`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/4,25-scene-wearables) test scene, which dresses the player and an NPC from a UI panel, either locally or synced to everyone through an authoritative server, and shows the edge cases above side by side.

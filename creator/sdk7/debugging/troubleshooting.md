@@ -134,7 +134,7 @@ The conversion of your scene's 3D models finishes at different times for each pl
 
 Your scene is either queued behind other scenes being converted, or the conversion failed.
 
-- Open `https://asset-bundle-registry.decentraland.org/queues/status` and look for your scene's entity ID. You can find that ID in the `entityId` field when you [check the conversion status](../../scene-editor/publish/publish-scene.md#check-the-conversion-status) using your scene's coordinates. If your ID is listed in the queue, the scene is queued and you just need to wait.
+- Open `https://asset-bundle-registry-abgen.decentraland.org/queues/status` and look for your scene's entity ID. You can find that ID in the `entityId` field when you [check the conversion status](../../scene-editor/publish/publish-scene.md#check-the-conversion-status) using your scene's coordinates. If your ID is listed in the queue, the scene is queued and you just need to wait.
 - If it's not in the queue, [check the conversion status](../../scene-editor/publish/publish-scene.md#check-the-conversion-status) of your scene. If a platform shows `failed`, publish the scene again. If it fails a second time, [report the problem](report-bug.md) and include the entity ID.
 
 #### Issue: Once deployed, some 3D models are missing, black, or untextured

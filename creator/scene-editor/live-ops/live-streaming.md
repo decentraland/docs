@@ -34,6 +34,10 @@ The following steps are common to both DCL Cast and Stream methods:
 
 Once your scene is published, you can enter as a user with admin permissions and configure the streaming settings.
 
+{% hint style="warning" %}
+**Note:** Streaming doesn't work in the local preview. The Admin Tools refuse stream key and DCL Cast requests there with the message "Try again in Genesis/World. LocalPreview not supported." Test streaming in the published scene.
+{% endhint %}
+
 {% hint style="info" %}
 **💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same video player, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
 {% endhint %}
@@ -197,3 +201,7 @@ To stream from a video file you have on your local machine, the easiest path is 
 - The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#about-external-streaming).
 - Recommended providers include [Vimeo](https://vimeo.com/), [Bunny](https://bunny.net), [Livepeer Studio](https://livepeer.studio/) and [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback).
 - Tips for encoder setup: [Setting up OBS for successful streaming](../../sdk7/media/video-playing.md#setting-up-obs-for-successful-streaming).
+
+## Control streaming from code
+
+To show the stream, react when it starts or ends, or control DCL Cast slides and the stream key from your scene's code, use the `@dcl/sdk/cast` module. See [Live Stream and Cast in Code](../../sdk7/media/stream-and-cast.md).

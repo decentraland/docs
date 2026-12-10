@@ -56,9 +56,9 @@ The `AudioSource.playSound()` function takes the following arguments:
 **💡 Tip**: For more clarity, we recommend keeping your sound files separate in a `assets/sounds` folder inside your scene.
 {% endhint %}
 
-* `resetCursor`: _(optional)_ If true, the sound always starts from the beginning. Otherwise it continues from the current cursor position. Useful for pausing and resuming.
+* `resetCursor`: _(optional)_ If true (the default), the sound starts from the beginning. If false, it starts from the `currentTime` value your scene last wrote to the `AudioSource` (0 unless your code set it), not from where the sound actually stopped. See [Pause and resume a sound](#pause-and-resume-a-sound).
 
-`playSound()` creates the `AudioSource` component if the entity doesn't have one yet. If it already has one, `playSound()` keeps its other values, like `volume`, `pitch`, `loop` and `global`, so you can set those once and then call `playSound()` every time you want to play the sound. Calling it again with the same file plays the sound again. It always returns `true`.
+`playSound()` creates the `AudioSource` component if the entity doesn't have one yet. If it already has one, `playSound()` keeps its other values, like `volume`, `pitch`, `loop` and `global`, so you can set those once and then call `playSound()` every time you want to play the sound. It always returns `true`. To play the same sound repeatedly, see [Play the same sound again](#play-the-same-sound-again).
 
 Another way to play sounds is to manually create an `AudioSource` component on an entity. Use this approach to have more control over the sound, for example to make it loop or set the volume.
 
@@ -93,6 +93,12 @@ Each entity can only have a single `AudioSource` component, that can only play a
 {% hint style="warning" %}
 **📔 Note**: Sounds are played on each player's local instance. Other nearby players won't hear the same sounds unless their local scene explicitly plays them too.
 {% endhint %}
+
+### Play the same sound again
+
+Calling `playSound()` again with the same file plays the sound from the start once the previous play has ended or was stopped. While that same file is still playing, the call doesn't restart it. Calling `stopSound()` and then `playSound()` in the same frame doesn't restart it either, since both changes reach the explorer together. Passing a different file always switches to the new sound.
+
+To play a sound again before it ends, for example on rapid clicks, footsteps or coin pickups, give each overlapping copy its own entity. Create a few entities with their own `AudioSource`, and play the sound on one that is idle (`AudioSource.get(entity).playing` is _false_ once a sound ends by itself).
 
 ### Pre Loading a Sound
 
@@ -143,6 +149,33 @@ function stopSound(entity: Entity) {
 // call function
 stopSound(sourceEntity)
 ```
+
+## Pause and resume a sound
+
+The explorer never writes the playback position back to the `AudioSource`, so `stopSound(entity, false)` followed by `playSound(entity, src, false)` doesn't resume where the sound stopped. To resume, track the position yourself and set `currentTime` to it before playing again.
+
+```ts
+const MUSIC = 'assets/sounds/music.mp3'
+let position = 0 // seconds played so far
+
+// Count the playback time while the sound plays
+engine.addSystem((dt) => {
+	const audio = AudioSource.get(sourceEntity)
+	if (audio.playing) position += dt * (audio.pitch ?? 1)
+})
+
+function pause() {
+	AudioSource.stopSound(sourceEntity, false)
+}
+
+function resume() {
+	// Seek to the tracked position, then play without resetting it
+	AudioSource.getMutable(sourceEntity).currentTime = position
+	AudioSource.playSound(sourceEntity, MUSIC, false)
+}
+```
+
+The sound resumes at the tracked position, give or take a frame. For a looping sound, wrap `position` by the length of the clip.
 
 ## Detect when a sound finishes
 

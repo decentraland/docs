@@ -108,6 +108,8 @@ Use the `triggerSceneEmote()` to make the player perform a custom animation, sto
 
 {% hint style="warning" %}
 **📔 Note**: The file's name **must** end in `_emote.glb` to work as an avatar animation.
+
+If the animation includes props with textures, keep the textures embedded in the `.glb` file. The explorer loads a scene emote as that single file, so it can't find texture files stored next to it. The animation doesn't play, and the error the explorer logs doesn't reach your scene's console.
 {% endhint %}
 
 This function takes an object with the following properties:

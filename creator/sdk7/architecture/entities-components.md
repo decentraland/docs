@@ -143,6 +143,8 @@ export function main() {
 
 `removeEntityWithChildren()` finds the children through the `parent` field of their `Transform` components, starting from the root's own `Transform`. If the root entity has no `Transform`, for example an entity that only holds an `AvatarAttach`, the call removes nothing: neither the root nor its children. Give every root entity a `Transform`, even an empty one (`Transform.create(root)`).
 
+Synced entities are the exception: if the root was made with `syncEntity()`, the call follows the [`parentEntity()`](../networking/serverless-multiplayer.md#parented-entities) links between synced entities instead, and doesn't need a `Transform` on the root.
+
 {% hint style="warning" %}
 **Note:** If a renderer-reserved entity sits anywhere in the tree, `removeEntityWithChildren` removes all the other descendants but leaves the reserved entity in place. The reserved entity's `Transform.parent` will point at a removed entity. This only happens if your scene parents a reserved entity under a scene entity, which is uncommon.
 {% endhint %}

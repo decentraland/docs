@@ -96,7 +96,12 @@ Each entity can only have a single `AudioSource` component, that can only play a
 
 ### Play the same sound again
 
-Calling `playSound()` again with the same file plays the sound from the start once the previous play has ended or was stopped. While that same file is still playing, the call doesn't restart it. Calling `stopSound()` and then `playSound()` in the same frame doesn't restart it either, since both changes reach the explorer together. Passing a different file always switches to the new sound.
+Calling `playSound()` again with the same file plays the sound from the start once the previous play has ended or was stopped. While that same file is still playing, a new call restarts it only if it changes `currentTime`, because the explorer treats a changed `currentTime` as a seek. `playSound()` sets `currentTime` to 0, so:
+
+* If the sound started from the beginning, calling `playSound()` again doesn't restart it. Neither does calling `stopSound()` and then `playSound()` in the same frame, since both changes reach the explorer together.
+* If the sound started from another position, for example through the `resume()` function in [Pause and resume a sound](#pause-and-resume-a-sound), calling `playSound()` again restarts it from the beginning.
+
+Passing a different file always switches to the new sound.
 
 To play a sound again before it ends, for example on rapid clicks, footsteps or coin pickups, give each overlapping copy its own entity. Create a few entities with their own `AudioSource`, and play the sound on one that is idle (`AudioSource.get(entity).playing` is _false_ once a sound ends by itself).
 
@@ -155,27 +160,40 @@ stopSound(sourceEntity)
 The explorer never writes the playback position back to the `AudioSource`, so `stopSound(entity, false)` followed by `playSound(entity, src, false)` doesn't resume where the sound stopped. To resume, track the position yourself and set `currentTime` to it before playing again.
 
 ```ts
+import { engine, AudioSource, audioEventsSystem, MediaState } from '@dcl/sdk/ecs'
+
 const MUSIC = 'assets/sounds/music.mp3'
 let position = 0 // seconds played so far
+let paused = false
 
-// Count the playback time while the sound plays
 engine.addSystem((dt) => {
-	const audio = AudioSource.get(sourceEntity)
-	if (audio.playing) position += dt * (audio.pitch ?? 1)
+	const audio = AudioSource.getOrNull(sourceEntity)
+	if (!audio) return
+
+	if (audio.playing) {
+		// Count only while the explorer reports the clip as playing, not while it downloads
+		const state = audioEventsSystem.getAudioState(sourceEntity)?.state
+		if (state === MediaState.MS_PLAYING) position += dt * (audio.pitch ?? 1)
+	} else if (!paused) {
+		// The sound ended by itself: the next resume starts from the beginning
+		position = 0
+	}
 })
 
 function pause() {
+	paused = true
 	AudioSource.stopSound(sourceEntity, false)
 }
 
 function resume() {
+	paused = false
 	// Seek to the tracked position, then play without resetting it
 	AudioSource.getMutable(sourceEntity).currentTime = position
 	AudioSource.playSound(sourceEntity, MUSIC, false)
 }
 ```
 
-The sound resumes at the tracked position, give or take a frame. For a looping sound, wrap `position` by the length of the clip.
+The sound resumes at the tracked position, give or take a frame. The counter only runs once the explorer reports `MS_PLAYING` (see [Detect when a sound finishes](#detect-when-a-sound-finishes)), so the time the clip spends downloading isn't counted. Resetting `position` when the sound ends by itself keeps a later resume from seeking to the end of the clip, where it would stop at once. For a looping sound, wrap `position` by the length of the clip.
 
 ## Detect when a sound finishes
 

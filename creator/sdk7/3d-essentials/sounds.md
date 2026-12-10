@@ -180,6 +180,13 @@ engine.addSystem((dt) => {
 	}
 })
 
+function play() {
+	// Start from the top: clear any earlier pause
+	paused = false
+	position = 0
+	AudioSource.playSound(sourceEntity, MUSIC)
+}
+
 function pause() {
 	paused = true
 	AudioSource.stopSound(sourceEntity, false)
@@ -193,7 +200,7 @@ function resume() {
 }
 ```
 
-The sound resumes at the tracked position, give or take a frame. The counter only runs once the explorer reports `MS_PLAYING` (see [Detect when a sound finishes](#detect-when-a-sound-finishes)), so the time the clip spends downloading isn't counted. Resetting `position` when the sound ends by itself keeps a later resume from seeking to the end of the clip, where it would stop at once. For a looping sound, wrap `position` by the length of the clip.
+The sound resumes at the tracked position, give or take a frame. The counter only runs once the explorer reports `MS_PLAYING` (see [Detect when a sound finishes](#detect-when-a-sound-finishes)), so the time the clip spends downloading isn't counted. Resetting `position` when the sound ends by itself keeps a later resume from seeking to the end of the clip, where it would stop at once. Start the track from the top with `play()` rather than calling `playSound()` directly, so an earlier pause doesn't stop that reset. For a looping sound, wrap `position` by the length of the clip.
 
 ## Detect when a sound finishes
 

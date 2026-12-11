@@ -23,6 +23,8 @@ To add Components to any Entity, click the **+** sign at the top of the properti
 
 You can delete any Component from an Entity by clicking the three dots icon on its right, and selecting **Delete Component**.
 
+The same menu has **Reset values**, which returns the component to the values it had when it was added. With several entities selected, it resets all of them as a single undo step. The entity keeps its parent, and the ids that other items use to reference it. **Particle System** doesn't offer it.
+
 ## Create an entity from scratch
 
 To create a fresh new Entity, right click on the root **Scene** Entity in the Entity tree, or on any other Entity, and select **Add Child**
@@ -66,6 +68,9 @@ The following Components can be added to any Entity via the Scene Editor UI:
 - **Avatar Modifier Area**: Changes how avatars behave or appear for players inside a region centered on this entity. The entity's scale sets the size of the region. See [Modifier Areas](../interactivity/modifier-areas.md).
 - **Camera Modifier Area**: Forces the player's camera into first or third person inside a region centered on this entity. The entity's scale sets the size of the region. See [Modifier Areas](../interactivity/modifier-areas.md).
 - **Script**: Attaches a custom code module to the Entity, with parameters you can configure from the UI. See [Script component](../code/script-component.md).
+- **Avatar Shape (NPC)**: Shows an avatar on the Entity, such as an NPC, and lets you dress it with wearables. See [NPCs and Player Avatars](avatars-and-npcs.md).
+
+The **Player** entity has its own menu, with **Avatar Shape**, **Locomotion Settings** and **Input Modifier**, which change each visitor's avatar while they are in your scene. See [Change the player's avatar](avatars-and-npcs.md#change-the-players-avatar).
 
 {% hint style="warning" %}
 **📔 Note**: Other components exist on the SDK that are currently only usable via code. You can also create your own [Custom components](../../sdk7/architecture/custom-components.md) via code, these won't have a UI representation, but can be added and edited via code.
@@ -78,6 +83,12 @@ Also note that an Entity can only hold **one** of each Component. It's not possi
 ## Settings worth knowing
 
 Most component fields map one to one onto the SDK page linked above. A few are easy to miss, or behave in a way that isn't obvious from the field name.
+
+### Pick a colour
+
+Click a colour field to open the colour panel beside it. Drag in the square to set the saturation and brightness, use the slider under it to set the hue, or type a hex value: 3, 6 or 8 digits. Press **Esc** or click outside to close the panel. In fields like **Material** colours, pick **Custom** in the field's dropdown first.
+
+When several selected entities have different colours, the field shows `--`, and opening the panel changes nothing until you pick a colour.
 
 ### GLTF collisions
 
@@ -110,6 +121,7 @@ With **Spatial** off, the audio plays at the same volume everywhere in the scene
 * **Color Alpha**: the opacity of the main **Color**, from 0 to 1. It has no effect while **Transparency Mode** is **Opaque**.
 * **Alpha test**: the cutoff where a pixel becomes invisible. It only appears when **Transparency Mode** is **Alpha test** or **Alpha test & blend**, since those are the only modes that use it.
 * **None**: color dropdowns now offer a **None** entry that clears the color, and the texture **Type** dropdown offers **None** to remove a texture.
+* **UI textures**: a material that your code gives a UI texture shows the texture **Type** **UiTexture** and its **UI canvas entity**, read only. Saving keeps the texture as it is. Likewise, a **Mesh Renderer** that uses a mesh from a glTF model shows the **Gltf** shape, with its **Path** and **Mesh name** read only.
 
 ### Particle System
 

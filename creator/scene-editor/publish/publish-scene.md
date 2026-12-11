@@ -97,6 +97,12 @@ The progress bar and **Cancel** need `@dcl/sdk` 7.31.0 or later in your project.
 **📔 Note**: If the Creator Hub loses track of a publish that the servers already accepted, or if it doesn't finish within 60 minutes, it tells you the deployment may still finish. Check the scene in the [Manage](manage-lands-and-worlds.md) page before publishing again.
 {% endhint %}
 
+### If the asset bundle service doesn't answer
+
+After the upload, the Creator Hub keeps asking the asset bundle service whether your scene is converted. A short connection drop doesn't stop the publish: it keeps asking. If the service gives no answer for about 10 minutes, the publish ends with **Your scene was uploaded, but the asset bundle service is not responding, so its processing can't be confirmed.**
+
+The upload itself worked. Check your internet connection, then check the scene in the [Manage](manage-lands-and-worlds.md) page, or [check the conversion status](#check-the-conversion-status) yourself.
+
 ### If publishing stops before it starts
 
 - **Couldn't save your scene before publishing**: the Creator Hub saves every pending change before it publishes. If that save fails, it stops the publish so it doesn't upload an older version, and shows the reason. Fix the problem and publish again.

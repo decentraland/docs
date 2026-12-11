@@ -440,6 +440,7 @@
   * [scene-editor](creator/scene-editor/README.md)
     * [Building Your Scene](creator/scene-editor/build/README.md)
       * [Components](creator/scene-editor/build/components.md)
+      * [NPCs and Player Avatars](creator/scene-editor/build/avatars-and-npcs.md)
       * [Import custom assets](creator/scene-editor/build/import-items.md)
       * [NFTs](creator/scene-editor/build/nfts.md)
       * [UI Editor](creator/scene-editor/build/ui-editor.md)

@@ -36,6 +36,7 @@ Here are some common items and their default behaviors:
 - **Floor Pressure Button**: A round plate that sinks while a player stands on it and pops back up when they step off. Use its **On Press** and **On Release** hooks to run actions, for example to hold a door open while someone stands on it.
 - **Water Plane** and **Water Cylinder**: Water surfaces that splash when a player walks or jumps into them. See [Water](#water).
 - **Skybox**: Sets the sky, sunlight and fog of the whole scene. See [Skybox](#skybox).
+- **NPC**: A character players can click to talk to. See [NPC](#npc).
 
 All smart items can be configured to behave in custom ways. For example how far a platform moves, or what a button activates.
 
@@ -116,7 +117,7 @@ A collection of invisible shapes that block players from walking through an area
 
 These invisible walls can be useful when importing a 3D model that doesn't have a collider mesh, or when you want to create a wall that is not visible to the player.
 
-While you edit, each shape shows as a placeholder so you can see, select and place it. Players never see it. With the [Bevy renderer](../get-started/about-editor.md#scene-renderer), the placeholder shows while the scene is stopped. When you press play, and while the scene is paused, the shape is invisible but still blocks the player, as it does in your published scene. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused).
+While you edit, each shape shows as a placeholder so you can see, select and place it. Players never see it. In the editor, the placeholder shows while the scene is stopped. When you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor), and while it's paused, the shape is invisible but still blocks the player, as it does in your published scene. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused).
 
 See [Colliders](../../sdk7/3d-essentials/colliders.md) for more info.
 
@@ -216,7 +217,7 @@ You can place more than one Skybox item, for example one for day and one for nig
 **📔 Note**: The Skybox item needs version 7.32.0 or newer of the SDK. If your scene uses an older one, the Creator Hub offers to update it. See [Smart items that need a newer SDK](#smart-items-that-need-a-newer-sdk).
 {% endhint %}
 
-The sky, sun and fog changes show when you [preview your scene](../../sdk7/getting-started/preview-scene.md). With the [Bevy renderer](../get-started/about-editor.md#scene-renderer), the editor canvas also shows them when you press play and while the scene is paused. When you stop the scene, the canvas goes back to the default sky, sun and fog. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused). Players on the mobile app see the regular sky, sun and fog. To set the same things from code, see [Custom sky, sun and fog](../../sdk7/interactivity/skybox-control.md#custom-sky-sun-and-fog).
+The sky, sun and fog changes show when you [preview your scene](../../sdk7/getting-started/preview-scene.md). The editor canvas also shows them when you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor) and while it's paused. When you stop the scene, the canvas goes back to the default sky, sun and fog. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused). Players on the mobile app see the regular sky, sun and fog. To set the same things from code, see [Custom sky, sun and fog](../../sdk7/interactivity/skybox-control.md#custom-sky-sun-and-fog).
 
 ### Playing videos
 
@@ -317,6 +318,56 @@ Weapons like the **Sword** can be picked up by the player. Once picked up, the p
 {% hint style="info" %}
 **📔 Note**: These health and combat items are scripts that ship with the item: open the item's `.ts` file from its Script component to read it or change it. See [Using the Script Component](../code/script-component.md). Copies placed in a scene before they became scripts keep working as they are.
 {% endhint %}
+
+### NPC
+
+The **NPC** item, in the **Social** category, is a character players can click to talk to. Drag it into your scene, run the scene, and click it: a conversation opens at the bottom of the screen, with a **Next** button or answers to pick.
+
+The conversation is written in `dialogs.json`, a file that comes with the item, so you can change it without touching code. Each line has a name, the text the NPC says, and what comes after it:
+
+```json
+{
+  "start": {
+    "text": "Hi there! Welcome to my little corner of Decentraland.",
+    "animation": "wave",
+    "next": "menu"
+  },
+  "menu": {
+    "text": "What would you like to know?",
+    "options": [
+      { "label": "What can I do here?", "goTo": "tips" },
+      { "label": "Nothing, bye!", "goTo": "bye" }
+    ]
+  },
+  "tips": {
+    "text": "Look around, click things, and come back if you get lost.",
+    "next": "menu"
+  },
+  "bye": {
+    "text": "See you around!",
+    "end": true
+  }
+}
+```
+
+* `text`: what the NPC says.
+* `next`: the name of the line shown when the player clicks **Next**.
+* `options`: answers the player can pick instead. Each has a `label`, and a `goTo` with the name of the line it leads to. An answer without `goTo` ends the conversation.
+* `animation`: an animation the NPC plays with this line, either a built-in one like `wave` or `clap`, or an `_emote.glb` file.
+* `end`: set it to `true` to end the conversation after this line. A line with no `next` and no `options` ends it too, with a **Close** button.
+
+Its fields are:
+
+* **Dialogs File**: the conversation file. A file name is looked up in the item's folder. To keep the file somewhere else, write its path from the scene's root, starting with `assets/`.
+* **First Line**: the name of the line the conversation starts with, `start` by default.
+* **Speaker Name**: the name shown above the text. Leave it empty to use the name tag from the NPC's **Avatar Shape**.
+* **Hover Text**: the text shown when the player points at the NPC, **Talk** by default.
+* **Talk Distance**: how close, in meters, the player must be to start talking, from 1 to 20 (6 by default). Walking more than 2 meters further away closes the conversation.
+* **Turn To Player**: turns the NPC to face the player when they start talking. On by default.
+
+Its **Reactions** section has **When clicked…** and **When approaching…**, to make other items react when a player clicks the NPC or comes within its talk distance. Other items can call its `talk` action to start the conversation, and `endConversation` to close it.
+
+To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../build/avatars-and-npcs.md).
 
 ## Multiplayer
 

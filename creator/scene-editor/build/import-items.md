@@ -12,7 +12,7 @@ You can import your own 3D models into the Scene Editor. Pick models from a wide
 
 To import a 3D model, an image, a sound file, or a video into your scene from your local disk:
 
-1. Drag files directly onto the bottom panel. You can also click the **+ Import Assets** button on the top-left of the bottom panel and select from your local drive.
+1. Drag files from your computer anywhere onto the editor, including the [UI Designer](ui-editor.md). You can also click the **+ Import Assets** button on the top-left of the bottom panel and select from your local drive.
 
 ![](../../images/editor/import-assets.webp)
 
@@ -32,6 +32,7 @@ Items from the built-in free asset packs are stored under _assets/asset-packs/_,
 
   The new item is named after the file and arrives with the same components and settings as the equivalent item from the asset packs, so you can tweak it from the inspector straight away.
 - Any asset can also be dragged onto the fields of an item that is already in the scene. For example you can drag an `.mp3` file onto the _Path_ field of an _Audio Source_ component.
+- To import a file and use it in one step, drop it from your computer onto a field that has a file picker, such as the source of a **GLTF** component or the image path of an **Image** fill in the UI Designer. The file is imported and the field is set to it. A file of the wrong type isn't imported, and the field shows an error.
 
 {% hint style="info" %}
 **💡 Tip**: You can also paste files directly into the project's `assets` folder, from Finder, Explorer or anywhere else. They appear in the **Local Assets** tab on their own, shortly after the copy finishes. If they don't show up, press the **Refresh** button next to the **Import Assets** button.

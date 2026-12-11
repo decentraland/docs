@@ -109,7 +109,7 @@ The **Payouts** tab of the **Earn** section lists each ended Cycle in which at l
 
 - **Processing:** the Cycle's Rewards are still being calculated and paid.
 - **Paid:** the Reward was sent. The amount shows in USDC.
-- **Not Eligible:** the experience didn't have enough activity in that Cycle to reach the minimum payout, so nothing was paid for it. Hover the status to see the minimum in USDC; see **Minimum Reward** in [Payout Process](#payout-process).
+- **Not Eligible:** nothing was paid for the experience in that Cycle, because it didn't have enough activity to be eligible for Rewards. One reason is a Reward below the **Minimum Reward** in [Payout Process](#payout-process), which applies across all your experiences.
 
 A Cycle shows **Processing** while any of its experiences is still processing. Each paid Cycle has one **View transaction** link, which opens the payment on Etherscan or Polygonscan. If a Cycle was paid in several transactions, only the first is linked.
 

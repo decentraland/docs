@@ -45,7 +45,7 @@ To find your way around the Scene Editor:
 **💡 Tip**: You can also rotate the camera by pressing **Alt** on Windows, or **Option** on Mac while dragging. This is especially handy when using a trackpad instead of a mouse.
 {% endhint %}
 
-- Press **Space bar** to reset the camera back to the default position
+- With the [Babylon renderer](#the-babylon-renderer), press **Space bar** to reset the camera back to the default position. With the default Bevy renderer, **Space** moves the camera up instead. See [Move the free camera](#move-the-free-camera).
 
 ## Add items
 
@@ -65,7 +65,7 @@ Click and drag a selected item to move it freely around the scene at ground leve
 
 ![](../../images/editor/smart-items.webp)
 
-Each tab of the asset panel has a search field. In **Asset Packs**, a breadcrumb and a back button show which pack you're in. Select an item to see it in the preview pane on the right, with its description and tags. See [Browse and organize your assets](../build/import-items.md#browse-and-organize-your-assets) for everything the panel can do.
+Each tab of the asset panel has a search field. In **Asset Packs**, each item shows its name under its thumbnail, and items are grouped under category headers that show how many items they hold, like **GROUND (10)**. Click a header to collapse or expand its category. Pick a category in the filter beside the search field to see only that category, in the open pack or, with no pack open, across every pack. Search results are grouped by category too. A breadcrumb and a back button under the search field show which pack you're in. Select an item to see it in the preview pane on the right, with its description and tags. See [Browse and organize your assets](../build/import-items.md#browse-and-organize-your-assets) for everything the panel can do.
 
 To give the 3D view the full height of the window, collapse the asset panel with the chevron button at the right end of its tab bar. The panel shrinks to just its tabs, and the same button brings it back at the height you had. Clicking any tab while it's collapsed also reopens it.
 
@@ -93,57 +93,99 @@ Click the arrow next to the **Play** button to open the **Play Options** menu, w
 
 ## Scene renderer
 
-The Scene Editor uses **Babylon** as its default renderer for the editing canvas. You can switch to **Bevy (experimental)**.
+The Scene Editor draws the canvas with **Bevy**, the same renderer the Decentraland Explorer uses, so the editor shows your scene as players will see it. Under Bevy you can also run the scene right in the canvas, walk around it with the avatar, and hear its sound.
 
-To change the renderer:
+To use the older **Babylon** renderer instead:
 
 1. Click the Creator Hub logo in the top-left corner and select **Settings**.
-2. Go to the **EXPERIMENTAL** tab.
-3. Switch on **Enable Bevy Scene Renderer**.
+2. Go to the **EDITOR** tab.
+3. Under **Scene renderer**, turn off **Use the Bevy renderer**.
 
-![The App Preferences dialog on the EXPERIMENTAL tab, with the Enable Bevy Scene Renderer switch.](../../images/editor/settings-experimental.webp)
+Open scenes reload when you change this setting. Turn it back on to return to Bevy. See [The Babylon renderer](#the-babylon-renderer) for what changes.
 
-The Bevy renderer is an alternative engine for the editing canvas. It affects how your scene looks while editing, not how it looks to players after publishing.
+A scene on an SDK older than 7.24 always opens with Babylon, and a notice tells you why. Update its dependencies to edit it with Bevy.
 
-When using the Bevy renderer, the toolbar gains a camera mode dropdown, play and stop buttons to run the scene in the canvas, an **Interact** toggle (the gamepad icon), and a **Mute scene audio** toggle (the speaker icon).
+The Bevy editor also loads [custom items](../interactivity/custom-items.md), shows placeholder markers for broken or missing assets, and provides friendly error messages with fix actions when your scene's SDK dependencies are outdated.
 
-![The editor toolbar under the Bevy renderer: undo and redo, the gizmo tools, a camera dropdown reading Free, play and stop buttons, the Interact gamepad toggle and the Preferences gear.](../../images/editor/editor-toolbar-bevy.webp)
+### The toolbar
 
-Use the **Interact** toggle to test a running scene directly in the editor canvas without opening a separate preview window. This lets you quickly check interactions without stopping the scene. While interacting, smart items show their hover hints, such as the key to press, right in the canvas. The gizmo and the spawn point's handle are hidden while **Interact** is on, so your clicks reach the scene, and they come back when you turn it off. The selected item keeps its outline.
+The toolbar above the canvas holds, from left to right:
 
-### Stopped, playing and paused
+* **Undo** and **Redo**.
+* The gizmo tools: **Free movement tool**, **Translation tool**, **Rotation tool** and **Scaling tool**. You can pick a tool with nothing selected, and the next item you select gets it.
+* **Snap to grid**: click the grid icon to turn snapping on or off, and the arrow beside it to set the increments. See [Position items](scene-editor-essentials.md#position-items).
+* The sound button, to mute or unmute the scene. See [Scene sound](#scene-sound).
+* In the middle, the buttons that run the scene. See [Run the scene in the editor](#run-the-scene-in-the-editor).
+* **Edit scene settings** (the pencil icon). See [Scene settings](#scene-settings).
+* **More options** (the **⋮** icon): pick the camera, and open the **Scene info** panel when the scene has one.
 
-The play button runs the scene in the canvas. While the scene runs, the same button pauses it, and the stop button brings it back to its starting state. What the canvas shows depends on the state:
+Rest the pointer on any button to see its name.
 
-* **Stopped**, when you open the scene or after you press stop: the editor's view, made for placing items. The sky, sun and fog go back to their defaults, the scene is lit as at noon, whatever sky or lighting it sets, and its UI is hidden. With the **Free** camera, items attached to the camera or to the player, such as a flashlight, are hidden so they don't follow your editing camera. Editor placeholders, such as [trigger areas](../interactivity/trigger-area.md) and [invisible walls](../interactivity/smart-items.md#invisible-walls), show so you can find and select them.
-* **Playing**: the scene as players see it, with its own lighting and UI, and the sky, sun and fog it sets with the `Skybox`, `Sun` and `EnvironmentFog` components or the [Skybox smart item](../interactivity/smart-items.md#skybox). Placeholders are hidden.
-* **Paused**: everything stays as it looked while playing, including the scene's sky, sun and fog, and the sky's time of day is held where it was.
+### Run the scene in the editor
+
+Click **Run scene** to test your scene right in the canvas, without opening a separate preview window:
+
+* The camera follows the avatar, and **W**, **A**, **S** and **D** walk it around straight away.
+* Your clicks and keys reach the scene, as they would for a player, so you can test interactive items.
+* Editing is off: the gizmo tools are disabled until you pause or stop.
+* The canvas gets a green outline.
+
+While the scene runs, the buttons change to **Pause scene** and **Stop scene**:
+
+* **Pause scene** freezes the scene, gives you back the editing tools, and turns the outline blue. The camera stays where it is. Click **Resume scene** to continue.
+* **Stop scene** resets the scene to its starting state and brings the free camera back.
+
+While the scene is stopped, **Reload scene** resets it to its starting state without running it.
+
+Press **Shift+C** at any time to switch between following the avatar and the free camera. You can also pick **Follow player** or **Free camera** in the **More options** menu.
+
+### Stopped, running and paused
+
+What the canvas shows depends on whether the scene is stopped, running or paused:
+
+* **Stopped**, when you open the scene or after you click **Stop scene**: the editor's view, made for placing items. The sky, sun and fog go back to their defaults, the scene is lit as at noon, whatever sky or lighting it sets, and its UI is hidden. With the free camera, items attached to the camera or to the player, such as a flashlight, are hidden so they don't follow your editing camera. Editor placeholders, such as [trigger areas](../interactivity/trigger-area.md), [invisible walls](../interactivity/smart-items.md#invisible-walls) and [spawn points](../build/spawn-areas.md), show so you can find and select them.
+* **Running**: the scene as players see it, with its own lighting and UI, and the sky, sun and fog it sets with the `Skybox`, `Sun` and `EnvironmentFog` components or the [Skybox smart item](../interactivity/smart-items.md#skybox). Placeholders and spawn points are hidden.
+* **Paused**: everything stays as it looked while running, including the scene's sky, sun and fog, and the sky's time of day is held where it was. Placeholders and spawn points stay hidden until you stop or reload the scene.
 
 These views only change what the editor shows. Nothing is written to your scene's files.
+
+### Move the free camera
+
+With the free camera:
+
+- Fly with **W**, **A**, **S** and **D**, and move up and down with **Space**, **E** and **Q**. The avatar is hidden, so these keys never walk it around. It appears when you run the scene or pick **Follow player**.
+- Zoom with the mouse wheel or a trackpad.
+- The camera can't go below the ground.
+
+As with the Babylon renderer, hold **Shift** while you drag a gizmo to turn snapping off, or on if **Snap to grid** is off. See [Position items](scene-editor-essentials.md#position-items).
+
+### Scene sound
+
+Scenes open muted under the Bevy renderer, so the editor stays quiet while you work. The mute covers every [Audio Source](../../sdk7/3d-essentials/sounds.md), audio stream and video in the scene, and the avatar's footsteps, both while you edit and while the scene runs in the canvas. Click the speaker button, **Turn scene sound on**, to hear the scene. Your choice holds while the scene is open, even if it reloads, and the scene is muted again the next time you open it.
+
+### Saving
+
+Under the Bevy renderer, the editor saves every change as you make it. There is no save button, and **Ctrl+S** (**Cmd+S** on Mac) does nothing.
+
+The title bar shows the save status after the scene's name: **Saving...** while a change is written, then a tick. Rest the pointer on the tick to read **All changes saved**.
 
 ### When the Multiplayer Server stops
 
 If your scene uses a [Multiplayer Server](../../sdk7/networking/authoritative-servers.md), that is, it's built with the `@dcl/sdk@auth-server` SDK, the editor runs the server while the scene is open. Scenes on the regular SDK have no server in the editor. If the server stops unexpectedly, the Creator Hub restarts it on its own, which reloads the editor, and tells you with a message. If it stops more than 3 times within a minute, the Creator Hub stops trying and the scene runs without it. Click **Retry** in the message to start it again, which also reloads the editor.
 
-Scenes open muted under the Bevy renderer, so the editor stays quiet while you work. The mute covers every [Audio Source](../../sdk7/3d-essentials/sounds.md), audio stream and video in the scene, and the avatar's footsteps, both while you edit and while the scene runs in the canvas. Click the speaker button, labeled **Unmute scene audio**, to hear the scene. Your choice holds while the scene is open, even if it reloads, and the scene is muted again the next time you open it. The button only appears under the Bevy renderer, because the Babylon renderer does not play the scene's audio.
-
-The Bevy editor also loads [custom items](../interactivity/custom-items.md), shows placeholder markers for broken or missing assets, and provides friendly error messages with fix actions when your scene's SDK dependencies are outdated. The camera toggle in the toolbar reads **Free** or **Player**, depending on the mode you're in.
-
-In the **Free** camera:
-
-- Fly with W, A, S and D, and move up and down with Space, E and Q. The avatar is hidden, so these keys never walk it around. It appears when you play the scene or switch to the **Player** camera.
-- Zoom with the mouse wheel or a trackpad. One notch of the wheel zooms as much as one click of the toolbar's zoom buttons.
-- The camera can't go below the ground.
-
-As with the default renderer, hold **Shift** while you drag a gizmo to turn snapping off, or on if **Snap** is off. See [Position items](scene-editor-essentials.md#position-items).
-
 {% hint style="warning" %}
 **📔 Note**: The scene metrics tab is not available under Bevy. Run a scene preview in the desktop or mobile client and view the stats from there.
 {% endhint %}
 
-{% hint style="warning" %}
-**Note:** The Bevy renderer is experimental and may not support all editing features that the default Babylon renderer does.
-{% endhint %}
+### The Babylon renderer
+
+With **Use the Bevy renderer** turned off, the editor works differently:
+
+* You can't run the scene in the canvas, and the scene's sound doesn't play. Use [Preview](#preview) to test it.
+* The toolbar has a **Preferences** button (the gear icon) with **Enable autosave** and **Invert camera rotation**. While autosave is off, save with the **Save changes** button or **Ctrl+S** (**Cmd+S** on Mac).
+* The title bar shows the save status only while autosave is on.
+* The camera moves as described in [Moving around](#moving-around).
+
 
 ## Scene settings
 

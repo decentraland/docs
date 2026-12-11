@@ -6,6 +6,8 @@ description: Display and control NPC avatar
 
 Display an avatar as an entity in a scene.
 
+To add and dress NPCs without code, use the Scene Editor in the Creator Hub. See [NPCs and Player Avatars](../../../scene-editor/build/avatars-and-npcs.md).
+
 {% hint style="info" %}
 **💡 Tip**: Try the [NPC Toolkit library](https://github.com/decentraland-scenes/dcl-npc-toolkit) for an easier experience dealing with NPCs, especially if you need to interact via a conversation tree.
 {% endhint %}

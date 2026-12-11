@@ -8,8 +8,11 @@ Use the Scene Editor's building tools to place objects, configure components, an
 
 ## What You'll Learn
 
-* Adding and configuring components
-* Importing custom items and assets
-* Displaying NFTs in your scene
+* [Entities and Components](components.md): adding and configuring components
+* [NPCs and Player Avatars](avatars-and-npcs.md): adding NPCs players can talk to, and changing how the player's avatar looks and moves
+* [Import custom assets](import-items.md): importing custom items and assets
+* [NFTs](nfts.md): displaying NFTs in your scene
+* [Spawn Areas](spawn-areas.md): setting where players appear when they arrive
+* [UI Editor](ui-editor.md): designing your scene's 2D interface
 
 The Scene Editor provides a powerful set of tools for visually constructing your Decentraland experiences.

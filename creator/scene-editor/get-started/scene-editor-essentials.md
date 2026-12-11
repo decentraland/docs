@@ -21,7 +21,7 @@ To find your way around the Scene Editor:
 - Use **A** and **D** to move sideways.
 - Use **Q** and **E** to move up and down.
 - Click the **Right Mouse Button** and drag to rotate the camera.
-- Press **Space bar** to reset the camera back to the default position
+- With the Babylon renderer, press **Space bar** to reset the camera back to the default position. With the default Bevy renderer, **Space** moves the camera up. See [Move the free camera](about-editor.md#move-the-free-camera).
 - Use **Left Mouse Button** to click and select items and to move them around.
 
 ## Preview on mobile
@@ -55,7 +55,7 @@ To place an item, click and drag it in from the asset pack menu into a location 
 ![](../../images/editor/drop-item.webp)
 
 {% hint style="info" %}
-**💡 Tip**: Your changes are saved automatically whenever you add, move, or edit properties of any of the items in your scene.
+**💡 Tip**: Your changes are saved automatically whenever you add, move, or edit properties of any of the items in your scene. The title bar shows **Saving...** and then a tick. See [Saving](about-editor.md#saving).
 {% endhint %}
 
 To duplicate an item, select it and hit **Ctrl + C** and then **Ctrl + V**. You can also find the item on the [entity tree](scene-editor-essentials.md#the-entity-tree) to right-click and select the option **Duplicate**. The new item will be perfectly overlapping the original.
@@ -88,12 +88,15 @@ You can also use the tools on the top menu:
 
 To have greater precision while moving, rotating or scaling an item, press and hold the _Shift_ key while making adjustments. This will avoid snapping to the grid.
 
-To change the movement granularity and other settings, click the downward arrow on the right of the tools. The following settings are available:
+While you drag a gizmo, the item's **Transform** values in the properties panel follow the drag, so you can read the exact position, rotation or scale as you go. The change is saved, and goes into the undo history, once you release.
 
-- **Snap**: Toggle the grid on or off. When off, the behavior of **Shift** is inverted: you don't follow the grid by default, you do if you hold **Shift**.
-  - **Position**: The size of movement increments in meters when **Snap** is on.
-  - **Rotation**: The size of rotation increments in degree when **Snap** is on.
-  - **Scale**: The size of scale increments when **Snap** is on.
+Click the **Snap to grid** button (the grid icon) to turn snapping on or off. When it's off, the behavior of **Shift** is inverted: you don't follow the grid by default, you do if you hold **Shift**.
+
+To change the movement granularity and other settings, click the arrow beside the **Snap to grid** button. With the Babylon renderer, click the downward arrow on the right of the tools instead: there, the **Snap** checkbox at the top of the panel turns snapping on or off. The following settings are available:
+
+- **Position**: The size of movement increments in meters when snapping is on.
+- **Rotation**: The size of rotation increments in degree when snapping is on.
+- **Scale**: The size of scale increments when snapping is on.
 - **Align to world**: A single checkbox that refers to the axis used by the gizmos. When checked, the Move and Rotate tool axis always align with the world, and don't change with the object's orientation. When unchecked, they align with the object's orientation.
 
 To select multiple items at the same time, press and hold the _Control_ key while selecting them. You can then move, rotate, scale, duplicate or delete all of them in a single action.
@@ -188,6 +191,8 @@ Most non-interactive items have the following components:
 - **GLTF**: What 3D model to load.
 
 [Smart items](../interactivity/smart-items.md) can include other components.
+
+To return a component to the values it had when it was added, open its options menu and choose **Reset values**. With several items selected, it resets all of them, and one **Ctrl+Z** (**Cmd+Z** on Mac) undoes it. An item keeps its parent, and the ids that other items use to reference it. **Particle System**, **Actions**, **Triggers** and **States** don't offer it: triggers on other items point at actions and states by name, so emptying those lists would break them.
 
 See [Components](../build/components.md) to learn more.
 

@@ -24,10 +24,10 @@ The **Avatar Shape** panel shows a live preview of the avatar at the top, and th
 
 * **Name Tag**: the name shown over the avatar. Explorers add `#` and the last four characters of the avatar's ID after it, shown in grey beside the field. Leave it empty for no name tag.
 * **Body Shape**: **A** or **B**. Changing it swaps the base outfit for the one of the new body.
-* **Skin colour**, **Hair colour** and **Eye colour**. See [Pick a colour](components.md#pick-a-colour).
+* **Skin Colour**. See [Pick a colour](components.md#pick-a-colour). Hair and eye colours are set on their wearable rows, see [Choose wearables](#choose-wearables).
 * **Wearables**: one row per slot, grouped under **Head**, **Body** and **Accessories**.
 * **Show only wearables**: hides the skin, hair and face, so only the wearables show. Use it for costumes, mascots and robots.
-* **Animation**: what the avatar plays when the scene starts. See [Play an animation](#play-an-animation).
+* **Animation**: its **Plays** row sets what the avatar plays when the scene starts. See [Play an animation](#play-an-animation).
 
 ### Choose wearables
 
@@ -41,7 +41,7 @@ Click a wearable to put it on. The picker stays open so you can compare a few. P
 
 You can also paste a wearable's URN or the path of a `.glb` file into the search field. The picker tells you which slot it really takes, for example **Goes to Hat**, and choosing it adds a row for that slot.
 
-To fill a slot that has no row yet, such as a hat or earrings, click the **+** next to its group and pick the slot. Eyes, eyebrows and mouth always have a row and can't be removed: their picker's **Default** tile brings back the base item. Hair and eye rows show a colour swatch you can click.
+To fill a slot that has no row yet, such as a hat or earrings, click the **+** next to its group and pick the slot. Eyes, eyebrows and mouth always have a row and can't be removed: their picker's **Default** tile brings back the base item. The hair, eyebrows and facial hair rows show a swatch for the hair colour, and the eyes row one for the eye colour: click it to change the colour.
 
 You can also drag a wearable from the **Local Assets** tab onto the wearables section to put it on.
 
@@ -53,7 +53,7 @@ Items that the avatar doesn't show, for example because a later item takes the s
 
 ### Play an animation
 
-The **Animation** row picks what the avatar plays when the scene starts. Its picker lists:
+The **Plays** row, under **Animation**, picks what the avatar plays when the scene starts. Its picker lists:
 
 * **In this scene**: animation files in your scene, named `<name>_emote.glb`.
 * **Built-in**: animations that ship with Decentraland, such as `wave` or `clap`.
@@ -89,7 +89,7 @@ The **Avatar Shape** panel on the Player works as on an NPC, except that anythin
 * An unset colour reads **Profile**. In the colour panel, **Use each visitor's own colour** clears it.
 * Leave the wearables list empty to keep each visitor's own wearables. A list replaces all of them, so add a row for every slot you want filled. The panel warns you above 32 items, the most an avatar uses.
 
-Dressing the player needs `@dcl/sdk` 7.34.0 or later in your scene. See [How the fields apply on a player](../../sdk7/interactivity/avatars/scene-wearables.md#how-the-fields-apply-on-a-player) for exactly what each field does.
+See [How the fields apply on a player](../../sdk7/interactivity/avatars/scene-wearables.md#how-the-fields-apply-on-a-player) for exactly what each field does.
 
 ### Change how players move
 

@@ -23,7 +23,7 @@ To add Components to any Entity, click the **+** sign at the top of the properti
 
 You can delete any Component from an Entity by clicking the three dots icon on its right, and selecting **Delete Component**.
 
-The same menu has **Reset values**, which returns the component to the values it had when it was added. With several entities selected, it resets all of them as a single undo step. The entity keeps its parent, and the ids that other items use to reference it. **Particle System** doesn't offer it.
+The same menu has **Reset values**, which returns the component to the values it had when it was added. With several entities selected, it resets all of them as a single undo step. The entity keeps its parent, and the ids that other items use to reference it. **Particle System**, **Actions**, **Triggers** and **States** don't offer it: triggers on other items point at actions and states by name, so emptying those lists would break them.
 
 ## Create an entity from scratch
 

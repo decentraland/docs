@@ -365,7 +365,7 @@ Its fields are:
 * **Talk Distance**: how close, in meters, the player must be to start talking, from 1 to 20 (6 by default). Walking more than 2 meters further away closes the conversation.
 * **Turn To Player**: turns the NPC to face the player when they start talking. On by default.
 
-Its **Reactions** section has **When clicked…** and **When approaching…**, to make other items react when a player clicks the NPC or comes within its talk distance. Other items can call its `talk` action to start the conversation, and `endConversation` to close it.
+Its **Reactions** section has **When clicked…** and **When approaching…**, to make other items react when a player clicks the NPC or comes within its talk distance. Other items can use its **Talk** action to start the conversation, and **End conversation** to close it.
 
 To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../build/avatars-and-npcs.md).
 

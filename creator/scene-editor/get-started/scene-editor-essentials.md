@@ -192,7 +192,7 @@ Most non-interactive items have the following components:
 
 [Smart items](../interactivity/smart-items.md) can include other components.
 
-To return a component to the values it had when it was added, open its options menu and choose **Reset values**. With several items selected, it resets all of them, and one **Ctrl+Z** (**Cmd+Z** on Mac) undoes it. An item keeps its parent, and the ids that other items use to reference it. **Particle System** doesn't offer it.
+To return a component to the values it had when it was added, open its options menu and choose **Reset values**. With several items selected, it resets all of them, and one **Ctrl+Z** (**Cmd+Z** on Mac) undoes it. An item keeps its parent, and the ids that other items use to reference it. **Particle System**, **Actions**, **Triggers** and **States** don't offer it: triggers on other items point at actions and states by name, so emptying those lists would break them.
 
 See [Components](../build/components.md) to learn more.
 

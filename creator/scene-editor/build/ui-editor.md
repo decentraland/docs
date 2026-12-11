@@ -18,7 +18,7 @@ Use the **2D** / **3D** switch at the top of the editor's left panel. **3D** is 
 
 The Creator Hub remembers whether you left a scene in 2D or 3D and reopens it the same way. This is stored per project and is never published with your scene.
 
-If you are using the Bevy scene renderer, switching to **2D** pauses the running scene, and going back to **3D** resumes it if it was running before.
+With the Bevy scene renderer, the default, switching to **2D** pauses the running scene, and going back to **3D** resumes it if it was running before.
 
 ## Make your first UI
 

@@ -248,7 +248,7 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 
 ### 1.2.0 (Dec 9, 2026)
 
-* **Fixes**: a material that your code gives a UI texture, and a Mesh Renderer that uses a mesh from a glTF model, show as such with read-only fields, saving keeps their values, and editing such a material keeps its glTF source [#2003](https://github.com/decentraland/dcl-one/pull/2003).
+* **Fixes**: a material that your code gives a UI texture, and a Mesh Renderer that uses a mesh from a glTF model, show as such with read-only fields, saving keeps their values, and editing such a material keeps its glTF source [#2003](https://github.com/decentraland/dcl-one/pull/2003); tooltips and menus inside dialogs can be clicked again, and **Esc** closes an open tooltip or menu before the dialog [#3774](https://github.com/decentraland/dcl-one/pull/3774).
 
 ### 1.0.0 (Dec 4, 2026)
 
@@ -277,7 +277,7 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 ### 0.58.0 (Nov 24, 2026)
 
 * **Record your voice and actions for the AI Assistant**: a **Record** button in the AI chat records what you say together with what you do in the editor, so the assistant knows what "this one" points at. Speech is transcribed on your computer and the audio is deleted when the recording ends. See [Record what you say and do](../../scene-editor/code/ai-assistant.md#record-what-you-say-and-do). [#838](https://github.com/decentraland/dcl-one/pull/838)
-* **Stopped and paused views in the Bevy editor**: a stopped scene shows the editor's view, with noon lighting, no scene UI and no lights attached to the camera, while **Play** shows the scene's own lighting, sky, sun, fog and UI, and **Pause** keeps them. **Interact** hides the gizmo. See [Stopped, playing and paused](../../scene-editor/get-started/about-editor.md#stopped-playing-and-paused). [#1350](https://github.com/decentraland/dcl-one/pull/1350)
+* **Stopped and paused views in the Bevy editor**: a stopped scene shows the editor's view, with noon lighting, no scene UI and no lights attached to the camera, while **Play** shows the scene's own lighting, sky, sun, fog and UI, and **Pause** keeps them. **Interact** hides the gizmo. See [Stopped, running and paused](../../scene-editor/get-started/about-editor.md#stopped-running-and-paused). [#1350](https://github.com/decentraland/dcl-one/pull/1350)
 * **Multiplayer Server restarts after a crash**: for scenes on the `@dcl/sdk@auth-server` SDK, the Bevy editor runs the scene's Multiplayer Server. If it stops while you edit, the Creator Hub restarts it, and offers **Retry** if it keeps stopping. See [When the Multiplayer Server stops](../../scene-editor/get-started/about-editor.md#when-the-multiplayer-server-stops). [#1350](https://github.com/decentraland/dcl-one/pull/1350)
 * **Invisible walls you can see while editing**: Invisible Wall, Sphere, Dome, Cylinder and Ramp show as placeholders while the scene is stopped, and on Play and Pause they are invisible but still block the player. See [Invisible walls](../../scene-editor/interactivity/smart-items.md#invisible-walls). [#1350](https://github.com/decentraland/dcl-one/pull/1350)
 * **Payout setup in order**: on the **Payouts** tab you verify your email first, then add your payout wallet. A dot on **EARN** and a **Set up your payout wallet** banner remind you until it's done. See [Set up your Payout Wallet](../../earn/program-rules.md#set-up-your-payout-wallet). [#1197](https://github.com/decentraland/dcl-one/pull/1197)

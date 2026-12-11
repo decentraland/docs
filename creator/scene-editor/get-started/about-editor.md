@@ -139,7 +139,7 @@ While the scene is stopped, **Reload scene** resets it to its starting state wit
 
 Press **Shift+C** at any time to switch between following the avatar and the free camera. You can also pick **Follow player** or **Free camera** in the **More options** menu.
 
-### Stopped, playing and paused
+### Stopped, running and paused
 
 What the canvas shows depends on whether the scene is stopped, running or paused:
 

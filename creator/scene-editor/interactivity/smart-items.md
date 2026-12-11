@@ -117,7 +117,7 @@ A collection of invisible shapes that block players from walking through an area
 
 These invisible walls can be useful when importing a 3D model that doesn't have a collider mesh, or when you want to create a wall that is not visible to the player.
 
-While you edit, each shape shows as a placeholder so you can see, select and place it. Players never see it. In the editor, the placeholder shows while the scene is stopped. When you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor), and while it's paused, the shape is invisible but still blocks the player, as it does in your published scene. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused).
+While you edit, each shape shows as a placeholder so you can see, select and place it. Players never see it. In the editor, the placeholder shows while the scene is stopped. When you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor), and while it's paused, the shape is invisible but still blocks the player, as it does in your published scene. See [Stopped, running and paused](../get-started/about-editor.md#stopped-running-and-paused).
 
 See [Colliders](../../sdk7/3d-essentials/colliders.md) for more info.
 
@@ -217,7 +217,7 @@ You can place more than one Skybox item, for example one for day and one for nig
 **📔 Note**: The Skybox item needs version 7.32.0 or newer of the SDK. If your scene uses an older one, the Creator Hub offers to update it. See [Smart items that need a newer SDK](#smart-items-that-need-a-newer-sdk).
 {% endhint %}
 
-The sky, sun and fog changes show when you [preview your scene](../../sdk7/getting-started/preview-scene.md). The editor canvas also shows them when you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor) and while it's paused. When you stop the scene, the canvas goes back to the default sky, sun and fog. See [Stopped, playing and paused](../get-started/about-editor.md#stopped-playing-and-paused). Players on the mobile app see the regular sky, sun and fog. To set the same things from code, see [Custom sky, sun and fog](../../sdk7/interactivity/skybox-control.md#custom-sky-sun-and-fog).
+The sky, sun and fog changes show when you [preview your scene](../../sdk7/getting-started/preview-scene.md). The editor canvas also shows them when you [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor) and while it's paused. When you stop the scene, the canvas goes back to the default sky, sun and fog. See [Stopped, running and paused](../get-started/about-editor.md#stopped-running-and-paused). Players on the mobile app see the regular sky, sun and fog. To set the same things from code, see [Custom sky, sun and fog](../../sdk7/interactivity/skybox-control.md#custom-sky-sun-and-fog).
 
 ### Playing videos
 

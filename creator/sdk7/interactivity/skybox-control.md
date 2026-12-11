@@ -115,7 +115,7 @@ Three components let your scene take over the environment while the player is st
 Like `SkyboxTime`, all three can only be added to the root entity of the scene, `engine.RootEntity`. On any other entity they have no effect. Every field is optional: anything you leave out keeps its default time-of-day behavior.
 
 {% hint style="info" %}
-**💡 Tip**: In the Creator Hub, the [Skybox smart item](../../scene-editor/interactivity/smart-items.md#skybox) sets these three components for you, with sliders, checkboxes and colour pickers, and adds actions to switch the sky from other smart items. The editor canvas shows them while the scene [runs or is paused](../../scene-editor/get-started/about-editor.md#stopped-playing-and-paused), and goes back to the default sky, sun and fog when you stop it.
+**💡 Tip**: In the Creator Hub, the [Skybox smart item](../../scene-editor/interactivity/smart-items.md#skybox) sets these three components for you, with sliders, checkboxes and colour pickers, and adds actions to switch the sky from other smart items. The editor canvas shows them while the scene [runs or is paused](../../scene-editor/get-started/about-editor.md#stopped-running-and-paused), and goes back to the default sky, sun and fog when you stop it.
 {% endhint %}
 
 {% hint style="warning" %}

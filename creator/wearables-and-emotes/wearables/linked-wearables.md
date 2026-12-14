@@ -473,8 +473,8 @@ The following sections will show you how to publish your Linked Wearables to be 
 
 Creating Linked Wearables has a cost depending on the type of Linked Wearable Collection you chose to build:
 
-1. **Standard**: each published wearable costs the same as a regular wearable: USD 100 payable in MANA.
-2. **Programmatic**: a fixed fee, payed once for all the wearables you'll be publishing. This fee equals publishing 20 regular wearables: 2000 USD payable in MANA.
+1. **Standard**: each published wearable costs USD 100, payable in MANA.
+2. **Programmatic**: a fixed fee, paid once for all the wearables you'll be publishing. This fee equals publishing 20 standard Linked Wearables: USD 2000, payable in MANA.
 
 For more information about the type of collection you're creating, check the [NFT Collections & Linked Wearables Collections](linked-wearables.md#types-of-linked-wearables-collections) section.
 

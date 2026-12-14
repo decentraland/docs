@@ -6,17 +6,80 @@ description: >-
 
 # Publishing Collections
 
-For detailed instructions on how to submit your collections for approval before publication, see [how to create a collection](../manage-collections/creating-a-collection.md). This document explains how the approval process works when publishing wearables and emotes, and what criteria is used by the Curation Committee when reviewing wearables. For detailed information on the Curation Committee, [start here](curation-committee.md).
+For detailed instructions on how to submit your collections for approval before publication, see [how to create a collection](../manage-collections/creating-a-collection.md). This document explains how the approval process works when publishing wearables and emotes, what the Builder checks automatically, and what criteria is used by the Curation Committee when reviewing wearables. For detailed information on the Curation Committee, [start here](curation-committee.md).
 
 ## **The Publication Process**
 
-1. After clicking "Publish" on your completed proposal and pay the fees of the items, the collection will be submitted to the Curation Committee for approval. Collections pending approval will be flagged as "Under Review".
-2. Any collections pending approval from the Curation Committee may not be minted until the approval process is completed.
-3. Each time you publish a new collection, a post is automatically created on the [Decentraland Forum](https://forum.decentraland.org/), providing a list and overview of each item in the collection. This Forum post gives the community and the Curation Committee a space to share feedback or request any changes that you need to make before your collection can be approved.
-4. If there are changes you need to make, the Curation Committee will notify you in the Forum thread of your collection.
-5. You can make any necessary modifications and submit your collection for approval again. It is possible for collections to undergo multiple reviews and rejections before receiving final approval.
-6. Once your collection has final approval, you will be notified in the Forum. You will also see a green visual indicator in the Wearable Editor next to the approved collection.
-7. With a successful approval, you can begin minting items in your collection!
+A collection goes through three reviews before it is published: the Builder's checks before you pay, an automated review after you pay, and a curator from the [Curation Committee](curation-committee.md).
+
+### 1. Check your items
+
+Open your collection in [**Decentraland Create**](https://decentraland.org/create). The Builder checks the 3D model, the animation and the thumbnail of every item you upload, and shows what it found on each item. Fix the errors before you publish. See [Automatic Review](automatic-review.md) for every check and how to fix it.
+
+A collection can have up to 50 items.
+
+### 2. Publish and pay
+
+1. Click **Publish Collection**. The Builder checks your items again:
+   * If it finds errors, it shows **Some items need your attention**. Fix those items and publish again.
+   * If it only finds warnings, it shows **A few things to review**. You can review them, or click **Continue anyway**. A curator looks at every warning later.
+2. Confirm the name of the collection and your email, and click **Confirm Details**. The email is used to notify you about the review.
+3. Check the list of items and click **Confirm Items**.
+4. Pay the [publication fee](#publication-fees) with Credits or MANA and click **Publish & Pay**.
+
+{% hint style="warning" %}
+The automated review runs **after** you pay, and it runs more checks than the Builder does before the payment: it renders each item on the avatar, reads every file and reviews the code of smart wearables. It can find errors that you have to fix before the collection moves on. The fee isn't refunded, but you don't pay again to send the fixed items for review.
+{% endhint %}
+
+### 3. Automated review
+
+After the payment, the collection is **Under review** and the Builder shows **Reviewing collection**. The automated review takes about 5 minutes. While it runs, the items of the collection are read-only.
+
+The review ends in one of three ways:
+
+| Result                         | What happens                                                                                                              |
+| ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
+| The review passed              | The collection waits for a curator. Warnings don't stop it: the curator sees them and decides.                            |
+| The review found errors        | The collection changes to **Needs fixes**, and the items with errors are marked. See [Fixing a collection](#fixing-a-collection). |
+| The review couldn't run        | Some items can't be checked automatically. The collection goes to a curator, and you don't need to do anything.           |
+
+### 4. Curator review
+
+A curator from the Curation Committee reviews every collection that passes the automated review. This may take up to 48 hours. The curator checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property, and weighs every warning. See the [Acceptance Criteria](#acceptance-criteria).
+
+* If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items.
+* If the curator requests fixes, the collection changes to **Needs fixes**. The curator selects the reasons and can write you a message.
+
+You are notified by email when the review is complete.
+
+### Fixing a collection
+
+When a collection **Needs fixes**, click **View feedback** to see which items have problems. Each finding tells you what is wrong, the value that was measured, the limit and how to fix it, with a link to the documentation.
+
+Then do one of the following:
+
+* **Fix the items and click Request review again.** If the automated review requested the fixes, it runs again on the items you changed. If a curator requested them, the collection goes back to the curator.
+* **Click Request curator review** if you think that the automated review flagged an item by mistake. You can add a message for the curator. A curator review takes longer than the automated one.
+
+You don't pay the publication fee again.
+
+### Automated reviews per day
+
+You can run up to **5 automated reviews per day**, counting all your collections. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or request a curator review.
+
+### Activity and comments
+
+Click **Activity** in your collection to see everything that happened to it: when it was published, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
+
+The Builder still creates a post for each collection in the [Decentraland Forum](https://forum.decentraland.org/). You can open it from the **More actions** menu of the collection.
+
+### Changing a published collection
+
+To change the items of a collection that is already published, edit them and click **Publish changes**. The automated review checks the items you changed, and then a curator approves the changes. Until then, players and buyers keep seeing the last approved version.
+
+{% hint style="info" %}
+[Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. They go straight to a curator.
+{% endhint %}
 
 ## **Publication Fees**
 
@@ -35,12 +98,12 @@ For example, if you publish a collection with two items and pay in MANA when the
 The full fee, including the part covered by the Decentraland Foundation, is transferred to the Decentraland DAO treasury, where it is used to help fund the growth of the platform through grants and other initiatives voted on by the greater Decentraland community.
 
 {% hint style="warning" %}
-**📔 Note**: Currently, due to the time and resources required to review each collection submitted, **the publication fee is non-refundable**. If your collection is rejected, you will not get your payment back. If your collection is not immediately approved, the Curation Committee will provide you with suggestions and feedback on how to improve it, but the final acceptance of your collection cannot be guaranteed.
+**📔 Note**: Currently, due to the time and resources required to review each collection submitted, **the publication fee is non-refundable**. If your collection is rejected, you will not get your payment back. If your collection is not immediately approved, the automated review or the Curation Committee will tell you what to fix, and you can send it for review again without paying a second time, but the final acceptance of your collection cannot be guaranteed.
 {% endhint %}
 
 ## **Acceptance Criteria**
 
-Following is an overview of the criteria used by the Curation Committee when determining a collection’s eligibility. Much of this criteria is based on Section 2 of Decentraland’s [Content Policy](https://decentraland.org/content/).
+Following is an overview of the criteria used when determining a collection’s eligibility. Much of this criteria is based on Section 2 of Decentraland’s [Content Policy](https://decentraland.org/content/).
 
 Specifically, wearables may not:
 
@@ -53,21 +116,33 @@ Specifically, wearables may not:
 
 Please refer to the full Content Policy [here](https://decentraland.org/content/) for additional details and definitions. Any submissions that violate the above criteria will be rejected.
 
-**In addition to the Content Policy, the committee may reject wearable submissions on the following technical conditions:**
+### What the automated review checks
 
-> * It is important that wearables be "skin weighted" correctly so that the avatar animations can be rendered as expected. Wearables without correct skin weighting will be rejected.
-> * Wearables must preserve avatar UV mapping to ensure that user-selected skin tones can be rendered as expected.
-> * The dimensions of eyebrow, eye, and mouth textures should not exceed 256 by 256px, and the image must have transparent background.
-> * In the case of the hands category, the wearable can be a hand accessory (bracelets, watches, rings, etc.), an item held in the hand (a tool, a prop, etc.) or a full hand replacement. In all cases it must follow the avatar armature with proper skinning.
-> * Wearables with a disproportionate number of triangles, textures and materials may be rejected because can cause poor performance and a bad experience for players. Creators should not exceeding the limitation [guidelines](../wearables/creating-wearables.md) when creating wearables.
-> * Wearables may not contain duplicate items within a collection. (Each item within a collection must be unique.)
+The technical rules are measured by the Builder and by the automated review, so you know the result before a curator sees your collection:
+
+* The number of triangles, materials and textures, the size of the textures and the size of the file.
+* The dimensions of the wearable.
+* The armature and the skin weights, including how the wearable deforms when the avatar moves.
+* The categories that the wearable hides.
+* The thumbnail.
+* For emotes, the length, the animations, their names, the area the avatar moves in, the props and the sound.
+* QR codes: a texture or thumbnail with a QR code that can be scanned is rejected, because the page it leads to can change after the review.
+* For smart wearables, the files of the scene and what its code does.
+
+See [Automatic Review](automatic-review.md) for the full list, and [Creating Wearables](../wearables/creating-wearables.md) and [Creating Emotes](../emotes/creating-emotes.md) for the limits.
+
+### What a curator checks
+
+A curator reviews what a measurement can't decide, and may request fixes for any of the following:
+
 > * Wearables may not mimic or copy other wearables that have already been published.
-> * For security reasons, any wearables that contain any kind of QR Code may be rejected.
-> * Wearables that exceed the space restrictions.
+> * Wearables may not contain duplicate items within a collection. (Each item within a collection must be unique.)
+> * Wearables must preserve avatar UV mapping to ensure that user-selected skin tones can be rendered as expected.
 > * Wearables with misleading categories may be rejected; for example, a hat that is categorized as a lower body item.
+> * In the case of the hands category, the wearable can be a hand accessory (bracelets, watches, rings, etc.) or a full hand replacement. In all cases it must follow the avatar armature with proper skinning.
 > * Wearables must follow the armature humanoid structure to ensure a good quality gameplay. In this sense, currently vehicles or pets are not allowed because these are not wearables by definition.
-> * Emotes that exceed the time and space restrictions. For more info check the [emote guidelines](../emotes/creating-emotes.md)
-> * Curators from the curators committee can submit collections but not approve their own. In this case, another curator from the committee would needs to review in order and approve or reject.
+> * Any warning from the automated review, such as clipping, parts that stretch when the avatar moves, or a thumbnail that doesn't show the item.
+> * Curators from the curators committee can submit collections but not approve their own. In this case, another curator from the committee needs to review it and approve it or request fixes.
 
 ## **Attributing Collaborators** [**#**](https://docs.decentraland.org/creator/wearables/wearables-editor-user-guide/#attributing-collaborators)
 
@@ -135,7 +210,7 @@ Minting is the process of creating the actual non-fungible tokens (NFTs) based o
 
 All wearables in Decentraland are minted on the Polygon sidechain. This allows users to mint and transfer items without paying any gas fees (so long as these transactions are conducted solely on the Polygon sidechain).
 
-As with selling items in primary sales, you will not be able to mint any items within a collection until the review process is complete. If your collection is still under review, you will see the tag **"Under Review"** appended to your collection. After it has been reviewed and approved, the tag will change to **"Published"**, and you can begin minting your items manually.
+As with selling items in primary sales, you will not be able to mint any items within a collection until the review process is complete. If your collection is still under review, you will see the tag **"Under review"** appended to your collection, or **"Needs fixes"** if you have to change something. After it has been reviewed and approved, the tag will change to **"Published"**, and you can begin minting your items manually.
 
 ### **How To Manually Mint Items**
 

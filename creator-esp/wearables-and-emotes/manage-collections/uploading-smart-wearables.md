@@ -16,11 +16,15 @@ Recuerda que necesitas crear una colección antes de subir tu archivo. Si no sab
 
 Cuando subas el archivo, se te pedirá que subas un video showcase.
 
+{% hint style="info" %}
+**El Builder revisa cada Smart Wearable.** Su modelo 3D sigue los mismos límites que cualquier otro wearable: consulta [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables). Después de que publicas la colección, la revisión automática también revisa que la escena esté completa, que solo pida permisos permitidos, y qué hace su código. El código que daña o engaña a los jugadores, o que les muestra publicidad, es un error. Consulta [Revisión automática](../publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
+
 ### Subiendo Tu Video Showcase
 
 Este video showcase se mostrará en el marketplace para que los compradores vean cómo funciona el Smart Wearable.
 
-Para subir tu video showcase, arrastra y suelta un archivo de video **.mp4** en la ventana _**Upload a video for your Smart Wearable**_ o busca en tu computadora. **Recuerda que el tamaño máximo del video es 4MB y la duración máxima es 15 segundos**.
+Para subir tu video showcase, arrastra y suelta un archivo de video **.mp4** en la ventana _**Upload a video for your Smart Wearable**_ o busca en tu computadora. **Recuerda que el tamaño máximo del video es 250 MB**.
 
 Cuando subas el video showcase, se te pedirá que ingreses un nombre y definas la rarity y la categoría. También puedes agregar una miniatura para el Smart Wearable si gustas.
 
@@ -45,7 +49,7 @@ Los wearables están organizados en diferentes categorías, dependiendo de qué 
 
 #### Custom Thumbnails
 
-Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura esté en un formato de archivo .png cuadrado de 256px, con fondo transparente.** Ten en cuenta que el Curation Committee no aprobará colecciones que tengan miniaturas sin fondos transparentes.
+Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Ten en cuenta que el Curation Committee no aprobará colecciones que tengan miniaturas sin fondos transparentes.
 
 {% hint style="warning" %}
 ⚠️ Tener un buen render de tu Wearable es crucial para hacerlo más atractivo para los usuarios potenciales del Marketplace. **Es importante evitar agregar gráficos que no sean el wearable en sí porque esto puede causar que el Curation Committee lo rechace.**
@@ -53,7 +57,7 @@ Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionand
 
 #### Update Video Showcase
 
-Para actualizar tu video showcase, simplemente haz clic en el ícono de cámara y busca el video en tu computadora. **Ten en cuenta que el tamaño máximo de archivo permitido es 4MB y la duración no debe exceder 15 segundos**.
+Para actualizar tu video showcase, simplemente haz clic en el ícono de cámara y busca el video en tu computadora. **Ten en cuenta que el tamaño máximo de archivo permitido es 250 MB**.
 
 #### Properties
 

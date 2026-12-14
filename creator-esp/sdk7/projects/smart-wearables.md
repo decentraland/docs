@@ -124,7 +124,7 @@ Los siguientes campos también pueden incluirse opcionalmente. Estas configuraci
 
 ### La miniatura
 
-Debes incluir una imagen llamada `thumbnail.png` al nivel raíz en tu carpeta. Esta imagen se mostrará tanto en la mochila como en el marketplace, para representar tu wearable en 2d. El tamaño de imagen requerido recomendado es 256x256.
+Debes incluir una imagen llamada `thumbnail.png` al nivel raíz en tu carpeta. Esta imagen se mostrará tanto en la mochila como en el marketplace, para representar tu wearable en 2d. Debe ser un archivo .png cuadrado con fondo transparente, de hasta 1024x1024 pixels y 1 MB. Un tamaño de 256x256 es suficiente.
 
 Elige una imagen que establezca las expectativas del jugador y represente adecuadamente tu creación.
 
@@ -160,6 +160,10 @@ Para publicar tu smart wearable:
 
 3. Abre el Builder, abre la pestaña Collections, haz clic en + para subir un nuevo wearable.
 4. Arrastra tu archivo comprimido `smart-wearable.zip` al Builder, verifica que toda la información sea precisa.
+
+{% hint style="info" %}
+**📔 Nota**: Cuando publicas la colección, una revisión automática revisa el smart wearable antes de que lo vea un curador. Revisa que cada `scene.json` tenga su script principal al lado, que `requiredPermissions` solo liste permisos permitidos, y qué hace el código. El código que daña o engaña a los jugadores (tomar sus datos, pedir firmas de wallet, ejecutar código de otro lugar, moverlos o abrir enlaces por su cuenta) o que les muestra publicidad se rechaza. Consulta [Revisión automática](../../wearables-and-emotes/publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
 
 > Nota: Si tu wearable contiene diferentes representaciones de modelo, necesitas hacer un workaround:
 >

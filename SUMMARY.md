@@ -407,6 +407,7 @@
     * [Publishing Collections](creator-esp/wearables-and-emotes/publishing/README.md)
       * [Curation Committee](creator-esp/wearables-and-emotes/publishing/curation-committee.md)
       * [Publishing Collections](creator-esp/wearables-and-emotes/publishing/publishing-collections.md)
+      * [Revisión automática](creator-esp/wearables-and-emotes/publishing/automatic-review.md)
     * [Wearables Overview](creator-esp/wearables-and-emotes/wearables/README.md)
       * [Creating Wearables](creator-esp/wearables-and-emotes/wearables/creating-wearables.md)
       * [Linked Wearables](creator-esp/wearables-and-emotes/wearables/linked-wearables.md)

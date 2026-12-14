@@ -97,6 +97,7 @@
   * [Uploading Smart Wearables](wearables-and-emotes/manage-collections/uploading-smart-wearables.md)
 * [Publishing Collections](wearables-and-emotes/publishing/)
   * [Publishing Collections](wearables-and-emotes/publishing/publishing-collections.md)
+  * [Automatic Review](wearables-and-emotes/publishing/automatic-review.md)
   * [Curation Committee](wearables-and-emotes/publishing/curation-committee.md)
 
 ## Scene Editor

@@ -14,6 +14,12 @@ Remember that you need to create a collection before you can upload your file. I
 
 When you upload the file, you will be asked to select a body shape, enter a name and define the rarity and the category. You can also add the thumbnail for the wearable.
 
+{% hint style="info" %}
+**The Builder checks every item you upload.** It measures the file against the limits in [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) and shows you what it found. An **error** has to be fixed before the item can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+{% endhint %}
+
+The name can have up to 32 characters and can't include the ":" character.
+
 ### **Body Shape**
 
 To ensure that your wearables can be worn by the intended avatars, you need to upload separate GLB files for each body shape. If you have two separate versions of the wearable, one for male and one for female, you can add one of the representations during the upload process and then add the other later using the editor. If your wearable is meant to be unisex, make sure to upload a single GLB file that is designed to fit both male and female versions.
@@ -45,19 +51,24 @@ Wearables are organized into different categories, depending on what part of an 
 
 ### **Custom Thumbnails**
 
-You can add your own custom thumbnail by clicking on the camera icon and browsing your computer. **The thumbnail must be 256px square .png file with transparent background.** Collections containing thumbnails without transparent backgrounds will not be accepted by the Curation Committee.
+You can add your own custom thumbnail by clicking on the camera icon and browsing your computer. **The thumbnail must be a square .png file with a transparent background, up to 1024x1024px and 1 MB.**
+
+* A thumbnail that isn't a .png, or that is larger than 1024x1024px or 1 MB, is an error.
+* A thumbnail that isn't square, or that doesn't have a transparent background, gets a warning.
+* The thumbnail has to show the item that players will get, with the same shape, colors and textures. After you publish, the Builder compares the thumbnail with renders of the item, and a thumbnail that doesn't match gets a warning.
+* A thumbnail or a texture with a QR code that can be scanned is an error: the page it leads to can change after the review.
 
 ![](<../../images/wearables-and-emotes/uploading-wearables/06_thumbnail.webp>)
 
 {% hint style="warning" %}
-⚠️ Having a good render of your wearable is crucial in making it more appealing to potential users in the marketplace. **It's important to avoid adding any graphics other than the wearable itself, because this may cause the curation committee to reject it.**
+⚠️ Having a good render of your wearable is crucial in making it more appealing to potential users in the marketplace. **It's important to avoid adding any graphics other than the wearable itself, such as accessories or effects that aren't part of the item, because this may cause the curation committee to reject it.**
 
 <img src="../../images/wearables-and-emotes/uploading-wearables/07_thumbnail.webp" alt="" data-size="original">
 {% endhint %}
 
 ### **Spring Bones**
 
-If your wearable contains bones with `springbone` in their name, the Builder will automatically detect them and display a **Spring Bones** configuration panel. From this panel you can adjust physics parameters like stiffness, gravity, and drag for each spring bone chain. See [Spring Bones](https://docs.decentraland.org/creator/wearables-and-emotes/wearables/spring-bones) for details on how to set up spring bones in your model.
+If your wearable contains bones with `springbone` in their name, the Builder will automatically detect them and display a **Spring Bones** configuration panel. From this panel you can adjust physics parameters like stiffness, gravity, and drag for each spring bone chain. A wearable should have no more than 12 spring bones: more than that gets a warning. The values of each parameter must stay inside the ranges that the panel allows. See [Spring Bones](https://docs.decentraland.org/creator/wearables-and-emotes/wearables/spring-bones) for details on how to set up spring bones in your model.
 
 ### **Properties**
 
@@ -67,7 +78,7 @@ Below the thumbnail you're going to find the properties of your wearable, number
 
 ## **Uploading Mouth, Eyes and Eyebrows**
 
-The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a transparent image (256X256 pixels). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
+The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a square, transparent image of 1024x1024 pixels or less (256x256 pixels is usually enough). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
 
 {% hint style="warning" %}
 If you want the asset to be masked, so a part of the mouth or eyebrows is not affected by the tinting, upload a zip file with both the png and the mask files. Remeber that the mask file should have a suffix "\\\_mask" in order to work.
@@ -105,7 +116,7 @@ Once you click on _**Preview**_, you will have the editor open. You can edit all
 
 ## **Description**
 
-This is a brief statement describing your item that will be displayed in the marketplace.
+This is a brief statement describing your item that will be displayed in the marketplace. It can have up to 64 characters and can't include the ":" character.
 
 ## **Overrides**
 
@@ -118,9 +129,19 @@ Overrides determine which Wearable categories or avatar body parts your item wil
 Note: The overrides you select will be the suggested default settings for your Wearable. However, users can customize which Wearables are hidden or showing from the Backpack.
 {% endhint %}
 
+The Builder checks that the overrides match the model:
+
+* **An item can't hide its own category.** That entry does nothing, and the item gets a warning.
+* **Only hide the head if the item replaces it.** An item that hides the _head_ has to enclose it, like a helmet or a full mask. A hat or a top-head item that hides the head leaves the avatar headless, and gets an error.
+* **Only hide the hands if the item models both hands.** Otherwise the avatar's arms end at the wrist, and the item gets an error.
+* **Long garments should hide the lower body.** A dress, coat or jumpsuit made as an upper body that reaches the lower legs should hide the _lower body_ category. Otherwise the pants or skirt that the player wears poke through it, and the item gets a warning.
+* **Skins should hide every accessory.** A skin replaces the whole avatar, but a mask, eyewear, earring, tiara, top-head item, hat or helmet that the player also wears is still drawn on top of it. Under **Wearables**, select all of those categories. A skin that doesn't hide them gets a warning.
+
+Hiding other categories also changes the triangle budget of the item. See [Tris, materials and texture limitations](../wearables/creating-wearables.md#tris-materials-and-texture-limitations).
+
 ## **Tags**
 
-Tags are simply descriptive words that users can use when searching or filtering for items. These are relevant to competitions or events!
+Tags are simply descriptive words that users can use when searching or filtering for items. These are relevant to competitions or events! An item can have up to 20 tags.
 
 ## **VRM Export Permission**
 
@@ -147,6 +168,8 @@ If your wearable has a different representation for male and female you will nee
 ![](../../images/wearables-and-emotes/uploading-wearables/15_add_variation.webp)
 
 Once you click on it, you will get the Add Male/Female representation window, drag and drop the other representation file to upload it. Once uploaded, another window will show up the wearable and if everything is ok, just click on Save.
+
+For upper body and lower body wearables, the Builder compares both representations: they should sit on their bodies in the same way. If one is much higher, lower or bigger than the other, the item gets a warning.
 
 ![](../../images/wearables-and-emotes/uploading-wearables/16_add_male_representation_01.webp) ![](../../images/wearables-and-emotes/uploading-wearables/17_add_male_representation_02.webp)
 

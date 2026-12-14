@@ -14,11 +14,15 @@ Remember that you need to create a collection before uploading your file. If you
 
 When you upload the file, you will be asked to upload a video showcase.
 
+{% hint style="info" %}
+**The Builder checks every Smart Wearable.** Its 3D model follows the same limits as any other wearable: see [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables). After you publish the collection, the automated review also checks that the scene is complete, that it only asks for allowed permissions, and what its code does. Code that harms or deceives players, or that pushes ads at them, is an error. See [Automatic review](../publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
+
 ## Uploading Your Video Showcase
 
 This video showcase will be displayed in the marketplace for buyers to see how the Smart Wearable works.
 
-To upload your video showcase, drag and drop a **.mp4** video file on the _**Upload a video for your Smart Wearable**_ window or browse your computer. **Remember that the video max file size is 4MB and max duration is 15 seconds**.
+To upload your video showcase, drag and drop a **.mp4** video file on the _**Upload a video for your Smart Wearable**_ window or browse your computer. **Remember that the video max file size is 250 MB**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/01_new_video.webp)
 
@@ -49,7 +53,7 @@ Wearables are organized into different categories, depending on what part of an 
 
 ### Custom Thumbnails
 
-You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is in a 256px square .png file format, with a transparent background.** Please note that the Curation Committee will not approve collections that have thumbnails without transparent backgrounds.
+You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** Please note that the Curation Committee will not approve collections that have thumbnails without transparent backgrounds.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_thumbnail.webp)
 
@@ -61,7 +65,7 @@ You can add your thumbnail by clicking on the camera icon and selecting the imag
 
 ### Update Video Showcase
 
-To update your video showcase, simply click on the camera icon and browse for the video on your computer. **Keep in mind that the maximum allowed file size is 4MB and the duration should not exceed 15 seconds**.
+To update your video showcase, simply click on the camera icon and browse for the video on your computer. **Keep in mind that the maximum allowed file size is 250 MB**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_video.webp)
 

@@ -603,6 +603,7 @@
     * [Publishing Collections](creator/wearables-and-emotes/publishing/README.md)
       * [Curation Committee](creator/wearables-and-emotes/publishing/curation-committee.md)
       * [Publishing Collections](creator/wearables-and-emotes/publishing/publishing-collections.md)
+      * [Automatic Review](creator/wearables-and-emotes/publishing/automatic-review.md)
     * [Wearables Overview](creator/wearables-and-emotes/wearables/README.md)
       * [Creating Wearables](creator/wearables-and-emotes/wearables/creating-wearables.md)
       * [Spring Bones](creator/wearables-and-emotes/wearables/spring-bones.md)

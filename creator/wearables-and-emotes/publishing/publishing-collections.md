@@ -14,16 +14,30 @@ A collection goes through three reviews before it is published: the Builder's ch
 
 ### 1. Check your items
 
-Open your collection in [**Decentraland Create**](https://decentraland.org/create). The Builder checks the 3D model, the animation and the thumbnail of every item you upload, and shows what it found on each item. Fix the errors before you publish. See [Automatic Review](automatic-review.md) for every check and how to fix it.
+Open your collection in [**Decentraland Create**](https://decentraland.org/create). The Builder checks the 3D model, the animation and the thumbnail of every item you upload, and shows what it found below the preview of the item.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_upload_findings.webp)
+
+In the collection, an item with errors is marked in red and an item with warnings is marked in yellow. Click the mark to see the **Validation results** of that item.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_items_marked.webp)
+
+![](../../images/wearables-and-emotes/publishing-collections/review_validation_results.webp)
+
+While an item is marked in red, the **Publish Collection** button is disabled. Fix the item, or remove it from the collection. See [Automatic Review](automatic-review.md) for every check and how to fix it.
 
 A collection can have up to 50 items.
 
 ### 2. Publish and pay
 
-1. Click **Publish Collection**. The Builder checks your items again:
-   * If it finds errors, it shows **Some items need your attention**. Fix those items and publish again.
-   * If it only finds warnings, it shows **A few things to review**. You can review them, or click **Continue anyway**. A curator looks at every warning later.
-2. Confirm the name of the collection and your email, and click **Confirm Details**. The email is used to notify you about the review.
+1. Click **Publish Collection**. The Builder checks your items again. If it finds warnings, it shows **A few things to review**. You can go back and fix them, or click **Continue anyway**: a curator looks at every warning later.
+
+   ![](../../images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
+
+2. Confirm the name of the collection and your email, and click **Confirm Details**. The name can't be changed after publishing. The email is used to notify you about the review.
+
+   ![](../../images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
+
 3. Check the list of items and click **Confirm Items**.
 4. Pay the [publication fee](#publication-fees) with Credits or MANA and click **Publish & Pay**.
 

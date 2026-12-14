@@ -90,13 +90,17 @@ Si quieres hacer una animación en bucle, no tienes que comenzar la animación d
 
 ### **Ground Reference and Animation Area**
 
-Para evitar la penetración del suelo durante la animación, se ha agregado un plano al archivo como referencia del suelo. Junto con la referencia del área de animación, también ayuda a identificar el área que se puede usar para la animación. Para referencia, el círculo más pequeño en el plano tiene un radio de 2 metros y el más grande, 4 metros.
+En el archivo del avatar hay una colección llamada ***Animation_Area_Reference***. Tiene tres objetos que ayudan a ver los límites de la animación:
+
+- **Animation_Area_Reference** es un cubo de 4 metros de lado. La malla del avatar y los props deben quedar dentro de este cubo durante toda la animación.
+- **Ground_Reference** es un plano que sirve para ver si algo atraviesa el suelo. Su círculo más pequeño tiene 2 metros de diámetro y marca hasta dónde se puede mover la raíz del avatar: 1 metro en cada dirección (frente, atrás, izquierda y derecha).
+- **Root_Animation_Area** es un cilindro que marca dónde se puede mover la raíz o centro de gravedad del avatar (CTRL_Avatar_UpperBody o Avatar_Hips). Mide 4 metros de alto. Los brazos, las piernas y otras partes del cuerpo pueden salir del cilindro, siempre que no salgan del cubo.
 
 ![Ground and animation area reference.](https://raw.githubusercontent.com/decentraland/documentation-creators/main/images/emotes/animation_area_reference.png)
 
 Referencia de suelo y área de animación.
 
-El centro de gravedad del avatar es el CTRL_Avatar_UpperBody. El límite para moverlo es 1 metro (izquierda, derecha, frente, atrás), así que intenta mantenerlo dentro del círculo más pequeño durante la animación. Los brazos y piernas pueden exceder el círculo pequeño hasta el más grande. En cuanto a la altura, siempre que el cuerpo del avatar no esté fuera de la caja y la raíz esté dentro del área proporcionada en el archivo, debería estar bien.
+En resumen, el avatar se puede mover a la derecha, a la izquierda, al frente y atrás mientras la raíz quede dentro del cilindro, es decir, 1 metro en cada dirección. En altura puede subir hasta 4 metros, siempre que todo el cuerpo quede dentro del cubo.
 
 El Builder mide cuánto se alejan las caderas (`Avatar_Hips`) del centro del área de animación, así que también cuenta el lugar donde empieza el emote:
 

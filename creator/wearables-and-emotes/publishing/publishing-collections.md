@@ -47,7 +47,11 @@ The automated review runs **after** you pay, and it runs more checks than the Bu
 
 ### 3. Automated review
 
-After the payment, the collection is **Under review** and the Builder shows **Reviewing collection**. The automated review takes about 5 minutes. While it runs, the items of the collection are read-only.
+After the payment, the collection is **Under review** and the Builder shows **Reviewing collection**. The automated review takes about 5 minutes. While it runs, the items of the collection are read-only. You can close the message and come back later.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_reviewing_collection.webp)
+
+![](../../images/wearables-and-emotes/publishing-collections/review_under_review.webp)
 
 The review ends in one of three ways:
 
@@ -68,7 +72,13 @@ You are notified by email when the review is complete.
 
 ### Fixing a collection
 
-When a collection **Needs fixes**, click **View feedback** to see which items have problems. Each finding tells you what is wrong, the value that was measured, the limit and how to fix it, with a link to the documentation.
+When the automated review finds errors, the Builder shows **Some items need your attention**, with the findings of each item. Each finding tells you what is wrong, where it is and how to fix it. See [Automatic Review](automatic-review.md) for the details of every check.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_needs_attention.webp)
+
+The collection changes to **Needs fixes**. Click **View feedback** to see the findings again at any time.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_needs_fixes.webp)
 
 Then do one of the following:
 
@@ -83,7 +93,7 @@ You can run up to **5 automated reviews per day**, counting all your collections
 
 ### Activity and comments
 
-Click **Activity** in your collection to see everything that happened to it: when it was published, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
+Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when it was published, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
 
 The Builder still creates a post for each collection in the [Decentraland Forum](https://forum.decentraland.org/). You can open it from the **More actions** menu of the collection.
 

@@ -76,6 +76,12 @@ A curator from the Curation Committee reviews every collection that passes the a
 * If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items.
 * If the curator requests fixes, the collection changes to **Needs fixes**. The curator selects the reasons and can write you a message.
 
+  ![](../../images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
+
+  Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**: the automated review checks the collection first, and then it goes back to the curators.
+
+  ![](../../images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
+
 You are notified by email when the review is complete.
 
 ### Fixing a collection

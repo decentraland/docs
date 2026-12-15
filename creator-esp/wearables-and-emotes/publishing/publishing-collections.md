@@ -80,6 +80,12 @@ Un curador del Curation Committee revisa cada colección que pasa la revisión a
 * Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems.
 * Si el curador pide correcciones, la colección cambia a **Needs fixes**. El curador selecciona los motivos y puede escribirte un mensaje.
 
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
+
+  Haz clic en **View feedback** para leer los motivos que seleccionó el curador y el mensaje que escribió. Después de corregir los ítems, haz clic en **Request review again**: la revisión automática revisa primero la colección y luego vuelve a los curadores.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
+
 Se te notifica por email cuando la revisión está completa.
 
 #### Corregir una colección {#fixing-a-collection}

@@ -8,26 +8,15 @@ metaLinks:
 
 # Curation Committee
 
-El Curation Committee es un grupo de individuos elegidos por el DAO que son responsables de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. El actual Curation Committee incluye tres miembros, pero puede expandirse para incluir más. Cada miembro tiene una llave en una wallet multisig que se usa para votar sobre la aprobación o rechazo de cada ítem enviado a través del Wearables Editor.
+El Curation Committee es un grupo de individuos elegidos por el DAO que son responsables de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. Antes de que una colección llegue al comité, el Builder ejecuta una [revisión automática](automatic-review.md) que mide sus reglas técnicas. El actual Curation Committee tiene tres miembros. Cada miembro tiene una llave en una wallet multisig que se usa para votar sobre la aprobación o rechazo de cada ítem enviado a través del Wearables Editor.
 
 Los criterios de aprobación utilizados por el comité al revisar wearables se describen en [Publishing Wearables](publishing-collections.md), los criterios para publicar emotes se describen en [Emotes overview](../emotes/README.md)
 
 Los miembros actuales de este comité son:
 
-* Shibu, Art Director, Decentraland Foundation
-* Juan Pablo Colasso, 3D Visual Artist
-* Sebastian Valla, Art Director at Wonderzone
-* Laura Uson Dolsac, Lead Artist at Polygonal Mind
-* Malloy, Art Director at Feeka Cafe
-* Hirotokai, 3D Artist and DCL Wearable Designer
-* Sango, 3D Artist and wearable creator from Metazoo
-* Grimey, 3D Artist and wearable creator from StudioSparkles
+* Fabeeo Breen, 3D Artist and independent wearable creator
 * AndreusAs, 3D Artist and independent wearable creator
-* Mitch Todd, Digital designer and independent wearable creator
 * Kristian, 3D Artist and wearable creator from Dappcraft
-* James Guard, 3D Artist and independent wearable creator
-* Fabeeo Breen, 3D Artist and Independent wearable creator
-* Yannakis, 3D Artist and Independent wearable creator
 
 ### ¿Por Qué Decentraland Necesita un Curation Committee?
 
@@ -35,4 +24,11 @@ Los wearables, emotes y otros assets son un aspecto crítico de la experiencia d
 
 Sin embargo, los wearables y emotes en Decentraland aún necesitan ser moderados para prevenir spam, abuso, contenido duplicado e infracciones de derechos de autor (según la [Content Policy](https://decentraland.org/content) de Decentraland, [Terms of Use](https://decentraland.org/terms) y [Code of Ethics](https://decentraland.org/ethics)).
 
-Los wearables dentro del ecosistema de Decentraland también deben cumplir con varios requisitos técnicos, de lo contrario pueden no renderizarse correctamente o pueden afectar adversamente a otros wearables equipados al mismo tiempo. Hasta que este proceso de aprobación pueda automatizarse más completamente, es necesario que varios individuos revisen cada wearable manualmente. Los emotes también tienen que ser aprobados por el Committee.
+Los wearables y emotes dentro del ecosistema de Decentraland también deben cumplir con varios requisitos técnicos, de lo contrario pueden no renderizarse correctamente o pueden afectar adversamente a otros wearables equipados al mismo tiempo. La [revisión automática](automatic-review.md) mide esos requisitos en cada colección. Luego, el comité:
+
+* Aprueba las colecciones que pasaron la revisión automática, después de revisar lo que esta no puede juzgar: las copias, el uso de propiedad intelectual de otra persona y la [Content Policy](https://decentraland.org/content).
+* Evalúa cada advertencia que planteó la revisión automática.
+* Revisa las colecciones que un creador envía con **Request curator review**, cuando el creador cree que la revisión automática marcó un ítem por error.
+* Revisa las colecciones que la revisión automática no puede revisar, como los [Linked Wearables](../wearables/linked-wearables.md).
+
+Un curador que pide correcciones selecciona los motivos y puede escribirle un mensaje al creador. El creador responde en la **Activity** de la colección.

@@ -12,7 +12,7 @@ Una vez que exportes tu wearable, tendrás que subirlo al builder. Este document
 
 ### Subiendo Tu Archivo {#uploading-your-file}
 
-Recuerda que necesitas crear una colección antes de poder subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/creating-a-collection). Para subir tu wearable, simplemente arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un emote o wearable. **Recuerda que el tamaño máximo de archivo de la colección es 3MB**.
+Recuerda que necesitas crear una colección antes de poder subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/creating-a-collection). Para subir tu wearable, simplemente arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un emote o wearable. **Recuerda que cada ítem puede pesar hasta 3 MB, o 9 MB si es un skin**.
 
 Cuando subas el archivo, se te pedirá que selecciones un body shape, ingreses un nombre y definas la rarity y la categoría. También puedes agregar la miniatura para el wearable.
 
@@ -60,7 +60,7 @@ Puedes agregar tu propia miniatura personalizada haciendo clic en el ícono de c
 
 #### **Spring Bones**
 
-Si tu wearable contiene huesos con `springbone` en su nombre, el Builder los detecta automáticamente y muestra un panel de configuración **Spring Bones**. Desde ese panel puedes ajustar parámetros de física como stiffness, gravity y drag para cada cadena de spring bones. Un wearable no debería tener más de 12 spring bones: más que eso recibe una advertencia. Los valores de cada parámetro deben quedar dentro de los rangos que permite el panel. Consulta [Spring Bones](https://docs.decentraland.org/creator/wearables-and-emotes/wearables/spring-bones) para ver cómo configurar spring bones en tu modelo.
+Si tu wearable contiene huesos con `springbone` en su nombre, el Builder los detecta automáticamente y muestra un panel de configuración **Spring Bones**. Desde ese panel puedes ajustar parámetros de física como stiffness, gravity y drag para cada cadena de spring bones. Un wearable no debería tener más de 12 spring bones: más que eso recibe una advertencia. Los valores de cada parámetro deben quedar dentro de los rangos que permite el panel. Consulta [Spring Bones](../../../creator/wearables-and-emotes/wearables/spring-bones.md) para ver cómo configurar spring bones en tu modelo.
 
 #### **Properties**
 

@@ -119,7 +119,7 @@ Each uploaded file's hash must match its content, proving nothing was altered or
 
 The model must not include cameras, lights or unsupported extensions — the engine ignores them, they only add weight.
 
-* **Result:** Error for cameras, lights and required extensions that are not supported. Warning for other unknown extensions and for a model exported with the Z axis up.
+* **Result:** Error for cameras, lights and required extensions that are not supported. Warning for other unknown extensions.
 * **How to fix it:** Delete cameras and lights from the scene before exporting (or untick 'Cameras' and 'Punctual Lights' in Blender's glTF export panel). Disable unsupported material extensions.
 * **Learn more:** [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables)
 

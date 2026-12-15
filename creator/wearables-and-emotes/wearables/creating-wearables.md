@@ -113,7 +113,7 @@ An item that goes up to 10% over its budget gets a warning. More than 10% over i
 If a wearable hides other slots, it adds their budgets to its own. For example, a jumpsuit made as an upper body that hides the lower body has 1,500 + 1,500 = 3,000 triangles.
 
 * Hiding the base hands adds 500 triangles. A hand accessory that replaces the hands has 1,000 + 500 = 1,500.
-* A helmet, or any item that hides the head, adds the budgets of the head slots (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet and hair) up to a maximum of 4,000 triangles.
+* An item that hides the head adds the budgets of all head slots (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet and hair). A helmet adds the budgets of the slots it hides. Both are capped at 4,000 triangles.
 * A skin always has 5,000 triangles, whatever it hides.
 {% endhint %}
 

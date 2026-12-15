@@ -288,7 +288,7 @@ If you need to sample the animation, expand the Animation tab, expand Sampling A
 
 That’s it for exporting the animation!
 
-# What the Visual Review Looks For {#best-practices}
+## What the Visual Review Looks For {#best-practices}
 
 After you publish a collection, the Builder plays each emote on both body shapes and looks at the start, the middle and the end of the animation, from the front and from the side. It looks for the problems that curators send back most often:
 

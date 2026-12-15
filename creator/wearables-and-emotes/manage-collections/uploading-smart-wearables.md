@@ -8,7 +8,7 @@ After generating your Smart Wearable using the [SDK7](https://github.com/decentr
 
 ## Uploading Your File
 
-Remember that you need to create a collection before uploading your file. If you don’t know how to do that, check [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/manage-collections/creating-a-collection.md). To upload your Smart Wearable, drag and drop the file on the _**New Item**_ window or browse your computer. It will automatically detect if the file is a Smart Wearable. **Remember that the collection max file size is 3MB**.
+Remember that you need to create a collection before uploading your file. If you don’t know how to do that, check [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/manage-collections/creating-a-collection.md). To upload your Smart Wearable, drag and drop the file on the _**New Item**_ window or browse your computer. It will automatically detect if the file is a Smart Wearable. **Remember that each item can be up to 3 MB, or 9 MB for a skin**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/01_new_item.webp)
 
@@ -53,7 +53,7 @@ Wearables are organized into different categories, depending on what part of an 
 
 ### Custom Thumbnails
 
-You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** Please note that the Curation Committee will not approve collections that have thumbnails without transparent backgrounds.
+You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** A thumbnail that isn't square, or that doesn't have a transparent background, gets a warning, and a curator decides whether it needs to be fixed.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_thumbnail.webp)
 
@@ -77,7 +77,7 @@ Next to the thumbnail, you're going to find the properties of your wearable such
 
 ## Uploading Mouth, Eyes and Eyebrows
 
-The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a transparent image (256X256 pixels). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
+The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a square, transparent image of 1024x1024 pixels or less (256x256 pixels is usually enough). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
 
 {% hint style="warning" %}
 If you want the asset to be masked, so a part of the mouth or eyebrows is not affected by the tinting, upload a zip file with both the png and the mask files. Remeber that the mask file should have a suffix "\\\_mask" in order to work.

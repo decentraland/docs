@@ -312,7 +312,7 @@ Once all the files are ready, to upload the wearables in bulk, follow these step
 - There's no `wearable.json` file in the zip.
 - The ZIP file doesn't have in its root directory the `wearable.json` file.
 - The `wearable.json` has an incorrect format or values.
-- The file is bigger than 3MBs. Linked Wearables have the same limitation as regular wearables in terms of size as the standard ones.
+- The file is bigger than 3 MB, or 9 MB for a skin. Linked Wearables have the same size limits as regular wearables.
 - The custom optional thumbnail image is not a png file.
 
 ## Seeing the wearables in Decentraland

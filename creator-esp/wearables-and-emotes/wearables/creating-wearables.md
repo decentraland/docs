@@ -113,7 +113,7 @@ Un ítem que supera su presupuesto hasta en un 10% recibe una advertencia. Más 
 Si un wearable oculta otros slots, suma sus presupuestos al propio. Por ejemplo, un jumpsuit hecho como upper body que oculta el lower body tiene 1,500 + 1,500 = 3,000 triángulos.
 
 * Ocultar las manos base suma 500 triángulos. Un accesorio de mano que reemplaza las manos tiene 1,000 + 500 = 1,500.
-* Un helmet, o cualquier ítem que oculta la cabeza, suma los presupuestos de los slots de la cabeza (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet y hair) hasta un máximo de 4,000 triángulos.
+* Un ítem que oculta la cabeza suma los presupuestos de todos los slots de la cabeza (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet y hair). Un helmet suma los presupuestos de los slots que oculta. En ambos casos el máximo es de 4,000 triángulos.
 * Un skin siempre tiene 5,000 triángulos, sin importar lo que oculte.
 {% endhint %}
 

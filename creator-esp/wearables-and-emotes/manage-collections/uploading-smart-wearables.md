@@ -12,7 +12,7 @@ Después de generar tu Smart Wearable usando el [SDK7](https://github.com/decent
 
 ### Subiendo Tu Archivo
 
-Recuerda que necesitas crear una colección antes de subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/manage-collections/creating-a-collection.md). Para subir tu Smart Wearable, arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un Smart Wearable. **Recuerda que el tamaño máximo de archivo de la colección es 3MB**.
+Recuerda que necesitas crear una colección antes de subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/manage-collections/creating-a-collection.md). Para subir tu Smart Wearable, arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un Smart Wearable. **Recuerda que cada ítem puede pesar hasta 3 MB, o 9 MB si es un skin**.
 
 Cuando subas el archivo, se te pedirá que subas un video showcase.
 
@@ -49,7 +49,7 @@ Los wearables están organizados en diferentes categorías, dependiendo de qué 
 
 #### Custom Thumbnails
 
-Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Ten en cuenta que el Curation Committee no aprobará colecciones que tengan miniaturas sin fondos transparentes.
+Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Una miniatura que no es cuadrada, o que no tiene fondo transparente, recibe una advertencia, y un curador decide si hay que corregirla.
 
 {% hint style="warning" %}
 ⚠️ Tener un buen render de tu Wearable es crucial para hacerlo más atractivo para los usuarios potenciales del Marketplace. **Es importante evitar agregar gráficos que no sean el wearable en sí porque esto puede causar que el Curation Committee lo rechace.**
@@ -65,7 +65,7 @@ Junto a la miniatura, encontrarás las propiedades de tu wearable como el númer
 
 ### Subiendo Mouth, Eyes and Eyebrows
 
-Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen transparente (256X256 pixels). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
+Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen cuadrada y transparente de 1024x1024 pixels o menos (256x256 pixels suele ser suficiente). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
 
 {% hint style="warning" %}
 Si quieres que el asset esté enmascarado, para que una parte del mouth o eyebrows no se vea afectada por el teñido, sube un archivo zip con tanto el png como los archivos de máscara. Recuerda que el archivo de máscara debe tener un sufijo "\\\_mask" para funcionar.

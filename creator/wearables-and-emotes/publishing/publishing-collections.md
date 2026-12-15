@@ -82,7 +82,12 @@ The collection changes to **Needs fixes**. Click **View feedback** to see the fi
 
 Then do one of the following:
 
-* **Fix the items and click Request review again.** If the automated review requested the fixes, it runs again on the items you changed. If a curator requested them, the collection goes back to the curator.
+* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection that was already published, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and then a curator reviews the collection. If a curator requested them, the collection goes back to the curator.
+
+  ![](../../images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
+
+  ![](../../images/wearables-and-emotes/publishing-collections/review_request_again.webp)
+
 * **Click Request curator review** if you think that the automated review flagged an item by mistake. You can add a message for the curator. A curator review takes longer than the automated one.
 
 You don't pay the publication fee again.

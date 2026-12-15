@@ -194,7 +194,7 @@ Larger images are scaled down to these sizes, so there is no gain in using a big
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: The scene preview loads the original image file, without resizing it. A sky can look sharper in preview than in the published scene, so check how it looks after publishing.
+**📔 Note**: A scene preview running on your own computer loads the original image file, without resizing it. A sky can look sharper there than in the published scene, so check how it looks after publishing. A preview opened from another device on your network does resize the image.
 {% endhint %}
 
 The texture only changes what the sky looks like: the sunlight keeps following the time of day, the ambient light keeps following `skyColors` (so you can match it to your image), and the `Sun` and `EnvironmentFog` components still apply on top of it. On the High quality preset, the reflections on shiny materials follow your sky texture too.

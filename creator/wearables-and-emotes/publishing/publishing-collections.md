@@ -98,7 +98,11 @@ You don't pay the publication fee again.
 
 ### Automated reviews per day
 
-You can run up to **5 automated reviews per day**, counting all your collections. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or request a curator review.
+You can run up to **5 automated reviews per day**, counting all your collections. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or request a curator review. The Builder tells you how long you have to wait.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
+
+A review only runs again after you change an item: **Request review again** stays hidden while the files are the same ones that were reviewed.
 
 ### Activity and comments
 

@@ -102,7 +102,11 @@ No pagas la tarifa de publicación otra vez.
 
 #### Revisiones automáticas por día {#automated-reviews-per-day}
 
-Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones. El Builder muestra cuántas has usado. La cuenta se reinicia a las 00:00 UTC. Cuando llegas al límite, espera hasta el día siguiente o pide la revisión de un curador.
+Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones. El Builder muestra cuántas has usado. La cuenta se reinicia a las 00:00 UTC. Cuando llegas al límite, espera hasta el día siguiente o pide la revisión de un curador. El Builder te indica cuánto tienes que esperar.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
+
+Una revisión solo vuelve a ejecutarse después de que cambias un ítem: **Request review again** permanece oculto mientras los archivos sean los mismos que ya se revisaron.
 
 #### Actividad y comentarios {#activity-and-comments}
 

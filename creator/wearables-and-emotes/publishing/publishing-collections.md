@@ -73,7 +73,10 @@ When the automated review passes, the collection stays **Under review** and wait
 
 A curator from the Curation Committee reviews every collection that passes the automated review. This may take up to 48 hours. The curator checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property, and weighs every warning. See the [Acceptance Criteria](#acceptance-criteria).
 
-* If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items.
+* If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items. **Put on sale** and **Send items** become available.
+
+  ![](../../images/wearables-and-emotes/publishing-collections/review_published.webp)
+
 * If the curator requests fixes, the collection changes to **Needs fixes**. The curator selects the reasons and can write you a message.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)

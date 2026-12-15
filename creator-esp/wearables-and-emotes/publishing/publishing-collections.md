@@ -77,7 +77,10 @@ Cuando la revisión automática pasa, la colección sigue **Under review** y esp
 
 Un curador del Curation Committee revisa cada colección que pasa la revisión automática. Esto puede tardar hasta 48 horas. El curador revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona, y evalúa cada advertencia. Consulta los [Criterios de Aceptación](#acceptance-criteria).
 
-* Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems.
+* Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems. Se habilitan **Put on sale** y **Send items**.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_published.webp)
+
 * Si el curador pide correcciones, la colección cambia a **Needs fixes**. El curador selecciona los motivos y puede escribirte un mensaje.
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)

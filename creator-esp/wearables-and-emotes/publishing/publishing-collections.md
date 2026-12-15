@@ -14,7 +14,11 @@ Para instrucciones detalladas sobre cómo enviar tus colecciones para aprobació
 
 ### **El Proceso de Publicación** {#the-publication-process}
 
-Una colección pasa por tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, una revisión automática después de que pagas, y un curador del [Curation Committee](curation-committee.md).
+Una colección pasa por tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)), y un curador del [Curation Committee](curation-committee.md).
+
+{% hint style="info" %}
+Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Van directo a un curador.
+{% endhint %}
 
 #### 1. Revisa tus ítems
 
@@ -38,7 +42,7 @@ Una colección puede tener hasta 50 ítems.
 
    ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
-2. Confirma el nombre de la colección y tu email, y haz clic en **Confirm Details**. El nombre no se puede cambiar después de publicar. El email se usa para notificarte sobre la revisión.
+2. Confirma el nombre de la colección y tu email, y haz clic en **Confirm Details**. El nombre no se puede cambiar después de que pagas. El email se usa para notificarte sobre la revisión.
 
    ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
 
@@ -90,7 +94,7 @@ La colección cambia a **Needs fixes**. Haz clic en **View feedback** para ver l
 
 Luego haz una de las siguientes cosas:
 
-* **Corrige los ítems y haz clic en Request review again.** Abre el ítem en el editor, donde se listan los problemas, y usa **Replace model** en el menú del ítem para subir el archivo corregido. No puedes quitar un ítem de una colección que ya fue publicada, así que cada ítem con errores tiene que corregirse. Después de que cambias un ítem, el botón **Request review again** aparece en la colección. Si las correcciones las pidió la revisión automática, se ejecuta otra vez, y luego un curador revisa la colección. Si las pidió un curador, la colección vuelve al curador.
+* **Corrige los ítems y haz clic en Request review again.** Abre el ítem en el editor, donde se listan los problemas, y usa **Replace model** en el menú del ítem para subir el archivo corregido. No puedes quitar un ítem de una colección una vez que pagaste por ella, así que cada ítem con errores tiene que corregirse. Después de que cambias un ítem, el botón **Request review again** aparece en la colección. Si las correcciones las pidió la revisión automática, se ejecuta otra vez, y luego un curador revisa la colección. Si las pidió un curador, la colección vuelve al curador.
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
 
@@ -110,7 +114,7 @@ Una revisión solo vuelve a ejecutarse después de que cambias un ítem: **Reque
 
 #### Actividad y comentarios {#activity-and-comments}
 
-Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo se publicó, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
+Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo la enviaste a revisión, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_activity.webp)
 
@@ -119,10 +123,6 @@ El Builder sigue creando un post para cada colección en el [Decentraland Forum]
 #### Cambiar una colección publicada {#changing-a-published-collection}
 
 Para cambiar los ítems de una colección que ya está publicada, edítalos y haz clic en **Publish changes**. La revisión automática revisa los ítems que cambiaste, y luego un curador aprueba los cambios. Hasta entonces, los jugadores y los compradores siguen viendo la última versión aprobada.
-
-{% hint style="info" %}
-Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Van directo a un curador.
-{% endhint %}
 
 ### **Tarifas de Publicación** {#publication-fees}
 
@@ -199,7 +199,7 @@ Para agregar colaboradores, simplemente ingresa su dirección de Ethereum, y haz
 
 ### **Vendiendo Ítems**
 
-Después de que tus ítems sean publicados en una colección y aprobados por el Curation Committee, pueden venderse a otros usuarios en el metaverso.
+Después de que un curador aprueba tu colección y esta cambia a **Published**, sus ítems pueden venderse a otros usuarios en el metaverso.
 
 Los ítems pueden venderse en **ventas primarias** y **ventas secundarias**.
 

@@ -10,7 +10,11 @@ For detailed instructions on how to submit your collections for approval before 
 
 ## **The Publication Process**
 
-A collection goes through three reviews before it is published: the Builder's checks before you pay, an automated review after you pay, and a curator from the [Curation Committee](curation-committee.md).
+A collection goes through three reviews before it is published: the Builder's checks before you pay, the automated review after you pay (see [Automatic Review](automatic-review.md)), and a curator from the [Curation Committee](curation-committee.md).
+
+{% hint style="info" %}
+[Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. They go straight to a curator.
+{% endhint %}
 
 ### 1. Check your items
 
@@ -34,7 +38,7 @@ A collection can have up to 50 items.
 
    ![](../../images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
-2. Confirm the name of the collection and your email, and click **Confirm Details**. The name can't be changed after publishing. The email is used to notify you about the review.
+2. Confirm the name of the collection and your email, and click **Confirm Details**. The name can't be changed after you pay. The email is used to notify you about the review.
 
    ![](../../images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
 
@@ -86,7 +90,7 @@ The collection changes to **Needs fixes**. Click **View feedback** to see the fi
 
 Then do one of the following:
 
-* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection that was already published, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and then a curator reviews the collection. If a curator requested them, the collection goes back to the curator.
+* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection once you have paid for it, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and then a curator reviews the collection. If a curator requested them, the collection goes back to the curator.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
 
@@ -106,7 +110,7 @@ A review only runs again after you change an item: **Request review again** stay
 
 ### Activity and comments
 
-Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when it was published, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
+Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you sent it for review, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_activity.webp)
 
@@ -115,10 +119,6 @@ The Builder still creates a post for each collection in the [Decentraland Forum]
 ### Changing a published collection
 
 To change the items of a collection that is already published, edit them and click **Publish changes**. The automated review checks the items you changed, and then a curator approves the changes. Until then, players and buyers keep seeing the last approved version.
-
-{% hint style="info" %}
-[Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. They go straight to a curator.
-{% endhint %}
 
 ## **Publication Fees**
 
@@ -195,7 +195,7 @@ To add collaborators, simply enter their Ethereum address, and click **Add**. Yo
 
 ## **Selling Items**
 
-After your items are published in a collection and approved by the Curation Committee, they can be sold to other users in the metaverse.
+After a curator approves your collection and it changes to **Published**, its items can be sold to other users in the metaverse.
 
 Items can be sold in **primary sales** and **secondary sales**.
 

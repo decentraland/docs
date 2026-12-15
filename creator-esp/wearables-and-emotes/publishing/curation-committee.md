@@ -8,7 +8,7 @@ metaLinks:
 
 # Curation Committee
 
-El Curation Committee es un grupo de individuos elegidos por el DAO que son responsables de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. Antes de que una colección llegue al comité, el Builder ejecuta una [revisión automática](automatic-review.md) que mide sus reglas técnicas. El actual Curation Committee tiene tres miembros. Cada miembro tiene una llave en una wallet multisig que se usa para votar sobre la aprobación o rechazo de cada ítem enviado a través del Wearables Editor.
+El Curation Committee es un grupo de individuos elegidos por el DAO que son responsables de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. Antes de que una colección llegue al comité, el Builder ejecuta una [revisión automática](automatic-review.md) que mide sus reglas técnicas. El actual Curation Committee tiene tres miembros. Cada miembro tiene una llave en una wallet multisig que se usa para votar sobre la aprobación o rechazo de cada ítem enviado a través del Builder.
 
 Los criterios de aprobación utilizados por el comité al revisar wearables se describen en [Publishing Wearables](publishing-collections.md), los criterios para publicar emotes se describen en [Emotes overview](../emotes/README.md)
 

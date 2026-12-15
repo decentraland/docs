@@ -268,7 +268,7 @@ Una vez que todos los archivos estén listos, para subir los wearables en lote, 
 * No hay archivo `wearable.json` en el zip.
 * El archivo ZIP no tiene en su directorio raíz el archivo `wearable.json`.
 * El `wearable.json` tiene un formato o valores incorrectos.
-* El archivo es mayor de 3MBs. Los Linked Wearables tienen la misma limitación que los wearables regulares en términos de tamaño como los estándar.
+* El archivo pesa más de 3 MB, o de 9 MB si es un skin. Los Linked Wearables tienen los mismos límites de tamaño que los wearables regulares.
 * La imagen miniatura personalizada opcional no es un archivo png.
 
 ### Viendo los wearables en Decentraland

@@ -119,7 +119,7 @@ El hash de cada archivo subido debe coincidir con su contenido. Eso prueba que n
 
 El modelo no debe incluir cámaras, luces ni extensiones no soportadas: el motor las ignora y solo suman peso.
 
-* **Resultado:** Error para cámaras, luces y extensiones requeridas que no están soportadas. Advertencia para otras extensiones desconocidas y para un modelo exportado con el eje Z hacia arriba.
+* **Resultado:** Error para cámaras, luces y extensiones requeridas que no están soportadas. Advertencia para otras extensiones desconocidas.
 * **Cómo corregirlo:** Elimina las cámaras y las luces de la escena antes de exportar (o desmarca 'Cameras' y 'Punctual Lights' en el panel de exportación glTF de Blender). Desactiva las extensiones de material no soportadas.
 * **Más información:** [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables)
 

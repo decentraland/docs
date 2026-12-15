@@ -95,6 +95,8 @@ You can run up to **5 automated reviews per day**, counting all your collections
 
 Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when it was published, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
 
+![](../../images/wearables-and-emotes/publishing-collections/review_activity.webp)
+
 The Builder still creates a post for each collection in the [Decentraland Forum](https://forum.decentraland.org/). You can open it from the **More actions** menu of the collection.
 
 ### Changing a published collection

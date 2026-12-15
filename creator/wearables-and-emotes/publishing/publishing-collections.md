@@ -120,6 +120,10 @@ When a curator writes to you, the collection shows a notice with a **View commen
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_curator_comment.webp)
 
+The comment is at the top of Activity, above the box where you can answer.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_curator_comment_activity.webp)
+
 The Builder still creates a post for each collection in the [Decentraland Forum](https://forum.decentraland.org/). You can open it from the **More actions** menu of the collection.
 
 ### Changing a published collection

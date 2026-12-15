@@ -124,6 +124,10 @@ Cuando un curador te escribe, la colección muestra un aviso con el botón **Vie
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_comment.webp)
 
+El comentario aparece arriba en Activity, sobre el cuadro donde puedes responder.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_comment_activity.webp)
+
 El Builder sigue creando un post para cada colección en el [Decentraland Forum](https://forum.decentraland.org/). Puedes abrirlo desde el menú **More actions** de la colección.
 
 #### Cambiar una colección publicada {#changing-a-published-collection}

@@ -96,7 +96,9 @@ Then do one of the following:
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_request_again.webp)
 
-* **Click Request curator review** if you think that the automated review flagged an item by mistake. You can add a message for the curator. A curator review takes longer than the automated one.
+* **Click Request curator review** if you think that the automated review flagged an item by mistake. The collection goes to a curator as it is, and you can explain why in **Activity**. A curator review takes longer than the automated one: up to 48 hours.
+
+  ![](../../images/wearables-and-emotes/publishing-collections/review_sent_to_curator.webp)
 
 You don't pay the publication fee again.
 
@@ -113,6 +115,10 @@ A review only runs again after you change an item: **Request review again** stay
 Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you sent it for review, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_activity.webp)
+
+When a curator writes to you, the collection shows a notice with a **View comment** button that opens Activity.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_curator_comment.webp)
 
 The Builder still creates a post for each collection in the [Decentraland Forum](https://forum.decentraland.org/). You can open it from the **More actions** menu of the collection.
 

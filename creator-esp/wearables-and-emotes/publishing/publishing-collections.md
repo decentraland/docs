@@ -100,7 +100,9 @@ Luego haz una de las siguientes cosas:
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_request_again.webp)
 
-* **Haz clic en Request curator review** si crees que la revisión automática marcó un ítem por error. Puedes agregar un mensaje para el curador. La revisión de un curador tarda más que la automática.
+* **Haz clic en Request curator review** si crees que la revisión automática marcó un ítem por error. La colección llega a un curador tal como está, y puedes explicar el motivo en **Activity**. La revisión de un curador tarda más que la automática: hasta 48 horas.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_sent_to_curator.webp)
 
 No pagas la tarifa de publicación otra vez.
 
@@ -117,6 +119,10 @@ Una revisión solo vuelve a ejecutarse después de que cambias un ítem: **Reque
 Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo la enviaste a revisión, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_activity.webp)
+
+Cuando un curador te escribe, la colección muestra un aviso con el botón **View comment**, que abre Activity.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_comment.webp)
 
 El Builder sigue creando un post para cada colección en el [Decentraland Forum](https://forum.decentraland.org/). Puedes abrirlo desde el menú **More actions** de la colección.
 

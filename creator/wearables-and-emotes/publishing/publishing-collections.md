@@ -63,6 +63,10 @@ The review ends in one of three ways:
 
 ### 4. Curator review
 
+When the automated review passes, the collection stays **Under review** and waits for a curator.
+
+![](../../images/wearables-and-emotes/publishing-collections/review_passed.webp)
+
 A curator from the Curation Committee reviews every collection that passes the automated review. This may take up to 48 hours. The curator checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property, and weighs every warning. See the [Acceptance Criteria](#acceptance-criteria).
 
 * If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items.

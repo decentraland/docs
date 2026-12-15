@@ -205,7 +205,7 @@ Drag it anywhere into your scene. By default it applies its settings as soon as 
 Its fields include:
 
 - **Start Enabled**: apply the settings as soon as the scene loads. Turn it off to apply them later with the **Enable** action.
-- **Skybox Texture**: an image that replaces the sky. Use a PNG or JPG panorama in equirectangular (latitude-longitude) format, twice as wide as it is tall, for example 4096 x 2048. Cube maps and six-image skyboxes are not supported. Choose **None** to keep the regular sky.
+- **Skybox Texture**: an image that replaces the sky. Use a PNG or JPG panorama in equirectangular (latitude-longitude) format, twice as wide as it is tall, for example 2048 x 1024. The image only stays larger than 1024 x 512 in a World, and only if its file name ends in `_skybox`: see [Sky image size](../../sdk7/interactivity/skybox-control.md#sky-image-size). Cube maps and six-image skyboxes are not supported. Choose **None** to keep the regular sky.
 - **Sun Intensity**, **Ambient Brightness** and **Star Brightness**: set all three to 0 for a pitch-black scene.
 - **Custom Fog**, **Fix Sun Position**, **Custom Sun Color** and **Custom Sky Colors**: checkboxes that unlock the fields below them, such as **Fog Density**, **Sun Height** or the sky colours.
 

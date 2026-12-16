@@ -18,14 +18,18 @@ To start adding the props to your emotes it's important to use the [Decentraland
 
 The emote with their props must be exported all together in one single _.glb_ file (Avatar_Armature + Props_Armature with its animations).
 
-- No more than 3 MB in total.
+- No more than 3 MB in total, counting the .glb, the thumbnail and the audio.
 - No more than 3k tris for props in total.
 - No more than 2 materials and 2 textures for props.
 - No more than 62 bones for the prop armature.
 - The emote must have one animation for the avatar and one animation for the prop. _Currently multiple animations are not allowed._
-- Both animations (Avatar and Prop) must have the same keyframe length.
+- Both animations (Avatar and Prop) must have the same length, within one frame.
 - Animations cannot exceed 300 frames or 10 seconds.
-- Space boundaries are 4 square meters. Props and particles should stay within the reference cube provided in the Avatar File. For avatar movement, check [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area). section.
+- Recommended: keep props and particles within the reference cube provided in the Avatar File, which is 4 meters wide. For avatar movement, check the [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area) section.
+
+{% hint style="info" %}
+**The Builder checks the numeric limits for you** when you upload the emote and when you publish its collection: the file size, the prop's 3,000 triangles, 2 materials, 2 textures and 62 bones, and the number and length of the animations. Going over any of them is an error, and the emote can't be published until you fix it. The 4 meter reference cube for props and particles is a recommendation: nothing measures it. See [Automatic review](../publishing/automatic-review.md).
+{% endhint %}
 
 ## **Naming Conventions:**
 
@@ -147,8 +151,8 @@ Hit Export and you are done!
 ### Format and Limitations for Audio Clips
 
 - The correct format to export sounds for your emotes are `.mp3` and `.ogg`.
-- The audio clip must have the same duration as the emote.
-- While there is no limitation for size in the audio, the emote with props and sounds cannot be bigger than 3mb.
+- The audio clip must have the same duration as the emote. A difference of more than half a second gets a warning.
+- The emote with its props and sounds can't be bigger than 3 MB in total.
 
 {% hint style="info" %}
 **📔 Note**: If the emote has sound (mp3 or ogg), it must be zipped with the .glb. After that, just drag and drop the .zip to the builder. More details can be found here: [Uploading emote with sound](../manage-collections/uploading-emotes.md#uploading-emotes-using-a-zip-file)

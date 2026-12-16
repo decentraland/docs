@@ -10,11 +10,17 @@ metaLinks:
 
 Una vez que exportes tu wearable, tendrás que subirlo al builder. Este documento cubrirá el proceso de subir wearables.
 
-### Subiendo Tu Archivo
+### Subiendo Tu Archivo {#uploading-your-file}
 
-Recuerda que necesitas crear una colección antes de poder subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/creating-a-collection). Para subir tu wearable, simplemente arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un emote o wearable. **Recuerda que el tamaño máximo de archivo de la colección es 3MB**.
+Recuerda que necesitas crear una colección antes de poder subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/creating-a-collection). Para subir tu wearable, simplemente arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un emote o wearable. **Recuerda que cada ítem puede pesar hasta 3 MB, o 9 MB si es un skin**.
 
 Cuando subas el archivo, se te pedirá que selecciones un body shape, ingreses un nombre y definas la rarity y la categoría. También puedes agregar la miniatura para el wearable.
+
+{% hint style="info" %}
+**El Builder revisa cada ítem que subes.** Mide el archivo según los límites de [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+{% endhint %}
+
+El nombre puede tener hasta 32 caracteres y no puede incluir el carácter ":".
 
 #### **Body Shape**
 
@@ -41,11 +47,20 @@ Los wearables están organizados en diferentes categorías, dependiendo de qué 
 
 #### **Custom Thumbnails**
 
-Puedes agregar tu propia miniatura personalizada haciendo clic en el ícono de cámara y buscando en tu computadora. **La miniatura debe ser un archivo .png cuadrado de 256px con fondo transparente.** Las colecciones que contengan miniaturas sin fondos transparentes no serán aceptadas por el Curation Committee.
+Puedes agregar tu propia miniatura personalizada haciendo clic en el ícono de cámara y buscando en tu computadora. **La miniatura debe ser un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.**
+
+* Una miniatura que no es .png, o que supera 1024x1024px o 1 MB, es un error.
+* Una miniatura que no es cuadrada, o que no tiene fondo transparente, recibe una advertencia.
+* La miniatura tiene que mostrar el ítem que recibirán los jugadores, con la misma forma, colores y texturas. Después de que publicas, el Builder compara la miniatura con renders del ítem, y una miniatura que no coincide recibe una advertencia.
+* Una miniatura o una textura con un código QR que se puede escanear es un error: la página a la que lleva puede cambiar después de la revisión.
 
 {% hint style="warning" %}
-⚠️ Tener un buen render de tu wearable es crucial para hacerlo más atractivo para los usuarios potenciales en el marketplace. **Es importante evitar agregar cualquier gráfico que no sea el wearable en sí, porque esto puede causar que el comité de curación lo rechace.**
+⚠️ Tener un buen render de tu wearable es crucial para hacerlo más atractivo para los usuarios potenciales en el marketplace. **Es importante evitar agregar cualquier gráfico que no sea el wearable en sí, como accesorios o efectos que no son parte del ítem, porque esto puede causar que el comité de curación lo rechace.**
 {% endhint %}
+
+#### **Spring Bones**
+
+Si tu wearable contiene huesos con `springbone` en su nombre, el Builder los detecta automáticamente y muestra un panel de configuración **Spring Bones**. Desde ese panel puedes ajustar parámetros de física como stiffness, gravity y drag para cada cadena de spring bones. Un wearable no debería tener más de 12 spring bones: más que eso recibe una advertencia. Los valores de cada parámetro deben quedar dentro de los rangos que permite el panel. Consulta [Spring Bones](../../../creator/wearables-and-emotes/wearables/spring-bones.md) para ver cómo configurar spring bones en tu modelo.
 
 #### **Properties**
 
@@ -53,7 +68,7 @@ Debajo de la miniatura encontrarás las propiedades de tu wearable, número de t
 
 ### **Subiendo Mouth, Eyes and Eyebrows**
 
-Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen transparente (256X256 pixels). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
+Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen cuadrada y transparente de 1024x1024 pixels o menos (256x256 pixels suele ser suficiente). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
 
 {% hint style="warning" %}
 Si quieres que el asset esté enmascarado, para que una parte del mouth o eyebrows no se vea afectada por el teñido, sube un archivo zip con tanto el png como los archivos de máscara. Recuerda que el archivo de máscara debe tener un sufijo "\\\_mask" para funcionar.
@@ -79,7 +94,7 @@ Una vez que hagas clic en _**Preview**_, tendrás el editor abierto. Puedes edit
 
 ### **Description**
 
-Esta es una breve declaración describiendo tu ítem que se mostrará en el marketplace.
+Esta es una breve declaración describiendo tu ítem que se mostrará en el marketplace. Puede tener hasta 64 caracteres y no puede incluir el carácter ":".
 
 ### **Overrides**
 
@@ -92,9 +107,19 @@ Los overrides determinan qué categorías de Wearable o partes del cuerpo del av
 Nota: Los overrides que selecciones serán la configuración predeterminada sugerida para tu Wearable. Sin embargo, los usuarios pueden personalizar qué Wearables están ocultos o mostrándose desde el Backpack.
 {% endhint %}
 
+El Builder revisa que los overrides coincidan con el modelo:
+
+* **Un ítem no puede ocultar su propia categoría.** Esa entrada no hace nada, y el ítem recibe una advertencia.
+* **Oculta la cabeza solo si el ítem la reemplaza.** Un ítem que oculta la _head_ tiene que encerrarla, como un casco o una máscara completa. Un sombrero o un ítem top-head que oculta la cabeza deja al avatar sin cabeza, y recibe un error.
+* **Oculta las manos solo si el ítem modela las dos manos.** Si no, los brazos del avatar terminan en la muñeca, y el ítem recibe un error.
+* **Las prendas largas deberían ocultar el lower body.** Un vestido, abrigo o jumpsuit hecho como upper body que llega a la parte baja de las piernas debería ocultar la categoría _lower body_. Si no, los pantalones o la falda que usa el jugador lo atraviesan, y el ítem recibe una advertencia.
+* **Los skins deberían ocultar todos los accesorios.** Un skin reemplaza todo el avatar, pero una mask, eyewear, earring, tiara, ítem top-head, hat o helmet que el jugador también usa se sigue dibujando encima. En **Wearables**, selecciona todas esas categorías. Un skin que no las oculta recibe una advertencia.
+
+Ocultar otras categorías también cambia el presupuesto de triángulos del ítem. Consulta [Limitaciones de tris, materiales y texturas](../wearables/creating-wearables.md#tris-materials-and-texture-limitations).
+
 ### **Tags**
 
-Los tags son simplemente palabras descriptivas que los usuarios pueden usar al buscar o filtrar ítems. ¡Estos son relevantes para competencias o eventos!
+Los tags son simplemente palabras descriptivas que los usuarios pueden usar al buscar o filtrar ítems. ¡Estos son relevantes para competencias o eventos! Un ítem puede tener hasta 20 tags.
 
 ### **VRM Export Permission**
 
@@ -112,11 +137,13 @@ Deberías deshabilitar esta opción si tu wearable:
 
 La mayoría de los wearables funcionan bien con la configuración predeterminada (habilitado). Solo deshabilita esto si notas problemas visuales relacionados con el contorno en tu wearable. Una vez que deshabilites el contorno, necesitarás guardar los cambios haciendo clic en _**Save**_.
 
-### **Agregando Otra Representation**
+### **Agregando Otra Representation** {#adding-another-representation}
 
 Si tu wearable tiene una representation diferente para masculino y femenino necesitarás subir otro archivo. Hasta ahora, solo tienes uno subido. En el ejemplo, era la versión femenina del Krampus Sweater. Para agregar la otra representation, haz clic en los tres puntos (_…_) en la parte superior derecha, junto a _**Properties**_ y selecciona _**Add male/female**_ representation. En el ejemplo a continuación, necesitábamos la versión masculina.
 
 Una vez que hagas clic en eso, obtendrás la ventana Add Male/Female representation, arrastra y suelta el otro archivo de representation para subirlo. Una vez subido, aparecerá otra ventana mostrando el wearable y si todo está bien, simplemente haz clic en Save.
+
+Para wearables de upper body y lower body, el Builder compara ambas representations: deberían quedar ubicadas sobre sus cuerpos de la misma manera. Si una queda mucho más alta, más baja o más grande que la otra, el ítem recibe una advertencia.
 
 ### **Preview**
 

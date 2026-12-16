@@ -10,7 +10,7 @@ metaLinks:
 
 Para llevar tus Emotes de Decentraland al siguiente nivel puedes agregar props (geometría 3d) y/o sonidos a ellos, ¡haciendo los emotes mucho más divertidos y atractivos! En esta directriz encontrarás todo lo que necesitas saber para exportarlos correctamente.
 
-## **Los Conceptos Básicos y Limitaciones**
+## **Los Conceptos Básicos y Limitaciones** {#the-basics-and-limitations}
 
 Para comenzar a agregar los props a tus emotes es importante usar el [Decentraland Template File](https://raw.githubusercontent.com/decentraland/documentation-creators/main/images/emotes/BaseMale_Rig_1.0.blend) que tendrá el rig para el avatar y también la Ground Reference para mantener tu trabajo dentro de los límites de espacio permitidos.
 
@@ -18,14 +18,18 @@ Para comenzar a agregar los props a tus emotes es importante usar el [Decentrala
 
 El emote con sus props debe exportarse todo junto en un solo archivo _.glb_ (Avatar\_Armature + Props\_Armature con sus animaciones).
 
-* No más de 3 MB en total.
+* No más de 3 MB en total, contando el .glb, la miniatura y el audio.
 * No más de 3k tris para props en total.
 * No más de 2 materiales y 2 texturas para props.
 * No más de 62 huesos para la armature de prop.
 * El emote debe tener una animación para el avatar y una animación para el prop. _Actualmente múltiples animaciones no están permitidas._
-* Ambas animaciones (Avatar y Prop) deben tener la misma longitud de keyframe.
+* Ambas animaciones (Avatar y Prop) deben tener la misma longitud, con una diferencia máxima de un frame.
 * Las animaciones no pueden exceder 300 frames o 10 segundos.
-* Los límites de espacio son 4 metros cuadrados. Los props y partículas deben permanecer dentro del cubo de referencia proporcionado en el Avatar File. Para el movimiento del avatar, consulta la sección [Ground Reference and Animation Area](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/emotes/creating-emotes.md#ground-reference-and-animation-area).
+* Recomendado: mantén los props y partículas dentro del cubo de referencia proporcionado en el Avatar File, que mide 4 metros de ancho. Para el movimiento del avatar, consulta la sección [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area).
+
+{% hint style="info" %}
+**El Builder revisa los límites numéricos por ti** cuando subes el emote y cuando publicas su colección: el tamaño del archivo, los 3,000 triángulos, 2 materiales, 2 texturas y 62 huesos del prop, y la cantidad y la longitud de las animaciones. Superar cualquiera de ellos es un error, y el emote no se puede publicar hasta que lo corrijas. El cubo de referencia de 4 metros para props y partículas es una recomendación: nada lo mide. Consulta [Revisión automática](../publishing/automatic-review.md).
+{% endhint %}
 
 ## **Convenciones de Nomenclatura:**
 
@@ -145,11 +149,11 @@ Para la configuración de exportación, expande Include y en Limit to activa Vis
 
 ## **Agregar Audio a los Emotes**
 
-### Formato y Limitaciones para Clips de Audio
+### Formato y Limitaciones para Clips de Audio {#format-and-limitations-for-audio-clips}
 
 * El formato correcto para exportar sonidos para tus emotes son `.mp3` y `.ogg`.
-* El clip de audio debe tener la misma duración que el emote.
-* Aunque no hay limitación de tamaño para el audio, el emote con props y sonidos no puede ser mayor de 3mb.
+* El clip de audio debe tener la misma duración que el emote. Una diferencia de más de medio segundo recibe una advertencia.
+* El emote con sus props y sonidos no puede superar los 3 MB en total.
 
 {% hint style="info" %}
 **📔 Nota**: Si el emote tiene sonido (mp3 u ogg), debe ser comprimido con el .glb. Después de eso, simplemente arrastra y suelta el .zip al builder. Más detalles se pueden encontrar aquí: [Uploading emote with sound](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/uploading-emotes/#uploading-emotes-using-a-zip-file)

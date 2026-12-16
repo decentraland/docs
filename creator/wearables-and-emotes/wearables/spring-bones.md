@@ -64,6 +64,8 @@ Each wearable must stay within the following spring bone limits:
 - Maximum **12** total spring bones (sum of all bones across all chains)
 - Maximum chain depth of **6** bones
 
+The Builder counts the spring bones of every wearable you upload. More than 12 gets a warning, and a physics parameter outside its allowed range is an error. See [Automatic review](../publishing/automatic-review.md#spring-bones).
+
 ## Creating Spring Bones in Blender
 
 Spring bones are additional bones that you create in Blender for the base avatar armature. The physics parameters are configured later in the Builder — you only need to set up the bone hierarchy in now.

@@ -12,15 +12,19 @@ Después de generar tu Smart Wearable usando el [SDK7](https://github.com/decent
 
 ### Subiendo Tu Archivo
 
-Recuerda que necesitas crear una colección antes de subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/manage-collections/creating-a-collection.md). Para subir tu Smart Wearable, arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un Smart Wearable. **Recuerda que el tamaño máximo de archivo de la colección es 3MB**.
+Recuerda que necesitas crear una colección antes de subir tu archivo. Si no sabes cómo hacer eso, consulta [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/manage-collections/creating-a-collection.md). Para subir tu Smart Wearable, arrastra y suelta el archivo en la ventana _**New Item**_ o busca en tu computadora. Detectará automáticamente si el archivo es un Smart Wearable. **Recuerda que cada ítem puede pesar hasta 3 MB, o 9 MB si es un skin**.
 
 Cuando subas el archivo, se te pedirá que subas un video showcase.
+
+{% hint style="info" %}
+**El Builder revisa cada Smart Wearable.** Su modelo 3D sigue los mismos límites que cualquier otro wearable: consulta [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables). Después de que publicas la colección, la revisión automática también revisa que la escena esté completa, que solo pida permisos permitidos, y qué hace su código. El código que daña o engaña a los jugadores, o que les muestra publicidad, es un error. Consulta [Revisión automática](../publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
 
 ### Subiendo Tu Video Showcase
 
 Este video showcase se mostrará en el marketplace para que los compradores vean cómo funciona el Smart Wearable.
 
-Para subir tu video showcase, arrastra y suelta un archivo de video **.mp4** en la ventana _**Upload a video for your Smart Wearable**_ o busca en tu computadora. **Recuerda que el tamaño máximo del video es 4MB y la duración máxima es 15 segundos**.
+Para subir tu video showcase, arrastra y suelta un archivo de video **.mp4** en la ventana _**Upload a video for your Smart Wearable**_ o busca en tu computadora. **Recuerda que el tamaño máximo del video es 250 MB**.
 
 Cuando subas el video showcase, se te pedirá que ingreses un nombre y definas la rarity y la categoría. También puedes agregar una miniatura para el Smart Wearable si gustas.
 
@@ -45,7 +49,7 @@ Los wearables están organizados en diferentes categorías, dependiendo de qué 
 
 #### Custom Thumbnails
 
-Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura esté en un formato de archivo .png cuadrado de 256px, con fondo transparente.** Ten en cuenta que el Curation Committee no aprobará colecciones que tengan miniaturas sin fondos transparentes.
+Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Una miniatura que no es cuadrada, o que no tiene fondo transparente, recibe una advertencia, y un curador decide si hay que corregirla.
 
 {% hint style="warning" %}
 ⚠️ Tener un buen render de tu Wearable es crucial para hacerlo más atractivo para los usuarios potenciales del Marketplace. **Es importante evitar agregar gráficos que no sean el wearable en sí porque esto puede causar que el Curation Committee lo rechace.**
@@ -53,7 +57,7 @@ Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionand
 
 #### Update Video Showcase
 
-Para actualizar tu video showcase, simplemente haz clic en el ícono de cámara y busca el video en tu computadora. **Ten en cuenta que el tamaño máximo de archivo permitido es 4MB y la duración no debe exceder 15 segundos**.
+Para actualizar tu video showcase, simplemente haz clic en el ícono de cámara y busca el video en tu computadora. **Ten en cuenta que el tamaño máximo de archivo permitido es 250 MB**.
 
 #### Properties
 
@@ -61,7 +65,7 @@ Junto a la miniatura, encontrarás las propiedades de tu wearable como el númer
 
 ### Subiendo Mouth, Eyes and Eyebrows
 
-Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen transparente (256X256 pixels). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
+Las categorías mouth, eyes y eyebrows tienen un comportamiento diferente en el editor porque estos son solo archivos .png. Para subirlos simplemente arrastra y suelta el archivo png como una imagen cuadrada y transparente de 1024x1024 pixels o menos (256x256 pixels suele ser suficiente). Mouth será automáticamente teñido por el color de piel, lo mismo para las eyebrows teñidas por el color del cabello.
 
 {% hint style="warning" %}
 Si quieres que el asset esté enmascarado, para que una parte del mouth o eyebrows no se vea afectada por el teñido, sube un archivo zip con tanto el png como los archivos de máscara. Recuerda que el archivo de máscara debe tener un sufijo "\\\_mask" para funcionar.

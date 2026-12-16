@@ -10,7 +10,7 @@ For detailed instructions on how to submit your collections for approval before 
 
 ## **The Publication Process**
 
-A collection goes through three reviews before it is published: the Builder's checks before you pay, the automated review after you pay (see [Automatic Review](automatic-review.md)), and a curator from the [Curation Committee](curation-committee.md).
+A collection goes through up to three reviews before it is published: the Builder's checks before you pay, the automated review after you pay (see [Automatic Review](automatic-review.md)), and, when the automated review leaves something for a person to decide, a curator from the [Curation Committee](curation-committee.md). A collection that passes the automated review with no warnings is approved automatically.
 
 {% hint style="info" %}
 [Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. They go straight to a curator.
@@ -61,17 +61,19 @@ The review ends in one of three ways:
 
 | Result                         | What happens                                                                                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| The review passed              | The collection waits for a curator. Warnings don't stop it: the curator sees them and decides.                            |
+| The review passed              | With no warnings, the collection is approved automatically and changes to **Published**. With warnings, it waits for a curator, who sees them and decides. |
 | The review found errors        | The collection changes to **Needs fixes**, and the items with errors are marked. See [Fixing a collection](#fixing-a-collection). |
 | The review couldn't run        | Some items can't be checked automatically. The collection goes to a curator, and you don't need to do anything.           |
 
 ### 4. Curator review
 
-When the automated review passes, the collection stays **Under review** and waits for a curator.
+When the automated review passes with no warnings, the collection is approved automatically and changes to **Published**. You don't have to wait for a curator.
+
+When it passes with warnings, the collection stays **Under review** and waits for a curator.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_passed.webp)
 
-A curator from the Curation Committee reviews every collection that passes the automated review. This may take up to 48 hours. The curator checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property, and weighs every warning. See the [Acceptance Criteria](#acceptance-criteria).
+A curator from the Curation Committee reviews every collection that passes the automated review with warnings, that can't be checked automatically, or that you sent with **Request curator review**. This may take up to 48 hours. The curator weighs every warning and checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property. See the [Acceptance Criteria](#acceptance-criteria).
 
 * If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items. **Put on sale** and **Send items** become available.
 
@@ -214,7 +216,7 @@ To add collaborators, simply enter their Ethereum address, and click **Add**. Yo
 
 ## **Selling Items**
 
-After a curator approves your collection and it changes to **Published**, its items can be sold to other users in the metaverse.
+After your collection is approved and changes to **Published**, its items can be sold to other users in the metaverse.
 
 Items can be sold in **primary sales** and **secondary sales**.
 

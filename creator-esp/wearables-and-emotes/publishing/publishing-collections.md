@@ -14,7 +14,7 @@ Para instrucciones detalladas sobre cómo enviar tus colecciones para aprobació
 
 ### **El Proceso de Publicación** {#the-publication-process}
 
-Una colección pasa por tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)), y un curador del [Curation Committee](curation-committee.md).
+Una colección pasa por hasta tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)) y, cuando la revisión automática deja algo para que decida una persona, un curador del [Curation Committee](curation-committee.md). Una colección que pasa la revisión automática sin advertencias se aprueba automáticamente.
 
 {% hint style="info" %}
 Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Van directo a un curador.
@@ -65,17 +65,19 @@ La revisión termina de una de tres maneras:
 
 | Resultado                          | Qué pasa                                                                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| La revisión pasó                   | La colección espera a un curador. Las advertencias no la detienen: el curador las ve y decide.                                        |
+| La revisión pasó                   | Sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. Con advertencias, espera a un curador, que las ve y decide. |
 | La revisión encontró errores       | La colección cambia a **Needs fixes**, y los ítems con errores quedan marcados. Consulta [Corregir una colección](#fixing-a-collection). |
 | La revisión no se pudo ejecutar    | Algunos ítems no se pueden revisar automáticamente. La colección va a un curador, y no necesitas hacer nada.                          |
 
 #### 4. Revisión de un curador
 
-Cuando la revisión automática pasa, la colección sigue **Under review** y espera a un curador.
+Cuando la revisión automática pasa sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. No tienes que esperar a un curador.
+
+Cuando pasa con advertencias, la colección sigue **Under review** y espera a un curador.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_passed.webp)
 
-Un curador del Curation Committee revisa cada colección que pasa la revisión automática. Esto puede tardar hasta 48 horas. El curador revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona, y evalúa cada advertencia. Consulta los [Criterios de Aceptación](#acceptance-criteria).
+Un curador del Curation Committee revisa cada colección que pasa la revisión automática con advertencias, que no se puede revisar automáticamente, o que enviaste con **Request curator review**. Esto puede tardar hasta 48 horas. El curador evalúa cada advertencia y revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona. Consulta los [Criterios de Aceptación](#acceptance-criteria).
 
 * Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems. Se habilitan **Put on sale** y **Send items**.
 
@@ -218,7 +220,7 @@ Para agregar colaboradores, simplemente ingresa su dirección de Ethereum, y haz
 
 ### **Vendiendo Ítems**
 
-Después de que un curador aprueba tu colección y esta cambia a **Published**, sus ítems pueden venderse a otros usuarios en el metaverso.
+Después de que tu colección se aprueba y cambia a **Published**, sus ítems pueden venderse a otros usuarios en el metaverso.
 
 Los ítems pueden venderse en **ventas primarias** y **ventas secundarias**.
 

@@ -10,7 +10,7 @@ El Builder revisa cada wearable y cada emote según las reglas de esta página. 
 
 1. **Cuando subes un ítem y antes de que pagues.** El Builder revisa el modelo 3D, la animación y la miniatura en tu navegador. Ves el resultado en cada ítem, y otra vez cuando haces clic en **Publish Collection**.
 2. **Después de que publicas.** Una revisión automática ejecuta todas las verificaciones de esta página, incluidas las que renderizan el ítem sobre el avatar. Tarda unos 5 minutos.
-3. **Revisión de un curador.** Una colección que pasa la revisión automática va a un curador del [Comité de Curación](curation-committee.md), que la aprueba o pide correcciones.
+3. **Aprobación.** Una colección que pasa la revisión automática sin advertencias se aprueba automáticamente. Una que pasa con advertencias va a un curador del [Comité de Curación](curation-committee.md), que la aprueba o pide correcciones.
 
 Consulta [Publishing Collections](publishing-collections.md) para ver todo el proceso.
 
@@ -20,8 +20,8 @@ Cada hallazgo te dice qué está mal, en qué archivo, el valor que se midió, e
 
 | Resultado       | Qué significa                                                                                      |
 | --------------- | -------------------------------------------------------------------------------------------------- |
-| **Error**       | El ítem rompe una regla. Corrígelo para que la colección pueda pasar a un curador.                 |
-| **Advertencia** | El ítem puede tener un problema. No detiene la colección: un curador lo mira y decide.             |
+| **Error**       | El ítem rompe una regla. Corrígelo para que la colección pueda avanzar.                            |
+| **Advertencia** | El ítem puede tener un problema. No detiene la colección, pero la envía a un curador, que lo mira y decide. |
 
 {% hint style="warning" %}
 Las verificaciones que renderizan el ítem, leen sus archivos completos o revisan su código se ejecutan **después** de que pagas la tarifa de publicación, y pueden encontrar errores. La tarifa no se reembolsa. Corrige los ítems y pide la revisión otra vez: no pagas una segunda vez.

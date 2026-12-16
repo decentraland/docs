@@ -23,12 +23,11 @@ Affinity (by Canva) has a built-in local MCP server. This is separate from the o
 ### 2. Enable the Affinity MCP server
 
 - Launch Affinity
-- Open **Settings -> Model Context Protocol**
-- Enable **Affinity MCP**, and choose the permissions you want to grant. 
+- Create a new, blank document
+- Open **Edit -> Settings -> Model Context Protocol**
+- Activate **Enable Affinity MCP**, and choose the permissions you want to grant.
 - Quit and re-open Affinity.
 - ![Affinity MCP settings](images/affinity-settings.png)
-
-The server runs at `http://localhost:6767/sse` while Affinity is open. Source: [Affinity MCP community project](https://github.com/aboalrejalai/affinity-mcp#quick-start).
 
 ### 3. Configure your agent
 

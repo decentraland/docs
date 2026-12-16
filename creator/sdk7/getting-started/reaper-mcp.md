@@ -1,6 +1,6 @@
 ---
 title: REAPER MCP
-description: Set up REAPER and an MCP server for audio production.
+description: Set up REAPER and an MCP server for local audio production.
 ---
 # Reaper MCP
 ## What?
@@ -21,13 +21,13 @@ Having a local DAW means you no longer have to settle for freely available sound
 
 Download reaper from here:
 
-- https://www.reaper.fm/download.php
+- [Reaper - Download](https://www.reaper.fm/download.php)
 
 You do not need a license to install the evaluation version of Reaper.
 
 ### 2. Install the Reaper Bridge (automatic)
 
-Source: https://twelvetake.com/tools/reaper-mcp/#get-started
+Source: [https://twelvetake.com/tools/reaper-mcp/#get-started](https://twelvetake.com/tools/reaper-mcp/#get-started)
 
 If your agent can run commands on your system it can install this for you automatically by asking the following:
 

@@ -9,6 +9,8 @@ description: >-
 
 Build Decentraland scenes by describing what you want. An AI assistant handles the SDK7 code, ECS architecture, and project structure for you.
 
+For creative tools, see [Configuring MCPs](configuring-mcps.md).
+
 Whether you're a first-time creator or a seasoned developer, AI-assisted "vibe coding" lets you go from an idea to a running scene in minutes instead of hours.
 
 {% hint style="info" %}

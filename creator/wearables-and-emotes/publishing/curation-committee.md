@@ -4,26 +4,15 @@ description: A description and discussion of the Wearables Curation Committee
 
 # Curation Committee
 
-The Curation Committee is a group of individuals elected by the DAO who are responsible for reviewing and approving wearables and emotes submitted by the Decentraland community. The current Curation Committee includes three members, but it can be expanded to include more. Each member holds a key in a multisig wallet that is used to vote on the approval or rejection of each item submitted via the Wearables Editor.
+The Curation Committee is a group of individuals elected by the DAO who are responsible for reviewing and approving wearables and emotes submitted by the Decentraland community. Before a collection reaches the committee, the Builder runs an [automatic review](automatic-review.md) that measures its technical rules. The current Curation Committee has three members. Each member holds a key in a multisig wallet that is used to vote on the approval or rejection of each item submitted through the Builder.
 
 The approval criteria used by the committee when reviewing wearables is outlined in [Publishing Wearables](publishing-collections.md), the criteria for publishing emotes is outlined in [Emotes overview](../emotes/README.md)
 
 The current members of this committee are:
 
-* Shibu, Art Director, Decentraland Foundation
-* Juan Pablo Colasso, 3D Visual Artist
-* Sebastian Valla, Art Director at Wonderzone
-* Laura Uson Dolsac, Lead Artist at Polygonal Mind
-* Malloy, Art Director at Feeka Cafe
-* Hirotokai, 3D Artist and DCL Wearable Designer
-* Sango, 3D Artist and wearable creator from Metazoo
-* Grimey, 3D Artist and wearable creator from StudioSparkles
+* Fabeeo Breen, 3D Artist and independent wearable creator
 * AndreusAs, 3D Artist and independent wearable creator
-* Mitch Todd, Digital designer and independent wearable creator
 * Kristian, 3D Artist and wearable creator from Dappcraft
-* James Guard, 3D Artist and independent wearable creator
-* Fabeeo Breen, 3D Artist and Independent wearable creator
-* Yannakis, 3D Artist and Independent wearable creator
 
 ## Why Does Decentraland Need a Curation Committee?
 
@@ -31,4 +20,11 @@ Wearables, emotes and other assets are a critical aspect of the avatar creation 
 
 However, wearables and emotes in Decentraland still need to be moderated in order to prevent spam, abuse, duplicated content, and copyright infringements (as per Decentraland’s [Content Policy](https://decentraland.org/content), [Terms of Use](https://decentraland.org/terms), and [Code of Ethics](https://decentraland.org/ethics)).
 
-Wearables within the Decentraland ecosystem must also meet several technical requirements, otherwise they may not render correctly or they may adversely affect other wearables equipped at the same time. Until this approval process can be more fully automated, it is necessary for several individuals to review each wearable manually. Emotes also have to be approved by the Committee.
+Wearables and emotes within the Decentraland ecosystem must also meet several technical requirements, otherwise they may not render correctly or they may adversely affect other wearables equipped at the same time. The [automatic review](automatic-review.md) measures those requirements on every collection. The committee then:
+
+* Approves the collections that passed the automatic review, after checking what it can't judge: copies, the use of someone else's intellectual property and the [Content Policy](https://decentraland.org/content).
+* Weighs every warning that the automatic review raised.
+* Reviews the collections that a creator sends with **Request curator review**, when the creator thinks that the automatic review flagged an item by mistake.
+* Reviews the collections that the automatic review can't check, such as [Linked Wearables](../wearables/linked-wearables.md).
+
+A curator who requests fixes selects the reasons and can write a message to the creator. The creator answers in the **Activity** of the collection.

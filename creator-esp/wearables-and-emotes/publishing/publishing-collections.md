@@ -10,19 +10,142 @@ metaLinks:
 
 # Publishing Collections
 
-Para instrucciones detalladas sobre cómo enviar tus colecciones para aprobación antes de la publicación, consulta [how to create a collection](../manage-collections/creating-a-collection.md). Este documento explica cómo funciona el proceso de aprobación al publicar wearables y emotes, y qué criterios usa el Curation Committee al revisar wearables. Para información detallada sobre el Curation Committee, [comienza aquí](curation-committee.md).
+Para instrucciones detalladas sobre cómo enviar tus colecciones para aprobación antes de la publicación, consulta [how to create a collection](../manage-collections/creating-a-collection.md). Este documento explica cómo funciona el proceso de aprobación al publicar wearables y emotes, qué revisa el Builder automáticamente, y qué criterios usa el Curation Committee al revisar wearables. Para información detallada sobre el Curation Committee, [comienza aquí](curation-committee.md).
 
-### **El Proceso de Publicación**
+### **El Proceso de Publicación** {#the-publication-process}
 
-1. Después de hacer clic en "Publish" en tu propuesta completada y pagar las tarifas de los ítems, la colección se enviará al Curation Committee para aprobación. Las colecciones pendientes de aprobación se marcarán como "Under Review".
-2. Cualquier colección pendiente de aprobación del Curation Committee no se puede acuñar hasta que el proceso de aprobación esté completo.
-3. Cada vez que publicas una nueva colección, se crea automáticamente un post en el [Decentraland Forum](https://forum.decentraland.org/), proporcionando una lista y descripción general de cada ítem en la colección. Este post del Forum da a la comunidad y al Curation Committee un espacio para compartir comentarios o solicitar cualquier cambio que necesites hacer antes de que tu colección pueda ser aprobada.
-4. Si hay cambios que necesitas hacer, el Curation Committee te notificará en el hilo del Forum de tu colección.
-5. Puedes hacer cualquier modificación necesaria y enviar tu colección para aprobación nuevamente. Es posible que las colecciones pasen por múltiples revisiones y rechazos antes de recibir la aprobación final.
-6. Una vez que tu colección tenga la aprobación final, se te notificará en el Forum. También verás un indicador visual verde en el Wearable Editor junto a la colección aprobada.
-7. ¡Con una aprobación exitosa, puedes comenzar a acuñar ítems en tu colección!
+Una colección pasa por hasta tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)) y, cuando la revisión automática deja algo para que decida una persona, un curador del [Curation Committee](curation-committee.md). Una colección que pasa la revisión automática sin advertencias se aprueba automáticamente.
 
-### **Tarifas de Publicación**
+{% hint style="info" %}
+Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Van directo a un curador.
+{% endhint %}
+
+#### 1. Revisa tus ítems
+
+Abre tu colección en [**Decentraland Create**](https://decentraland.org/create). El Builder revisa el modelo 3D, la animación y la miniatura de cada ítem que subes, y muestra lo que encontró debajo de la vista previa del ítem.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_upload_findings.webp)
+
+En la colección, un ítem con errores se marca en rojo y un ítem con advertencias se marca en amarillo. Haz clic en la marca para ver los **Validation results** de ese ítem.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_items_marked.webp)
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_validation_results.webp)
+
+Mientras un ítem esté marcado en rojo, el botón **Publish Collection** está deshabilitado. Corrige el ítem, o quítalo de la colección. Consulta [Revisión automática](automatic-review.md) para ver cada verificación y cómo corregirla.
+
+Una colección puede tener hasta 50 ítems.
+
+#### 2. Publica y paga
+
+1. Haz clic en **Publish Collection**. El Builder revisa tus ítems otra vez. Si encuentra advertencias, muestra **A few things to review**. Puedes volver y corregirlas, o hacer clic en **Continue anyway**: un curador mira cada advertencia más adelante.
+
+   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
+
+2. Confirma el nombre de la colección y tu email, y haz clic en **Confirm Details**. El nombre no se puede cambiar después de que pagas. El email se usa para notificarte sobre la revisión.
+
+   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
+
+3. Revisa la lista de ítems y haz clic en **Confirm Items**.
+4. Paga la [tarifa de publicación](#publication-fees) con Credits o MANA y haz clic en **Publish & Pay**.
+
+{% hint style="warning" %}
+La revisión automática se ejecuta **después** de que pagas, y ejecuta más verificaciones que las que hace el Builder antes del pago: renderiza cada ítem sobre el avatar, lee cada archivo y revisa el código de los smart wearables. Puede encontrar errores que tienes que corregir antes de que la colección avance. La tarifa no se reembolsa, pero no pagas otra vez para enviar a revisión los ítems corregidos.
+{% endhint %}
+
+#### 3. Revisión automática
+
+Después del pago, la colección está **Under review** y el Builder muestra **Reviewing collection**. La revisión automática tarda unos 5 minutos. Mientras se ejecuta, los ítems de la colección son de solo lectura. Puedes cerrar el mensaje y volver más tarde.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_reviewing_collection.webp)
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_under_review.webp)
+
+La revisión termina de una de tres maneras:
+
+| Resultado                          | Qué pasa                                                                                                                              |
+| ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| La revisión pasó                   | Sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. Con advertencias, espera a un curador, que las ve y decide. |
+| La revisión encontró errores       | La colección cambia a **Needs fixes**, y los ítems con errores quedan marcados. Consulta [Corregir una colección](#fixing-a-collection). |
+| La revisión no se pudo ejecutar    | Algunos ítems no se pueden revisar automáticamente. La colección va a un curador, y no necesitas hacer nada.                          |
+
+#### 4. Revisión de un curador
+
+Cuando la revisión automática pasa sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. No tienes que esperar a un curador.
+
+Cuando pasa con advertencias, la colección sigue **Under review** y espera a un curador.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_passed.webp)
+
+Un curador del Curation Committee revisa cada colección que pasa la revisión automática con advertencias, que no se puede revisar automáticamente, o que enviaste con **Request curator review**. Esto puede tardar hasta 48 horas. El curador evalúa cada advertencia y revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona. Consulta los [Criterios de Aceptación](#acceptance-criteria).
+
+* Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems. Se habilitan **Put on sale** y **Send items**.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_published.webp)
+
+* Si el curador pide correcciones, la colección cambia a **Needs fixes**. El curador selecciona los motivos y puede escribirte un mensaje.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
+
+  Haz clic en **View feedback** para leer los motivos que seleccionó el curador y el mensaje que escribió. Después de corregir los ítems, haz clic en **Request review again**: la revisión automática revisa primero la colección y luego vuelve a los curadores.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
+
+Se te notifica por email cuando la revisión está completa.
+
+#### Corregir una colección {#fixing-a-collection}
+
+Cuando la revisión automática encuentra errores, el Builder muestra **Some items need your attention**, con los hallazgos de cada ítem. Cada hallazgo te dice qué está mal, dónde está y cómo corregirlo. Consulta [Revisión automática](automatic-review.md) para ver los detalles de cada verificación.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_needs_attention.webp)
+
+La colección cambia a **Needs fixes**. Haz clic en **View feedback** para ver los hallazgos otra vez en cualquier momento.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_needs_fixes.webp)
+
+Luego haz una de las siguientes cosas:
+
+* **Corrige los ítems y haz clic en Request review again.** Abre el ítem en el editor, donde se listan los problemas, y usa **Replace model** en el menú del ítem para subir el archivo corregido. No puedes quitar un ítem de una colección una vez que pagaste por ella, así que cada ítem con errores tiene que corregirse. Después de que cambias un ítem, el botón **Request review again** aparece en la colección. Si las correcciones las pidió la revisión automática, se ejecuta otra vez, y luego un curador revisa la colección. Si las pidió un curador, la colección vuelve al curador.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_request_again.webp)
+
+* **Haz clic en Request curator review** si crees que la revisión automática marcó un ítem por error. La colección llega a un curador tal como está, y puedes explicar el motivo en **Activity**. La revisión de un curador tarda más que la automática: hasta 48 horas.
+
+  ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_sent_to_curator.webp)
+
+No pagas la tarifa de publicación otra vez.
+
+#### Revisiones automáticas por día {#automated-reviews-per-day}
+
+Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones. El Builder muestra cuántas has usado. La cuenta se reinicia a las 00:00 UTC. Cuando llegas al límite, espera hasta el día siguiente o pide la revisión de un curador. El Builder te indica cuánto tienes que esperar.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
+
+Una revisión solo vuelve a ejecutarse después de que cambias un ítem: **Request review again** permanece oculto mientras los archivos sean los mismos que ya se revisaron.
+
+#### Actividad y comentarios {#activity-and-comments}
+
+Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo la publicaste, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_activity.webp)
+
+Cuando un curador te escribe, la colección muestra un aviso con el botón **View comment**, que abre Activity.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_comment.webp)
+
+El comentario aparece arriba en Activity, sobre el cuadro donde puedes responder.
+
+![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_comment_activity.webp)
+
+El Builder sigue creando un post para cada colección en el [Decentraland Forum](https://forum.decentraland.org/). Puedes abrirlo desde el menú **More actions** de la colección.
+
+#### Cambiar una colección publicada {#changing-a-published-collection}
+
+Para cambiar los ítems de una colección que ya está publicada, edítalos y haz clic en **Publish changes**. La revisión automática revisa los ítems que cambiaste, y luego un curador aprueba los cambios. Hasta entonces, los jugadores y los compradores siguen viendo la última versión aprobada.
+
+### **Tarifas de Publicación** {#publication-fees}
 
 Hay una tarifa requerida para publicar ítems. Esta tarifa fue originalmente [votada por el DAO de Decentraland](https://governance.decentraland.org/proposal/?id=50092c00-c315-11eb-ac84-1705d1ae4a66) para disuadir a los usuarios de publicar un número excesivo de wearables en un intento de hacer "spam" en el mercado de wearables.
 
@@ -39,12 +162,12 @@ Por ejemplo, si publicas una colección con dos ítems y pagas en MANA cuando el
 La tarifa completa, incluida la parte que cubre Decentraland Foundation, se transfiere a la tesorería de la DAO de Decentraland, donde se usa para ayudar a financiar el crecimiento de la plataforma a través de grants y otras iniciativas votadas por la mayor comunidad de Decentraland.
 
 {% hint style="warning" %}
-**📔 Nota**: Actualmente, debido al tiempo y recursos requeridos para revisar cada colección enviada, **la tarifa de publicación no es reembolsable**. Si tu colección es rechazada, no recibirás de vuelta lo que pagaste. Si tu colección no es aprobada inmediatamente, el Curation Committee te proporcionará sugerencias y comentarios sobre cómo mejorarla, pero la aceptación final de tu colección no puede ser garantizada.
+**📔 Nota**: Actualmente, debido al tiempo y recursos requeridos para revisar cada colección enviada, **la tarifa de publicación no es reembolsable**. Si tu colección es rechazada, no recibirás de vuelta lo que pagaste. Si tu colección no es aprobada inmediatamente, la revisión automática o el Curation Committee te dirán qué corregir, y puedes enviarla a revisión otra vez sin pagar una segunda vez, pero la aceptación final de tu colección no puede ser garantizada.
 {% endhint %}
 
-### **Criterios de Aceptación**
+### **Criterios de Aceptación** {#acceptance-criteria}
 
-A continuación hay una descripción general de los criterios utilizados por el Curation Committee al determinar la elegibilidad de una colección. Gran parte de estos criterios se basa en la Sección 2 de la [Content Policy](https://decentraland.org/content/) de Decentraland.
+A continuación hay una descripción general de los criterios utilizados al determinar la elegibilidad de una colección. Gran parte de estos criterios se basa en la Sección 2 de la [Content Policy](https://decentraland.org/content/) de Decentraland.
 
 Específicamente, los wearables no pueden:
 
@@ -57,21 +180,33 @@ Específicamente, los wearables no pueden:
 
 Por favor consulta la Content Policy completa [aquí](https://decentraland.org/content/) para detalles y definiciones adicionales. Cualquier envío que viole los criterios anteriores será rechazado.
 
-**Además de la Content Policy, el comité puede rechazar envíos de wearables bajo las siguientes condiciones técnicas:**
+#### Qué revisa la revisión automática {#what-the-automated-review-checks}
 
-> * Es importante que los wearables estén correctamente "skin weighted" para que las animaciones del avatar puedan renderizarse como se espera. Los wearables sin skin weighting correcto serán rechazados.
-> * Los wearables deben preservar el mapeo UV del avatar para asegurar que los tonos de piel seleccionados por el usuario puedan renderizarse como se espera.
-> * Las dimensiones de las texturas de eyebrow, eye y mouth no deben exceder 256 por 256px, y la imagen debe tener fondo transparente.
-> * En el caso de la categoría hands, el wearable puede ser un accesorio de mano (pulseras, relojes, anillos, etc.), un ítem sostenido en la mano (una herramienta, un prop, etc.) o un reemplazo completo de la mano. En todos los casos debe seguir la armature del avatar con skinning apropiado.
-> * Los wearables con un número desproporcionado de triángulos, texturas y materiales pueden ser rechazados porque pueden causar mal rendimiento y una mala experiencia para los jugadores. Los creadores no deben exceder las [directrices](../wearables/creating-wearables.md) de limitación al crear wearables.
-> * Los wearables no pueden contener ítems duplicados dentro de una colección. (Cada ítem dentro de una colección debe ser único.)
+Las reglas técnicas las miden el Builder y la revisión automática, así que conoces el resultado antes de que un curador vea tu colección:
+
+* La cantidad de triángulos, materiales y texturas, el tamaño de las texturas y el tamaño del archivo.
+* Las dimensiones del wearable.
+* La armature y los skin weights, incluido cómo se deforma el wearable cuando el avatar se mueve.
+* Las categorías que el wearable oculta.
+* La miniatura.
+* Para emotes, la duración, las animaciones, sus nombres, el área en la que se mueve el avatar, los props y el sonido.
+* Códigos QR: una textura o miniatura con un código QR que se puede escanear se rechaza, porque la página a la que lleva puede cambiar después de la revisión.
+* Para smart wearables, los archivos de la escena y lo que hace su código.
+
+Consulta [Revisión automática](automatic-review.md) para ver la lista completa, y [Creating Wearables](../wearables/creating-wearables.md) y [Creating Emotes](../emotes/creating-emotes.md) para ver los límites.
+
+#### Qué revisa un curador {#what-a-curator-checks}
+
+Un curador revisa lo que una medición no puede decidir, y puede pedir correcciones por cualquiera de los siguientes motivos:
+
 > * Los wearables no pueden imitar o copiar otros wearables que ya han sido publicados.
-> * Por razones de seguridad, cualquier wearable que contenga cualquier tipo de Código QR puede ser rechazado.
-> * Wearables que excedan las restricciones de espacio.
+> * Los wearables no pueden contener ítems duplicados dentro de una colección. (Cada ítem dentro de una colección debe ser único.)
+> * Los wearables deben preservar el mapeo UV del avatar para asegurar que los tonos de piel seleccionados por el usuario puedan renderizarse como se espera.
 > * Los wearables con categorías engañosas pueden ser rechazados; por ejemplo, un sombrero que está categorizado como un ítem de lower body.
+> * En el caso de la categoría hands, el wearable puede ser un accesorio de mano (pulseras, relojes, anillos, etc.) o un reemplazo completo de la mano. En todos los casos debe seguir la armature del avatar con skinning apropiado.
 > * Los wearables deben seguir la estructura humanoide de armature para asegurar un gameplay de buena calidad. En este sentido, actualmente vehículos o mascotas no están permitidos porque estos no son wearables por definición.
-> * Emotes que excedan las restricciones de tiempo y espacio. Para más información consulta las [directrices de emote](../emotes/creating-emotes.md)
-> * Los curadores del comité de curadores pueden enviar colecciones pero no aprobar las propias. En este caso, otro curador del comité necesitaría revisar para aprobar o rechazar.
+> * Cualquier advertencia de la revisión automática, como clipping, partes que se estiran cuando el avatar se mueve, o una miniatura que no muestra el ítem.
+> * Los curadores del comité de curadores pueden enviar colecciones pero no aprobar las propias. En este caso, otro curador del comité necesita revisarla y aprobarla o pedir correcciones.
 
 ### **Atribuyendo Colaboradores** [**#**](https://docs.decentraland.org/creator/wearables/wearables-editor-user-guide/#attributing-collaborators)
 
@@ -85,7 +220,7 @@ Para agregar colaboradores, simplemente ingresa su dirección de Ethereum, y haz
 
 ### **Vendiendo Ítems**
 
-Después de que tus ítems sean publicados en una colección y aprobados por el Curation Committee, pueden venderse a otros usuarios en el metaverso.
+Después de que tu colección se aprueba y cambia a **Published**, sus ítems pueden venderse a otros usuarios en el metaverso.
 
 Los ítems pueden venderse en **ventas primarias** y **ventas secundarias**.
 
@@ -139,7 +274,7 @@ Acuñar es el proceso de crear los tokens no fungibles (NFTs) reales basados en 
 
 Todos los wearables en Decentraland se acuñan en la sidechain de Polygon. Esto permite a los usuarios acuñar y transferir ítems sin pagar ninguna tarifa de gas (siempre que estas transacciones se realicen únicamente en la sidechain de Polygon).
 
-Al igual que vender ítems en ventas primarias, no podrás acuñar ningún ítem dentro de una colección hasta que el proceso de revisión esté completo. Si tu colección todavía está bajo revisión, verás la etiqueta **"Under Review"** agregada a tu colección. Después de que haya sido revisada y aprobada, la etiqueta cambiará a **"Published"**, y podrás comenzar a acuñar tus ítems manualmente.
+Al igual que vender ítems en ventas primarias, no podrás acuñar ningún ítem dentro de una colección hasta que el proceso de revisión esté completo. Si tu colección todavía está bajo revisión, verás la etiqueta **"Under review"** agregada a tu colección, o **"Needs fixes"** si tienes que cambiar algo. Después de que haya sido revisada y aprobada, la etiqueta cambiará a **"Published"**, y podrás comenzar a acuñar tus ítems manualmente.
 
 #### **Cómo Acuñar Ítems Manualmente**
 

@@ -10,7 +10,7 @@ The Builder checks every wearable and emote against the rules on this page. It m
 
 1. **When you upload an item and before you pay.** The Builder checks the 3D model, the animation and the thumbnail in your browser. You see the result on each item, and again when you click **Publish Collection**.
 2. **After you publish.** An automated review runs every check on this page, including the ones that render the item on the avatar. It takes about 5 minutes.
-3. **Curator review.** A collection that passes the automated review goes to a curator from the [Curation Committee](curation-committee.md), who approves it or requests fixes.
+3. **Approval.** A collection that passes the automated review with no warnings is approved automatically. One that passes with warnings goes to a curator from the [Curation Committee](curation-committee.md), who approves it or requests fixes.
 
 See [Publishing Collections](publishing-collections.md) for the whole process.
 
@@ -20,8 +20,8 @@ Each finding tells you what is wrong, in which file, the value that was measured
 
 | Result      | What it means                                                                                   |
 | ----------- | ----------------------------------------------------------------------------------------------- |
-| **Error**   | The item breaks a rule. Fix it before the collection can move on to a curator.                  |
-| **Warning** | The item may have a problem. It doesn't stop the collection: a curator looks at it and decides. |
+| **Error**   | The item breaks a rule. Fix it before the collection can move on.                               |
+| **Warning** | The item may have a problem. It doesn't stop the collection, but it sends it to a curator, who looks at it and decides. |
 
 {% hint style="warning" %}
 The checks that render the item, read its files in full or review its code run **after** you pay the publication fee, and they can find errors. The fee isn't refunded. Fix the items and request the review again: you don't pay a second time.

@@ -123,7 +123,7 @@ A review only runs again after you change an item: **Request review again** stay
 
 ### Activity and comments
 
-Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you sent it for review, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
+Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you published it, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_activity.webp)
 

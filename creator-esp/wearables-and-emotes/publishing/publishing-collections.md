@@ -127,7 +127,7 @@ Una revisión solo vuelve a ejecutarse después de que cambias un ítem: **Reque
 
 #### Actividad y comentarios {#activity-and-comments}
 
-Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo la enviaste a revisión, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
+Abre el menú **More actions** de tu colección y haz clic en **Activity** para ver todo lo que le pasó: cuándo la publicaste, el resultado de cada revisión automática con sus hallazgos, y lo que hicieron los curadores. Ahí también puedes escribirles a los curadores, y ellos pueden escribirte a ti.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_activity.webp)
 

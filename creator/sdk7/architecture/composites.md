@@ -92,6 +92,15 @@ Spawning works for self-contained composites and Custom Items. A composite can r
 
 When spawning, `Composite.instance()` recurses into nested references that are already in memory. If a nested composite isn't loaded (anything other than `main.composite`, the only composite bundled with your scene), that branch logs a warning and is skipped. To spawn a composite with nested references, call `loadComposite()` for each referenced file first — or simpler, keep the composites you spawn self-contained.
 
+## When the main composite has an error
+
+When you build or preview your scene, the CLI turns the scene's main composite (`assets/scene/main.composite`, or `main.composite` at the project root) into a `main.crdt` file. If the composite can't be read or parsed, for example after a hand edit left invalid JSON:
+
+* Building or publishing the scene (`npm run build`, `npm run deploy`) stops with an error: _"Could not build the scene's main composite (…), so main.crdt was not written. Fix it and build again."_
+* The preview (`npm run start`) keeps running with the previous `main.crdt` and prints a warning: _"main.crdt was not updated because the scene's main composite could not be built."_
+
+Fix the file and save it, and the next build or reload picks it up. This requires `@dcl/sdk` 7.36.0 or later.
+
 ## Related pages
 
 - [Entities & Components](entities-components.md) — the building blocks a composite describes.

@@ -14,7 +14,7 @@ Para instrucciones detalladas sobre cómo enviar tus colecciones para aprobació
 
 ### **El Proceso de Publicación** {#the-publication-process}
 
-Una colección pasa por hasta tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)) y, cuando la revisión automática deja algo para que decida una persona, un curador del [Curation Committee](curation-committee.md). Una colección que pasa la revisión automática sin advertencias se aprueba automáticamente.
+Una colección pasa por hasta tres revisiones antes de publicarse: las verificaciones del Builder antes de que pagues, la revisión automática después de que pagas (consulta [Revisión automática](automatic-review.md)) y, cuando la revisión automática deja algo para que decida una persona, un curador del [Curation Committee](curation-committee.md). Una colección que pasa la revisión automática, sin errores, se aprueba automáticamente, aunque tenga advertencias.
 
 {% hint style="info" %}
 Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Van directo a un curador.
@@ -38,7 +38,7 @@ Una colección puede tener hasta 50 ítems.
 
 #### 2. Publica y paga
 
-1. Haz clic en **Publish Collection**. El Builder revisa tus ítems otra vez. Si encuentra advertencias, muestra **A few things to review**. Puedes volver y corregirlas, o hacer clic en **Continue anyway**: un curador mira cada advertencia más adelante.
+1. Haz clic en **Publish Collection**. El Builder revisa tus ítems otra vez. Si encuentra advertencias, muestra **A few things to review**. Puedes volver y corregirlas, o hacer clic en **Continue anyway**. Las advertencias no impiden que la colección se apruebe.
 
    ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
@@ -65,19 +65,30 @@ La revisión termina de una de tres maneras:
 
 | Resultado                          | Qué pasa                                                                                                                              |
 | ---------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
-| La revisión pasó                   | Sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. Con advertencias, espera a un curador, que las ve y decide. |
+| La revisión pasó                   | La colección se aprueba automáticamente y cambia a **Published**, aunque tenga advertencias. Algunas colecciones igual van a un curador: consulta [Revisión de un curador](#4-curator-review). |
 | La revisión encontró errores       | La colección cambia a **Needs fixes**, y los ítems con errores quedan marcados. Consulta [Corregir una colección](#fixing-a-collection). |
 | La revisión no se pudo ejecutar    | Algunos ítems no se pueden revisar automáticamente. La colección va a un curador, y no necesitas hacer nada.                          |
 
-#### 4. Revisión de un curador
+#### 4. Revisión de un curador {#4-curator-review}
 
-Cuando la revisión automática pasa sin advertencias, la colección se aprueba automáticamente y cambia a **Published**. No tienes que esperar a un curador.
+Cuando la revisión automática pasa, sin errores, la colección se aprueba automáticamente y cambia a **Published**, aunque tenga advertencias. No tienes que esperar a un curador.
 
-Cuando pasa con advertencias, la colección sigue **Under review** y espera a un curador.
+Una colección que pasa igual va a un curador, en lugar de aprobarse automáticamente, cuando:
+
+* Tiene un smart wearable, o un ítem cuyo video cambió.
+* La revisión automática dejó un ítem para que lo juzgue una persona. El ítem queda con un curador hasta que lo cambies.
+* Un curador ya le pidió correcciones antes. Desde entonces, decide un curador.
+* Se alcanzó el límite diario de aprobaciones automáticas de toda la plataforma.
+* La aprobación automática falla.
+* La enviaste con **Request curator review**.
+
+Los [Linked Wearables](../wearables/linked-wearables.md) siempre van a un curador.
+
+Mientras espera a un curador, la colección sigue **Under review**.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_passed.webp)
 
-Un curador del Curation Committee revisa cada colección que pasa la revisión automática con advertencias, que no se puede revisar automáticamente, o que enviaste con **Request curator review**. Esto puede tardar hasta 48 horas. El curador evalúa cada advertencia y revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona. Consulta los [Criterios de Aceptación](#acceptance-criteria).
+Un curador del Curation Committee revisa estas colecciones, y las que no se pueden revisar automáticamente. Esto puede tardar hasta 48 horas. El curador evalúa las advertencias y revisa lo que la revisión automática no puede juzgar, como el contenido copiado o el uso de propiedad intelectual de otra persona. Consulta los [Criterios de Aceptación](#acceptance-criteria).
 
 * Si el curador aprueba la colección, cambia a **Published**, y puedes comenzar a acuñar y vender sus ítems. Se habilitan **Put on sale** y **Send items**.
 
@@ -87,7 +98,7 @@ Un curador del Curation Committee revisa cada colección que pasa la revisión a
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
 
-  Haz clic en **View feedback** para leer los motivos que seleccionó el curador y el mensaje que escribió. Después de corregir los ítems, haz clic en **Request review again**: la revisión automática revisa primero la colección y luego vuelve a los curadores.
+  Haz clic en **View feedback** para leer los motivos que seleccionó el curador y el mensaje que escribió. Después de corregir los ítems, haz clic en **Request review again**: la revisión automática revisa primero la colección y luego vuelve a un curador.
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
 
@@ -105,7 +116,7 @@ La colección cambia a **Needs fixes**. Haz clic en **View feedback** para ver l
 
 Luego haz una de las siguientes cosas:
 
-* **Corrige los ítems y haz clic en Request review again.** Abre el ítem en el editor, donde se listan los problemas, y usa **Replace model** en el menú del ítem para subir el archivo corregido. No puedes quitar un ítem de una colección una vez que pagaste por ella, así que cada ítem con errores tiene que corregirse. Después de que cambias un ítem, el botón **Request review again** aparece en la colección. Si las correcciones las pidió la revisión automática, se ejecuta otra vez, y luego un curador revisa la colección. Si las pidió un curador, la colección vuelve al curador.
+* **Corrige los ítems y haz clic en Request review again.** Abre el ítem en el editor, donde se listan los problemas, y usa **Replace model** en el menú del ítem para subir el archivo corregido. No puedes quitar un ítem de una colección una vez que pagaste por ella, así que cada ítem con errores tiene que corregirse. Después de que cambias un ítem, el botón **Request review again** aparece en la colección. Si las correcciones las pidió la revisión automática, se ejecuta otra vez, y la colección se aprueba automáticamente cuando pasa. Si las pidió un curador, la colección vuelve a un curador después de la revisión automática.
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
 
@@ -143,7 +154,7 @@ El Builder sigue creando un post para cada colección en el [Decentraland Forum]
 
 #### Cambiar una colección publicada {#changing-a-published-collection}
 
-Para cambiar los ítems de una colección que ya está publicada, edítalos y haz clic en **Publish changes**. La revisión automática revisa los ítems que cambiaste, y luego un curador aprueba los cambios. Hasta entonces, los jugadores y los compradores siguen viendo la última versión aprobada.
+Para cambiar los ítems de una colección que ya está publicada, edítalos y haz clic en **Publish changes**. La revisión automática revisa los ítems que cambiaste, y los cambios se aprueban automáticamente cuando pasa, salvo en los casos que se listan en [Revisión de un curador](#4-curator-review), en los que un curador los aprueba. Hasta entonces, los jugadores y los compradores siguen viendo la última versión aprobada.
 
 ### **Tarifas de Publicación** {#publication-fees}
 
@@ -205,7 +216,7 @@ Un curador revisa lo que una medición no puede decidir, y puede pedir correccio
 > * Los wearables con categorías engañosas pueden ser rechazados; por ejemplo, un sombrero que está categorizado como un ítem de lower body.
 > * En el caso de la categoría hands, el wearable puede ser un accesorio de mano (pulseras, relojes, anillos, etc.) o un reemplazo completo de la mano. En todos los casos debe seguir la armature del avatar con skinning apropiado.
 > * Los wearables deben seguir la estructura humanoide de armature para asegurar un gameplay de buena calidad. En este sentido, actualmente vehículos o mascotas no están permitidos porque estos no son wearables por definición.
-> * Cualquier advertencia de la revisión automática, como clipping, partes que se estiran cuando el avatar se mueve, o una miniatura que no muestra el ítem.
+> * Las advertencias de la revisión automática, como clipping, partes que se estiran cuando el avatar se mueve, o una miniatura que no muestra el ítem.
 > * Los curadores del comité de curadores pueden enviar colecciones pero no aprobar las propias. En este caso, otro curador del comité necesita revisarla y aprobarla o pedir correcciones.
 
 ### **Atribuyendo Colaboradores** [**#**](https://docs.decentraland.org/creator/wearables/wearables-editor-user-guide/#attributing-collaborators)

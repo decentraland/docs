@@ -10,7 +10,7 @@ For detailed instructions on how to submit your collections for approval before 
 
 ## **The Publication Process**
 
-A collection goes through up to three reviews before it is published: the Builder's checks before you pay, the automated review after you pay (see [Automatic Review](automatic-review.md)), and, when the automated review leaves something for a person to decide, a curator from the [Curation Committee](curation-committee.md). A collection that passes the automated review with no warnings is approved automatically.
+A collection goes through up to three reviews before it is published: the Builder's checks before you pay, the automated review after you pay (see [Automatic Review](automatic-review.md)), and, when the automated review leaves something for a person to decide, a curator from the [Curation Committee](curation-committee.md). A collection that passes the automated review, with no errors, is approved automatically, even if it has warnings.
 
 {% hint style="info" %}
 [Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. They go straight to a curator.
@@ -34,7 +34,7 @@ A collection can have up to 50 items.
 
 ### 2. Publish and pay
 
-1. Click **Publish Collection**. The Builder checks your items again. If it finds warnings, it shows **A few things to review**. You can go back and fix them, or click **Continue anyway**: a curator looks at every warning later.
+1. Click **Publish Collection**. The Builder checks your items again. If it finds warnings, it shows **A few things to review**. You can go back and fix them, or click **Continue anyway**. Warnings don't stop the collection from being approved.
 
    ![](../../images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
@@ -61,19 +61,30 @@ The review ends in one of three ways:
 
 | Result                         | What happens                                                                                                              |
 | ------------------------------ | ------------------------------------------------------------------------------------------------------------------------- |
-| The review passed              | With no warnings, the collection is approved automatically and changes to **Published**. With warnings, it waits for a curator, who sees them and decides. |
+| The review passed              | The collection is approved automatically and changes to **Published**, even if it has warnings. Some collections still go to a curator: see [Curator review](#4-curator-review). |
 | The review found errors        | The collection changes to **Needs fixes**, and the items with errors are marked. See [Fixing a collection](#fixing-a-collection). |
 | The review couldn't run        | Some items can't be checked automatically. The collection goes to a curator, and you don't need to do anything.           |
 
 ### 4. Curator review
 
-When the automated review passes with no warnings, the collection is approved automatically and changes to **Published**. You don't have to wait for a curator.
+When the automated review passes, with no errors, the collection is approved automatically and changes to **Published**, even if it has warnings. You don't have to wait for a curator.
 
-When it passes with warnings, the collection stays **Under review** and waits for a curator.
+A collection that passes still goes to a curator instead of being approved automatically when:
+
+* It has a smart wearable, or an item whose video changed.
+* The automated review left an item for a person to judge. The item stays with a curator until you change it.
+* A curator requested fixes on it before. From then on, a curator decides.
+* The daily limit of automatic approvals for the whole platform has been reached.
+* The automatic approval fails.
+* You sent it with **Request curator review**.
+
+[Linked Wearables](../wearables/linked-wearables.md) always go to a curator.
+
+While it waits for a curator, the collection stays **Under review**.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_passed.webp)
 
-A curator from the Curation Committee reviews every collection that passes the automated review with warnings, that can't be checked automatically, or that you sent with **Request curator review**. This may take up to 48 hours. The curator weighs every warning and checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property. See the [Acceptance Criteria](#acceptance-criteria).
+A curator from the Curation Committee reviews these collections, and the ones that can't be checked automatically. This may take up to 48 hours. The curator weighs the warnings and checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property. See the [Acceptance Criteria](#acceptance-criteria).
 
 * If the curator approves the collection, it changes to **Published**, and you can start minting and selling its items. **Put on sale** and **Send items** become available.
 
@@ -83,7 +94,7 @@ A curator from the Curation Committee reviews every collection that passes the a
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
 
-  Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**: the automated review checks the collection first, and then it goes back to the curators.
+  Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**: the automated review checks the collection first, and then it goes back to a curator.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
 
@@ -101,7 +112,7 @@ The collection changes to **Needs fixes**. Click **View feedback** to see the fi
 
 Then do one of the following:
 
-* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection once you have paid for it, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and then a curator reviews the collection. If a curator requested them, the collection goes back to the curator.
+* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection once you have paid for it, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and the collection is approved automatically when it passes. If a curator requested them, the collection goes back to a curator after the automated review.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
 
@@ -139,7 +150,7 @@ The Builder still creates a post for each collection in the [Decentraland Forum]
 
 ### Changing a published collection
 
-To change the items of a collection that is already published, edit them and click **Publish changes**. The automated review checks the items you changed, and then a curator approves the changes. Until then, players and buyers keep seeing the last approved version.
+To change the items of a collection that is already published, edit them and click **Publish changes**. The automated review checks the items you changed, and the changes are approved automatically when it passes, except in the cases listed in [Curator review](#4-curator-review), where a curator approves them. Until then, players and buyers keep seeing the last approved version.
 
 ## **Publication Fees**
 
@@ -201,7 +212,7 @@ A curator reviews what a measurement can't decide, and may request fixes for any
 > * Wearables with misleading categories may be rejected; for example, a hat that is categorized as a lower body item.
 > * In the case of the hands category, the wearable can be a hand accessory (bracelets, watches, rings, etc.) or a full hand replacement. In all cases it must follow the avatar armature with proper skinning.
 > * Wearables must follow the armature humanoid structure to ensure a good quality gameplay. In this sense, currently vehicles or pets are not allowed because these are not wearables by definition.
-> * Any warning from the automated review, such as clipping, parts that stretch when the avatar moves, or a thumbnail that doesn't show the item.
+> * The warnings from the automated review, such as clipping, parts that stretch when the avatar moves, or a thumbnail that doesn't show the item.
 > * Curators from the curators committee can submit collections but not approve their own. In this case, another curator from the committee needs to review it and approve it or request fixes.
 
 ## **Attributing Collaborators** [**#**](https://docs.decentraland.org/creator/wearables/wearables-editor-user-guide/#attributing-collaborators)

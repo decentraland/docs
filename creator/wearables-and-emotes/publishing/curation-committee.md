@@ -22,8 +22,7 @@ However, wearables and emotes in Decentraland still need to be moderated in orde
 
 Wearables and emotes within the Decentraland ecosystem must also meet several technical requirements, otherwise they may not render correctly or they may adversely affect other wearables equipped at the same time. The [automatic review](automatic-review.md) measures those requirements on every collection. The committee then:
 
-* Approves the collections that passed the automatic review, after checking what it can't judge: copies, the use of someone else's intellectual property and the [Content Policy](https://decentraland.org/content).
-* Weighs every warning that the automatic review raised.
+* Reviews the collections that pass the automatic review but aren't approved automatically, such as smart wearables or items the automatic review left for a person to judge (see [Publishing Collections](publishing-collections.md#4-curator-review)). The curator checks what the automatic review can't judge: copies, the use of someone else's intellectual property and the [Content Policy](https://decentraland.org/content), and weighs the warnings.
 * Reviews the collections that a creator sends with **Request curator review**, when the creator thinks that the automatic review flagged an item by mistake.
 * Reviews the collections that the automatic review can't check, such as [Linked Wearables](../wearables/linked-wearables.md).
 

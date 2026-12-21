@@ -26,8 +26,7 @@ Sin embargo, los wearables y emotes en Decentraland aún necesitan ser moderados
 
 Los wearables y emotes dentro del ecosistema de Decentraland también deben cumplir con varios requisitos técnicos, de lo contrario pueden no renderizarse correctamente o pueden afectar adversamente a otros wearables equipados al mismo tiempo. La [revisión automática](automatic-review.md) mide esos requisitos en cada colección. Luego, el comité:
 
-* Aprueba las colecciones que pasaron la revisión automática, después de revisar lo que esta no puede juzgar: las copias, el uso de propiedad intelectual de otra persona y la [Content Policy](https://decentraland.org/content).
-* Evalúa cada advertencia que planteó la revisión automática.
+* Revisa las colecciones que pasan la revisión automática pero no se aprueban automáticamente, como los smart wearables o los ítems que la revisión automática dejó para que los juzgue una persona (consulta [Publishing Collections](publishing-collections.md#4-curator-review)). El curador revisa lo que la revisión automática no puede juzgar: las copias, el uso de propiedad intelectual de otra persona y la [Content Policy](https://decentraland.org/content), y evalúa las advertencias.
 * Revisa las colecciones que un creador envía con **Request curator review**, cuando el creador cree que la revisión automática marcó un ítem por error.
 * Revisa las colecciones que la revisión automática no puede revisar, como los [Linked Wearables](../wearables/linked-wearables.md).
 

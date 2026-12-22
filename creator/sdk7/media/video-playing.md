@@ -11,7 +11,7 @@ There are three different ways you can show a video in a scene:
 - Stream live via Decentraland cast
 
 {% hint style="info" %}
-**💡 Tip**: In the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md), you can use an **Video Player** [Smart Item](../../scene-editor/interactivity/smart-items.md) for a no-code way to achieve this.
+**💡 Tip**: In the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md), you can use a **Video Screen** [Smart Item](../../scene-editor/interactivity/smart-items.md) for a no-code way to achieve this.
 {% endhint %}
 
 In all cases, you'll need:
@@ -127,14 +127,14 @@ You can livestream from your camera or share your screen using the [Live streami
 
 This streaming method uses the same comms architecture used for live communications between players. It's easy to set up and has much less delay than streaming from external sources.
 
-1. Add an [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item to your scene, as well as a [Video player](../../scene-editor/interactivity/video-screen.md) smart item.
+1. Add an [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item to your scene, as well as a [Video Screen](../../scene-editor/interactivity/video-screen.md) smart item.
 2. Publish your scene, either to a World or to Genesis City.
 3. Enter the scene as a player with the permission to use the Admin tools.
 4. Open the Admin console, select the **Video** tab, then select the **Live** functionality and click the **Get Stream Key** button.
 5. Copy the **Server URL** and _Streaming key_\* to your streaming software (for example OBS).
 6. Press the **Activate** button to start streaming.
 
-Instead of adding a Video player smart item to your scene, you can also use the URL `livekit-video://current-stream` as the video source, to play the stream in your scene. You will still need the Admin tools to get the stream key.
+Instead of adding a Video Screen smart item to your scene, you can also use the URL `livekit-video://current-stream` as the video source, to play the stream in your scene. You will still need the Admin tools to get the stream key.
 
 ```ts
 // #1

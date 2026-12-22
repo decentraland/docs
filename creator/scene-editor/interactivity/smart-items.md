@@ -30,10 +30,11 @@ Here are some common items and their default behaviors:
 - **Trigger area**: An invisible item that can trigger other smart items when the player walks into its area. See [About trigger areas](smart-items.md#trigger-areas).
 - **Avatar Modifier Area**: An invisible area that changes how avatars behave or appear inside it, for example hiding avatars or disabling passport popups. See [Modifier Areas](modifier-areas.md).
 - **Camera Modifier Area**: An invisible area that forces the player's camera into first or third person while inside. See [Modifier Areas](modifier-areas.md).
-- **Video Player**: A screen for showing videos or live streams. See [Playing Videos](smart-items.md#playing-videos).
+- **Video Screen**: A screen for showing videos or live streams. See [Playing Videos](smart-items.md#playing-videos).
 - **Audio Stream**: Play audio from a live stream. See [Playing Audio Streams](smart-items.md#playing-audio-streams)
 - **NFT**: Display an NFT image as a portrait. See [Displaying NFTs](smart-items.md#displaying-nfts)
 - **Floor Pressure Button**: A round plate that sinks while a player stands on it and pops back up when they step off. Use its **On Press** and **On Release** hooks to run actions, for example to hold a door open while someone stands on it.
+- **Padlock**: A combination lock that players solve by turning its dials. It scrambles again 3 seconds after it's solved, so the next player can solve it too. Set **Scramble Delay** to change the wait, or turn off **Scramble Again** to leave it solved.
 - **Water Plane** and **Water Cylinder**: Water surfaces that splash when a player walks or jumps into them. See [Water](#water).
 - **Skybox**: Sets the sky, sunlight and fog of the whole scene. See [Skybox](#skybox).
 - **NPC**: A character players can click to talk to. See [NPC](#npc).
@@ -43,6 +44,24 @@ All smart items can be configured to behave in custom ways. For example how far 
 ### Smart items that need a newer SDK
 
 Some smart items need a recent version of the SDK in your scene. If your scene's SDK is older, dropping one in shows a **Dependency Update Required** dialog that names the version the item needs. Click **Update SDK** to update it. Updating also brings the scene's other outdated dependencies to their latest versions. When the update is done, add the item to the scene again.
+
+### Update the smart items in your scene
+
+Smart items get fixes and improvements over time. When you open a scene that has older copies, the Creator Hub shows a notice such as **3 smart items in this scene are outdated.** To update them:
+
+1. Click **Update** in the notice. The **Update smart items** window lists the items, how many copies of each you have, and what changes in each one.
+2. Read the warnings, especially the list of files that will be replaced.
+3. Click **Update**. To leave it for another moment, click **Update later**.
+
+An update keeps where you placed each copy, its size, the settings you changed, and the actions you set up on other items. Settings you never touched take the new default values. If an update removes a setting or an action you use, the window tells you which one.
+
+{% hint style="danger" %}
+**❗Warning**: If you edited the files of a smart item yourself, such as its script, its 3D model or its sounds, the update replaces them and your edits are lost. The window lists those files. Click **Update later** and copy them to another folder first.
+{% endhint %}
+
+Some updates change whether an item is shared between players. See [Multiplayer](#multiplayer). After you update an **Admin Tools** item, check its settings, because you may need to configure some of them again.
+
+[Run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor) after an update to check that everything works. If something is wrong, press **Ctrl+Z** (**Cmd+Z** on Mac): one undo takes the whole update back, files included.
 
 ## Configure an item
 
@@ -204,14 +223,14 @@ Drag it anywhere into your scene. By default it applies its settings as soon as 
 
 Its fields include:
 
-- **Start Enabled**: apply the settings as soon as the scene loads. Turn it off to apply them later with the **Enable** action.
+- **Start Enabled**: apply the settings as soon as the scene loads. Turn it off to apply them later from code.
 - **Skybox Texture**: an image that replaces the sky. Use a PNG or JPG panorama in equirectangular (latitude-longitude) format, twice as wide as it is tall, for example 2048 x 1024. The image only stays larger than 1024 x 512 in a World, and only if its file name ends in `_skybox`: see [Sky image size](../../sdk7/interactivity/skybox-control.md#sky-image-size). Cube maps and six-image skyboxes are not supported. Choose **None** to keep the regular sky.
 - **Sun Intensity**, **Ambient Brightness** and **Star Brightness**: set all three to 0 for a pitch-black scene.
 - **Custom Fog**, **Fix Sun Position**, **Custom Sun Color** and **Custom Sky Colors**: checkboxes that unlock the fields below them, such as **Fog Density**, **Sun Height** or the sky colours.
 
-Other smart items can call these actions on it: **Enable**, **Disable**, **Toggle**, **Hide Clouds**, **Show Clouds**, **Clear Fog** and **Restore Fog**.
+To change the sky while the scene runs, call the methods of the item's script from your scene's code, such as `enable()`, `disable()` and `toggle()`. See [Calling Script methods from Outside](../code/script-component.md#calling-script-methods-from-outside).
 
-You can place more than one Skybox item, for example one for day and one for night, and switch between them with actions. The one enabled last is the one in place. Disabling it brings back the previous enabled one.
+You can place more than one Skybox item, for example one for day and one for night, and switch between them from code. The one enabled last is the one in place. Disabling it brings back the previous enabled one.
 
 {% hint style="warning" %}
 **📔 Note**: The Skybox item needs version 7.32.0 or newer of the SDK. If your scene uses an older one, the Creator Hub offers to update it. See [Smart items that need a newer SDK](#smart-items-that-need-a-newer-sdk).
@@ -371,13 +390,32 @@ To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and 
 
 ## Multiplayer
 
-Almost all smart items have multiplayer behavior, so that all players in the scene share the same experience as the items change state. If player A opens a door, player B also sees that door open. If player C then walks into the scene while the other players are still there, she will see the door as already open too.
+Some smart items are shared between all the players in the scene, and others change only for the player who uses them. An item is shared when it has a **Multiplayer** component.
 
-However, if there are no players near the scene, then the scene is restored to its default state. So if all players leave, but then player A comes back, she will find the door closed (if that was the default state of the door).
+| | Items | What other players see |
+| --- | --- | --- |
+| **Shared** | Doors, chests, levers, the **Toggle Button**, the **Floor Pressure Button**, platforms, seats, video screens, the **Health Bar** and the **Admin Tools** | The same as you |
+| **Not shared** | Push buttons, signs, texts, NFTs, click areas, invisible walls, effects like **Confetti** and **Fireworks**, **Game Over** and **You Win** | Nothing changes for them |
+
+If player A opens a door, player B also sees that door open. If player C then walks into the scene while the other players are still there, she will see the door as already open too.
+
+A push button isn't shared, but what it activates can be. If a player clicks a button that opens a door, everyone sees the door open. Only the player who clicked sees the button go down and hears its click.
+
+### Share an item with all players
+
+If you want everyone to see an item that isn't shared, for example fireworks that go off for the whole crowd:
+
+1. Select the item.
+2. Click **+** in the properties panel and add a **Multiplayer** component.
+3. Tick the components to share. See [Smart Items - Advanced](smart-items-advanced.md#multiplayer).
+
+### Design for shared items
+
+If there are no players near the scene, then the scene is restored to its default state. So if all players leave, but then player A comes back, she will find the door closed (if that was the default state of the door).
 
 Make sure you design your scene so that the actions of one player don't sabotage the scene for others that come later. For example, if the scene is a puzzle game, you can use a _delay_ action on a _tools_ smart item to make all the items in the scene reset to their initial state a few seconds after the puzzle is solved.
 
-You can also disable the multiplayer behavior of an item, see [Smart Items - Advanced](smart-items-advanced.md).
+To make a shared item change only for the player who uses it, remove its **Multiplayer** component.
 
 ## Troubleshooting
 

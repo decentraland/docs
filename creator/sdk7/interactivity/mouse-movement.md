@@ -182,7 +182,7 @@ A few things to note about this example:
 
 ## Related topics
 
-To read the cursor's absolute position on the screen instead of its movement, use the `screenCoordinates` property of the same component. See [Check the player's cursor position](user-data.md#check-the-players-cursor-position).
+To read the cursor's absolute position on the screen instead of its movement, use the `screenCoordinates` property of the same component. See [Check the player's cursor position](user-data.md#check-the-players-cursor-position). To position UI elements with it, divide it by the UI scale first, see [Place a UI element at the cursor](user-data.md#place-a-ui-element-at-the-cursor).
 
 To find out which entity is under the cursor, combine the `worldRayDirection` property with a raycast. See [Raycasting](raycasting.md).
 

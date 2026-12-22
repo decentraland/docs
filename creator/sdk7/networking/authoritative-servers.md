@@ -80,7 +80,7 @@ import { initServer } from "./server/server"
 import { initClient } from "./client/setup"
 import { setupUi } from "./client/ui"
 
-function main() {
+export function main() {
   if (isServer()) {
     // Server-only: game logic, validation, state management
     initServer()
@@ -93,6 +93,10 @@ function main() {
 }
 ```
 
+{% hint style="danger" %}
+**❗Warning**: Only call `isServer()` inside `main()`, or in code that runs after it, like a system. At the top level of a file, outside any function, it always returns _false_, even on the server, because the answer hasn't arrived yet. Any validation you set up there is never installed, and players can cheat without you seeing any error.
+{% endhint %}
+
 The server runs your scene headlessly with no rendering. It has verified access to all player positions, wearables and other data via `PlayerIdentityData` and is the sole authority over game state.
 
 ## Synced Components and Validation
@@ -104,12 +108,14 @@ Use `syncEntity` to broadcast any changes in the indicated components of that en
 ```typescript
 import { isServer, syncEntity } from "@dcl/sdk/network"
 
-if (isServer()) {
-  syncEntity(
-    entity,
-    [Transform.componentId, GameState.componentId],
-    /* enumId */ 1
-  )
+export function main() {
+  if (isServer()) {
+    syncEntity(
+      entity,
+      [Transform.componentId, GameState.componentId],
+      /* enumId */ 1
+    )
+  }
 }
 ```
 
@@ -134,14 +140,16 @@ import { engine, Transform } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const entity = engine.addEntity()
-Transform.create(entity, { position: Vector3.create(10, 2, 10) })
+export function main() {
+  const entity = engine.addEntity()
+  Transform.create(entity, { position: Vector3.create(10, 2, 10) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(entity, (value) => {
-    // Reject any update that would place the entity at or below Y = 0
-    return value.newValue.position.y > 0
-  })
+  if (isServer()) {
+    Transform.validateBeforeChange(entity, (value) => {
+      // Reject any update that would place the entity at or below Y = 0
+      return value.newValue.position.y > 0
+    })
+  }
 }
 ```
 
@@ -158,37 +166,39 @@ import { engine, Transform, PlayerIdentityData } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const pickableEntity = engine.addEntity()
-Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
+export function main() {
+  const pickableEntity = engine.addEntity()
+  Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(pickableEntity, (value) => {
-    // Find the player who sent this change
-    for (const [playerEntity, identity] of engine.getEntitiesWith(
-      PlayerIdentityData
-    )) {
-      if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
-        continue
+  if (isServer()) {
+    Transform.validateBeforeChange(pickableEntity, (value) => {
+      // Find the player who sent this change
+      for (const [playerEntity, identity] of engine.getEntitiesWith(
+        PlayerIdentityData
+      )) {
+        if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
+          continue
 
-      const playerTransform = Transform.getOrNull(playerEntity)
-      if (!playerTransform) return false
+        const playerTransform = Transform.getOrNull(playerEntity)
+        if (!playerTransform) return false
 
-      // Get the current position of the object, before the change
-      const objectTransform = Transform.getOrNull(pickableEntity)
-      if (!objectTransform) return false
+        // Get the current position of the object, before the change
+        const objectTransform = Transform.getOrNull(pickableEntity)
+        if (!objectTransform) return false
 
-      const distance = Vector3.distance(
-        playerTransform.position,
-        objectTransform.position
-      )
+        const distance = Vector3.distance(
+          playerTransform.position,
+          objectTransform.position
+        )
 
-      // Only allow the change if the player is within 5 meters
-      return distance <= 5
-    }
+        // Only allow the change if the player is within 5 meters
+        return distance <= 5
+      }
 
-    // Sender not found among connected players — reject
-    return false
-  })
+      // Sender not found among connected players, so reject
+      return false
+    })
+  }
 }
 ```
 
@@ -297,12 +307,14 @@ function protectServerEntity(
   }
 }
 
-if (isServer()) {
-  // After creating a server-managed entity:
-  const entity = engine.addEntity()
-  Transform.create(entity, { position: Vector3.create(10, 5, 10) })
-  GltfContainer.create(entity, { src: "assets/model.glb" })
-  protectServerEntity(entity, [Transform, GltfContainer])
+export function main() {
+  if (isServer()) {
+    // After creating a server-managed entity:
+    const entity = engine.addEntity()
+    Transform.create(entity, { position: Vector3.create(10, 5, 10) })
+    GltfContainer.create(entity, { src: "assets/model.glb" })
+    protectServerEntity(entity, [Transform, GltfContainer])
+  }
 }
 ```
 
@@ -325,11 +337,13 @@ export const GameState = engine.defineComponent("game:State", {
   timeRemaining: Schemas.Int,
 })
 
-// Only the server can modify this component
-if (isServer()) {
-  GameState.validateBeforeChange((value) => {
-    return value.senderAddress === AUTH_SERVER_PEER_ID
-  })
+export function main() {
+  // Only the server can modify this component
+  if (isServer()) {
+    GameState.validateBeforeChange((value) => {
+      return value.senderAddress === AUTH_SERVER_PEER_ID
+    })
+  }
 }
 ```
 
@@ -381,6 +395,8 @@ room.send("gameStarted", { roundNumber: 1 })
 // Server → one specific client (by wallet address)
 room.send("gameEnded", { winnerId: "Alice" }, { to: [playerAddress] })
 ```
+
+An empty list sends to everyone: `{ to: [] }` is the same as leaving `to` out. If you build the list in code, check that it isn't empty before you send.
 
 {% hint style="warning" %}
 **📔 Note**: Messages have a maximum size of around 13 KB. Larger messages are silently dropped by the transport, without producing any error. Keep payloads small; if you need to share larger data, split it into multiple messages or use synced components.
@@ -679,7 +695,7 @@ npx sdk-commands storage player clear --confirm
 Each scene value can be up to 512 KB, and all the scene values of a World share 10 MB. Each player value can be up to 100 KB, with 1 MB per player.
 
 {% hint style="warning" %}
-**📔 Note**: There's no way to list which players have stored data. `Storage.player.getValues(address, { prefix, offset })` lists the keys of one player you already know, but neither the SDK, the `storage player` commands nor the [storage UI](#access-stored-data) list player addresses. If you may ever need to go through all your players, for example to migrate their saves or build a leaderboard from them, also keep your own index of addresses in a scene key.
+**📔 Note**: Your code has no way to list which players have stored data. `Storage.player.getValues(address, { prefix, offset })` lists the keys of one player you already know, but neither the SDK nor the `storage player` commands list player addresses. Only the [storage UI](#access-stored-data) does. If you may ever need to go through all your players, for example to migrate their saves or build a leaderboard from them, also keep your own index of addresses in a scene key.
 {% endhint %}
 
 ### Load a save without overwriting it
@@ -782,13 +798,13 @@ For a World, you can also reach this page via the Creator Hub. Open the **Manage
 
 There you can see a list of all the worlds and land where you can publish scenes.
 
-Open your scene and then the **Scene** or **Player** tab.
+Open your scene and then the **Scene** or **Players** tab.
 
-In the **Scene** tab you'll see a list of all the stored variables. From here you can edit or remove any of these variables by clicking the pencil or trash icon.
+In the **Scene** tab you'll see a list of all the stored variables. Click **Edit** to change one, or tick the ones you want to remove and click **Delete selected**.
 
 <img src="../../images/scene-data.webp" alt="Activate stream"/>
 
-In the **Player** tab you'll see a list of all the players who have any data stored on your server. You can search them by address or name, and then see all their associated data. You can also edit or remove this data by clicking the pencil or trash icon.
+In the **Players** tab you'll see the addresses of all the players who have any data stored on your server. Click one to see and change its data in the same way. See [Server Data](../../scene-editor/live-ops/server-data.md) for everything the storage UI can do.
 
 ### Changing the data structure
 
@@ -916,7 +932,7 @@ Open your scene and then the **Environment** tab. You should see all of the envi
 
  <img src="../../images/environment-variables.webp" alt="Activate stream"/>
 
-Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Simply click the pencil or trash-can icon.
+Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Click **Replace** to overwrite one, or tick the ones to remove and click **Delete selected**.
 
 You can also manage environment variables via the command line, using `npx sdk-commands storage env`:
 
@@ -1050,7 +1066,7 @@ Each connected peer can send up to approximately **300 messages per 1,000 ms**. 
 
 ### External fetch
 
-Concurrent `signedFetch` calls are capped at **32** in-flight. Additional fetches queue until a slot opens. Each fetch attempt has a **15-second** timeout. Fetch responses are capped at **10 MB**. WebSocket connections are limited to **32** concurrent sockets, with a maximum message size of **1 MB** per message.
+A scene can have up to **32** `fetch` calls in progress at once. Any extra call fails right away with `fetch: too many concurrent requests`, it doesn't wait for its turn. `signedFetch` has no limit of its own, but it counts towards the [host call limit](#in-flight-host-calls) below. For both, each attempt has a **15-second** timeout, and responses are capped at **10 MB**. WebSocket connections are limited to **32** concurrent sockets, with a maximum message size of **1 MB** per message.
 
 ### In-flight host calls
 
@@ -1070,9 +1086,11 @@ import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
 // ❌ BAD — clients can cheat
 const Score = engine.defineComponent("Score", { value: Schemas.Int })
 
-// ✅ GOOD — server-only
-if (isServer()) {
-  Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+export function main() {
+  // ✅ GOOD: only the server can write
+  if (isServer()) {
+    Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+  }
 }
 ```
 

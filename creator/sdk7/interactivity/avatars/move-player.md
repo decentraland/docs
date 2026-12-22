@@ -106,7 +106,7 @@ function teleportThen(target: Vector3, onArrive: () => void) {
 ```
 {% endhint %}
 
-If the player attempts to move during the duration of their transition, the transition will be interrupted and the `movePlayerTo` function will never resolve. You can prevent this behavior by disabling all inputs while the transition is in progress using the `InputModifier` component, see [Restrict locomotion](locomotion.md#restrict-locomotion).
+If the player attempts to move during the duration of their transition, the transition is interrupted: the player stays where they are, and `movePlayerTo` resolves with `success` set to _false_. Check this value before you run code that needs the player to be at the destination. You can prevent this behavior by disabling all inputs while the transition is in progress using the `InputModifier` component, see [Restrict locomotion](locomotion.md#restrict-locomotion).
 
 ```ts
 import { movePlayerTo } from '~system/RestrictedActions'
@@ -139,10 +139,6 @@ pointerEventsSystem.onPointerDown(
 	}
 )
 ```
-
-{% hint style="warning" %}
-**📔 Note**: Additionally the result of the await can be stored to evaluate its `success` property to know if the movement was interrupted (e.g. by input movement) or completed successfully.
-{% endhint %}
 
 {% hint style="info" %}
 **💡 Tip**: To move a player to a different scene, or to different coordinates in the Genesis City map, see [Teleports](../external-links.md#teleports).

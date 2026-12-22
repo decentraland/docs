@@ -137,7 +137,7 @@ See [Data from input action](system-based-events.md#data-from-input-action) for 
 
 ### Input button up
 
-You can also check for pointer up events in much the same way, by using `PointerEventType.PET_UP`.
+You can also check for pointer up events in much the same way, by using `PointerEventType.PET_UP`. On the mobile app, an entity only receives these events if its `PointerEvents` component includes a `PET_UP` entry.
 
 ```ts
 engine.addSystem(() => {

@@ -30,6 +30,7 @@ These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to t
 - [`AvatarNametag` (scene-authored label above a player's nametag)](https://github.com/decentraland/godot-explorer/issues/2811) — No ETA
 - [SDK7 UiBackground nine-slice tiles instead of stretching](https://github.com/decentraland/godot-explorer/issues/2060) — No ETA
 - Draco mesh compression (`KHR_draco_mesh_compression`) — the mobile app has no runtime Draco decoder. Draco-compressed `.gltf`/`.glb` models load only from the scene's optimized assets, where the asset server has already decompressed them. When a scene has no optimized assets, as in local preview, they fail to load without an error. Export your models without Draco compression to be safe. An error dialog for this case is tracked in [#2432](https://github.com/decentraland/godot-explorer/issues/2432) — No ETA
+- [`propagateToChildren` on `VisibilityComponent`](../../sdk7/3d-essentials/shape-components.md#propagate-visibility): the mobile app only applies the component to its own entity, so child entities stay visible
 - Smart Items — not officially supported on mobile
 
 ## Desktop Client Features Not in Mobile

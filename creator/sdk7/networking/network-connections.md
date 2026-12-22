@@ -179,7 +179,15 @@ socket.onmessage = function (event) {
 }
 ```
 
-The syntax to use WebSockets is no different from that implemented natively by JavaScript. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+The basic syntax to use WebSockets is the same as in a browser. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+
+{% hint style="warning" %}
+**📔 Note**: The desktop client supports only part of the browser's WebSocket:
+
+* Handle events with `onopen`, `onmessage`, `onerror` and `onclose`. There is no `addEventListener()`.
+* The second argument of `new WebSocket(url, protocols)` is ignored.
+* The `onclose` event doesn't include a `code` or a `reason`. If your scene needs to know why the server closed the connection, make the server send a message before it closes.
+{% endhint %}
 
 {% hint style="info" %}
 **💡 Tip**: One library that simplifies the use of websocket connections and has been proven to work very well with Decentraland is [Colyseus](https://colyseus.io/). Several other websocket libraries aren't compatible with the Decentraland SDK.

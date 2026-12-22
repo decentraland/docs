@@ -463,7 +463,7 @@ engine.addSystem(CursorSystem)
 
 The `PrimaryPointerInfo` component returns an object with the following properties:
 
-* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards — the same coordinate space as `UiTransform` and `UiCanvasInformation`. When the cursor is locked, this reports the center of the screen.
+* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards, like in `UiTransform`. The scale is different from `UiTransform`, see [Place a UI element at the cursor](#place-a-ui-element-at-the-cursor). When the cursor is locked, this reports the center of the screen.
 * `screenDelta`: _(Vector2)_ The change in the position of the cursor since the last frame, expressed in pixels. See [Mouse Movement](mouse-movement.md) for details and examples.
 * `worldRayDirection`: _(Vector3)_ A vector that represents the direction of the ray from the camera to the cursor. The origin is the camera position. Use this to calculate the position of the cursor in the world.
 * `pointerType`: 0 for `none`, 1 for `mouse`
@@ -527,3 +527,26 @@ engine.addSystem(CursorSystem)
 ```
 
 You can use the `worldRayDirection` to set the `direction` field of a raycast to know if an entity is in the cursor's line of sight. See [Raycasting](raycasting.md) for more details.
+
+### Place a UI element at the cursor
+
+`screenCoordinates` are in screen pixels, but the sizes and positions in `uiTransform` are scaled to fit the player's screen. To place a UI element at the cursor, divide the coordinates by the UI scale:
+
+```ts
+import { engine, PrimaryPointerInfo, UiCanvasInformation } from '@dcl/sdk/ecs'
+
+// The virtual size of your UI. These are the default values on desktop
+const virtualWidth = 1920
+const virtualHeight = 1080
+
+export function getCursorUiPosition() {
+  const pointer = PrimaryPointerInfo.getOrNull(engine.RootEntity)?.screenCoordinates
+  const canvas = UiCanvasInformation.getOrNull(engine.RootEntity)
+  if (!pointer || !canvas) return undefined
+
+  const scale = Math.min(canvas.width / virtualWidth, canvas.height / virtualHeight)
+  return { x: pointer.x / scale, y: pointer.y / scale }
+}
+```
+
+If you set your own `virtualWidth` and `virtualHeight` when you call `setUiRenderer()`, use those values here.

@@ -4,7 +4,7 @@ description: Play Videos in your scene
 
 # Video Screen
 
-To play pre-recorded or streamed videos on a screen on your scene, use the Video Player [Smart Item](smart-items.md).
+To play pre-recorded or streamed videos on a screen on your scene, use the **Video Screen** [Smart Item](smart-items.md).
 
 ![](../../images/editor/admin/video-player-item.webp)
 
@@ -32,7 +32,7 @@ You can Play pre-recorded videos from either:
 - **Local files**: Upload a video file as part of the scene, then point the _URL_ field to the path to that file.
 - **Stream from a URL**: Point to a live or pre-recorded stream on the web, for example from a provider like Bunny. See [streaming videos](video-screen.md#streaming-from-other-sources)
 
-The timing of when the Video Player smart item plays a video can depend on different things:
+The timing of when the Video Screen smart item plays a video can depend on different things:
 
 - **Automatic**: The video starts playing as soon as the scene loads. For this, set the default media source dropdown to **Video URL** and paste a URL directly into the **Video Path or .m3u8 URL** field.
 
@@ -57,34 +57,34 @@ We also recommend starting to play the video when the player is near or performs
 
 ## Multiple Video Screens
 
-You can play the same video on multiple screens at the same time. To do this, you must edit the advanced properties of the Video Player smart item.
+You can play the same video on multiple screens at the same time. To do this, you must edit the advanced properties of the Video Screen smart item.
 
 {% hint style="warning" %}
 **📔 Note**: Avoid having more than one different video playing at the same time, as that hurts performance a lot.
 
-If you simply paste the same URL on two video players, the engine won't know these are the same video, and will play them both separately. Follow the steps below to configure the second video player to play the same video as the first one.
+If you simply paste the same URL on two video screens, the engine won't know these are the same video, and will play them both separately. Follow the steps below to configure the second screen to play the same video as the first one.
 {% endhint %}
 
-1. Add Two Video Player smart items to the scene, one for each screen.
+1. Add two Video Screen smart items to the scene, one for each screen.
 2. Configure the first one normally, as described in the [Play Videos](video-screen.md#play-videos) section.
-3. On the second video player, remove the **Video Player** component.
+3. On the second screen, remove the **Video Player** component.
 
 ![](../../images/editor/delete-video-player.webp)
 
 {% hint style="warning" %}
-**📔 Note**: This step is important, otherwise the second video player will be processed by the engine, even if not visible.
+**📔 Note**: This step is important, otherwise the engine plays a second video, even if nobody sees it.
 {% endhint %}
 
-4. Still on the second video player, open the **Material** component, expand the **Texture** section, and select the **Video Source Entity** dropdown to point to the first video player.
+4. Still on the second screen, open the **Material** component, expand the **Texture** section, and select the **Video Source Entity** dropdown to point to the first screen.
 
 ![](../../images/editor/point-to-video.webp)
 
-You can do the same for any number of video players, as long as you configure each one to point to the same video player.
+You can do the same for any number of screens, as long as you configure each one to point to the first screen.
 
 When doing [live streaming](../live-ops/live-streaming.md), both screens will also display the same stream.
 
 {% hint style="info" %}
-**💡 Tip**: The steps above can also be repeated with an item that has a **Swap Material** component, to turn any 3D model into a video screen. Configure the **Texture** section inside the **Swap Material** component to point to the video player entity.
+**💡 Tip**: The steps above can also be repeated with an item that has a **Swap Material** component, to turn any 3D model into a video screen. Configure the **Texture** section inside the **Swap Material** component to point to the entity of the first screen.
 {% endhint %}
 
 ## About Video Files
@@ -103,7 +103,7 @@ For end-to-end live streaming, see [Live Streaming](../live-ops/live-streaming.m
 
 ### Streaming from other sources
 
-You can also stream videos using other streaming infrastructures. To do this, simply configure the Video Player smart item to use the **Video URL** media source, and paste the stream URL into the **Video Path or .m3u8 URL** field.
+You can also stream videos using other streaming infrastructures. To do this, configure the Video Screen smart item to use the **Video URL** media source, and paste the stream URL into the **Video Path or .m3u8 URL** field.
 
 The source of the streaming must be an _https_ URL (_http_ URLs aren't supported), and the source should have [CORS policies (Cross Origin Resource Sharing)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) that permit externally accessing it. This means you can't stream a video from YouTube or similar sites, as these only allow displaying their content in their branded HTML widget. See [About External Streaming](../../sdk7/media/video-playing.md#about-external-streaming) for options and tips.
 

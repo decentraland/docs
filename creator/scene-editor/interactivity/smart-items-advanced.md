@@ -288,9 +288,9 @@ For example, use this to make a platform move continually. Use an **On Spawn** t
 
 ## Multiplayer
 
-All smart items are multiplayer by default. See [Smart Items - Basic](smart-items.md) for more details.
+Items that keep a state, such as doors and levers, are shared between players by default. Others, such as push buttons, signs and effects, change only for the player who uses them. See [Smart Items - Basic](smart-items.md#multiplayer) for which items are shared.
 
-You can change or fine-tune this multiplayer behavior to only sync certain components of the item.
+To share an item that isn't, add a **Multiplayer** component to it. To stop sharing one, remove that component. You can also share only certain components of the item.
 
 In the item's **Multiplayer** component, check the boxes for the components you want to share.
 

@@ -38,7 +38,7 @@ The automated review checks up to 50 items at a time. A collection with more ite
 
    ![](../../images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
-2. Confirm the name of the collection and your email, and click **Confirm Details**. The name can't be changed after you pay. The email is used to notify you about the review.
+2. Confirm the name of the collection and your email, and click **Confirm Details**. The name can't be changed after you pay.
 
    ![](../../images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
 
@@ -97,8 +97,6 @@ A curator from the Curation Committee reviews these collections, and the ones th
   Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**. The collection goes straight back to a curator, and you can tell them what you changed.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
-
-You are notified by email when the review is complete.
 
 ### Fixing a collection
 

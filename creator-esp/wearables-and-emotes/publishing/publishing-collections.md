@@ -42,7 +42,7 @@ La revisión automática revisa hasta 50 ítems a la vez. Una colección con má
 
    ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_warnings.webp)
 
-2. Confirma el nombre de la colección y tu email, y haz clic en **Confirm Details**. El nombre no se puede cambiar después de que pagas. El email se usa para notificarte sobre la revisión.
+2. Confirma el nombre de la colección y tu email, y haz clic en **Confirm Details**. El nombre no se puede cambiar después de que pagas.
 
    ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_publish_details.webp)
 
@@ -101,8 +101,6 @@ Un curador del Comité de Curación revisa estas colecciones, y las que no se pu
   Haz clic en **View feedback** para leer los motivos que seleccionó el curador y el mensaje que escribió. Después de corregir los ítems, haz clic en **Request review again**. La colección vuelve directamente a un curador, y puedes contarle qué cambiaste.
 
   ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
-
-Se te notifica por email cuando la revisión está completa.
 
 #### Corregir una colección {#fixing-a-collection}
 

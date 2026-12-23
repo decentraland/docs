@@ -162,7 +162,40 @@ function main() {
 
 The image wraps around horizontally and is filtered bilinearly. If the image fails to load, the default sky stays in place.
 
-Keep the image size reasonable: the whole panorama is downloaded and kept in memory while your scene is loaded. 2048x1024 pixels is enough for most skies; don't go above 4096x2048. Use a compressed format such as `.jpg` for photographic skies.
+#### Sky image size
+
+Images in a published scene are resized before they reach the player. How large your sky image stays depends on where the scene is published:
+
+| Where the scene is published | Largest sky image |
+| --- | --- |
+| A [World](../publishing/publishing-options.md#decentraland-worlds) | 4096x2048 pixels |
+| Genesis City | 1024x512 pixels |
+
+To get the larger size in a World:
+
+1. Name the image file so that it ends in `_skybox`, right before the extension. For example `Night_skybox.jpg`.
+2. Set the image as the `skyboxTexture` of the `Skybox` component.
+3. Publish the scene to a World.
+
+```ts
+import { engine, Skybox } from '@dcl/sdk/ecs'
+
+function main() {
+  Skybox.create(engine.RootEntity, {
+    skyboxTexture: 'images/Night_skybox.jpg'
+  })
+}
+```
+
+Larger images are scaled down to these sizes, so there is no gain in using a bigger file. Use a compressed format such as `.jpg` for photographic skies.
+
+{% hint style="info" %}
+**💡 Tip**: A 4096x2048 sky uses up to 16 times the memory of a 1024x512 one. 2048x1024 is enough for most skies. Keep the largest size for skies with fine detail, like a tree line or a city on the horizon.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: A scene preview running on your own computer loads the original image file, without resizing it. A sky can look sharper there than in the published scene, so check how it looks after publishing. A preview opened from another device on your network does resize the image.
+{% endhint %}
 
 The texture only changes what the sky looks like: the sunlight keeps following the time of day, the ambient light keeps following `skyColors` (so you can match it to your image), and the `Sun` and `EnvironmentFog` components still apply on top of it. On the High quality preset, the reflections on shiny materials follow your sky texture too.
 

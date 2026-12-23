@@ -354,7 +354,19 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-The `bumpTexture` can simulate bumps and wrinkles on a surface, by modifying how the normals of the surface behave on each pixel.
+The `bumpTexture` can simulate bumps and wrinkles on a surface, by modifying how the normals of the surface behave on each pixel. The image to use is a normal map.
+
+Normal maps set as the `bumpTexture` of a material keep their full quality in published scenes, both in Genesis City and in Worlds. Other textures are compressed in a way that can leave visible square steps on subtle normal maps, like the ripples of calm water or a polished floor, so these normal maps skip that compression. Normal maps inside a 3D model (_.glb_) are still compressed.
+
+Use a separate image file for the normal map, even if it looks identical to the one in `texture`. An image file is loaded only once, so if the same file is used as both `texture` and `bumpTexture`, one of the two renders wrong.
+
+{% hint style="info" %}
+**💡 Tip**: Since they're not compressed, normal maps use about four times the memory of other textures of the same size. Like other textures, they're scaled down to fit 1024x1024 pixels. Use 512x512 or smaller unless the detail is really visible.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: Normal maps set via `bumpTexture` are not rendered on the mobile app.
+{% endhint %}
 
 ![](../../images/editor/wood-bump.webp)
 

@@ -21,7 +21,7 @@ Arrastra y suelta tu archivo de animación para subirlo.
 Se te pedirá que ingreses un nombre para tu emote, definas su rarity, la categoría y el play mode. Debajo de la miniatura se muestra el número de clips de animación en tu archivo, la longitud de la animación en segundos, la longitud en frames y el frame rate.
 
 {% hint style="info" %}
-**El Builder revisa cada emote que subes.** Mide el archivo según las [especificaciones de animación](../emotes/creating-emotes.md#the-animation-specifications) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+**El Builder revisa cada emote que subes.** Mide el archivo según las [especificaciones de animación](../emotes/creating-emotes.md#the-animation-specifications) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no detiene el ítem ni su aprobación, pero conviene revisarla. Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
 {% endhint %}
 
 ![](../../.gitbook/assets/upload_emote.webp)

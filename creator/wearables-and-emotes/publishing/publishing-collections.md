@@ -30,7 +30,7 @@ In the collection, an item with errors is marked in red and an item with warning
 
 While an item is marked in red, the **Publish Collection** button is disabled. Fix the item, or remove it from the collection. See [Automatic Review](automatic-review.md) for every check and how to fix it.
 
-A collection can have up to 50 items.
+The automated review checks up to 50 items at a time. A collection with more items goes to a curator instead.
 
 ### 2. Publish and pay
 
@@ -53,8 +53,6 @@ The automated review runs **after** you pay, and it runs more checks than the Bu
 
 After the payment, the collection is **Under review** and the Builder shows **Reviewing collection**. The automated review takes about 5 minutes. While it runs, the items of the collection are read-only. You can close the message and come back later.
 
-![](../../images/wearables-and-emotes/publishing-collections/review_reviewing_collection.webp)
-
 ![](../../images/wearables-and-emotes/publishing-collections/review_under_review.webp)
 
 The review ends in one of three ways:
@@ -65,24 +63,26 @@ The review ends in one of three ways:
 | The review found errors        | The collection changes to **Needs fixes**, and the items with errors are marked. See [Fixing a collection](#fixing-a-collection). |
 | The review couldn't run        | Some items can't be checked automatically. The collection goes to a curator, and you don't need to do anything.           |
 
+While a passing collection is being approved, which usually takes a few minutes, its items stay read-only.
+
 ### 4. Curator review
 
 When the automated review passes, with no errors, the collection is approved automatically and changes to **Published**, even if it has warnings. You don't have to wait for a curator.
 
 A collection that passes still goes to a curator instead of being approved automatically when:
 
-* It has a smart wearable, or an item whose video changed.
-* The automated review left an item for a person to judge. The item stays with a curator until you change it.
-* A curator requested fixes on it before. From then on, a curator decides.
-* The daily limit of automatic approvals for the whole platform has been reached.
+* It has a smart wearable. When you change a published collection, only if you changed a smart wearable.
+* It has an emote with sound or a social emote.
+* An item got a warning that its thumbnail may not show the item.
+* The automated review left an item for a person to judge. That item keeps going to a curator until you change it.
+* A curator requested fixes on it before. From then on, a curator decides until a curator approves it.
+* The limit of automatic approvals for the whole platform in the last 24 hours has been reached.
 * The automatic approval fails.
 * You sent it with **Request curator review**.
 
 [Linked Wearables](../wearables/linked-wearables.md) always go to a curator.
 
 While it waits for a curator, the collection stays **Under review**.
-
-![](../../images/wearables-and-emotes/publishing-collections/review_passed.webp)
 
 A curator from the Curation Committee reviews these collections, and the ones that can't be checked automatically. This may take up to 48 hours. The curator weighs the warnings and checks what the automated review can't judge, such as copied content or the use of someone else's intellectual property. See the [Acceptance Criteria](#acceptance-criteria).
 
@@ -94,7 +94,7 @@ A curator from the Curation Committee reviews these collections, and the ones th
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_requested_fixes.webp)
 
-  Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**: the automated review checks the collection first, and then it goes back to a curator.
+  Click **View feedback** to read the reasons the curator selected and the message they wrote. After you fix the items, click **Request review again**. The collection goes straight back to a curator, and you can tell them what you changed.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_curator_fixes_activity.webp)
 
@@ -112,13 +112,13 @@ The collection changes to **Needs fixes**. Click **View feedback** to see the fi
 
 Then do one of the following:
 
-* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection once you have paid for it, so every item with errors has to be fixed. After you change an item, the **Request review again** button appears in the collection. If the automated review requested the fixes, it runs again, and the collection is approved automatically when it passes. If a curator requested them, the collection goes back to a curator after the automated review.
+* **Fix the items and click Request review again.** Open the item in the editor, where the issues are listed, and use **Replace model** in the menu of the item to upload the corrected file. You can't remove an item from a collection once you have paid for it, so every item with errors has to be fixed. If the automated review requested the fixes, the **Request review again** button appears after you change an item. The automated review runs again, and the collection is approved automatically when it passes. If a curator requested the fixes, see [Curator review](#4-curator-review).
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_editor_issues.webp)
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_request_again.webp)
 
-* **Click Request curator review** if you think that the automated review flagged an item by mistake. The collection goes to a curator as it is, and you can explain why in **Activity**. A curator review takes longer than the automated one: up to 48 hours.
+* **Click Request curator review** if you think that the automated review flagged an item by mistake. The collection goes to a curator as it is, and you can add a message for the curator. A curator review takes longer than the automated one: up to 48 hours.
 
   ![](../../images/wearables-and-emotes/publishing-collections/review_sent_to_curator.webp)
 
@@ -126,15 +126,15 @@ You don't pay the publication fee again.
 
 ### Automated reviews per day
 
-You can run up to **5 automated reviews per day**, counting all your collections. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or request a curator review. The Builder tells you how long you have to wait.
+You can run up to **5 automated reviews per day**, counting all your collections, including the reviews your collaborators request. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or send the collection to a curator, without an automated review. The Builder tells you how long you have to wait.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
 
-A review only runs again after you change an item: **Request review again** stays hidden while the files are the same ones that were reviewed.
+After the automated review finds errors, it only runs again once you change an item: **Request review again** stays hidden while the files are the same ones that were reviewed.
 
 ### Activity and comments
 
-Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you published it, the result of each automated review with its findings, and what the curators did. You can also write to the curators there, and they can write to you.
+Open the **More actions** menu of your collection and click **Activity** to see everything that happened to it: when you published it, the result of each automated review with its findings, and what the curators did. While the collection is under review or needs fixes, you can also write to the curators there, and they can write to you.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_activity.webp)
 

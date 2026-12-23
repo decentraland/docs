@@ -25,7 +25,7 @@ Esta documentación cubrirá las especificaciones del archivo, los conceptos bá
 | Max Texture Size       | 1024 pixels                      |
 
 {% hint style="info" %}
-**El Builder revisa estas especificaciones por ti.** Cada emote se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+**El Builder revisa estas especificaciones por ti.** Cada emote se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no detiene el ítem ni su aprobación, pero conviene revisarla. Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
 {% endhint %}
 
 Puedes encontrar una explicación más detallada de las especificaciones de animación [**abajo**](creating-emotes.md#the-animation-specifications).
@@ -280,7 +280,7 @@ Después de que publicas una colección, el Builder reproduce cada emote en los 
 - **Un salto al final:** un emote en loop debería terminar en la pose con la que empieza. Un emote que se reproduce una vez debería terminar cerca de la pose de reposo.
 - **Un avatar que casi no se mueve:** un emote debería tener una animación visible.
 
-Cada uno de estos casos es una advertencia que un curador evalúa. Recorre la animación en Blender con el rig de avatar de Decentraland antes de exportar.
+Cada uno de estos casos es una advertencia. Recorre la animación en Blender con el rig de avatar de Decentraland antes de exportar.
 
 ## Referencias
 

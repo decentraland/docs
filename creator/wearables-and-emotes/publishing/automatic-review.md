@@ -32,7 +32,7 @@ If you think that the automated review flagged an item by mistake, click **Reque
 ## Limits of the automated review
 
 * You can run up to **5 automated reviews per day**, counting all your collections. The count resets at 00:00 UTC. After that, you can wait or request a curator review.
-* A collection can have up to **50 items**.
+* The automated review checks up to **50 items** at a time. A collection with more items goes to a curator.
 * [Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. A curator reviews them.
 
 ## What a curator still reviews

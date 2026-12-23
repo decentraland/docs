@@ -49,10 +49,10 @@ Los wearables están organizados en diferentes categorías, dependiendo de qué 
 
 #### Custom Thumbnails
 
-Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Una miniatura que no es cuadrada, o que no tiene fondo transparente, recibe una advertencia, y un curador decide si hay que corregirla.
+Puedes agregar tu miniatura haciendo clic en el ícono de cámara y seleccionando la imagen que deseas de tu computadora. **Por favor asegúrate de que la miniatura sea un archivo .png cuadrado con fondo transparente, de hasta 1024x1024px y 1 MB.** Una miniatura que no es cuadrada, o que no tiene fondo transparente, recibe una advertencia.
 
 {% hint style="warning" %}
-⚠️ Tener un buen render de tu Wearable es crucial para hacerlo más atractivo para los usuarios potenciales del Marketplace. **Es importante evitar agregar gráficos que no sean el wearable en sí porque esto puede causar que el Curation Committee lo rechace.**
+⚠️ Tener un buen render de tu Wearable es crucial para hacerlo más atractivo para los usuarios potenciales del Marketplace. **Es importante evitar agregar gráficos que no sean el wearable en sí porque esto puede causar que el Comité de Curación lo rechace.**
 {% endhint %}
 
 #### Update Video Showcase

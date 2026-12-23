@@ -17,7 +17,7 @@ Recuerda que necesitas crear una colección antes de poder subir tu archivo. Si 
 Cuando subas el archivo, se te pedirá que selecciones un body shape, ingreses un nombre y definas la rarity y la categoría. También puedes agregar la miniatura para el wearable.
 
 {% hint style="info" %}
-**El Builder revisa cada ítem que subes.** Mide el archivo según los límites de [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+**El Builder revisa cada ítem que subes.** Mide el archivo según los límites de [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no detiene el ítem ni su aprobación, pero conviene revisarla. Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
 {% endhint %}
 
 El nombre puede tener hasta 32 caracteres y no puede incluir el carácter ":".

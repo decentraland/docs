@@ -32,7 +32,7 @@ Si crees que la revisión automática marcó un ítem por error, haz clic en **R
 ## Límites de la revisión automática
 
 * Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones. La cuenta se reinicia a las 00:00 UTC. Después de eso, puedes esperar o pedir la revisión de un curador.
-* Una colección puede tener hasta **50 ítems**.
+* La revisión automática revisa hasta **50 ítems** a la vez. Una colección con más ítems va a un curador.
 * Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Los revisa un curador.
 
 ## Qué sigue revisando un curador

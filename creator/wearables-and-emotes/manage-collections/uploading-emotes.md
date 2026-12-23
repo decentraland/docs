@@ -17,7 +17,7 @@ Drag and drop your animation file to upload it.
 You will be asked to enter a name for your emote, define its rarity, the category and the play mode. Below the thumbnail is shown the number of animation clips in your file, the length of the animation in seconds, the length in frames and the frame rate.
 
 {% hint style="info" %}
-**The Builder checks every emote you upload.** It measures the file against the [animation specifications](../emotes/creating-emotes.md#the-animation-specifications) and shows you what it found. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+**The Builder checks every emote you upload.** It measures the file against the [animation specifications](../emotes/creating-emotes.md#the-animation-specifications) and shows you what it found. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
 {% endhint %}
 
 ![](../../images/wearables-and-emotes/uploading-emotes/upload_emote.webp)

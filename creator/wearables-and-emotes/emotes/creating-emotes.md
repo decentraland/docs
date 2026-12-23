@@ -222,7 +222,7 @@ The Builder checks each of the specifications below. It also checks that:
 
 The max length of an animation is **10 seconds** or **300 frames**. A longer animation is an error. Remember to keyframe every control’s properties on the first and last frames.
 
-Animate at **30 fps**. An animation exported at less than 25 fps or more than 35 fps gets a warning.
+Animate at **30 fps**. An animation exported at less than 25 fps or more than 35 fps gets a warning. A sampling rate of 2 or 3 can also trigger this warning, because the keyframes are further apart.
 
 {% hint style="warning" %}
 ⚠️ Channels with visibility turned off in the Graph Editor won’t be keyframed, deleted, or even shown in the Action Editor. Unless it was intentionally done that way, pay extra attention to the visibility.

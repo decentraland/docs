@@ -47,7 +47,7 @@ The Builder checks the thumbnail when you upload the item and before you pay. Th
 
 Wearables must be exported as a single .glb file (a .gltf works too when everything is embedded in it). Eyebrows, eyes and mouth items are PNG images with a transparent background instead of a 3D model.
 
-* **Result:** Error.
+* **Result:** Error. Warning when the size of an eyebrows, eyes or mouth image is not a power of two.
 * **How to fix it:** In Blender: File → Export → glTF 2.0, format 'glTF Binary (.glb)'. For eyebrows/eyes/mouth, export a square PNG with a transparent background instead.
 * **Learn more:** [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables)
 
@@ -267,7 +267,7 @@ The male and female avatars differ at the chest, waist and hips. The two version
 
 The avatar moves your mesh with its own bones. If the file lists its joints in another order than the avatar's skeleton, was bound to a different skeleton pose, lost its weights on one side, or has a part weighted to the wrong bone, it collapses, stretches or spikes as soon as the avatar moves, even when it looks right in Blender.
 
-* **Result:** Warning or error, depending on how much of the mesh is affected.
+* **Result:** Warning or error, depending on the problem and on how much of the mesh is affected.
 * **How to fix it:** Rig on the official armature from the Blender toolkit (Avatar_File.blend) without moving, scaling or re-orienting its bones, and don't apply the armature's transforms (Ctrl+A): the avatar's bones keep their 0.01 scale. In Weight Paint, check that both sides are painted the same, that small hanging parts follow the bone of the piece they hang from, and that head items are weighted to Avatar_Head. Then pose the armature (arms down, arms up, head turned) and look for spikes.
 * **Learn more:** [Creating Wearables](../wearables/creating-wearables.md#skin-weighting)
 

@@ -47,7 +47,7 @@ El Builder revisa la miniatura cuando subes el ítem y antes de que pagues. Las 
 
 Los wearables se deben exportar como un solo archivo .glb (un .gltf también funciona cuando todo está embebido en él). Los ítems de eyebrows, eyes y mouth son imágenes PNG con fondo transparente en lugar de un modelo 3D.
 
-* **Resultado:** Error.
+* **Resultado:** Error. Advertencia cuando el tamaño de una imagen de eyebrows, eyes o mouth no es una potencia de dos.
 * **Cómo corregirlo:** En Blender: File → Export → glTF 2.0, formato 'glTF Binary (.glb)'. Para eyebrows/eyes/mouth, exporta un PNG cuadrado con fondo transparente.
 * **Más información:** [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables)
 
@@ -267,7 +267,7 @@ Los avatares masculino y femenino difieren en el pecho, la cintura y las caderas
 
 El avatar mueve tu malla con sus propios huesos. Si el archivo lista sus joints en otro orden que el esqueleto del avatar, se vinculó a una pose de esqueleto diferente, perdió sus pesos de un lado, o tiene una parte con pesos al hueso equivocado, la malla colapsa, se estira o muestra picos apenas el avatar se mueve, aunque se vea bien en Blender.
 
-* **Resultado:** Advertencia o error, según cuánto de la malla esté afectado.
+* **Resultado:** Advertencia o error, según el problema y cuánto de la malla esté afectado.
 * **Cómo corregirlo:** Haz el rig sobre la armature oficial del Blender toolkit (Avatar_File.blend) sin mover, escalar ni reorientar sus huesos, y no apliques las transformaciones de la armature (Ctrl+A): los huesos del avatar mantienen su escala de 0.01. En Weight Paint, revisa que los dos lados estén pintados igual, que las partes pequeñas que cuelgan sigan el hueso de la pieza de la que cuelgan, y que los ítems de cabeza tengan sus pesos en Avatar_Head. Luego posa la armature (brazos abajo, brazos arriba, cabeza girada) y busca picos.
 * **Más información:** [Creating Wearables](../wearables/creating-wearables.md#skin-weighting)
 

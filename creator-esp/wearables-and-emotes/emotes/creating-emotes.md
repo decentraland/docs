@@ -209,7 +209,7 @@ El Builder revisa cada una de las especificaciones de abajo. También revisa que
 
 La longitud máxima de una animación es **10 segundos** o **300 frames**. Una animación más larga es un error. Recuerda hacer keyframe de las propiedades de cada control en el primer y último frames.
 
-Anima a **30 fps**. Una animación exportada a menos de 25 fps o a más de 35 fps recibe una advertencia.
+Anima a **30 fps**. Una animación exportada a menos de 25 fps o a más de 35 fps recibe una advertencia. Un sampling rate de 2 o 3 también puede generar esta advertencia, porque los keyframes quedan más separados.
 
 {% hint style="warning" %}
 ⚠️ Los canales con visibilidad desactivada en el Graph Editor no tendrán keyframe, serán eliminados, ni siquiera se mostrarán en el Action Editor. A menos que se haya hecho intencionalmente de esa manera, presta especial atención a la visibilidad.

@@ -16,18 +16,22 @@ Drag and drop your animation file to upload it.
 
 You will be asked to enter a name for your emote, define its rarity, the category and the play mode. Below the thumbnail is shown the number of animation clips in your file, the length of the animation in seconds, the length in frames and the frame rate.
 
+{% hint style="info" %}
+**The Builder checks every emote you upload.** It measures the file against the [animation specifications](../emotes/creating-emotes.md#the-animation-specifications) and shows you what it found. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+{% endhint %}
+
 ![](../../images/wearables-and-emotes/uploading-emotes/upload_emote.webp)
 
 ## **Uploading Emotes Using a .zip File**
 
-If the emote has sound (_mp3_ or _ogg_) it must be zipped with the `.glb`. After that, just drag and drop the `.zip` to the builder. Also, it is possible to add a `.json` file along with the other assets in the same `.zip` to add name, description, rarity, category, play mode and/or tags. These are the definitions for each:
+If the emote has sound (_mp3_ or _ogg_) it must be zipped with the `.glb`. After that, just drag and drop the `.zip` to the builder. The whole emote, with its sound and thumbnail, can't be bigger than 3 MB, and the sound should last the same as the animation. Also, it is possible to add a `.json` file along with the other assets in the same `.zip` to add name, description, rarity, category, play mode and/or tags. These are the definitions for each:
 
-* `name`: Name of the Emote
-* `description`: Description of your Emote (no more than 64 characters in total, counting spaces)
+* `name`: Name of the Emote (no more than 32 characters, and without the ":" character)
+* `description`: Description of your Emote (no more than 64 characters in total, counting spaces, and without the ":" character)
 * `category`: Category of the Emote ("dance", "stunt", "greetings", "fun", "poses", "reactions", "horror", "miscellaneous")
 * `rarity`: Rarity of the Item ("unique", "mythic", "legendary", "epic", "rare", "exotic", "uncommon", "common")
 * `play_mode`: Simple or Loop Animation ("simple", "loop")
-* `tags`: Tags for easy finding in the marketplace.
+* `tags`: Tags for easy finding in the marketplace (no more than 20).
 
 To add those definitions to the emote just create a text file, naming it **emote.json** and add the following lines as the example:
 
@@ -68,13 +72,13 @@ Choose the category that best describe your emote.
 There are currently two play modes:
 
 * _**Play Once**_: means that your emote will only play once. After that the avatar will return to _Idle_ position.
-* _**Loop**_: the emote will keep playing in loop until the user input another action.
+* _**Loop**_: the emote will keep playing in loop until the user input another action. A looping emote should end on the same pose it starts with: if it doesn't, the loop snaps every time it repeats and the emote gets a warning.
 
 ## **Custom Thumbnails**
 
 For emotes, you don’t have to upload any images since the editor already has a built in tool to create a thumbnail. Just select the frame that best represents the action.
 
-People should be able to identify what the animation is about through the thumbnail. If a front shot isn’t good enough, try rotating the model, zoom in or out, pan up or down, pick any frame from your clip. It’s really important that you select the best shot!
+People should be able to identify what the animation is about through the thumbnail. After you publish, the Builder compares the thumbnail with the animation, and a thumbnail that doesn't show the emote gets a warning. If a front shot isn’t good enough, try rotating the model, zoom in or out, pan up or down, pick any frame from your clip. It’s really important that you select the best shot!
 
 ![](../../images/wearables-and-emotes/uploading-emotes/Edit_thumbnail.webp)
 

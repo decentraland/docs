@@ -68,6 +68,8 @@ _La parte inferior del cuerpo incluye la pelvis y las piernas de un avatar._
 
 _Las manos son las mismas para Shape A y B, y comienzan en las muñecas de un avatar._
 
+Para hacer guantes, anillos, relojes u otros accesorios de mano, consulta [Handwear](#handwear).
+
 ### **Feet**
 
 ![](../../.gitbook/assets/5_feet.webp)
@@ -82,28 +84,54 @@ Cada parte del cuerpo tiene tapas, haciéndolas "herméticas". Estas tapas exist
 
 ![](../../.gitbook/assets/14_body_parts.webp)
 
-## Construyendo Modelos 3D para Wearables
+## Construyendo Modelos 3D para Wearables {#building-3d-models-for-wearables}
 
-#### **Limitaciones de tris, materiales y texturas**
+{% hint style="info" %}
+**El Builder revisa estos límites por ti.** Cada ítem se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+{% endhint %}
+
+#### **Limitaciones de tris, materiales y texturas** {#tris-materials-and-texture-limitations}
 
 Para asegurar que Decentraland funcione sin problemas para todos los jugadores, es importante crear modelos de wearables sin usar demasiados triángulos, materiales y texturas. El objetivo es mantener los modelos 3D tan simples como sea posible para que puedan ser fácilmente renderizados, sin sacrificar demasiado detalle.
 
-Hay límites para el número de triángulos y texturas que se pueden usar para cada wearable o accesorio:
+**Triángulos**
 
-* No más de 1.5K triángulos por slot de wearable: hat, helmet, upper body, lower body, feet y hair.
-* No más de 500 triángulos por categorías: mask, eyewear, earring, tiara, top\_head y facial hair.
-* Para accesorios de mano, el presupuesto es 1k tris. Si el hand wear oculta la mano base del avatar, el presupuesto es 1.5k tris.
-* No más de 2 texturas (a una resolución de 1024x1024px o menor) por wearable. Todas las texturas deben ser cuadradas a una resolución de 72 pixel/inch.
-* No más de 2 materiales (sin contar el AvatarSkin\_MAT)
-* En el caso de skin wearable, la cantidad de tris permitidos son 5k y 5 texturas.
+Cada categoría tiene su propio presupuesto de triángulos:
+
+| Categoría                                              | Triángulos |
+| ------------------------------------------------------ | ---------- |
+| hat, helmet, hair, upper body, lower body, feet        | 1,500      |
+| mask, eyewear, earring, tiara, top\_head, facial hair   | 500        |
+| accesorios de mano (hands\_wear)                        | 1,000      |
+| skin                                                   | 5,000      |
+
+Un ítem que supera su presupuesto hasta en un 10% recibe una advertencia. Más de un 10% por encima es un error.
 
 {% hint style="warning" %}
 **Wearable Tris Combiner:**
 
-_Si el wearable oculta otros wearables, el creador puede combinar los tris por slot. Por ejemplo: si quieres hacer un jumpsuit podrías crearlo usando la categoría upper body ocultando lower body; en ese caso podrías tener 1.5&#x4B;_&#x32;= 3K triángulos.\*
+Si un wearable oculta otros slots, suma sus presupuestos al propio. Por ejemplo, un jumpsuit hecho como upper body que oculta el lower body tiene 1,500 + 1,500 = 3,000 triángulos.
 
-En el caso del helmet, si ocultas todos los wearables de la cabeza (head, earrings, eyewear, tiara, hat, facial\_hair, hair y top\_head puedes alcanzar los 4k tris, 2 materiales y 2 texturas)
+* Ocultar las manos base suma 500 triángulos. Un accesorio de mano que reemplaza las manos tiene 1,000 + 500 = 1,500.
+* Un ítem que oculta la cabeza suma los presupuestos de todos los slots de la cabeza (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet y hair). Un helmet suma los presupuestos de los slots que oculta. En ambos casos el máximo es de 4,000 triángulos.
+* Un skin siempre tiene 5,000 triángulos, sin importar lo que oculte.
 {% endhint %}
+
+**Texturas**
+
+* No más de 2 texturas por wearable, o 5 para un skin. La textura del material de piel (AvatarSkin\_MAT) no cuenta.
+* Las texturas deben ser cuadradas y de 1024x1024px o menos. Usa tamaños que sean potencia de dos (256, 512, 1024): otros tamaños reciben una advertencia.
+* Las texturas deben ser imágenes PNG o JPEG de 8 bits por canal.
+
+**Materiales**
+
+* No más de 2 materiales por wearable, sin contar AvatarSkin\_MAT.
+* Se permite un tercer material cuando uno de los materiales es emisivo o transparente, porque el color base, la emisión y el alpha no pueden compartir un material.
+* Un skin puede usar hasta 5 materiales.
+
+**Tamaño de archivo**
+
+El ítem completo, incluidas su miniatura y su imagen de rarity, no puede superar los 3 MB, o 9 MB para un skin. Reducir las texturas es la forma más rápida de bajarlo.
 
 #### Máximo Ancho, Alto y Profundidad de los Wearables
 
@@ -125,12 +153,13 @@ Los wearables de Decentraland actualmente soportan 3 tipos de maps, que son:
 
 ![](../../.gitbook/assets/6_maps.webp)
 
-Debido a que el cliente de referencia de Decentraland usa un Toon Shader para los materiales de avatar, algunos maps **no son necesarios** como:
+Debido a que el cliente de referencia de Decentraland usa un Toon Shader para los materiales de avatar, los demás maps se **ignoran**. No se ven en el mundo, pero igual cuentan para el límite de texturas y el tamaño de archivo:
 
 * **Normal maps:** texturas usadas para simular detalles de alta resolución en modelos de bajo polígono codificando normales de superficie como valores RGB.
-* **Roughness maps:** texturas usadas para definir la rugosidad de la superficie de objetos 3D.
+* **Roughness y metallic maps:** texturas usadas para definir la rugosidad y el aspecto metálico de la superficie de objetos 3D.
+* **Occlusion maps:** texturas usadas para oscurecer las zonas que reciben menos luz.
 
-Para usar estos maps en Decentraland la solución alternativa es hornearlos en una textura. Puedes encontrar más información sobre hornear texturas aquí: [https://docs.blender.org/manual/en/latest/render/cycles/baking.html](https://docs.blender.org/manual/en/latest/render/cycles/baking.html)
+Un ítem que incluye alguno de estos maps recibe una advertencia. Para conservar ese detalle en Decentraland, hornéalo en la textura de color base. Puedes encontrar más información sobre hornear texturas aquí: [https://docs.blender.org/manual/en/latest/render/cycles/baking.html](https://docs.blender.org/manual/en/latest/render/cycles/baking.html)
 
 #### **Normals**
 
@@ -156,7 +185,7 @@ Asegúrate de que la armature importada no tenga ningún hueso _end_ o _neutral_
 
 #### **Eyebrows, Eyes and Mouth**
 
-Estas mallas funcionan con un shader transparente, por lo que no tienes que hacer nada aparte de crear tu propia textura png para el nuevo estilo de ceja, ojo o boca que deseas y colocarla correctamente en el mapa UV. Estas texturas deben ser de 256x256px y necesitan tener un canal alpha para transparencia.
+Estas mallas funcionan con un shader transparente, por lo que no tienes que hacer nada aparte de crear tu propia textura png para el nuevo estilo de ceja, ojo o boca que deseas y colocarla correctamente en el mapa UV. Estas texturas deben ser cuadradas, de 1024x1024px o menos, y necesitan tener un canal alpha para transparencia. Una textura pequeña, como 256x256px, suele ser suficiente.
 
 Aquí hay algunos ejemplos de texturas png:
 
@@ -199,7 +228,9 @@ Si quieres crear handwear que reemplace ambas manos probablemente necesitarás s
 También puedes crear accesorios de mano como relojes, pulseras, anillos, etc. En ese sentido, la mano no necesita ser sobrescrita y el límite es 1000 tris por ítem.
 
 {% hint style="warning" %}
-Nota: La categoría **handwear** es para accesorios de mano, ítems sostenidos en la mano (como herramientas o props) y ítems que reemplazan las manos. Todos deben seguir la armature del avatar con skinning apropiado. Enviar un ítem que no sigue estas especificaciones puede resultar en rechazo por el comité de curadores.
+Nota: La categoría **handwear** es para accesorios de mano e ítems que reemplazan las manos. Todos deben seguir la armature del avatar con skinning apropiado: al menos la mitad del peso de skinning del ítem debe estar en los huesos de la mano (`Avatar_LeftHand`, `Avatar_RightHand` y los dedos). Un ítem que no tiene skinning a las manos, como una espada u otro prop sostenido en la mano, recibe una advertencia y un curador decide.
+
+Un ítem solo puede ocultar las manos base (en el Builder, **Overrides > Hidden base body parts > Hands**) cuando modela las dos manos. Si no, los brazos del avatar terminan en la muñeca y el ítem recibe un error.
 {% endhint %}
 
 #### **Hair and Facial Hair**
@@ -233,8 +264,6 @@ La textura de piel está hecha en escala de grises para que permita al motor de 
 {% hint style="warning" %}
 Importante: siempre preserva el mapeo UV para cualquier parte del cuerpo que esté expuesta por un wearable, como las piernas expuestas por shorts o faldas.
 {% endhint %}
-
-\src="../images/wearables-and-emotes/creating-wearables/19\_skin\_uv.png"width="600"/>
 
 ¡Puedes crear texturas personalizadas para tus wearables! Sin embargo, siempre es mejor usar un solo archivo de textura muy pequeño para cada wearable. ¡Usar la textura predeterminada AvatarWearable\_MAT proporcionada en los archivos de ejemplo garantizará que tus wearables sean eficientes!
 
@@ -293,9 +322,26 @@ Los huesos "clave" para usar al hacer skin weighting son:
 
 * Recuerda, ¡puedes usar cualquier hueso para influenciar los vértices de cualquier malla! Por ejemplo, podrías crear una nueva malla de pie para un par de botas altas, y hacer skin weight de la parte superior de la bota a los "Leg Bones". O, podrías crear cabello largo y usar los huesos "Shoulder" o "Spine" para influenciar el cabello cuando el avatar se mueva.
 * Siempre es recomendable mantener simetría de ambos lados del rig, izquierda y derecha deben tener influencias de huesos similares.
-* Como consejo común, un vértice no puede ser influenciado por más de 4 huesos o joints.
+* Un vértice no puede ser influenciado por más de 4 huesos o joints, y sus pesos deben sumar 1. En el modo Weight Paint de Blender, usa **Weights > Limit Total** (4) y luego **Weights > Normalize All**.
+* Cada vértice necesita pesos. Un vértice sin pesos queda fijo en su lugar mientras el avatar se mueve, y recibe una advertencia.
 * Ten en cuenta exportar la armature exactamente como la proporcionada en la documentación. Si tiene otros huesos como _"\_end\_bones"_ o similar no va a funcionar en el cliente.
 {% endhint %}
+
+#### **Cómo revisa el Builder el skinning**
+
+El Builder aplica el skinning a tu malla igual que el cliente de Decentraland y busca partes que se romperían cuando el avatar se mueve. La mayoría de estos problemas no se ven en Blender:
+
+* **Huesos desconocidos o sobrantes.** Cada hueso al que la malla tiene pesos debe ser uno de los 62 huesos de la armature del avatar o un spring bone. Los huesos renombrados y los huesos _"\_end"_ o _"\_neutral"_ sobrantes son un error.
+* **Armature modificada.** El cliente empareja los huesos por su posición en el archivo, no por su nombre. Una armature que fue movida, escalada, reorientada o reordenada hace que la malla colapse o muestre picos en el mundo. Usa la armature de los archivos de referencia tal como está, y no apliques sus transformaciones (Ctrl+A): los huesos del avatar mantienen su escala de 0.01.
+* **Un lado sin pesos.** Cuando una malla es igual de ambos lados, sus pesos izquierdos y derechos deberían coincidir. La forma más rápida de corregirlo es volver a unir la malla a la armature: **Alt+P > Clear and Keep Transformation**, y luego **Ctrl+P > With Automatic Weights**. **Weights > Mirror** no funciona con los nombres de los huesos del avatar.
+* **Partes que se estiran.** El Builder mueve los brazos, la cabeza, el torso y las piernas por poses estándar y mide cuánto se estiran los bordes de la malla. Las partes pequeñas que cuelgan deberían seguir el hueso de la pieza de la que cuelgan.
+* **Ítems de cabeza.** Los sombreros, el cabello y otros ítems de cabeza deberían tener al menos la mitad de su peso en `Avatar_Head`.
+
+Antes de exportar, posa la armature con los brazos abajo, los brazos arriba y la cabeza girada, y busca picos.
+
+#### **Versiones masculina y femenina**
+
+Cuando un wearable de upper body o lower body tiene un modelo diferente para cada body shape, ambos modelos deberían quedar ubicados sobre sus cuerpos de la misma manera. Si uno queda mucho más alto, más bajo o más grande que el otro, el ítem recibe una advertencia: por lo general es una exportación rota. Revisa el ítem en los dos body shapes en la vista previa del Builder.
 
 #### **Exporting Wearables**
 
@@ -303,11 +349,24 @@ Al exportar wearables, asegúrate de que no haya otros huesos fuera de la Armatu
 
 ![](../../.gitbook/assets/51_export_wearables.webp)
 
-Para exportar el wearable, selecciona el objeto y luego la armature. Asegúrate de no exportar nada más, como cámaras, luces u objetos vacíos.
+Para exportar el wearable, selecciona el objeto y luego la armature. Asegúrate de no exportar nada más, como cámaras, luces u objetos vacíos. Un archivo que incluye cámaras o luces recibe un error. En el panel de exportación glTF de Blender, desmarca **Cameras** y **Punctual Lights**.
 
-A continuación, exporta el wearable en formato _glTF2.0_. Asegúrate de exportar solo el wearable con sus propiedades de skinning, y sin ninguna otra característica innecesaria como animación o shape keys.
+A continuación, exporta el wearable en formato _glTF2.0_, como un solo archivo **.glb**. Un archivo **.gltf** también funciona cuando sus texturas y buffers están embebidos en él. Asegúrate de exportar solo el wearable con sus propiedades de skinning, y sin ninguna otra característica innecesaria como animación o shape keys. El motor las ignora en los wearables, así que solo suman tamaño de archivo, y el ítem recibe una advertencia.
 
 ![](../../.gitbook/assets/52_export_wearables.webp)
+
+## Qué Busca la Revisión Visual {#best-practices}
+
+Después de que publicas una colección, el Builder renderiza cada ítem en los dos body shapes, de frente, de lado y de espaldas, de pie y corriendo. Luego busca en esas imágenes los problemas que los curadores devuelven con más frecuencia:
+
+* **Clipping:** la piel del avatar atraviesa el ítem. Ajusta la malla, u oculta la parte del cuerpo que el ítem cubre.
+* **Skinning roto:** partes que se estiran, flotan o se quedan atrás cuando el avatar se mueve. Vuelve a asignar los pesos de esos vértices a los huesos correctos.
+* **Problemas de texturas:** texturas que faltan o caras que están al revés. Embebe y asigna cada textura, y voltea las normales invertidas.
+* **Escala incorrecta:** el ítem es demasiado grande o demasiado pequeño para el cuerpo. Expórtalo a escala de avatar: el avatar mide unos 2 m de alto.
+
+Cada uno de estos casos es una advertencia que un curador evalúa. Un ítem que no se ve en absoluto en uno de sus body shapes recibe un error.
+
+Revisa tu ítem en los dos body shapes en la vista previa del Builder antes de publicar.
 
 ## Buenas Prácticas Para Modelado
 

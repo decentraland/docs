@@ -98,6 +98,7 @@
 * [Publishing Collections](wearables-and-emotes/publishing/)
   * [Publishing Collections](wearables-and-emotes/publishing/publishing-collections.md)
   * [Curation Committee](wearables-and-emotes/publishing/curation-committee.md)
+  * [Automatic Review](wearables-and-emotes/publishing/automatic-review.md)
 
 ## Scene Editor
 

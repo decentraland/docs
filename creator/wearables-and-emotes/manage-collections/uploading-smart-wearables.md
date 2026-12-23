@@ -8,17 +8,21 @@ After generating your Smart Wearable using the [SDK7](https://github.com/decentr
 
 ## Uploading Your File
 
-Remember that you need to create a collection before uploading your file. If you don’t know how to do that, check [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/manage-collections/creating-a-collection.md). To upload your Smart Wearable, drag and drop the file on the _**New Item**_ window or browse your computer. It will automatically detect if the file is a Smart Wearable. **Remember that the collection max file size is 3MB**.
+Remember that you need to create a collection before uploading your file. If you don’t know how to do that, check [Creating a Collection](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/manage-collections/creating-a-collection.md). To upload your Smart Wearable, drag and drop the file on the _**New Item**_ window or browse your computer. It will automatically detect if the file is a Smart Wearable. **Remember that each item can be up to 3 MB, or 9 MB for a skin**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/01_new_item.webp)
 
 When you upload the file, you will be asked to upload a video showcase.
 
+{% hint style="info" %}
+**The Builder checks every Smart Wearable.** Its 3D model follows the same limits as any other wearable: see [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables). After you publish the collection, the automated review also checks that the scene is complete, that it only asks for allowed permissions, and what its code does. Code that harms or deceives players, or that pushes ads at them, is an error. See [Automatic review](../publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
+
 ## Uploading Your Video Showcase
 
 This video showcase will be displayed in the marketplace for buyers to see how the Smart Wearable works.
 
-To upload your video showcase, drag and drop a **.mp4** video file on the _**Upload a video for your Smart Wearable**_ window or browse your computer. **Remember that the video max file size is 4MB and max duration is 15 seconds**.
+To upload your video showcase, drag and drop a **.mp4** video file on the _**Upload a video for your Smart Wearable**_ window or browse your computer. **Remember that the video max file size is 250 MB**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/01_new_video.webp)
 
@@ -49,7 +53,7 @@ Wearables are organized into different categories, depending on what part of an 
 
 ### Custom Thumbnails
 
-You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is in a 256px square .png file format, with a transparent background.** Please note that the Curation Committee will not approve collections that have thumbnails without transparent backgrounds.
+You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** A thumbnail that isn't square, or that doesn't have a transparent background, gets a warning, and a curator decides whether it needs to be fixed.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_thumbnail.webp)
 
@@ -61,7 +65,7 @@ You can add your thumbnail by clicking on the camera icon and selecting the imag
 
 ### Update Video Showcase
 
-To update your video showcase, simply click on the camera icon and browse for the video on your computer. **Keep in mind that the maximum allowed file size is 4MB and the duration should not exceed 15 seconds**.
+To update your video showcase, simply click on the camera icon and browse for the video on your computer. **Keep in mind that the maximum allowed file size is 250 MB**.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_video.webp)
 
@@ -73,7 +77,7 @@ Next to the thumbnail, you're going to find the properties of your wearable such
 
 ## Uploading Mouth, Eyes and Eyebrows
 
-The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a transparent image (256X256 pixels). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
+The mouth, eyes and eyebrows category have a different behaviour in the editor because these are just .png files. To upload these just drag and drop the png file as a square, transparent image of 1024x1024 pixels or less (256x256 pixels is usually enough). Mouth is going to be automatically tinted by skin color, same for the eyebrows tinted by the hair color.
 
 {% hint style="warning" %}
 If you want the asset to be masked, so a part of the mouth or eyebrows is not affected by the tinting, upload a zip file with both the png and the mask files. Remeber that the mask file should have a suffix "\\\_mask" in order to work.
@@ -113,8 +117,8 @@ This is a brief statement describing your item that will be displayed in the mar
 
 Overrides determine which Wearable categories or avatar body parts your item will hide. For instance, a hat with attached hair might need to hide the _Hair_ category. A deep-sea diver helmet may require hiding head accessories like earrings, eyewear, tiaras, etc., which wouldn’t be visible. Multiple options can be selected for each override.
 
-* **Base Body**: This refers to core avatar parts like the _head_ and _hands_. For example, if you’re creating a **Handwear** item such as a robot mechanic hand, you’ll likely need to hide _hands_ to prevent overlap and clipping.
-* **Wearables**: This includes other Wearable categories. You can hide multiple categories. Please take a look at [**Creating Wearables**](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/wearables/creating-wearables.md) for more details on each category and how items interact.
+* **Hidden base body parts**: This refers to core avatar parts like the _head_ and _hands_. For example, if you’re creating a **Handwear** item such as a robot mechanic hand, you’ll likely need to hide _hands_ to prevent overlap and clipping.
+* **Hidden wearable categories**: This includes other Wearable categories. You can hide multiple categories. Please take a look at [**Creating Wearables**](https://github.com/decentraland/docs/blob/main/creator/wearables-and-emotes/wearables/creating-wearables.md) for more details on each category and how items interact.
 
 {% hint style="warning" %}
 Note: The overrides you select will be the suggested default settings for your Wearable. However, users can customize which Wearables are hidden or showing from the Backpack.

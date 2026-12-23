@@ -20,18 +20,22 @@ Arrastra y suelta tu archivo de animación para subirlo.
 
 Se te pedirá que ingreses un nombre para tu emote, definas su rarity, la categoría y el play mode. Debajo de la miniatura se muestra el número de clips de animación en tu archivo, la longitud de la animación en segundos, la longitud en frames y el frame rate.
 
+{% hint style="info" %}
+**El Builder revisa cada emote que subes.** Mide el archivo según las [especificaciones de animación](../emotes/creating-emotes.md#the-animation-specifications) y te muestra lo que encontró. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+{% endhint %}
+
 ![](../../.gitbook/assets/upload_emote.webp)
 
 ### **Subiendo Emotes Usando un Archivo .zip**
 
-Si el emote tiene sonido (_mp3_ o _ogg_) debe comprimirse con el `.glb`. Después de eso, simplemente arrastra y suelta el `.zip` al builder. También, es posible agregar un archivo `.json` junto con los otros assets en el mismo `.zip` para agregar nombre, descripción, rarity, categoría, play mode y/o tags. Estas son las definiciones para cada uno:
+Si el emote tiene sonido (_mp3_ o _ogg_) debe comprimirse con el `.glb`. Después de eso, simplemente arrastra y suelta el `.zip` al builder. El emote completo, con su sonido y su miniatura, no puede superar los 3 MB, y el sonido debería durar lo mismo que la animación. También, es posible agregar un archivo `.json` junto con los otros assets en el mismo `.zip` para agregar nombre, descripción, rarity, categoría, play mode y/o tags. Estas son las definiciones para cada uno:
 
-* `name`: Nombre del Emote
-* `description`: Descripción de tu Emote (no más de 64 caracteres en total, contando espacios)
+* `name`: Nombre del Emote (no más de 32 caracteres, y sin el carácter ":")
+* `description`: Descripción de tu Emote (no más de 64 caracteres en total, contando espacios, y sin el carácter ":")
 * `category`: Categoría del Emote ("dance", "stunt", "greetings", "fun", "poses", "reactions", "horror", "miscellaneous")
 * `rarity`: Rarity del Item ("unique", "mythic", "legendary", "epic", "rare", "exotic", "uncommon", "common")
 * `play_mode`: Animación Simple o Loop ("simple", "loop")
-* `tags`: Tags para fácil búsqueda en el marketplace.
+* `tags`: Tags para fácil búsqueda en el marketplace (no más de 20).
 
 Para agregar esas definiciones al emote simplemente crea un archivo de texto, nombrándolo **emote.json** y agrega las siguientes líneas como en el ejemplo:
 
@@ -70,13 +74,13 @@ Elige la categoría que mejor describa tu emote.
 Actualmente hay dos play modes:
 
 * _**Play Once**_: significa que tu emote se reproducirá solo una vez. Después de eso el avatar volverá a la posición _Idle_.
-* _**Loop**_: el emote seguirá reproduciéndose en bucle hasta que el usuario ingrese otra acción.
+* _**Loop**_: el emote seguirá reproduciéndose en bucle hasta que el usuario ingrese otra acción. Un emote en loop debería terminar en la misma pose con la que empieza: si no, el bucle salta cada vez que se repite y el emote recibe una advertencia.
 
 ### **Custom Thumbnails**
 
 Para emotes, no tienes que subir ninguna imagen ya que el editor ya tiene una herramienta integrada para crear una miniatura. Solo selecciona el frame que mejor represente la acción.
 
-Las personas deberían poder identificar de qué se trata la animación a través de la miniatura. Si una toma frontal no es suficientemente buena, intenta rotar el modelo, hacer zoom in o out, pan up o down, elige cualquier frame de tu clip. ¡Es realmente importante que selecciones la mejor toma!
+Las personas deberían poder identificar de qué se trata la animación a través de la miniatura. Después de que publicas, el Builder compara la miniatura con la animación, y una miniatura que no muestra el emote recibe una advertencia. Si una toma frontal no es suficientemente buena, intenta rotar el modelo, hacer zoom in o out, pan up o down, elige cualquier frame de tu clip. ¡Es realmente importante que selecciones la mejor toma!
 
 ![](../../.gitbook/assets/Edit_thumbnail.webp)
 

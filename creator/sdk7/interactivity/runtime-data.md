@@ -159,7 +159,7 @@ console.log('DEVICE LANGUAGE: ', getSystemLanguage())
 There is no event for changes to the device language.
 
 {% hint style="warning" %}
-**📔 Note**: `getSystemLanguage()` requires `@dcl/sdk` 7.36.0 or later. It returns `'en'` until the explorer has reported back to the scene, and always on clients that don't report the device language. The desktop client and the Bevy web client don't report it, so there it's always `'en'`. Use `getPlayerLanguage()` to pick your scene's translations, and treat the device language as an extra hint.
+**📔 Note**: `getSystemLanguage()` requires `@dcl/sdk` 7.36.0 or later. It returns `'en'` until the explorer has reported back to the scene, and always on clients that don't report the device language. The desktop client doesn't report it, so there it's always `'en'`. Use `getPlayerLanguage()` to pick your scene's translations, and treat the device language as an extra hint.
 {% endhint %}
 
 ## The EngineInfo Component

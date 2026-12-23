@@ -62,8 +62,6 @@ The following optional fields are available when creating a ray with any of the 
 * `originOffset`: Instead of starting the raycast from the entity's origin position, add an offset to start the query from a relative position. You can for example use a small offset to prevent the ray colliding against the entity's own collider. If not set, the default is `Vector3.Zero()`.
 * `collisionMask`: Only detect collisions with certain collision layers. Use this together with a custom collision layer, or to only detect the physics or pointer events layer. See [collision layers](../3d-essentials/colliders.md#collision-layers). If not set, the default layer used is `ColliderLayer.CL_PHYSICS`.
 * `continuous`: If true, will keep running a raycast query on every frame. If false, the ray will only be used on the current frame. If not set, the default is false.
-* `shape`: What to cast along the ray. `RaycastShape.RS_RAY` _(default)_ casts a thin line. `RaycastShape.RS_AVATAR` sweeps the shape of the player's avatar collider. See [Sweep the avatar's shape](#sweep-the-avatars-shape).
-* `includeWorld`: If true, the ray also hits colliders from other scenes. If not set, the default is false, and only your own scene's colliders are hit. See [Hit other scenes](#hit-other-scenes).
 * When setting the direction with a local or glocal direction, the `direction` field defaults to `Vector3.Forward()`.
 * When setting the direction with a global target, the `target` field defaults to `Vector3.Zero()`.
 * When setting the direction with an entity target, the `targetEntity` field defaults to the scene's root entity, located at `Vector3.Zero()`.
@@ -506,60 +504,6 @@ const rayCastSystem = (t: number) => {
 
 {% hint style="info" %}
 **💡 Tip**: In this example we use the primary button (E) to trigger the raycast. We don't use the pointer button (left click) because clicking and dragging also shifts the camera angle by default. If you want to prevent rotating the camera while dragging, you can use a [Virtual Camera](../3d-essentials/camera.md) to set the camera angle as fixed.
-{% endhint %}
-
-## Sweep the avatar's shape
-
-A normal ray is a thin line, so it can slip through a gap that the player's avatar couldn't fit through. Set `shape` to `RaycastShape.RS_AVATAR` to sweep the shape of the avatar's collider along the ray instead. It hits anything the avatar would bump into on that path. Use it, for example, to check that a spot is clear before moving the player there.
-
-```ts
-import { engine, RaycastQueryType, RaycastShape, raycastSystem, Transform } from '@dcl/sdk/ecs'
-import { Vector3 } from '@dcl/sdk/math'
-
-const checker = engine.addEntity()
-Transform.create(checker, { position: Vector3.create(8, 1, 8) })
-
-// Check if an avatar-sized shape can move 5 meters forward
-raycastSystem.registerGlobalDirectionRaycast(
-  {
-    entity: checker,
-    opts: {
-      direction: Vector3.Forward(),
-      maxDistance: 5,
-      queryType: RaycastQueryType.RQT_HIT_FIRST,
-      shape: RaycastShape.RS_AVATAR,
-    },
-  },
-  function (raycastResult) {
-    if (raycastResult.hits.length === 0) {
-      console.log('The path is clear')
-    }
-  }
-)
-```
-
-## Hit other scenes
-
-By default, a ray only hits colliders from your own scene. Set `includeWorld` to `true` to also hit colliders from the scenes around yours, for example to find the ground or a wall in a neighboring scene.
-
-```ts
-raycastSystem.registerGlobalDirectionRaycast(
-  {
-    entity: myEntity,
-    opts: {
-      direction: Vector3.Down(),
-      maxDistance: 20,
-      includeWorld: true,
-    },
-  },
-  function (raycastResult) {
-    console.log(raycastResult.hits)
-  }
-)
-```
-
-{% hint style="warning" %}
-**📔 Note**: The `shape` and `includeWorld` options of `raycastSystem` need `@dcl/sdk` 7.36.0 or later. Only the Bevy web client supports them. The desktop client and the mobile app ignore both options, and cast a thin ray against your own scene's colliders.
 {% endhint %}
 
 ## Advanced syntax

@@ -245,26 +245,6 @@ function zoomOut() {
 
 Re-assigning the camera that is already active is also a no-op, so switch to a different entity each time.
 
-### Read the current field of view
-
-Use `getCameraFov()` to know the vertical field of view of the camera the player is looking through, whether it's the player's own camera or a virtual camera. Together with the camera's position and rotation in `Transform.get(engine.CameraEntity)`, it lets you work out where a point in the world appears on the screen.
-
-The result is in **radians**, unlike the `fov` of a virtual camera, which is in degrees.
-
-```ts
-import { executeTask } from '@dcl/sdk/ecs'
-import { getCameraFov } from '~system/Runtime'
-
-executeTask(async () => {
-	const { fov } = await getCameraFov({})
-	console.log('Vertical FOV in degrees: ', (fov * 180) / Math.PI)
-})
-```
-
-{% hint style="warning" %}
-**📔 Note**: `getCameraFov()` requires `@dcl/sdk` 7.36.0 or later. Only the Bevy web client supports it. On the desktop client and the mobile app the call fails, so wrap it in a `try`/`catch` if your scene also runs there.
-{% endhint %}
-
 ## Camera Transitions
 
 Whenever the scene switches between virtual cameras, or between the default camera behavior and virtual cameras, players see a transition. The position, rotation and any other parameters of the virtual camera change smoothly over a period time.

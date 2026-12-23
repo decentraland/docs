@@ -30,21 +30,6 @@ Bear in mind that teleports take you to a scene at the indicated coordinates, bu
 
 To move a player to another set of coordinates inside the current scene, use the `movePlayerTo()` function instead. See [Move a Player](avatars/move-player.md).
 
-### Land on a named spawn point
-
-To pick which spawn point the player lands on, pass its name in `spawnPoint`. The name is the `name` of one of the destination scene's [spawn points](../projects/scene-metadata.md#spawn-points-in-json). Upper and lower case don't matter.
-
-```ts
-// Land on the spawn point named "stage" in the scene at -51,1
-teleportTo({ worldCoordinates: { x: -51, y: 1 }, spawnPoint: 'stage' })
-```
-
-If the scene has no spawn point with that name, the player lands where they would without `spawnPoint`.
-
-{% hint style="warning" %}
-**📔 Note**: `spawnPoint` requires `@dcl/sdk` 7.36.0 or later. Only the Bevy web client supports it. The desktop client and the mobile app ignore it and pick a spawn point as usual.
-{% endhint %}
-
 ## Teleport to a WORLD
 
 To send a player to a scene that is not published on the open Genesis City map, but instead to an isolated [Decentraland WORLD](../publishing/publishing-options.md#decentraland-worlds), pass a `realm` to `teleportTo()`.
@@ -93,7 +78,7 @@ import { openExternalUrl } from '~system/RestrictedActions'
 openExternalUrl({ url: 'https://decentraland.org' })
 ```
 
-Write the full URL, starting with `https://` or `http://`. A URL with any other scheme, or with no scheme at all like `'decentraland.org'`, doesn't open.
+Always write the full URL, starting with `https://` or `http://`.
 
 To prevent any abusive usage of this feature to spam players, it's only possible to call the `openExternalUrl` from an explicit click or button event on an entity. It's not possible to call this function as a result of a timer, or a collision area, or a global click event. See [Button events](../interactivity/button-events/click-events.md) for details on how to do this.
 

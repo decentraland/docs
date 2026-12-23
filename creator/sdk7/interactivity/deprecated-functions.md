@@ -220,8 +220,6 @@ executeTask(async () => {
 
 Both `getUserData()` and `getPlayerData()` return the same data structure available via the content API. See [Data from any player](user-data.md#data-from-any-player)
 
-From `@dcl/sdk` 7.36.0, that data also has a `hasClaimedName` field: `true` if the player's name is a Decentraland NAME they claimed. Only the Bevy web client fills it in. On the desktop client and the mobile app the field is missing.
-
 `getPlayerData()` can only fetch data from players who are currently nearby. They don't have to be necessarily standing in the same scene, but in visual range, that's because this information is being fetched from the local engine that's rendering these avatars. To try this out in preview, open a second tab and log in with a different account.
 
 {% hint style="warning" %}

@@ -22,12 +22,16 @@ This documentation will cover the file specifications, the basics of animation i
 | Frame Rate             | 30 fps                     |
 | ---------------------- | -------------------------- |
 | Max Length             | 10 seconds (300 frames)    |
-| Animations per File    | 1                          |
+| Animations per File    | 1 (2 if the emote has a prop: one for the avatar, one for the prop) |
 | Export Format          | .glb                       |
 | Sampling Rate          | 1 by default (2 or 3 if needed)        |
-| Max File Size          | 3 MB                       |
+| Max File Size          | 3 MB, thumbnail included   |
 | Max Animation Distance | 1 meter (front/back, left/right) |
-| Max Animation Height   | 4 meter                    |
+| Max Animation Height   | 4 meters                   |
+
+{% hint style="info" %}
+**The Builder checks these specifications for you.** Every emote is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+{% endhint %}
 
 You can find a more detailed explanation of the animation specifications [**below**](#the-animation-specifications).
 
@@ -106,7 +110,19 @@ In the provided avatar file, you will find a collection called ***Animation_Area
 
 ![Animation area reference.](../../images/emotes/Animation_area.webp)
 
-To summarize, avatar can move right, left, front amd back and long as the root stays within the cylinder, which means 1 meter in any of the four directions.
+To summarize, the avatar can move right, left, front and back as long as the root stays within the cylinder, which means 1 meter in any of the four directions.
+
+The Builder measures how far the hips (`Avatar_Hips`) get from the center of the animation area, so the place where the emote starts counts too:
+
+| Movement of the hips                          | Result                                         |
+| --------------------------------------------- | ---------------------------------------------- |
+| Up to 1 m from the center                     | Accepted                                       |
+| Between 1 m and 1.5 m from the center         | Warning: check that the motion is intentional  |
+| More than 1.5 m from the center               | Error                                          |
+| More than 1 m up or down from the first frame | Warning: check that the motion is intentional  |
+| More than 4 m up or down from the first frame | Error                                          |
+
+The Builder also follows every prop through the whole emote. A prop up to 25 cm outside the 4 x 4 x 4 m cube gets a warning, and one that goes further gets an error.
 
 ![Avatar movement.](../../images/emotes/avatar_movement.webp)
 
@@ -177,6 +193,10 @@ Duplicating animation clips.
 - Throw_Money
 - Talk_To_Hand
 
+A name that doesn't start with a capital letter, or that has spaces or special characters, is an error. A word in lowercase after a \_ (for example _Rainbow\_dance_) is a warning.
+
+If the emote has a prop, the avatar's animation must end in **\_Avatar** and the prop's animation in **\_Prop**, for example _Throw\_Money\_Avatar_ and _Throw\_Money\_Prop_. See [Props and Sounds](props-and-sounds.md).
+
 ## **Emote Overrides**
 
 Emote overrides happen when deform bones don’t have a keyframe set in one of the parameters. Without a keyframe, that bone won’t have the information of where it should be, how much it has been rotated and scaled, leaving that channel open. The consequence is that if you play an emote in world and then trigger yours while the previous one was still playing, the information of location, rotation and scale will be overridden by the previous emote, which will cause a combination of them both. Unless this is done in purpose, it will affect your animation, sometimes with a fun result, but others with completely messed up the emote. Below is an example of an emote override.
@@ -192,9 +212,17 @@ Setting keyframes on all bones in the first and last frames prevents emote overr
 
 # **The Animation Specifications**
 
+The Builder checks each of the specifications below. It also checks that:
+
+- **Only bones are animated.** Every animation track must target a bone of the avatar armature, a spring bone or a bone of the prop's armature. A track that targets a mesh or any other object is an error.
+- **Loops close.** In an emote set to loop, the last frame should have the same pose as the first one. If it doesn't, the emote gets a warning that lists the bones that snap.
+- **The avatar and the props stay in the animation area.** See [Animation Area](#ground-reference-and-animation-area).
+
 ## **The Animation Length**
 
-The max length of an animation is **10 seconds** or **300 frames**. Remember to keyframe every control’s properties on the first and last frames.
+The max length of an animation is **10 seconds** or **300 frames**. A longer animation is an error. Remember to keyframe every control’s properties on the first and last frames.
+
+Animate at **30 fps**. An animation exported at less than 25 fps or more than 35 fps gets a warning. A sampling rate of 2 or 3 can also trigger this warning, because the keyframes are further apart.
 
 {% hint style="warning" %}
 ⚠️ Channels with visibility turned off in the Graph Editor won’t be keyframed, deleted, or even shown in the Action Editor. Unless it was intentionally done that way, pay extra attention to the visibility.
@@ -207,6 +235,8 @@ Make channels visible before keyframing!
 ## **Number of Animations**
 
 If it is a standard emote (with no prop), the exported file can only have one animation. For emotes 2.0 you can have one clip for the avatar and one clip for the prop. If animations were duplicated during the process, make sure you delete all of them before exporting. Keep only the final version. Sequence emotes that need many animations to work (action start, action loop, and action end) are not supported right now.
+
+A social emote can define up to **3 outcomes**, and each outcome must point to an animation that exists in the file. More than 3 outcomes, or an outcome that points to a missing animation, is an error.
 
 ## **Format**
 
@@ -230,7 +260,7 @@ If the number of frames of the animation can be divided by the sampling rate, th
 
 ## **File Size**
 
-The max file size is **3 MB**. If the file is over that after exporting, try checking if the mesh wasn’t exported by accident or if the animation isn’t over 10 seconds. If it is still over 3 MB, try experimenting with the Sampling Rate, as higher values will improve the optimization.
+The max file size is **3 MB**, counting the emote's thumbnail. If the file is over that after exporting, try checking if the mesh wasn’t exported by accident or if the animation isn’t over 10 seconds. If it is still over 3 MB, try experimenting with the Sampling Rate, as higher values will improve the optimization.
 
 If the emote contains any additional 3D models, the textures in these models can't exceed a size of 1024 pixels.
 
@@ -259,6 +289,17 @@ If you need to sample the animation, expand the Animation tab, expand Sampling A
 |-----------------------------------------|---------------------------------------------|
 
 That’s it for exporting the animation!
+
+## What the Visual Review Looks For {#best-practices}
+
+After you publish a collection, the Builder plays each emote on both body shapes and looks at the start, the middle and the end of the animation, from the front and from the side. It looks for the problems that curators send back most often:
+
+- **Broken poses:** limbs that bend the wrong way or go through the body.
+- **Feet that float or sink:** keep the feet on the ground plane, unless the avatar leaves the ground on purpose.
+- **A jump at the end:** a looping emote should end on the pose it starts with. An emote that plays once should end near the rest pose.
+- **An avatar that barely moves:** an emote should have a visible animation.
+
+Each of these is a warning. Scrub the animation in Blender with the Decentraland avatar rig before you export.
 
 # References
 

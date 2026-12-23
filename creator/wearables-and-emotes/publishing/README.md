@@ -9,6 +9,7 @@ Once you've created and finalized your wearables or emotes collection, you're re
 ## What You'll Learn
 
 * Publishing collections to the marketplace
+* Understanding the [automatic review](automatic-review.md) that the Builder runs on every item
 * Understanding the curation process
 * Working with the Curation Committee
 * Managing published collections

@@ -73,7 +73,8 @@ A collection that passes still goes to a curator instead of being approved autom
 
 * It has a smart wearable. When you change a published collection, only if you changed a smart wearable.
 * It has an emote with sound or a social emote.
-* An item got a warning that its thumbnail may not show the item.
+* An item got a warning that its thumbnail may not show the item, or that an image couldn't be checked for QR codes.
+* You published changes after reaching the daily limit of automated reviews.
 * The automated review left an item for a person to judge. That item keeps going to a curator until you change it.
 * A curator requested fixes on it before. From then on, a curator decides until a curator approves it.
 * The limit of automatic approvals for the whole platform in the last 24 hours has been reached.
@@ -124,7 +125,7 @@ You don't pay the publication fee again.
 
 ### Automated reviews per day
 
-You can run up to **5 automated reviews per day**, counting all your collections, including the reviews your collaborators request. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or send the collection to a curator, without an automated review. The Builder tells you how long you have to wait.
+You can run up to **5 automated reviews per day**, counting all your collections, including the reviews your collaborators request and the ones that run while a curator reviews your changes. The Builder shows how many you have used. The count resets at 00:00 UTC. When you reach the limit, wait until the next day or send the collection to a curator, without an automated review. Changes to a published collection go to a curator on their own. The Builder tells you how long you have to wait.
 
 ![](../../images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
 

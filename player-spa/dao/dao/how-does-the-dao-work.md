@@ -60,7 +60,7 @@ Iniciar la adición o eliminación de un miembro del SAB se puede hacer iniciand
 
 ## Comité de Curación de Wearables
 
-El Comité de Curación es responsable de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. Cada envío pasa primero por una [revisión automática](../../../creator-esp/wearables-and-emotes/publishing/automatic-review.md) que revisa las reglas técnicas. Una colección que pasa se aprueba automáticamente, y un curador revisa las que necesitan que decida una persona.
+El Comité de Curación es responsable de revisar y aprobar wearables y emotes enviados por la comunidad de Decentraland. Los envíos pasan primero por una [revisión automática](../../../creator-esp/wearables-and-emotes/publishing/automatic-review.md) que revisa las reglas técnicas, excepto los Linked Wearables, que revisa un curador. Una colección que pasa se aprueba automáticamente, y un curador revisa las que necesitan que decida una persona.
 
 ![Comité de Curación de Wearables](https://github.com/decentraland/documentation/blob/main/static/images/DAO%20Organizational%20Chart/Wearables%20Curation%20Last.png?raw=true)
 

@@ -21,7 +21,7 @@ Cada hallazgo te dice qué está mal, en qué archivo, el valor que se midió, e
 | Resultado       | Qué significa                                                                                      |
 | --------------- | -------------------------------------------------------------------------------------------------- |
 | **Error**       | El ítem rompe una regla. Corrígelo para que la colección pueda avanzar.                            |
-| **Advertencia** | El ítem puede tener un problema. No detiene la colección ni su aprobación automática, pero conviene revisarlo. |
+| **Advertencia** | El ítem puede tener un problema. No detiene la colección, y la mayoría de las advertencias no detienen su aprobación automática, pero conviene revisarlo. Consulta [qué colecciones van a un curador](publishing-collections.md#4-curator-review). |
 
 {% hint style="warning" %}
 Las verificaciones que renderizan el ítem, leen sus archivos completos o revisan su código se ejecutan **después** de que pagas la tarifa de publicación, y pueden encontrar errores. La tarifa no se reembolsa. Corrige los ítems y pide la revisión otra vez: no pagas una segunda vez.
@@ -37,7 +37,7 @@ Si crees que la revisión automática marcó un ítem por error, haz clic en **R
 
 ## Qué sigue revisando un curador
 
-La revisión automática no juzga si el contenido es tuyo para publicarlo ni si es apropiado. Un curador revisa que la colección respete la [Content Policy](https://decentraland.org/content/): sin copias del trabajo de otros creadores, sin uso de propiedad intelectual sin permiso y sin contenido ofensivo. Cuando una colección llega a un curador, el curador también evalúa sus advertencias.
+La revisión automática no juzga si el contenido es tuyo para publicarlo ni si es apropiado. Cuando una colección llega a un curador, el curador revisa que respete la [Content Policy](https://decentraland.org/content/): sin copias del trabajo de otros creadores, sin uso de propiedad intelectual sin permiso y sin contenido ofensivo. El curador también evalúa sus advertencias.
 
 ## Archivos e información del ítem
 

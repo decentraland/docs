@@ -77,7 +77,8 @@ Una colección que pasa igual va a un curador, en lugar de aprobarse automática
 
 * Tiene un smart wearable. Cuando cambias una colección publicada, solo si cambiaste un smart wearable.
 * Tiene un emote con sonido o un emote social.
-* Un ítem recibió una advertencia de que su miniatura puede no mostrar el ítem.
+* Un ítem recibió una advertencia de que su miniatura puede no mostrar el ítem, o de que una imagen no se pudo revisar en busca de códigos QR.
+* Publicaste cambios después de alcanzar el límite diario de revisiones automáticas.
 * La revisión automática dejó un ítem para que lo juzgue una persona. Ese ítem sigue yendo a un curador hasta que lo cambies.
 * Un curador ya le pidió correcciones antes. Desde entonces decide un curador, hasta que un curador la aprueba.
 * Se alcanzó el límite de aprobaciones automáticas de toda la plataforma en las últimas 24 horas.
@@ -128,7 +129,7 @@ No pagas la tarifa de publicación otra vez.
 
 #### Revisiones automáticas por día {#automated-reviews-per-day}
 
-Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones, incluidas las revisiones que piden tus colaboradores. El Builder muestra cuántas has usado. La cuenta se reinicia a las 00:00 UTC. Cuando llegas al límite, espera hasta el día siguiente o envía la colección a un curador, sin revisión automática. El Builder te indica cuánto tienes que esperar.
+Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones, incluidas las revisiones que piden tus colaboradores y las que se ejecutan mientras un curador revisa tus cambios. El Builder muestra cuántas has usado. La cuenta se reinicia a las 00:00 UTC. Cuando llegas al límite, espera hasta el día siguiente o envía la colección a un curador, sin revisión automática. Los cambios a una colección publicada van a un curador por su cuenta. El Builder te indica cuánto tienes que esperar.
 
 ![](../../../creator/images/wearables-and-emotes/publishing-collections/review_daily_limit.webp)
 

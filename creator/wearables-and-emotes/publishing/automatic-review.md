@@ -21,7 +21,7 @@ Each finding tells you what is wrong, in which file, the value that was measured
 | Result      | What it means                                                                                   |
 | ----------- | ----------------------------------------------------------------------------------------------- |
 | **Error**   | The item breaks a rule. Fix it before the collection can move on.                               |
-| **Warning** | The item may have a problem. It doesn't stop the collection or its automatic approval, but you should check it. |
+| **Warning** | The item may have a problem. It doesn't stop the collection, and most warnings don't stop its automatic approval, but you should check it. See [which collections go to a curator](publishing-collections.md#4-curator-review). |
 
 {% hint style="warning" %}
 The checks that render the item, read its files in full or review its code run **after** you pay the publication fee, and they can find errors. The fee isn't refunded. Fix the items and request the review again: you don't pay a second time.
@@ -37,7 +37,7 @@ If you think that the automated review flagged an item by mistake, click **Reque
 
 ## What a curator still reviews
 
-The automated review doesn't judge whether the content is yours to publish or whether it is appropriate. A curator checks that the collection respects the [Content Policy](https://decentraland.org/content/): no copies of other creators' work, no use of intellectual property without permission, and no offensive content. When a collection reaches a curator, the curator also weighs its warnings.
+The automated review doesn't judge whether the content is yours to publish or whether it is appropriate. When a collection reaches a curator, the curator checks that it respects the [Content Policy](https://decentraland.org/content/): no copies of other creators' work, no use of intellectual property without permission, and no offensive content. The curator also weighs its warnings.
 
 ## Files and item information
 

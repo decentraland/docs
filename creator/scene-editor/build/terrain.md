@@ -109,6 +109,10 @@ Choose **Grass** instead of **Models** to grow grass over the ground layers you 
 
 A label next to the pointer shows how high the water will reach. If it says **No hollow: water runs off**, deepen the hollow first. You can change the level, style and color of the water, or remove it, in **More settings**.
 
+{% hint style="warning" %}
+**📔 Note**: Turn off **Colour by depth** before you publish. The desktop client and the mobile app don't show these colors, so the water can look solid white to players. The setting is in the water's **More settings**, under **Depth colour**. It's off for water you add yourself, but on for the sea of the **Island** landscape.
+{% endhint %}
+
 Water has no collisions: players walk into it and stand on the ground below.
 
 ## Paint a biome

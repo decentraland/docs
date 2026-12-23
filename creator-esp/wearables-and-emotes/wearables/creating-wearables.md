@@ -87,7 +87,7 @@ Cada parte del cuerpo tiene tapas, haciéndolas "herméticas". Estas tapas exist
 ## Construyendo Modelos 3D para Wearables {#building-3d-models-for-wearables}
 
 {% hint style="info" %}
-**El Builder revisa estos límites por ti.** Cada ítem se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no te detiene: decide un curador del [Comité de Curación](../publishing/curation-committee.md). Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+**El Builder revisa estos límites por ti.** Cada ítem se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el ítem. Una **advertencia** no detiene el ítem ni su aprobación, pero conviene revisarla. Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
 {% endhint %}
 
 #### **Limitaciones de tris, materiales y texturas** {#tris-materials-and-texture-limitations}
@@ -228,7 +228,7 @@ Si quieres crear handwear que reemplace ambas manos probablemente necesitarás s
 También puedes crear accesorios de mano como relojes, pulseras, anillos, etc. En ese sentido, la mano no necesita ser sobrescrita y el límite es 1000 tris por ítem.
 
 {% hint style="warning" %}
-Nota: La categoría **handwear** es para accesorios de mano e ítems que reemplazan las manos. Todos deben seguir la armature del avatar con skinning apropiado: al menos la mitad del peso de skinning del ítem debe estar en los huesos de la mano (`Avatar_LeftHand`, `Avatar_RightHand` y los dedos). Un ítem que no tiene skinning a las manos, como una espada u otro prop sostenido en la mano, recibe una advertencia y un curador decide.
+Nota: La categoría **handwear** es para accesorios de mano e ítems que reemplazan las manos. Todos deben seguir la armature del avatar con skinning apropiado: al menos la mitad del peso de skinning del ítem debe estar en los huesos de la mano (`Avatar_LeftHand`, `Avatar_RightHand` y los dedos). Un ítem que no tiene skinning a las manos, como una espada u otro prop sostenido en la mano, recibe una advertencia.
 
 Un ítem solo puede ocultar las manos base (en el Builder, **Overrides > Hidden base body parts > Hands**) cuando modela las dos manos. Si no, los brazos del avatar terminan en la muñeca y el ítem recibe un error.
 {% endhint %}
@@ -364,7 +364,7 @@ Después de que publicas una colección, el Builder renderiza cada ítem en los 
 * **Problemas de texturas:** texturas que faltan o caras que están al revés. Embebe y asigna cada textura, y voltea las normales invertidas.
 * **Escala incorrecta:** el ítem es demasiado grande o demasiado pequeño para el cuerpo. Expórtalo a escala de avatar: el avatar mide unos 2 m de alto.
 
-Cada uno de estos casos es una advertencia que un curador evalúa. Un ítem que no se ve en absoluto en uno de sus body shapes recibe un error.
+Cada uno de estos casos es una advertencia. Un ítem que no se ve en absoluto en uno de sus body shapes recibe un error.
 
 Revisa tu ítem en los dos body shapes en la vista previa del Builder antes de publicar.
 

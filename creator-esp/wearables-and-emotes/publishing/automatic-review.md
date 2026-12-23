@@ -10,7 +10,7 @@ El Builder revisa cada wearable y cada emote según las reglas de esta página. 
 
 1. **Cuando subes un ítem y antes de que pagues.** El Builder revisa el modelo 3D, la animación y la miniatura en tu navegador. Ves el resultado en cada ítem, y otra vez cuando haces clic en **Publish Collection**.
 2. **Después de que publicas.** Una revisión automática ejecuta todas las verificaciones de esta página, incluidas las que renderizan el ítem sobre el avatar. Tarda unos 5 minutos.
-3. **Revisión de un curador.** Una colección que pasa la revisión automática va a un curador del [Comité de Curación](curation-committee.md), que la aprueba o pide correcciones.
+3. **Aprobación.** Una colección que pasa la revisión automática, sin errores, se aprueba automáticamente, aunque tenga advertencias. Algunas colecciones igual van a un curador del [Comité de Curación](curation-committee.md), que las aprueba o pide correcciones: consulta [Publishing Collections](publishing-collections.md#4-curator-review).
 
 Consulta [Publishing Collections](publishing-collections.md) para ver todo el proceso.
 
@@ -20,8 +20,8 @@ Cada hallazgo te dice qué está mal, en qué archivo, el valor que se midió, e
 
 | Resultado       | Qué significa                                                                                      |
 | --------------- | -------------------------------------------------------------------------------------------------- |
-| **Error**       | El ítem rompe una regla. Corrígelo para que la colección pueda pasar a un curador.                 |
-| **Advertencia** | El ítem puede tener un problema. No detiene la colección: un curador lo mira y decide.             |
+| **Error**       | El ítem rompe una regla. Corrígelo para que la colección pueda avanzar.                            |
+| **Advertencia** | El ítem puede tener un problema. No detiene la colección, y la mayoría de las advertencias no detienen su aprobación automática, pero conviene revisarlo. Consulta [qué colecciones van a un curador](publishing-collections.md#4-curator-review). |
 
 {% hint style="warning" %}
 Las verificaciones que renderizan el ítem, leen sus archivos completos o revisan su código se ejecutan **después** de que pagas la tarifa de publicación, y pueden encontrar errores. La tarifa no se reembolsa. Corrige los ítems y pide la revisión otra vez: no pagas una segunda vez.
@@ -32,12 +32,12 @@ Si crees que la revisión automática marcó un ítem por error, haz clic en **R
 ## Límites de la revisión automática
 
 * Puedes ejecutar hasta **5 revisiones automáticas por día**, contando todas tus colecciones. La cuenta se reinicia a las 00:00 UTC. Después de eso, puedes esperar o pedir la revisión de un curador.
-* Una colección puede tener hasta **50 ítems**.
+* La revisión automática revisa hasta **50 ítems** a la vez. Una colección con más ítems va a un curador.
 * Los [Linked Wearables](../wearables/linked-wearables.md) no pasan por la revisión automática. Los revisa un curador.
 
 ## Qué sigue revisando un curador
 
-La revisión automática no juzga si el contenido es tuyo para publicarlo ni si es apropiado. Un curador revisa que la colección respete la [Content Policy](https://decentraland.org/content/): sin copias del trabajo de otros creadores, sin uso de propiedad intelectual sin permiso y sin contenido ofensivo. Los curadores también evalúan cada advertencia.
+La revisión automática no juzga si el contenido es tuyo para publicarlo ni si es apropiado. Cuando una colección llega a un curador, el curador revisa que respete la [Content Policy](https://decentraland.org/content/): sin copias del trabajo de otros creadores, sin uso de propiedad intelectual sin permiso y sin contenido ofensivo. El curador también evalúa sus advertencias.
 
 ## Archivos e información del ítem
 
@@ -309,7 +309,7 @@ Los emotes en loop deben empezar y terminar en la misma pose. Si no, el bucle sa
 
 ### Movimiento de la raíz {#root-motion}
 
-La animación debe mantener al avatar dentro del área de animación: dentro del radio documentado desde su centro (el cilindro del archivo de referencia y del Builder) y cerca del suelo. Un poco más allá del radio es una advertencia, para que un curador evalúe si el movimiento tiene una razón. Más lejos se rechaza.
+La animación debe mantener al avatar dentro del área de animación: dentro del radio documentado desde su centro (el cilindro del archivo de referencia y del Builder) y cerca del suelo. Un poco más allá del radio es una advertencia. Más lejos se rechaza.
 
 * **Resultado:** Advertencia cuando las caderas se alejan más de 1 m del centro o se desplazan más de 1 m hacia arriba o hacia abajo. Error por encima de 1.5 m del centro o de 4 m hacia arriba o hacia abajo.
 * **Cómo corregirlo:** Mantén las caderas dentro del radio del área de animación desde su centro y cerca del suelo: elimina los keyframes que alejan al avatar caminando, o empieza el emote más cerca del centro.

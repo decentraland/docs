@@ -10,7 +10,7 @@ The Builder checks every wearable and emote against the rules on this page. It m
 
 1. **When you upload an item and before you pay.** The Builder checks the 3D model, the animation and the thumbnail in your browser. You see the result on each item, and again when you click **Publish Collection**.
 2. **After you publish.** An automated review runs every check on this page, including the ones that render the item on the avatar. It takes about 5 minutes.
-3. **Curator review.** A collection that passes the automated review goes to a curator from the [Curation Committee](curation-committee.md), who approves it or requests fixes.
+3. **Approval.** A collection that passes the automated review, with no errors, is approved automatically, even if it has warnings. Some collections still go to a curator from the [Curation Committee](curation-committee.md), who approves them or requests fixes: see [Publishing Collections](publishing-collections.md#4-curator-review).
 
 See [Publishing Collections](publishing-collections.md) for the whole process.
 
@@ -20,8 +20,8 @@ Each finding tells you what is wrong, in which file, the value that was measured
 
 | Result      | What it means                                                                                   |
 | ----------- | ----------------------------------------------------------------------------------------------- |
-| **Error**   | The item breaks a rule. Fix it before the collection can move on to a curator.                  |
-| **Warning** | The item may have a problem. It doesn't stop the collection: a curator looks at it and decides. |
+| **Error**   | The item breaks a rule. Fix it before the collection can move on.                               |
+| **Warning** | The item may have a problem. It doesn't stop the collection, and most warnings don't stop its automatic approval, but you should check it. See [which collections go to a curator](publishing-collections.md#4-curator-review). |
 
 {% hint style="warning" %}
 The checks that render the item, read its files in full or review its code run **after** you pay the publication fee, and they can find errors. The fee isn't refunded. Fix the items and request the review again: you don't pay a second time.
@@ -32,12 +32,12 @@ If you think that the automated review flagged an item by mistake, click **Reque
 ## Limits of the automated review
 
 * You can run up to **5 automated reviews per day**, counting all your collections. The count resets at 00:00 UTC. After that, you can wait or request a curator review.
-* A collection can have up to **50 items**.
+* The automated review checks up to **50 items** at a time. A collection with more items goes to a curator.
 * [Linked Wearables](../wearables/linked-wearables.md) don't go through the automated review. A curator reviews them.
 
 ## What a curator still reviews
 
-The automated review doesn't judge whether the content is yours to publish or whether it is appropriate. A curator checks that the collection respects the [Content Policy](https://decentraland.org/content/): no copies of other creators' work, no use of intellectual property without permission, and no offensive content. Curators also weigh every warning.
+The automated review doesn't judge whether the content is yours to publish or whether it is appropriate. When a collection reaches a curator, the curator checks that it respects the [Content Policy](https://decentraland.org/content/): no copies of other creators' work, no use of intellectual property without permission, and no offensive content. The curator also weighs its warnings.
 
 ## Files and item information
 
@@ -309,7 +309,7 @@ Looping emotes must start and end on the same pose, or the loop visibly snaps on
 
 ### Root motion {#root-motion}
 
-The animation must keep the avatar inside the animation area: within the documented radius of its centre (the cylinder in the reference file and the Builder) and near the ground. A little past the radius is a warning, for a curator to judge whether the motion has a reason; further is rejected.
+The animation must keep the avatar inside the animation area: within the documented radius of its centre (the cylinder in the reference file and the Builder) and near the ground. A little past the radius is a warning; further is rejected.
 
 * **Result:** Warning when the hips get more than 1 m from the center or travel more than 1 m up or down. Error over 1.5 m from the center or 4 m up or down.
 * **How to fix it:** Keep the hips within the animation area's radius of its centre and near the ground — remove keys that walk the avatar away, or start the emote closer to the centre.

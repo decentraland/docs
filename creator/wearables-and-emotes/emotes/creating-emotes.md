@@ -30,7 +30,7 @@ This documentation will cover the file specifications, the basics of animation i
 | Max Animation Height   | 4 meters                   |
 
 {% hint style="info" %}
-**The Builder checks these specifications for you.** Every emote is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+**The Builder checks these specifications for you.** Every emote is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the emote can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
 {% endhint %}
 
 You can find a more detailed explanation of the animation specifications [**below**](#the-animation-specifications).
@@ -299,7 +299,7 @@ After you publish a collection, the Builder plays each emote on both body shapes
 - **A jump at the end:** a looping emote should end on the pose it starts with. An emote that plays once should end near the rest pose.
 - **An avatar that barely moves:** an emote should have a visible animation.
 
-Each of these is a warning for a curator to weigh. Scrub the animation in Blender with the Decentraland avatar rig before you export.
+Each of these is a warning. Scrub the animation in Blender with the Decentraland avatar rig before you export.
 
 # References
 

@@ -15,7 +15,7 @@ Remember that you need to create a collection before you can upload your file. I
 When you upload the file, you will be asked to select a body shape, enter a name and define the rarity and the category. You can also add the thumbnail for the wearable.
 
 {% hint style="info" %}
-**The Builder checks every item you upload.** It measures the file against the limits in [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) and shows you what it found. An **error** has to be fixed before the item can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+**The Builder checks every item you upload.** It measures the file against the limits in [Creating Wearables](../wearables/creating-wearables.md#building-3d-models-for-wearables) and shows you what it found. An **error** has to be fixed before the item can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
 {% endhint %}
 
 The name can have up to 32 characters and can't include the ":" character.

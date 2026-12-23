@@ -53,7 +53,7 @@ Wearables are organized into different categories, depending on what part of an 
 
 ### Custom Thumbnails
 
-You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** A thumbnail that isn't square, or that doesn't have a transparent background, gets a warning, and a curator decides whether it needs to be fixed.
+You can add your thumbnail by clicking on the camera icon and selecting the image you want from your computer. **Please ensure that the thumbnail is a square .png file with a transparent background, up to 1024x1024px and 1 MB.** A thumbnail that isn't square, or that doesn't have a transparent background, gets a warning.
 
 ![](../../images/wearables-and-emotes/uploading-smart-wearables/06_thumbnail.webp)
 

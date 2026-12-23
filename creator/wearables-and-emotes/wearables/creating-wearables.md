@@ -87,7 +87,7 @@ Each part of the body has caps, making them "water tight". These caps exist to p
 ## Building 3D Models for Wearables
 
 {% hint style="info" %}
-**The Builder checks these limits for you.** Every item is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the item can be published. A **warning** doesn't stop you: a curator from the [Curation Committee](../publishing/curation-committee.md) decides. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+**The Builder checks these limits for you.** Every item is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the item can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
 {% endhint %}
 
 #### **Tris, materials and texture limitations**
@@ -232,7 +232,7 @@ If you want to create handwear that replaces both hands you would probably need 
 Also you can create hand accessories like watches, bracelets, rings, etc. In that sense, the hand doesn't need to be overridden and the limit is 1000 tris per item.
 
 {% hint style="warning" %}
-Note: The **handwear** category is for hand accessories and items that replace the hands. All of them must follow the avatar armature with proper skinning: at least half of the item's skin weight has to be on the hand bones (`Avatar_LeftHand`, `Avatar_RightHand` and the fingers). An item that isn't skinned to the hands, like a sword or another prop held in the hand, gets a warning and a curator decides.
+Note: The **handwear** category is for hand accessories and items that replace the hands. All of them must follow the avatar armature with proper skinning: at least half of the item's skin weight has to be on the hand bones (`Avatar_LeftHand`, `Avatar_RightHand` and the fingers). An item that isn't skinned to the hands, like a sword or another prop held in the hand, gets a warning.
 
 An item can only hide the base hands (in the Builder, **Overrides > Hidden base body parts > Hands**) when it models both hands. Otherwise the avatar's arms end at the wrist, and the item gets an error.
 {% endhint %}
@@ -382,7 +382,7 @@ After you publish a collection, the Builder renders each item on both body shape
 * **Texture problems:** missing textures or faces that are inside out. Embed and assign every texture, and flip the inverted normals.
 * **Wrong scale:** the item is too big or too small for the body. Export it at avatar scale: the avatar is about 2 m tall.
 
-Each of these is a warning for a curator to weigh. An item that doesn't show at all on one of its body shapes gets an error.
+Each of these is a warning. An item that doesn't show at all on one of its body shapes gets an error.
 
 Check your item on both body shapes in the Builder preview before you publish.
 

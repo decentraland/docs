@@ -4,7 +4,7 @@ description: Todas las verificaciones que el Builder ejecuta sobre wearables y e
 
 # Revisión automática
 
-El Builder revisa cada wearable y cada emote según las reglas de esta página. Mide los archivos, así que recibes el resultado en minutos y es el mismo cada vez.
+El Builder revisa cada wearable y cada emote según las reglas de esta página. Mide los archivos, así que recibes el resultado en minutos.
 
 ## Cuándo se ejecutan las verificaciones
 
@@ -93,10 +93,10 @@ La miniatura es la imagen de vista previa que se muestra en el marketplace y en 
 
 ### Nombre y descripción {#name-description}
 
-Los nombres tienen un límite de 32 caracteres y las descripciones de 64, y ninguno puede contener el carácter ':'.
+Los nombres tienen un límite de 32 caracteres y las descripciones de 64, y ninguno puede contener el carácter ':'. Un ítem puede tener hasta 20 tags.
 
 * **Resultado:** Error.
-* **Cómo corregirlo:** Acorta el nombre (máximo 32 caracteres) o la descripción (máximo 64) y elimina cualquier carácter ':'.
+* **Cómo corregirlo:** Acorta el nombre (máximo 32 caracteres) o la descripción (máximo 64), elimina cualquier carácter ':' y deja como máximo 20 tags.
 * **Más información:** [Uploading Wearables](../manage-collections/uploading-wearables.md#description)
 
 ### Categoría {#category}
@@ -228,7 +228,7 @@ Los accesorios de mano deben tener skinning a los huesos de la mano: ítems que 
 La lista de hides (Overrides en el Builder) dice qué slots y partes del cuerpo desaparecen cuando el ítem está puesto. Un ítem no puede ocultar su propia categoría, así que esa entrada no hace nada. Un skin reemplaza todo el avatar: el motor oculta debajo de él el cuerpo, el cabello, el vello facial, la ropa, los zapatos y los accesorios de mano, pero una mask, eyewear, earring, tiara, ítem top-head, hat o helmet que el jugador también usa se sigue dibujando encima, salvo que el skin oculte esos slots. Los curadores piden que los skins los oculten todos.
 
 * **Resultado:** Advertencia.
-* **Cómo corregirlo:** En el Builder, abre el ítem, ve a Overrides y edita las dos listas (Base Body y Wearables). Quita la categoría propia del ítem. Para un skin, en Wearables selecciona mask, eyewear, earring, tiara, top head, hat y helmet (y todas las demás opciones que se ofrecen), luego guarda y publica otra vez.
+* **Cómo corregirlo:** En el Builder, abre el ítem, ve a Overrides y edita las dos listas (**Hidden base body parts** y **Hidden wearable categories**). Quita la categoría propia del ítem. Para un skin, en **Hidden wearable categories** selecciona mask, eyewear, earring, tiara, top head, hat y helmet (y todas las demás opciones que se ofrecen), luego guarda y publica otra vez.
 * **Más información:** [Uploading Wearables](../manage-collections/uploading-wearables.md#overrides)
 
 ### Los hides coinciden con el modelo {#hides-coverage}
@@ -236,7 +236,7 @@ La lista de hides (Overrides en el Builder) dice qué slots y partes del cuerpo 
 Ocultar una parte del cuerpo la quita del avatar. Un ítem que oculta la cabeza tiene que ser una cabeza (un casco que la encierra, una máscara completa): un sombrero o un ítem top-head que oculta la cabeza deja al avatar sin cabeza. Un ítem que oculta las manos tiene que modelar las dos manos: un top o unos pantalones que ocultan las manos dejan los brazos terminando en la muñeca. Y una prenda larga tiene que ocultar el slot que cubre: un vestido en el slot upper body que llega a la parte baja de las piernas sin ocultar el lower body deja que los pantalones o la falda que usa el jugador lo atraviesen.
 
 * **Resultado:** Error cuando el ítem oculta la cabeza o las manos sin cubrirlas. Advertencia para un upper body largo que no oculta el lower body.
-* **Cómo corregirlo:** En el Builder, abre el ítem y ve a Overrides. En Base Body, desmarca Head o Hands salvo que el modelo realmente las reemplace: un ítem de cabeza tiene que ir desde arriba del hueso de la cabeza hasta pasarlo hacia el cuello, y un ítem de manos necesita las dos manos modeladas, no una. Para un vestido, abrigo o jumpsuit que llega a la parte baja de las piernas, selecciona Lower body en Wearables (y modela las piernas que deja visibles), o acorta la prenda.
+* **Cómo corregirlo:** En el Builder, abre el ítem y ve a Overrides. En **Hidden base body parts**, desmarca Head o Hands salvo que el modelo realmente las reemplace: un ítem de cabeza tiene que ir desde arriba del hueso de la cabeza hasta pasarlo hacia el cuello, y un ítem de manos necesita las dos manos modeladas, no una. Para un vestido, abrigo o jumpsuit que llega a la parte baja de las piernas, selecciona Lower body en **Hidden wearable categories** (y modela las piernas que deja visibles), o acorta la prenda.
 * **Más información:** [Uploading Wearables](../manage-collections/uploading-wearables.md#overrides)
 
 ### Malla estática {#static-mesh}
@@ -268,7 +268,7 @@ Los avatares masculino y femenino difieren en el pecho, la cintura y las caderas
 El avatar mueve tu malla con sus propios huesos. Si el archivo lista sus joints en otro orden que el esqueleto del avatar, se vinculó a una pose de esqueleto diferente, perdió sus pesos de un lado, o tiene una parte con pesos al hueso equivocado, la malla colapsa, se estira o muestra picos apenas el avatar se mueve, aunque se vea bien en Blender.
 
 * **Resultado:** Advertencia o error, según cuánto de la malla esté afectado.
-* **Cómo corregirlo:** Haz el rig sobre la armature oficial del Blender toolkit (Avatar_File.blend) sin mover, escalar ni reorientar sus huesos, y aplica las transformaciones de la armature antes de exportar. En Weight Paint, revisa que los dos lados estén pintados (Weights → Mirror), que las partes pequeñas que cuelgan sigan el hueso de la pieza de la que cuelgan, y que los ítems de cabeza tengan sus pesos en Avatar_Head. Luego posa la armature (brazos abajo, brazos arriba, cabeza girada) y busca picos.
+* **Cómo corregirlo:** Haz el rig sobre la armature oficial del Blender toolkit (Avatar_File.blend) sin mover, escalar ni reorientar sus huesos, y no apliques las transformaciones de la armature (Ctrl+A): los huesos del avatar mantienen su escala de 0.01. En Weight Paint, revisa que los dos lados estén pintados igual, que las partes pequeñas que cuelgan sigan el hueso de la pieza de la que cuelgan, y que los ítems de cabeza tengan sus pesos en Avatar_Head. Luego posa la armature (brazos abajo, brazos arriba, cabeza girada) y busca picos.
 * **Más información:** [Creating Wearables](../wearables/creating-wearables.md#skin-weighting)
 
 ## Emotes
@@ -347,6 +347,14 @@ Los emotes sociales pueden definir hasta 3 outcomes, y cada uno apunta a una ani
 * **Cómo corregirlo:** Define 3 outcomes como máximo y haz que cada uno apunte a un clip de animación que exista en el GLB.
 * **Más información:** [Creating Emotes](../emotes/creating-emotes.md#number-of-animations)
 
+### Área de los props {#prop-area}
+
+Los props se pueden mover libremente dentro del área de animación, un cubo de 4 x 4 x 4 m centrado en el avatar, pero no pueden salir de él en ningún momento del emote. Cuánto baja un prop por debajo del suelo no tiene límite.
+
+* **Resultado:** Advertencia cuando un prop sale hasta 25 cm del cubo. Error cuando sale más, o cuando los props tienen demasiados vértices para medirlos.
+* **Cómo corregirlo:** Abre la colección Animation_Area_Reference del avatar file en Blender, reproduce todo el clip y mueve o achica cada prop que sale del cubo. Un prop que espera afuera hasta aparecer tiene que tener escala 0 hasta entonces.
+* **Más información:** [Creating Emotes](../emotes/creating-emotes.md#ground-reference-and-animation-area)
+
 ## Contenido
 
 Esta verificación se ejecuta sobre cada textura y cada miniatura, en la revisión automática, después de que publicas la colección.
@@ -355,7 +363,7 @@ Esta verificación se ejecuta sobre cada textura y cada miniatura, en la revisi�
 
 Los códigos QR que se pueden escanear se rechazan: su destino puede cambiar después de la revisión.
 
-* **Resultado:** Error.
+* **Resultado:** Error. Advertencia cuando una imagen no se pudo revisar, por ejemplo porque es demasiado grande.
 * **Cómo corregirlo:** Quita el código QR de la textura o de la miniatura. Los destinos de los QR pueden cambiar después de la revisión, así que se rechazan directamente.
 * **Más información:** [Content Policy](https://decentraland.org/content-policy/)
 

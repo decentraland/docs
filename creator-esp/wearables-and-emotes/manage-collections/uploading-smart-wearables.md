@@ -95,8 +95,8 @@ Esta es una breve declaración describiendo tu ítem que se mostrará en el mark
 
 Los overrides determinan qué categorías de Wearable o partes del cuerpo del avatar tu ítem ocultará. Por ejemplo, un sombrero con cabello adjunto podría necesitar ocultar la categoría _Hair_. Un casco de buzo de aguas profundas puede requerir ocultar accesorios de cabeza como aretes, eyewear, tiaras, etc., que no serían visibles. Se pueden seleccionar múltiples opciones para cada override.
 
-* **Base Body**: Esto se refiere a partes centrales del avatar como la _head_ y las _hands_. Por ejemplo, si estás creando un ítem de **Handwear** como una mano mecánica de robot, probablemente necesitarás ocultar _hands_ para prevenir superposición y clipping.
-* **Wearables**: Esto incluye otras categorías de Wearable. Puedes ocultar múltiples categorías. Por favor echa un vistazo a [**Creating Wearables**](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/wearables/creating-wearables.md) para más detalles sobre cada categoría y cómo interactúan los ítems.
+* **Hidden base body parts**: Esto se refiere a partes centrales del avatar como la _head_ y las _hands_. Por ejemplo, si estás creando un ítem de **Handwear** como una mano mecánica de robot, probablemente necesitarás ocultar _hands_ para prevenir superposición y clipping.
+* **Hidden wearable categories**: Esto incluye otras categorías de Wearable. Puedes ocultar múltiples categorías. Por favor echa un vistazo a [**Creating Wearables**](https://github.com/decentraland/docs/blob/main/creator-esp/wearables-and-emotes/wearables/creating-wearables.md) para más detalles sobre cada categoría y cómo interactúan los ítems.
 
 {% hint style="warning" %}
 Nota: Los overrides que selecciones serán la configuración predeterminada sugerida para tu Wearable. Sin embargo, los usuarios pueden personalizar qué Wearables están ocultos o mostrándose desde el Backpack.

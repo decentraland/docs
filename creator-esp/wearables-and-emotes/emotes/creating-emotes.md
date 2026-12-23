@@ -107,10 +107,12 @@ El Builder mide cuánto se alejan las caderas (`Avatar_Hips`) del centro del ár
 | Movimiento de las caderas                                   | Resultado                                                       |
 | ----------------------------------------------------------- | --------------------------------------------------------------- |
 | Hasta 1 m del centro                                        | Aceptado                                                        |
-| Entre 1 m y 1.5 m del centro                                | Advertencia: un curador evalúa si el movimiento tiene una razón |
+| Entre 1 m y 1.5 m del centro                                | Advertencia: verifica que el movimiento sea intencional         |
 | Más de 1.5 m del centro                                     | Error                                                           |
 | Más de 1 m hacia arriba o hacia abajo desde el primer frame | Advertencia: verifica que el movimiento sea intencional         |
 | Más de 4 m hacia arriba o hacia abajo desde el primer frame | Error                                                           |
+
+El Builder también sigue cada prop durante todo el emote. Un prop que sale hasta 25 cm del cubo de 4 x 4 x 4 m recibe una advertencia, y uno que sale más recibe un error.
 
 ![Avatar centered.](https://raw.githubusercontent.com/decentraland/documentation-creators/main/images/emotes/animation_area_center.png)
 
@@ -201,7 +203,7 @@ El Builder revisa cada una de las especificaciones de abajo. También revisa que
 
 - **Solo se animen huesos.** Cada pista de animación debe apuntar a un hueso de la armature del avatar, a un spring bone o a un hueso de la armature del prop. Una pista que apunta a una malla o a cualquier otro objeto es un error.
 - **Los bucles cierren.** En un emote configurado en loop, el último frame debería tener la misma pose que el primero. Si no es así, el emote recibe una advertencia que lista los huesos que saltan.
-- **El avatar se quede dentro del área de animación.** Consulta [Animation Area](#ground-reference-and-animation-area).
+- **El avatar y los props se queden dentro del área de animación.** Consulta [Animation Area](#ground-reference-and-animation-area).
 
 ### **La Longitud de la Animación** {#the-animation-length}
 

@@ -108,7 +108,7 @@ When you install skills into your agent, the following capabilities are availabl
 | `composites`           | Composite file format reference for static scene content            |
 | `lighting-environment` | Dynamic lighting, shadows, skybox, fog, environment settings        |
 | `particle-system`      | Particle effects — fire, smoke, sparks, snow, fireworks             |
-| `npcs`                 | Non-player characters — NPC Toolkit library and manual approaches   |
+| `npcs`                 | Non-player characters: NPC smart item, avatars and custom models    |
 | `player-avatar`        | Player position, profile, avatar customization, attachments         |
 | `player-physics`       | Physics forces — impulses, knockback, continuous forces             |
 | `nft-blockchain`       | NFT display and blockchain/crypto interactions                      |

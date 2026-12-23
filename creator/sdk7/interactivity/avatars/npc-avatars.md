@@ -9,7 +9,7 @@ Display an avatar as an entity in a scene.
 To add and dress NPCs without code, use the Scene Editor in the Creator Hub. See [NPCs and Player Avatars](../../../scene-editor/build/avatars-and-npcs.md).
 
 {% hint style="info" %}
-**💡 Tip**: Try the [NPC Toolkit library](https://github.com/decentraland-scenes/dcl-npc-toolkit) for an easier experience dealing with NPCs, especially if you need to interact via a conversation tree.
+**💡 Tip**: For an NPC that players can click to talk to, with a conversation tree, use the [NPC smart item](../../../scene-editor/interactivity/smart-items.md#npc).
 {% endhint %}
 
 ## Create an avatar

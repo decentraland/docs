@@ -33,6 +33,7 @@ The following helper functions are available in the `inputSystem` namespace, and
 * `inputSystem.isTriggered`: Returns true if an input action ocurred since the last tick.
 * `inputSystem.isPressed`: Returns true if an input is currently being pressed down. It will return true on every tick until the button goes up again.
 * `inputSystem.getInputCommand`: Returns an object with data about the input action.
+* `inputSystem.getInputCommands`: Goes through every input action since the last tick. See [Read every input event of the tick](#read-every-input-event-of-the-tick).
 
 See the sections below for more details on each.
 
@@ -134,6 +135,21 @@ engine.addSystem(() => {
 {% endhint %}
 
 See [Data from input action](system-based-events.md#data-from-input-action) for more info. This method also grants you more detailed data about the hit of the pointer event.
+
+### Read every input event of the tick
+
+`inputSystem.getInputCommand()` returns one event. To go through every input event that reached your scene since the last tick, on any entity and for any button, loop over `inputSystem.getInputCommands()`. Events of the same entity come together, oldest first.
+
+```ts
+engine.addSystem(() => {
+	for (const command of inputSystem.getInputCommands()) {
+		// Which button, which kind of event, and which entity it hit
+		console.log(command.button, command.state, command.hit?.entityId)
+	}
+})
+```
+
+Each item has the same data as the result of `getInputCommand()`. `getInputCommands()` requires `@dcl/sdk` 7.36.0 or later.
 
 ### Input button up
 

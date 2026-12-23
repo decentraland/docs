@@ -23,7 +23,7 @@ To assign admins, you need to add the **Admin Tools** smart item to your scene.
 ![ ](../../images/editor/admin/admin-smart-item.webp)
 
 {% hint style="warning" %}
-**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.33.0 or later in your scene. With an older SDK, the scene fails to build after you add it. Update your scene to use the latest dependencies.
+**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.35.1 or later in your scene. If your scene has an older SDK, the Creator Hub doesn't add the item and shows a **Dependency Update Required** message instead. Click **Update SDK**, then add Admin Tools again. You can also update ahead of time with **Update** on the "New dependencies version detected" notice.
 
 <img src="../../images/editor/admin/update-dependencies.webp" alt=" " data-size="original">
 {% endhint %}

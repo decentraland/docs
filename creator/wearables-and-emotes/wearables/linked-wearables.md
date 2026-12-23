@@ -312,7 +312,7 @@ Once all the files are ready, to upload the wearables in bulk, follow these step
 - There's no `wearable.json` file in the zip.
 - The ZIP file doesn't have in its root directory the `wearable.json` file.
 - The `wearable.json` has an incorrect format or values.
-- The file is bigger than 3MBs. Linked Wearables have the same limitation as regular wearables in terms of size as the standard ones.
+- The file is bigger than 3 MB, or 9 MB for a skin. Linked Wearables have the same size limits as regular wearables.
 - The custom optional thumbnail image is not a png file.
 
 ## Seeing the wearables in Decentraland
@@ -473,8 +473,8 @@ The following sections will show you how to publish your Linked Wearables to be 
 
 Creating Linked Wearables has a cost depending on the type of Linked Wearable Collection you chose to build:
 
-1. **Standard**: each published wearable costs the same as a regular wearable: USD 100 payable in MANA.
-2. **Programmatic**: a fixed fee, payed once for all the wearables you'll be publishing. This fee equals publishing 20 regular wearables: 2000 USD payable in MANA.
+1. **Standard**: each published wearable costs the same as a regular wearable: 25 USD payable in MANA. For a limited time, the Decentraland Foundation covers 20 USD, so **you pay only 5 USD per wearable**.
+2. **Programmatic**: a fixed fee, paid once for all the wearables you'll be publishing. This fee equals publishing 20 regular wearables: 500 USD payable in MANA. For a limited time, the Decentraland Foundation covers 400 USD, so **you pay only 100 USD**.
 
 For more information about the type of collection you're creating, check the [NFT Collections & Linked Wearables Collections](linked-wearables.md#types-of-linked-wearables-collections) section.
 

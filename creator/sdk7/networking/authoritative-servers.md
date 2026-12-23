@@ -324,9 +324,10 @@ export function main() {
 
 #### Custom Components
 
-You can also apply `validateBeforeChange()` on custom components defined by the scene.
+You can also apply `validateBeforeChange()` on custom components defined by the scene. Export a function that sets up the validation from the file that defines the component:
 
 ```typescript
+// src/shared/schemas.ts
 import { engine, Schemas } from "@dcl/sdk/ecs"
 import { isServer } from "@dcl/sdk/network"
 import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
@@ -337,15 +338,29 @@ export const GameState = engine.defineComponent("game:State", {
   timeRemaining: Schemas.Int,
 })
 
-export function main() {
-  // Only the server can modify this component
-  if (isServer()) {
-    GameState.validateBeforeChange((value) => {
-      return value.senderAddress === AUTH_SERVER_PEER_ID
-    })
-  }
+// Only the server can modify this component
+export function protectGameState() {
+  if (!isServer()) return
+  GameState.validateBeforeChange((value) => {
+    return value.senderAddress === AUTH_SERVER_PEER_ID
+  })
 }
 ```
+
+Then call it from `main()`:
+
+```typescript
+// src/index.ts
+import { protectGameState } from "./shared/schemas"
+
+export function main() {
+  protectGameState()
+}
+```
+
+{% hint style="warning" %}
+**📔 Note**: Only the `main()` of `index.ts` runs. If you write the validation in a `main()` of another file, it's never installed, and you don't see any error.
+{% endhint %}
 
 ## Messages
 
@@ -973,7 +988,7 @@ src/
 │   ├── server.ts         # Game loop, message handlers, state mutations
 │   └── gameState.ts      # Helper functions for server state
 └── shared/
-    ├── schemas.ts        # Component definitions + validateBeforeChange
+    ├── schemas.ts        # Component definitions + functions that set up their validation
     └── messages.ts       # registerMessages() — imported by both sides
 ```
 
@@ -1305,10 +1320,12 @@ As an alternative, you can open a second Decentraland explorer window by writing
   ```typescript
   import { isServer } from "@dcl/sdk/network"
 
-  if (isServer()) {
-    console.log("[SERVER] Starting...")
-  } else {
-    console.log("[CLIENT] Starting...")
+  export function main() {
+    if (isServer()) {
+      console.log("[SERVER] Starting...")
+    } else {
+      console.log("[CLIENT] Starting...")
+    }
   }
   ```
 

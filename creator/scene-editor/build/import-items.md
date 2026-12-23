@@ -173,7 +173,7 @@ To change this, right-click a file or folder and choose **Leave out when publish
 If something in your scene uses a file that is left out, players won't see it. The Creator Hub warns you in two places:
 
 - A field that points at the file reads **Left out of the published scene: players won't see this file.**
-- When you add the file to your scene, the **This asset won't be published** window opens. Choose **Move to assets folder** or **Include when publishing** to fix it, or **Keep it out** to leave it as it is. If the file is left out by a rule you wrote, the window tells you which line to remove from `.dclignore`.
+- When you add the file to your scene, the **This asset won't be published** window opens. Choose **Move to assets folder** or **Include when publishing** to fix it, or **Keep it out** to leave it as it is. If neither button can fix it, for example because the file is inside a folder that's left out, the window asks you to edit `.dclignore` yourself: remove the line that covers the file.
 
 {% hint style="info" %}
 **💡 Tip**: A file that's left out doesn't show in a preview either. If a model is missing when you test your scene, check whether it's greyed.

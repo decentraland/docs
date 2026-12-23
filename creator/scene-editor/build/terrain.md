@@ -66,18 +66,18 @@ Pick a brush in **Sculpt**, or press its number, then drag over the ground:
 | 6 | **Stamp** | Presses a shape into the ground. You can use your own PNG or JPEG image as the shape. |
 | 7 | **Hole** | Cuts through the ground, so players can go through it. Hold **Shift** to fill it back in. |
 
-The ground is a single surface seen from above, so it can't form caves or overhangs. For a cave entrance, cut a hole and place your own models under or around it.
+The ground is a single surface seen from above, so it can't form caves or overhangs. For a cave entrance, cut a hole and place your own models under or around it. New holes get a dark floor that hides what's below: to see into the cave, turn off **Dark floor under new holes** in **More settings** before you cut the hole.
 
 ### Dig below ground level
 
-The ground can't go below 0 meters. To dig ponds or valleys in a flat terrain, raise all of it first: open **Generate** and use **Raise base level…**. Turn on **Move the scene's items up too** to keep your items standing on the ground.
+The ground can't go below 0 meters. To dig ponds or valleys in a flat terrain, raise all of it first: open **Generate**, then **More settings**, and click **Raise base level…**. Leave **Move the scene's items up too** on to keep your items standing on the ground.
 
 ## Paint the ground
 
 A new terrain comes with four layers: **Grass**, **Dirt**, **Rock** and **Sand**. Pick one in **Paint** and drag over the ground. Hold **Shift** to paint it away.
 
 - **Add a layer**: choose one of the built-in textures, such as snow, mud or cobblestone, a texture from your scene, or **Your own image…** (PNG, JPEG or WebP). A terrain holds up to 8 layers. Your image repeats every 4 meters, so use one that tiles without visible edges.
-- **Auto**: gives the ground back to the layers' own rules, which pick a texture from the slope and the height.
+- **Auto**: gives the ground back to the layers' own rules, which pick a texture from the slope and the height. The four starting layers have no rules, so on a new terrain **Auto** paints everything it touches with **Grass**.
 - **Tint**: colors the ground without changing its texture.
 - **From image**: paints a layer from a greyscale image.
 
@@ -125,13 +125,13 @@ Open **Generate** to replace the shape of the whole terrain. Pick one of the lan
 
 A heightmap is a greyscale image where dark areas are low and light areas are high. You can make one in other terrain tools, or from real places.
 
-1. Open **Generate** and choose **Import heightmap…**.
+1. Open **Generate**, then **More settings**, and click **Import heightmap…**.
 2. Pick an image. The top of the image is the north of your scene. A 16-bit greyscale PNG gives the smoothest result.
 3. Set the height in meters for black and for white.
 4. If the image doesn't have the shape of your scene, choose whether to stretch or crop it.
 5. Click **Apply**.
 
-**Export 16-bit PNG** saves the current ground as a heightmap, which you can edit in another program and import again.
+**Export 16-bit PNG**, also in **More settings**, saves the current ground as a heightmap, which you can edit in another program and import again.
 
 ## Terrain settings
 
@@ -139,14 +139,18 @@ The settings button of the Terrain toolbar holds the options for the whole terra
 
 - **Keep the scene's outer edge at ground level**: slopes the ground down at the borders of your scene, so it meets the neighboring parcels.
 - **Mesh detail**: **Exact**, **Balanced** or **Light**. See [Keep your terrain light](#keep-your-terrain-light).
-- **Grid**: the distance between the points of the ground, 0.5 m or 0.25 m. The smaller one allows finer shapes, with four times as many triangles.
+- **Grid**: the distance between the points of the ground, 0.25 m (the default) or 0.5 m. The smaller one allows finer shapes, but can take up to four times as many triangles.
 - **Remove terrain**: deletes the terrain from your scene.
 
 The **View** button shows slopes in color, or contour lines. These are guides for you: players don't see them.
 
 ### If you resize your scene
 
-If you change your scene's parcels, the tool tells you that **The scene's parcels changed since the terrain was made.** Click **Fit to the parcels** to update the terrain.
+If you add or remove parcels, the tool tells you that **The scene's parcels changed since the terrain was made.** Click **Fit to the parcels** to update the terrain. New parcels start flat.
+
+{% hint style="danger" %}
+**❗Warning**: Don't click **Fit to the parcels** if your scene moved to other coordinates, for example after you published it to LAND. The terrain is saved by parcel coordinates, so the tool doesn't find it in the new place and makes the ground flat. If that happens, press **Ctrl+Z** (**Cmd+Z** on Mac) to get your terrain back.
+{% endhint %}
 
 ## Keep your terrain light
 
@@ -154,8 +158,8 @@ The Terrain tool has a meter that compares your terrain with your scene's [limit
 
 To bring it down:
 
-- Set **Mesh detail** to **Balanced** or **Light**. This merges triangles where the ground is smooth. Flat ground takes very few triangles at any setting.
-- Keep **Grid** at 0.5 m unless you need small details.
+- Set **Mesh detail** to **Light**, or keep it on **Balanced**, the default. Both merge triangles where the ground is smooth, so flat ground takes very few. **Exact** doesn't merge any.
+- Set **Grid** to 0.5 m unless you need small details.
 - Scatter fewer copies, and choose simple models. Each copy adds all of its model's triangles.
 - Lower the grass budget.
 

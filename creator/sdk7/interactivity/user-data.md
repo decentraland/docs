@@ -550,3 +550,7 @@ export function getCursorUiPosition() {
 ```
 
 If you set your own `virtualWidth` and `virtualHeight` when you call `setUiRenderer()`, use those values here.
+
+{% hint style="warning" %}
+**📔 Note**: This example is for desktop. The mobile app uses a different [virtual size](../2d-ui/onscreen-ui.md#default-virtual-size) by default, and places the UI inside the device's [safe area](../2d-ui/onscreen-ui.md#screen-inset-area), so the position would be off there.
+{% endhint %}

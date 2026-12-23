@@ -49,7 +49,7 @@ Some smart items need a recent version of the SDK in your scene. If your scene's
 
 Smart items get fixes and improvements over time. When you open a scene that has older copies, the Creator Hub shows a notice such as **3 smart items in this scene are outdated.** To update them:
 
-1. Click **Update** in the notice. The **Update smart items** window lists the items, how many copies of each you have, and what changes in each one.
+1. Click **Update** in the notice. The **Update smart items** window lists the items and how many copies of each you have, and warns you about anything you could lose.
 2. Read the warnings, especially the list of files that will be replaced.
 3. Click **Update**. To leave it for another moment, click **Update later**.
 
@@ -59,7 +59,7 @@ An update keeps where you placed each copy, its size, the settings you changed, 
 **❗Warning**: If you edited the files of a smart item yourself, such as its script, its 3D model or its sounds, the update replaces them and your edits are lost. The window lists those files. Click **Update later** and copy them to another folder first.
 {% endhint %}
 
-Some updates change whether an item is shared between players. See [Multiplayer](#multiplayer). After you update an **Admin Tools** item, check its settings, because you may need to configure some of them again.
+Many items that used to be shared between players no longer are after the update, and the window doesn't tell you. If your scene relies on everyone seeing the same thing, check those items and [share them again](#share-an-item-with-all-players). See [Multiplayer](#multiplayer) for which items are shared. After you update an **Admin Tools** item, check its settings, because you may need to configure some of them again.
 
 [Run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor) after an update to check that everything works. If something is wrong, press **Ctrl+Z** (**Cmd+Z** on Mac): one undo takes the whole update back, files included.
 
@@ -390,7 +390,7 @@ To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and 
 
 ## Multiplayer
 
-Some smart items are shared between all the players in the scene, and others change only for the player who uses them. An item is shared when it has a **Multiplayer** component.
+Some smart items are shared between all the players in the scene, and others change only for the player who uses them. Most shared items have a **Multiplayer** component. A few, like the **Health Bar** and the **Admin Tools**, share their data from their own script instead.
 
 | | Items | What other players see |
 | --- | --- | --- |
@@ -415,7 +415,7 @@ If there are no players near the scene, then the scene is restored to its defaul
 
 Make sure you design your scene so that the actions of one player don't sabotage the scene for others that come later. For example, if the scene is a puzzle game, you can use a _delay_ action on a _tools_ smart item to make all the items in the scene reset to their initial state a few seconds after the puzzle is solved.
 
-To make a shared item change only for the player who uses it, remove its **Multiplayer** component.
+To make a shared item change only for the player who uses it, remove its **Multiplayer** component. You can't do this with items that share from their script, like the **Health Bar** and the **Admin Tools**.
 
 ## Troubleshooting
 

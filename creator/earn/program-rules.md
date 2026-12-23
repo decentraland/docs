@@ -124,7 +124,7 @@ Creator Hub shows your experience's metrics during the Cycle so you can follow h
 The **My Places** tab of the **Earn** section shows three metrics for each experience, counted from the start of the current Cycle:
 
 - **New Players Attributable:** the new Decentraland players your experience brought in.
-- **D3 Retention:** the share of players who came back three days after their first visit. It reads **No data** for the first few days of a Cycle.
+- **D3 Retention:** the share of new users who came back to your place within 3 days of their first visit. It reads **No data** for the first few days of a Cycle.
 - **Active Playtime:** the time players spent playing. Time spent away from the keyboard (AFK) isn't counted.
 
 To see your totals for a past Cycle, pick it from the Cycle dropdown. Until its results are final, the tab shows the date they were last updated.

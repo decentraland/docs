@@ -6,7 +6,7 @@ description: React to the player's mouse movement in real time, to drive drag ge
 
 Your scene can read the player's raw mouse movement on every frame, and use it to drive real-time interactions: drag and swipe gestures, spinning or sliding objects as the player drags them, or steering a custom camera like in a first-person shooter.
 
-To do this, read the `screenDelta` property of the `PrimaryPointerInfo` component on `engine.RootEntity`. This property is a `Vector2` that reports how many pixels the mouse moved since the last frame. Positive `x` values mean the mouse moved right, positive `y` values mean it moved down, matching the screen's origin at the top-left corner — the same coordinate space as `UiTransform` and `UiCanvasInformation`. On frames where the mouse doesn't move, both values are 0.
+To do this, read the `screenDelta` property of the `PrimaryPointerInfo` component on `engine.RootEntity`. This property is a `Vector2` that reports how many pixels the mouse moved since the last frame. Positive `x` values mean the mouse moved right, positive `y` values mean it moved down, matching the screen's origin at the top-left corner. These are screen pixels, which have a different scale than the values in `UiTransform`. See [Place a UI element at the cursor](user-data.md#place-a-ui-element-at-the-cursor). On frames where the mouse doesn't move, both values are 0.
 
 ```ts
 import { engine, PrimaryPointerInfo } from '@dcl/sdk/ecs'

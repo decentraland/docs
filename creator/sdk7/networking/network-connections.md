@@ -69,7 +69,7 @@ The fetch command returns a `response` object with the following data:
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: Each Decentraland scene is only permitted to perform one `fetch` command at a time. This has no effect on how the scene code must be structured, as requests are queued internally. If your scene requires sending multiple requests to different endpoints, keep in mind that each request is only sent when the previous one has been responded.
+**📔 Note**: Don't count on many `fetch` calls running at the same time. The mobile app sends at most two at once for each scene, and the others wait for their turn. You don't need to change how you write your code, but a slow request can delay the next ones. Code that runs on a [Multiplayer Server](authoritative-servers.md#external-fetch) has a different limit, and there the extra calls fail.
 {% endhint %}
 
 ## Signed requests

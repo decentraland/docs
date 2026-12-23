@@ -243,6 +243,38 @@ timers.setTimeout(() => {
 ```
 
 
+## Physics 2 pushes
+
+By default, an impulse gives the player a separate push that fades over time. Pass `{ physics: 2 }` as the last argument to change the player's own velocity instead:
+
+* An **impulse** changes the player's velocity at once. Gravity and other forces then act on that velocity.
+* A **continuous force** accelerates the player alongside gravity.
+
+```ts
+import { engine, Physics } from '@dcl/sdk/ecs'
+import { Vector3 } from '@dcl/sdk/math'
+
+// Impulse
+Physics.applyImpulseToPlayer(Vector3.create(0, 10, 0), { physics: 2 })
+
+// Impulse, with a direction and a magnitude
+Physics.applyImpulseToPlayer(Vector3.Up(), 10, { physics: 2 })
+
+// Continuous force
+const windSource = engine.addEntity()
+Physics.applyForceToPlayer(windSource, Vector3.create(5, 0, 0), { physics: 2 })
+
+// Force for 1.5 seconds
+const gustSource = engine.addEntity()
+Physics.applyForceToPlayerForDuration(gustSource, 1.5, Vector3.create(0, 15, 0), { physics: 2 })
+```
+
+`applyKnockbackToPlayer()` and `applyRepulsionForceToPlayer()` don't take this option. Pushes of both kinds can be active at the same time, and each kind is added up on its own.
+
+{% hint style="warning" %}
+**📔 Note**: Physics 2 pushes require `@dcl/sdk` 7.36.0 or later. Only the Bevy web client applies them. The desktop client and the mobile app ignore them, so the player isn't pushed at all there. Leave the option out if your scene needs the push to work for everyone.
+{% endhint %}
+
 ## Forces while gliding
 
 While the player is gliding, continuous forces behave differently:

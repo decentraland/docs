@@ -259,7 +259,7 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 
 ## Creator Hub
 
-### 1.3.0 (Dec 22, 2026)
+### 1.4.0 (Dec 23, 2026)
 
 * **Terrain tool (experimental)**: sculpt, paint and decorate your scene's ground with brushes, start from a ready-made landscape, or import a heightmap. The result is saved as ordinary models. Turn it on in **Settings** > **EXPERIMENTAL** > **Terrain tool**. See [Terrain](../../scene-editor/build/terrain.md). [#3909](https://github.com/decentraland/dcl-one/pull/3909), [#5367](https://github.com/decentraland/dcl-one/pull/5367)
 * **Update your smart items**: when you open a scene with outdated smart items, the Creator Hub offers to update them, and lists what changes and which of your edited files would be replaced before you accept. See [Update the smart items in your scene](../../scene-editor/interactivity/smart-items.md#update-the-smart-items-in-your-scene). [#4752](https://github.com/decentraland/dcl-one/pull/4752)

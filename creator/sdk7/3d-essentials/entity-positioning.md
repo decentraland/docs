@@ -524,6 +524,26 @@ Entity rendering is locally determined on each instance of the scene. Attaching 
 
 The `AvatarAttach` component overwrites the values in the `Transform` component. Any values you put in the `Transform` component are replaced by the relative position of the entity to that of the player's Transform, these values are updated frame by frame as the player moves and animates.
 
+If you remove `AvatarAttach` from an entity and want to keep using that entity, write its `Transform` again a few ticks later. On the desktop client, removing the component hides the entity far away from your scene, and a `Transform` written in the same tick is lost.
+
+```ts
+import { AvatarAttach, engine, Entity, Transform } from '@dcl/sdk/ecs'
+import { Vector3 } from '@dcl/sdk/math'
+
+function detachAndPlace(entity: Entity, position: Vector3) {
+	AvatarAttach.deleteFrom(entity)
+
+	let ticks = 0
+	function placeLater() {
+		ticks++
+		if (ticks < 5) return
+		engine.removeSystem(placeLater)
+		Transform.createOrReplace(entity, { position })
+	}
+	engine.addSystem(placeLater)
+}
+```
+
 If you need to position an entity with an offset from the anchor point on the avatar, or a different rotation or scale, do this via a parent entity.
 
 1. Create an invisible entity with just a `Transform` and an `AvatarAttach` component. Its `Transform` values will be overwritten as the player moves

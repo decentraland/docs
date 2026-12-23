@@ -256,3 +256,7 @@ You can use the method below to make a system self-terminate when its purpose is
     }
     engine.addSystem(mySystem)
 ```
+
+{% hint style="warning" %}
+**📔 Note**: When a system removes itself, the system that runs right after it is skipped for that one tick. If that matters in your scene, set a flag to make the system do nothing instead of removing it.
+{% endhint %}

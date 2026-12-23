@@ -19,10 +19,11 @@ To find your way around the Scene Editor:
 
 - Use **W** and **S** to move close or far. You can also use the mouse scroll wheel, or **+** and **-** keys
 - Use **A** and **D** to move sideways.
+- With the default Bevy renderer, the arrow keys work like **W**, **A**, **S** and **D**.
 - Use **Q** and **E** to move up and down.
 - Click the **Right Mouse Button** and drag to rotate the camera.
 - With the Babylon renderer, press **Space bar** to reset the camera back to the default position. With the default Bevy renderer, **Space** moves the camera up. See [Move the free camera](about-editor.md#move-the-free-camera).
-- Use **Left Mouse Button** to click and select items and to move them around.
+- Use **Left Mouse Button** to click and select items, and to drag the gizmos that move them.
 
 ## Preview on mobile
 
@@ -41,6 +42,8 @@ You can also add a single copy of the item by holding **Shift** while you drag t
 ![](../../images/editor/ground-entities.webp)
 
 The collection of ground items appear in the [entity tree](scene-editor-essentials.md#the-entity-tree) inside a folder. Each one of them is locked, to prevent accidentally selecting. [Untoggle](scene-editor-essentials.md#lock-or-hide-items) the items to move or edit them.
+
+To make hills, valleys and ponds instead of flat ground, use the experimental [Terrain](../build/terrain.md) tool.
 
 ## Add items
 
@@ -67,16 +70,14 @@ See [Import items](../build/import-items.md) for adding your own custom 3D model
 {% hint style="warning" %}
 **📔 Note**: Once you dragged a 3D model into your scene, it's downloaded into your project folder and remains there even if you delete it. These unused models can increase the size of your scene.
 
-Open the **Local Assets** tab to delete any unused models.
+To delete them, see [Clean up assets](#clean-up-assets).
 {% endhint %}
 
 ## Position items
 
 {% embed url="https://www.youtube.com/watch?v=cNl02PFPdcQ" %}
 
-Click with the **Left Mouse Button** and drag a selected item to move it freely around the scene at ground level.
-
-You can also use the tools on the top menu:
+Click an item to select it, then move it with one of the tools on the top menu:
 
 ![](../../images/editor/gizmos.webp)
 
@@ -99,7 +100,21 @@ To change the movement granularity and other settings, click the arrow beside th
 - **Scale**: The size of scale increments when snapping is on.
 - **Align to world**: A single checkbox that refers to the axis used by the gizmos. When checked, the Move and Rotate tool axis always align with the world, and don't change with the object's orientation. When unchecked, they align with the object's orientation.
 
-To select multiple items at the same time, press and hold the _Control_ key while selecting them. You can then move, rotate, scale, duplicate or delete all of them in a single action.
+### Select several items
+
+Drag over the canvas to draw a rectangle. When you release, every item it touches is selected, including items behind others. You can then move, rotate, scale, duplicate or delete all of them in a single action.
+
+| Action | Result |
+| --- | --- |
+| Drag | Selects the items the rectangle touches |
+| **Shift** + drag | Adds them to the selection |
+| **Ctrl** + drag (**Cmd** on Mac) | Takes them out of the selection |
+| **Esc** while dragging | Cancels |
+| **Ctrl** + click (**Cmd** on Mac) | Adds a single item to the selection |
+
+[Locked and hidden items](#lock-or-hide-items) are never selected this way, and neither are items created by your code. Clicking a locked item, like the ground, clears the selection.
+
+You can drag to select while the scene is stopped, or paused with the free camera. With the [Babylon renderer](about-editor.md#the-babylon-renderer), select items one by one with **Ctrl** + click.
 
 ### Type an exact amount
 

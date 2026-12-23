@@ -47,6 +47,8 @@ You can add as many states as you want to a smart item. Just click the **Add New
 
 One of the states is selected as the default, the item will always start in this state when the scene runs. You can assign a different state to be the default by clicking the three dots next to another one of the states and selecting **Set as Default**.
 
+Each player has their own copy of an item's state, unless the item shares it. To make a state change for everyone in the scene, the item needs a **Multiplayer** component with its state ticked. See [Multiplayer](smart-items.md#multiplayer).
+
 {% hint style="info" %}
 **💡 Tip**: Keep interactions between items simple. For example, avoid scenarios like having a button that opens a door by triggering three actions: play the door's animation, play the door's sound and change the door's state. Instead, make the button change the door's state. Then use an **On State Change** trigger so that the door itself handles playing the animation and sound whenever the state changes.
 {% endhint %}

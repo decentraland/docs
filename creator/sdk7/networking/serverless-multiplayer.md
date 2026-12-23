@@ -85,7 +85,7 @@ Here the EntityEnumId enum is used to tag entities with a unique identifier, ens
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: Avoid using numbers that are higher than **8001** if your scene also includes Smart Items. Items that are created by the [Creator Hub](../../scene-editor/get-started/about-editor.md) with a Multiplayer component will use automatically assigned IDs from 8001 up. Any ID lower than 8001 is safe to assign to your synced entities.
+**📔 Note**: Avoid using numbers that are higher than **8001** if your scene also includes Smart Items. Items that are created by the [Creator Hub](../../scene-editor/get-started/about-editor.md) with a Multiplayer component will use automatically assigned IDs from 8001 up. Any ID lower than 8001 is safe to assign to your synced entities. [Not all Smart Items](../../scene-editor/interactivity/smart-items.md#multiplayer) have that component.
 {% endhint %}
 
 **Create fixed-id entities once and reuse them**

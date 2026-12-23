@@ -376,7 +376,7 @@ The `emissiveTexture` can accentuate glow on certain parts of a material, to ach
 
 Another alternative for changing a texture's scale or alignment is to configure _uv_ properties on the [MeshRenderer component](../3d-essentials/shape-components.md).
 
-You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces.
+You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces. For each face, list the corners in this order, as seen by someone looking at that face: bottom-left, top-left, top-right, bottom-right.
 
 ```ts
 const meshEntity = engine.addEntity()
@@ -386,25 +386,21 @@ Transform.create(meshEntity, {
 MeshRenderer.setPlane(
 	meshEntity,
 	[
+		// Front face
+		0, 0.75, // bottom-left corner
+		0, 1, // top-left corner
+		0.25, 1, // top-right corner
+		0.25, 0.75, // bottom-right corner
+
+		// Back face
 		0, 0.75,
-
-		0.25, 0.75,
-
-		0.25, 1,
-
 		0, 1,
-
-		0, 0.75,
-
-		0.25, 0.75,
-
 		0.25, 1,
-
-		0, 1,
+		0.25, 0.75,
 	]
 )
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/wood.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -419,9 +415,9 @@ const meshEntity = engine.addEntity()
 Transform.create(meshEntity, {
 	position: Vector3.create(4, 1, 4),
 })
-MeshRenderer.setBox(meshEntity, setUVs(3, 3))
+MeshRenderer.setPlane(meshEntity, setUVs(3, 3))
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/atlas.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -430,36 +426,22 @@ Material.setPbrMaterial(myEntity, {
 
 function setUVs(rows: number, cols: number) {
 	return [
-		// North side of unrortated plane
-		0, //lower-left corner
-		0,
+		// Front face
+		0, 0, // bottom-left corner
+		0, rows, // top-left corner
+		cols, rows, // top-right corner
+		cols, 0, // bottom-right corner
 
-		cols, //lower-right corner
-		0,
-
-		cols, //upper-right corner
-		rows,
-
-		0, //upper left-corner
-		rows,
-
-		// South side of unrortated plane
-		cols, // lower-right corner
-		0,
-
-		0, // lower-left corner
-		0,
-
-		0, // upper-left corner
-		rows,
-
-		cols, // upper-right corner
-		rows,
+		// Back face
+		0, 0,
+		0, rows,
+		cols, rows,
+		cols, 0,
 	]
 }
 ```
 
-For setting the UVs for a `box` mesh shape, the same structure applies. Each of the 6 faces of the cube takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array.
+A `box` mesh shape needs more values: each of its 6 faces takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array, so you can't reuse the array of a plane. Don't assume that every face lists its corners in the same order as a plane: check each face in a preview.
 
 {% hint style="warning" %}
 **📔 Note**: Uv properties are currently only available on `plane` and on `box` shapes. Also, _uv_ values affect all the texture layers equally, since they are set on the _shape_.

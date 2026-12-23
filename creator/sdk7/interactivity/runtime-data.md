@@ -140,10 +140,26 @@ onPlayerLanguageChanged.add(({ language }) => {
 })
 ```
 
-`onPlayerLanguageChanged` fires whenever the player changes the client language while in your scene. Older clients never emit it.
+`onPlayerLanguageChanged` fires whenever the player changes the client language while in your scene. Clients that don't report a language never emit it.
 
 {% hint style="warning" %}
 **📔 Note**: `getPlayerLanguage()` returns `'en'` until the explorer has reported its language back to the scene, which happens shortly after the scene starts. It also returns `'en'` on clients that don't report a language. Both functions require `@dcl/sdk` version 7.30.0 or newer.
+{% endhint %}
+
+### Get the device language
+
+Use `getSystemLanguage()` to know the language of the player's device, as set in its operating system. This can differ from the client language that `getPlayerLanguage()` returns. For example, a player can run the client in English on a phone set to Spanish. The value is also a BCP 47 tag, like `'es-AR'`.
+
+```ts
+import { getSystemLanguage } from '@dcl/sdk/platform'
+
+console.log('DEVICE LANGUAGE: ', getSystemLanguage())
+```
+
+There is no event for changes to the device language.
+
+{% hint style="warning" %}
+**📔 Note**: `getSystemLanguage()` requires `@dcl/sdk` 7.36.0 or later. It returns `'en'` until the explorer has reported back to the scene, and always on clients that don't report the device language. The desktop client doesn't report it, so there it's always `'en'`. Use `getPlayerLanguage()` to pick your scene's translations, and treat the device language as an extra hint.
 {% endhint %}
 
 ## The EngineInfo Component
@@ -227,6 +243,6 @@ engine.addSystem(function waitForSceneRevealed() {
 {% hint style="warning" %}
 **📔 Note**: Your scene keeps running normally while `sceneHidden` is `true`, it's only not being displayed. Don't use this field to pause your scene's logic, use it to time what the player is meant to witness.
 
-`scene_hidden` requires an up-to-date `@dcl/sdk` and a recent version of the Decentraland Explorer. On older clients the field stays at its default value of `false`, so a scene that waits on it still runs — it just won't be in sync with the loading screen fade-out.
+`scene_hidden` requires an up-to-date `@dcl/sdk`. On a client that doesn't set the field, it stays at its default value of `false`, so a scene that waits on it still runs. It just won't be in sync with the loading screen fade-out.
 {% endhint %}
 

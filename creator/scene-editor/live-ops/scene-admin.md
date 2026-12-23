@@ -23,7 +23,7 @@ To assign admins, you need to add the **Admin Tools** smart item to your scene.
 ![ ](../../images/editor/admin/admin-smart-item.webp)
 
 {% hint style="warning" %}
-**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.33.0 or later in your scene. With an older SDK, the scene fails to build after you add it. Update your scene to use the latest dependencies.
+**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.35.1 or later in your scene. If your scene has an older SDK, the Creator Hub doesn't add the item and shows a **Dependency Update Required** message instead. Click **Update SDK**, then add Admin Tools again. You can also update ahead of time with **Update** on the "New dependencies version detected" notice.
 
 <img src="../../images/editor/admin/update-dependencies.webp" alt=" " data-size="original">
 {% endhint %}
@@ -80,13 +80,13 @@ async function onPlayerSpawn() {
 
 One of the most common actions for admins to do is to play videos. The admin panel includes a video player section where they can control anything related to videos.
 
-To enable this, you need to add a **Video Player** smart item to your scene and link it to the Admin Tools smart item.
+To enable this, you need to add a **Video Screen** smart item to your scene and link it to the Admin Tools smart item.
 
-1.  Add a **Video Player** smart item to your scene
+1.  Add a **Video Screen** smart item to your scene
 
     ![ ](../../images/editor/admin/video-player-item.webp)
 
-    See [Video Screen](../interactivity/video-screen.md) for more details on how you can configure the default media source and other settings of the Video Player smart item. Most of these configurations can be overriden by the admin once the scene is running.
+    See [Video Screen](../interactivity/video-screen.md) for more details on how you can configure the default media source and other settings of the Video Screen smart item. Most of these configurations can be overriden by the admin once the scene is running.
 
     {% hint style="warning" %}
     **📔 Note**: An admin can only manage videos that play on the Video Screen smart item, not on screens added via SDK code.
@@ -94,7 +94,7 @@ To enable this, you need to add a **Video Player** smart item to your scene and 
     You can include as many video screens as you want. In general, avoid having more than one different video playing at the same time, as that hurts performance a lot.
     {% endhint %}
 
-2.  Open the Admin Tools smart item and expand the **Video Control** group. Make sure **Is Enabled** is checked. Under **Video Players**, click **Add**, pick the screen in the **Entity** field (it only lists Video Player items) and give it a **Custom Name** to display on the admin panel. You can add as many screens as you want, each screen is controlled independently.
+2.  Open the Admin Tools smart item and expand the **Video Control** group. Make sure **Is Enabled** is checked. Under **Video Players**, click **Add**, pick the screen in the **Entity** field (it only lists Video Screen items) and give it a **Custom Name** to display on the admin panel. You can add as many screens as you want, each screen is controlled independently.
 
     <img src="../../images/editor/admin/multi-video-setup.webp" alt="Scene name" width="300"/>
 

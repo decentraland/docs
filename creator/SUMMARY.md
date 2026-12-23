@@ -111,6 +111,7 @@
 * [Build](scene-editor/build/)
   * [Import custom assets](scene-editor/build/import-items.md)
   * [Entities and Components](scene-editor/build/components.md)
+  * [Terrain](scene-editor/build/terrain.md)
   * [NPCs and Player Avatars](scene-editor/build/avatars-and-npcs.md)
   * [NFTs](scene-editor/build/nfts.md)
   * [Spawn Areas](scene-editor/build/spawn-areas.md)

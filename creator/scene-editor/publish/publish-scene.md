@@ -24,6 +24,10 @@ Check your [scene's details](../configure/scene-settings.md#scene-details), make
 Players who already had loaded the scene in the current session before your updates will continue to see a cached version of the scene. To see the renewed version they must close and re-enter Decentraland.
 {% endhint %}
 
+{% hint style="info" %}
+**💡 Tip**: The [AI Assistant](../code/ai-assistant.md#get-your-scene-ready-to-publish) can check your scene for leftovers, like debug settings and unused files, before you publish.
+{% endhint %}
+
 ## Publish your scene
 
 To publish your scene:
@@ -39,7 +43,7 @@ To publish your scene:
 **💡 Tip**: If you don't see your parcels or NAMEs, make sure you're connected to the Creator Hub using the right user account. Otherwise exit the project and click the user settings icon on the top-right corner, then select **Sign Out** and sign back in again.
 {% endhint %}
 
-4. The next screen shows all of the files you're currently uploading and their sizes, confirm the operation. See [Check the scene size](#check-the-scene-size).
+4. The next screen shows all of the files you're currently uploading and their sizes, confirm the operation. See [Check the scene size](#check-the-scene-size). If a file is missing from the list, see [Choose what gets published](../build/import-items.md#choose-what-gets-published).
 5. The publication process will then start. It has two stages, and once both are done a **Jump In** button appears.
 
 {% hint style="info" %}

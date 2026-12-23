@@ -143,7 +143,7 @@ Each input can produce the following types of pointer events. Each of the follow
 * `PET_UP`: Player releases a specific button while having the cursor pointing at the entity's collider.
 * `PET_HOVER_ENTER`: Player's cursor starts pointing at the entity's collider.
 * `PET_HOVER_LEAVE`: Player's cursor stops pointing at the entity's collider.
-* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range, regardless of where they're looking.
+* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range while roughly facing it, regardless of where the cursor points.
 * `PET_PROXIMITY_LEAVE`: Player moves out of the entity's proximity range.
 
 See [**Proximity Events**](proximity-events.md) for how to use proximity-based interactions.

@@ -453,7 +453,7 @@ InputModifier.createOrReplace(engine.PlayerEntity, {
 
 ### Camera bounds
 
-The engine disables `VirtualCamera` entities that move outside your scene's parcel bounds. If the camera leaves the scene footprint, it stops working silently. Clamp the camera position to stay inside the scene's axis-aligned bounding box (AABB) every frame, with a small margin.
+A `VirtualCamera` can't leave your scene. If its position goes past the scene's parcels or height limit, the desktop client holds the view at the nearest edge, so it no longer matches the position in the camera's `Transform`. To keep the two in step, clamp the position yourself every frame, with a small margin inside the scene's bounds.
 
 ```ts
 // Example bounds for a 1x1 parcel scene (16m x 16m)
@@ -462,7 +462,7 @@ const BOUNDS_MAX = Vector3.create(16, 20, 16)
 const BOUNDS_MARGIN = 0.5
 ```
 
-For larger scenes, set the bounds to match your `scene.json` parcels. The scene height limit is 330 metres regardless of parcel count. A 4x4 parcel scene could use `Vector3.create(64, 330, 64)`.
+For larger scenes, set the bounds to match your `scene.json` parcels. The [height limit](../optimizing/scene-limitations.md#scene-limitation-rules) depends on where you publish. A 4x4 parcel scene could use `Vector3.create(64, 81, 64)` in Genesis City, or `Vector3.create(64, 330, 64)` in a World.
 
 ### Following players
 

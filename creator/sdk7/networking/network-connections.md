@@ -69,7 +69,7 @@ The fetch command returns a `response` object with the following data:
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: Don't count on many `fetch` calls running at the same time. The mobile app sends at most two at once for each scene, and the others wait for their turn. You don't need to change how you write your code, but a slow request can delay the next ones. Code that runs on a [Multiplayer Server](authoritative-servers.md#external-fetch) has a different limit, and there the extra calls fail.
+**📔 Note**: Don't count on many `fetch` calls running at the same time. The mobile app sends at most two at once for each scene, and the others wait for their turn. You don't need to change how you write your code, but a slow request can delay the next ones. Code that runs on a [Multiplayer Server](authoritative-servers.md#external-requests) runs up to five at once, and the others also wait.
 {% endhint %}
 
 ## Signed requests

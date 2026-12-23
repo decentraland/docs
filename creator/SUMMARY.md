@@ -45,7 +45,6 @@
 	* [Trigger areas](tutorials/examples/gameplay-interaction/trigger-areas.md)
 	* [Zombie Attack](tutorials/examples/gameplay-interaction/zombie-attack.md)
 * [UI, camera, and player experience](tutorials/examples/ui-camera-player/README.md)
-	* [NPC Toolkit](tutorials/examples/ui-camera-player/npc-toolkit.md)
 	* [Spectate mode](tutorials/examples/ui-camera-player/spectate-mode.md)
 	* [UI animations](tutorials/examples/ui-camera-player/ui-animations.md)
 	* [UI safe areas](tutorials/examples/ui-camera-player/ui-safe-areas.md)

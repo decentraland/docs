@@ -206,6 +206,7 @@ redirects:
   sdk7/releases/7: sdk7/releases/v7-alpha.md
   smart-items: scene-editor/interactivity/smart-items.md
   smart-items-advanced: scene-editor/interactivity/smart-items-advanced.md
+  tutorials/examples/ui-camera-player/npc-toolkit: tutorials/examples.md
   tutorials/video: tutorials/video.md
   tutorials/video-emotes: tutorials/video-emotes.md
   wearables-and-emotes/emotes/emotes-overview: wearables-and-emotes/emotes/README.md

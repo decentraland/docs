@@ -31,7 +31,11 @@ Below are the maximum number of elements that a scene is allowed to render at th
 * **Bodies:** `n x 300` Amount of meshes in the scene.
 * **Materials:** `log2(n+1) x 20` Amount of materials in the scene. It includes materials imported as part of models.
 * **Textures:** `log2(n+1) x 10` Amount of textures in the scene. It includes textures imported as part of models.
-*   **Height:** `330 meters` Maximum height of the scene, regardless of how many parcels it occupies.
+*   **Height:** In Genesis City: `log2(n+1) x 20` meters. In Worlds: `330 meters`, regardless of how many parcels the scene occupies.
+
+    For example, in Genesis City a scene can be 20 meters tall on 1 parcel, 31 on 2, 46 on 4, 66 on 9, and 81 on 16.
+
+    > Warning: Anything above the limit is cut off, so it isn't visible. The local preview always uses 330 meters, so a tall scene can look complete in preview and lose its top once you publish it to Genesis City.
 
     > Warning: Entities placed higher than 200 meters may suffer multiplayer sync issues. Keep any content that players interact with or that is synced between players below that height.
 
@@ -41,7 +45,7 @@ Below are the maximum number of elements that a scene is allowed to render at th
 * **Max file size** `50 MB per file` No individual file of any type in the scene can exceed 50 MB. Small scenes are restricted further because the file mustn't exceed their Total File Size limit (For example, a single-parcel scene is limited to 15 MB total).
 
 {% hint style="warning" %}
-**📔 Note**: The file size and file count limits are enforced when deploying, exceeding them blocks the deployment. The other limits (triangles, entities, bodies, materials, textures, height) are soft limits: they're reported as warnings by the Creator Hub, but exceeding them mostly results in degraded performance rather than a hard failure. Treat them as strong recommendations.
+**📔 Note**: The file size and file count limits are enforced when deploying, exceeding them blocks the deployment. The height limit doesn't block the deployment, but anything above it isn't shown. The other limits (triangles, entities, bodies, materials, textures) are soft limits: they're reported as warnings by the Creator Hub, but exceeding them mostly results in degraded performance rather than a hard failure. Treat them as strong recommendations.
 {% endhint %}
 
 {% hint style="info" %}

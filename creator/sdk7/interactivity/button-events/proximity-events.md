@@ -4,7 +4,7 @@ description: Detect when a player enters or leaves the proximity of an entity.
 
 # Proximity Events
 
-Proximity interactions let entities react to button events when a player enters is near and roughly facing it, without requiring them to aim their cursor at the entity.
+Proximity interactions let entities react to button events when a player is near and roughly facing it, without requiring them to aim their cursor at the entity.
 
 Traditional pointer events use ray-casting: the player must aim their cursor at an entity's collider before they can press a button to trigger the event. Proximity events instead check for entities that are inside a given area around the avatar, regardless of where the player's cursor is aiming at.
 
@@ -30,7 +30,8 @@ pointerEventsSystem.onProximityDown(
         opts: {
             button: InputAction.IA_PRIMARY,
             hoverText: 'Press E',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
         },
     },
     function () {
@@ -48,7 +49,8 @@ pointerEventsSystem.onProximityUp(
         opts: {
             button: InputAction.IA_PRIMARY,
             hoverText: 'Release E',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
         },
     },
     function () {
@@ -65,8 +67,8 @@ pointerEventsSystem.onProximityUp(
 
 Two new values have been added to the `PointerEventType` enum:
 
-* `PET_PROXIMITY_ENTER`: Triggered when the player walks within the entity's proximity range.
-* `PET_PROXIMITY_LEAVE`: Triggered when the player moves out of the entity's proximity range.
+* `PET_PROXIMITY_ENTER`: Triggered when the player walks within the entity's proximity range. Desktop only.
+* `PET_PROXIMITY_LEAVE`: Triggered when the player moves out of the entity's proximity range. Desktop only.
 
 These can be used with a `PointerEvents` component and the `inputSystem` for the [system-based approach](system-based-events.md#proximity-events). That approach also supports proximity button presses using the `InteractionType.PROXIMITY` field.
 
@@ -84,7 +86,8 @@ pointerEventsSystem.onProximityDown(
         opts: {
             button: InputAction.IA_PRIMARY,
             hoverText: 'Open door',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
             priority: 2,
         },
     },
@@ -99,7 +102,8 @@ pointerEventsSystem.onProximityDown(
         opts: {
             button: InputAction.IA_PRIMARY,
             hoverText: 'Step here',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
             priority: 1,
         },
     },
@@ -118,13 +122,18 @@ The `priority` field can also be set in the properties of a `PointerEvents` comp
 The proximity helper functions accept the same options as their pointer counterparts:
 
 * `button`: Which button to listen for. See [Pointer buttons](click-events.md#pointer-buttons) for supported options.
-* `maxDistance`: Maximum distance from the player's **avatar** to the entity, in meters. 10 by default.
+* `maxDistance`: Maximum distance from the player's **avatar** to the entity, in meters. On the desktop client, 3 is both the default and the maximum: larger values are treated as 3.
+* `maxPlayerDistance`: The same distance, for the mobile app. Set it to the same value as `maxDistance`.
 * `hoverText`: Text to display in the UI when the player is near the entity.
 * `showHighlight`: If true, shows an edge highlight on the entity when the player is in range. _true_ by default.
 * `showFeedback`: If true, shows hover feedback, hovering around the center of the entity. _true_ by default.
 * `priority`: Resolves conflicts when multiple entities are in proximity. Higher values take precedence. If multiple entities have the same priority value, the closest one is picked.
 
-`maxPlayerDistance` is a deprecated alias of `maxDistance`. Both measure distance from the avatar, so use `maxDistance` in new scenes.
+{% hint style="warning" %}
+**📱 Mobile**: The mobile app ignores `maxDistance` on proximity events and only reads `maxPlayerDistance`. If you leave `maxPlayerDistance` out, the interaction never fires on a phone. The field is marked as deprecated for cursor events, but proximity events still need it.
+{% endhint %}
+
+To react to players from further away than 3 meters, use a [trigger area](../../3d-essentials/trigger-areas.md).
 
 ### What counts as being in range
 
@@ -158,6 +167,12 @@ Once removed, the entity is no longer reactive to that proximity event.
 
 Use `pointerEventsSystem.onProximityEnter` to run a callback when the player walks into the entity's proximity range, and `pointerEventsSystem.onProximityLeave` when they walk out. This can be used to display extra feedback hints to the player, for example a sound or an animation when an item can be interacted with.
 
+Set `button` to `InputAction.IA_POINTER` or `InputAction.IA_ANY`, or leave it out. With any other button, such as `InputAction.IA_PRIMARY`, these two events never fire.
+
+{% hint style="warning" %}
+**📱 Mobile**: `onProximityEnter` and `onProximityLeave` don't fire on the mobile app. For anything that mobile players need, use a [trigger area](../../3d-essentials/trigger-areas.md) instead.
+{% endhint %}
+
 ```ts
 pointerEventsSystem.onProximityEnter(
     {
@@ -165,7 +180,8 @@ pointerEventsSystem.onProximityEnter(
         opts: {
             button: InputAction.IA_POINTER,
             hoverText: 'Nearby',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
         },
     },
     function () {
@@ -179,7 +195,8 @@ pointerEventsSystem.onProximityLeave(
         opts: {
             button: InputAction.IA_POINTER,
             hoverText: 'Nearby',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
         },
     },
     function () {
@@ -211,7 +228,8 @@ pointerEventsSystem.onProximityDown(
         opts: {
             button: InputAction.IA_PRIMARY,
             hoverText: 'Open / Close',
-            maxDistance: 5,
+            maxDistance: 3,
+            maxPlayerDistance: 3,
             priority: 1,
         },
     },

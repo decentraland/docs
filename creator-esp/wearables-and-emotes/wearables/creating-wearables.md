@@ -230,7 +230,7 @@ También puedes crear accesorios de mano como relojes, pulseras, anillos, etc. E
 {% hint style="warning" %}
 Nota: La categoría **handwear** es para accesorios de mano e ítems que reemplazan las manos. Todos deben seguir la armature del avatar con skinning apropiado: al menos la mitad del peso de skinning del ítem debe estar en los huesos de la mano (`Avatar_LeftHand`, `Avatar_RightHand` y los dedos). Un ítem que no tiene skinning a las manos, como una espada u otro prop sostenido en la mano, recibe una advertencia y un curador decide.
 
-Un ítem solo puede ocultar las manos base (en el Builder, **Overrides > Base Body > Hands**) cuando modela las dos manos. Si no, los brazos del avatar terminan en la muñeca y el ítem recibe un error.
+Un ítem solo puede ocultar las manos base (en el Builder, **Overrides > Hidden base body parts > Hands**) cuando modela las dos manos. Si no, los brazos del avatar terminan en la muñeca y el ítem recibe un error.
 {% endhint %}
 
 #### **Hair and Facial Hair**
@@ -332,8 +332,8 @@ Los huesos "clave" para usar al hacer skin weighting son:
 El Builder aplica el skinning a tu malla igual que el cliente de Decentraland y busca partes que se romperían cuando el avatar se mueve. La mayoría de estos problemas no se ven en Blender:
 
 * **Huesos desconocidos o sobrantes.** Cada hueso al que la malla tiene pesos debe ser uno de los 62 huesos de la armature del avatar o un spring bone. Los huesos renombrados y los huesos _"\_end"_ o _"\_neutral"_ sobrantes son un error.
-* **Armature modificada.** El cliente empareja los huesos por su posición en el archivo, no por su nombre. Una armature que fue movida, escalada, reorientada o reordenada hace que la malla colapse o muestre picos en el mundo. Usa la armature de los archivos de referencia tal como está, y aplica sus transformaciones antes de exportar.
-* **Un lado sin pesos.** Cuando una malla es igual de ambos lados, sus pesos izquierdos y derechos deberían coincidir. En el modo Weight Paint, usa **Weights > Mirror**.
+* **Armature modificada.** El cliente empareja los huesos por su posición en el archivo, no por su nombre. Una armature que fue movida, escalada, reorientada o reordenada hace que la malla colapse o muestre picos en el mundo. Usa la armature de los archivos de referencia tal como está, y no apliques sus transformaciones (Ctrl+A): los huesos del avatar mantienen su escala de 0.01.
+* **Un lado sin pesos.** Cuando una malla es igual de ambos lados, sus pesos izquierdos y derechos deberían coincidir. La forma más rápida de corregirlo es volver a unir la malla a la armature: **Alt+P > Clear and Keep Transformation**, y luego **Ctrl+P > With Automatic Weights**. **Weights > Mirror** no funciona con los nombres de los huesos del avatar.
 * **Partes que se estiran.** El Builder mueve los brazos, la cabeza, el torso y las piernas por poses estándar y mide cuánto se estiran los bordes de la malla. Las partes pequeñas que cuelgan deberían seguir el hueso de la pieza de la que cuelgan.
 * **Ítems de cabeza.** Los sombreros, el cabello y otros ítems de cabeza deberían tener al menos la mitad de su peso en `Avatar_Head`.
 

@@ -25,10 +25,10 @@ The emote with their props must be exported all together in one single _.glb_ fi
 - The emote must have one animation for the avatar and one animation for the prop. _Currently multiple animations are not allowed._
 - Both animations (Avatar and Prop) must have the same length, within one frame.
 - Animations cannot exceed 300 frames or 10 seconds.
-- Recommended: keep props and particles within the reference cube provided in the Avatar File, which is 4 meters wide. For avatar movement, check the [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area) section.
+- Props must stay within the reference cube provided in the Avatar File (4 x 4 x 4 m) for the whole animation. Up to 25 cm outside is a warning, more is an error. For avatar movement, check the [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area) section.
 
 {% hint style="info" %}
-**The Builder checks the numeric limits for you** when you upload the emote and when you publish its collection: the file size, the prop's 3,000 triangles, 2 materials, 2 textures and 62 bones, and the number and length of the animations. Going over any of them is an error, and the emote can't be published until you fix it. The 4 meter reference cube for props and particles is a recommendation: nothing measures it. See [Automatic review](../publishing/automatic-review.md).
+**The Builder checks the numeric limits for you** when you upload the emote and when you publish its collection: the file size, the prop's 3,000 triangles, 2 materials, 2 textures and 62 bones, and the number and length of the animations. Going over any of them is an error, and the emote can't be published until you fix it. It also checks that the props stay inside the 4 x 4 x 4 m cube. See [Automatic review](../publishing/automatic-review.md).
 {% endhint %}
 
 ## **Naming Conventions:**

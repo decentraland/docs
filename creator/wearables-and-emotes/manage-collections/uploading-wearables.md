@@ -122,8 +122,8 @@ This is a brief statement describing your item that will be displayed in the mar
 
 Overrides determine which Wearable categories or avatar body parts your item will hide. For instance, a hat with attached hair might need to hide the _Hair_ category. A deep-sea diver helmet may require hiding head accessories like earrings, eyewear, tiaras, etc., which wouldn’t be visible. Multiple options can be selected for each override.
 
-* **Base Body**: This refers to core avatar parts like the _head_ and _hands_. For example, if you’re creating a **Handwear** item such as a robot mechanic hand, you’ll likely need to hide _hands_ to prevent overlap and clipping.
-* **Wearables**: This includes other Wearable categories. You can hide multiple categories. For more details on each category and how items interact, refer to [**Creating Wearables**](https://docs.decentraland.org/creator/wearables/creating-wearables/).
+* **Hidden base body parts**: This refers to core avatar parts like the _head_ and _hands_. For example, if you’re creating a **Handwear** item such as a robot mechanic hand, you’ll likely need to hide _hands_ to prevent overlap and clipping.
+* **Hidden wearable categories**: This includes other Wearable categories. You can hide multiple categories. For more details on each category and how items interact, refer to [**Creating Wearables**](https://docs.decentraland.org/creator/wearables/creating-wearables/).
 
 {% hint style="warning" %}
 Note: The overrides you select will be the suggested default settings for your Wearable. However, users can customize which Wearables are hidden or showing from the Backpack.
@@ -135,7 +135,7 @@ The Builder checks that the overrides match the model:
 * **Only hide the head if the item replaces it.** An item that hides the _head_ has to enclose it, like a helmet or a full mask. A hat or a top-head item that hides the head leaves the avatar headless, and gets an error.
 * **Only hide the hands if the item models both hands.** Otherwise the avatar's arms end at the wrist, and the item gets an error.
 * **Long garments should hide the lower body.** A dress, coat or jumpsuit made as an upper body that reaches the lower legs should hide the _lower body_ category. Otherwise the pants or skirt that the player wears poke through it, and the item gets a warning.
-* **Skins should hide every accessory.** A skin replaces the whole avatar, but a mask, eyewear, earring, tiara, top-head item, hat or helmet that the player also wears is still drawn on top of it. Under **Wearables**, select all of those categories. A skin that doesn't hide them gets a warning.
+* **Skins should hide every accessory.** A skin replaces the whole avatar, but a mask, eyewear, earring, tiara, top-head item, hat or helmet that the player also wears is still drawn on top of it. Under **Hidden wearable categories**, select all of those categories. A skin that doesn't hide them gets a warning.
 
 Hiding other categories also changes the triangle budget of the item. See [Tris, materials and texture limitations](../wearables/creating-wearables.md#tris-materials-and-texture-limitations).
 

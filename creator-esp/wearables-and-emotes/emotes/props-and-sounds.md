@@ -25,10 +25,10 @@ El emote con sus props debe exportarse todo junto en un solo archivo _.glb_ (Ava
 * El emote debe tener una animación para el avatar y una animación para el prop. _Actualmente múltiples animaciones no están permitidas._
 * Ambas animaciones (Avatar y Prop) deben tener la misma longitud, con una diferencia máxima de un frame.
 * Las animaciones no pueden exceder 300 frames o 10 segundos.
-* Recomendado: mantén los props y partículas dentro del cubo de referencia proporcionado en el Avatar File, que mide 4 metros de ancho. Para el movimiento del avatar, consulta la sección [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area).
+* Los props deben quedarse dentro del cubo de referencia proporcionado en el Avatar File (4 x 4 x 4 m) durante toda la animación. Hasta 25 cm afuera es una advertencia, más es un error. Para el movimiento del avatar, consulta la sección [Ground Reference and Animation Area](./creating-emotes.md#ground-reference-and-animation-area).
 
 {% hint style="info" %}
-**El Builder revisa los límites numéricos por ti** cuando subes el emote y cuando publicas su colección: el tamaño del archivo, los 3,000 triángulos, 2 materiales, 2 texturas y 62 huesos del prop, y la cantidad y la longitud de las animaciones. Superar cualquiera de ellos es un error, y el emote no se puede publicar hasta que lo corrijas. El cubo de referencia de 4 metros para props y partículas es una recomendación: nada lo mide. Consulta [Revisión automática](../publishing/automatic-review.md).
+**El Builder revisa los límites numéricos por ti** cuando subes el emote y cuando publicas su colección: el tamaño del archivo, los 3,000 triángulos, 2 materiales, 2 texturas y 62 huesos del prop, y la cantidad y la longitud de las animaciones. Superar cualquiera de ellos es un error, y el emote no se puede publicar hasta que lo corrijas. También revisa que los props se queden dentro del cubo de 4 x 4 x 4 m. Consulta [Revisión automática](../publishing/automatic-review.md).
 {% endhint %}
 
 ## **Convenciones de Nomenclatura:**

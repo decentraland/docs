@@ -117,10 +117,12 @@ The Builder measures how far the hips (`Avatar_Hips`) get from the center of the
 | Movement of the hips                          | Result                                         |
 | --------------------------------------------- | ---------------------------------------------- |
 | Up to 1 m from the center                     | Accepted                                       |
-| Between 1 m and 1.5 m from the center         | Warning: a curator judges if the motion has a reason |
+| Between 1 m and 1.5 m from the center         | Warning: check that the motion is intentional  |
 | More than 1.5 m from the center               | Error                                          |
 | More than 1 m up or down from the first frame | Warning: check that the motion is intentional  |
 | More than 4 m up or down from the first frame | Error                                          |
+
+The Builder also follows every prop through the whole emote. A prop up to 25 cm outside the 4 x 4 x 4 m cube gets a warning, and one that goes further gets an error.
 
 ![Avatar movement.](../../images/emotes/avatar_movement.webp)
 
@@ -214,7 +216,7 @@ The Builder checks each of the specifications below. It also checks that:
 
 - **Only bones are animated.** Every animation track must target a bone of the avatar armature, a spring bone or a bone of the prop's armature. A track that targets a mesh or any other object is an error.
 - **Loops close.** In an emote set to loop, the last frame should have the same pose as the first one. If it doesn't, the emote gets a warning that lists the bones that snap.
-- **The avatar stays in the animation area.** See [Animation Area](#ground-reference-and-animation-area).
+- **The avatar and the props stay in the animation area.** See [Animation Area](#ground-reference-and-animation-area).
 
 ## **The Animation Length**
 

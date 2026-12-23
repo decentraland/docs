@@ -4,7 +4,7 @@ description: Every check the Builder runs on wearables and emotes, and how to fi
 
 # Automatic Review
 
-The Builder checks every wearable and emote against the rules on this page. It measures the files, so you get the result in minutes and it is the same every time.
+The Builder checks every wearable and emote against the rules on this page. It measures the files, so you get the result in minutes.
 
 ## When the checks run
 
@@ -93,10 +93,10 @@ The thumbnail is the preview image shown in the marketplace and backpack: a squa
 
 ### Name & description {#name-description}
 
-Names are limited to 32 characters and descriptions to 64, and neither may contain the ':' character.
+Names are limited to 32 characters and descriptions to 64, and neither may contain the ':' character. An item can have up to 20 tags.
 
 * **Result:** Error.
-* **How to fix it:** Shorten the name (max 32 chars) or description (max 64) and remove any ':' characters.
+* **How to fix it:** Shorten the name (max 32 chars) or description (max 64), remove any ':' characters, and keep up to 20 tags.
 * **Learn more:** [Uploading Wearables](../manage-collections/uploading-wearables.md#description)
 
 ### Category {#category}
@@ -228,7 +228,7 @@ Hand accessories must be skinned to the hand bones — worn items like gloves, n
 The hides list (Overrides in the Builder) says which slots and body parts disappear when the item is worn. An item cannot hide its own category, so that entry does nothing. A skin replaces the whole avatar: the engine hides the body, hair, facial hair, clothes, shoes and hand accessories under it, but a mask, eyewear, earring, tiara, top-head item, hat or helmet the player also wears is still drawn on top unless the skin hides those slots. Curators ask skins to hide all of them.
 
 * **Result:** Warning.
-* **How to fix it:** In the Builder, open the item, go to Overrides and edit the two lists (Base Body and Wearables). Remove the item's own category. For a skin, under Wearables select mask, eyewear, earring, tiara, top head, hat and helmet (and every other option offered), then save and publish again.
+* **How to fix it:** In the Builder, open the item, go to Overrides and edit the two lists (**Hidden base body parts** and **Hidden wearable categories**). Remove the item's own category. For a skin, under **Hidden wearable categories** select mask, eyewear, earring, tiara, top head, hat and helmet (and every other option offered), then save and publish again.
 * **Learn more:** [Uploading Wearables](../manage-collections/uploading-wearables.md#overrides)
 
 ### Hides match the model {#hides-coverage}
@@ -236,7 +236,7 @@ The hides list (Overrides in the Builder) says which slots and body parts disapp
 Hiding a body part removes it from the avatar. An item that hides the head has to be a head (a helmet that encloses it, a full mask): a hat or a top-head item that hides the head leaves the avatar headless. An item that hides the hands has to model both hands: a top or pants that hide the hands leave the arms ending at the wrist. And a long garment has to hide the slot it covers: a dress in the upper body slot that reaches the lower legs without hiding the lower body lets the pants or skirt the player wears poke through it.
 
 * **Result:** Error when the item hides the head or the hands without covering them. Warning for a long upper body that does not hide the lower body.
-* **How to fix it:** In the Builder, open the item and go to Overrides. Under Base Body, unselect Head or Hands unless the model really replaces them: a head item has to reach from above the head bone down past it towards the neck, and a hands item needs both hands modelled, not one. For a dress, coat or jumpsuit that reaches the lower legs, select Lower body under Wearables (and model the legs it leaves visible), or shorten the garment.
+* **How to fix it:** In the Builder, open the item and go to Overrides. Under **Hidden base body parts**, unselect Head or Hands unless the model really replaces them: a head item has to reach from above the head bone down past it towards the neck, and a hands item needs both hands modelled, not one. For a dress, coat or jumpsuit that reaches the lower legs, select Lower body under **Hidden wearable categories** (and model the legs it leaves visible), or shorten the garment.
 * **Learn more:** [Uploading Wearables](../manage-collections/uploading-wearables.md#overrides)
 
 ### Static mesh {#static-mesh}
@@ -268,7 +268,7 @@ The male and female avatars differ at the chest, waist and hips. The two version
 The avatar moves your mesh with its own bones. If the file lists its joints in another order than the avatar's skeleton, was bound to a different skeleton pose, lost its weights on one side, or has a part weighted to the wrong bone, it collapses, stretches or spikes as soon as the avatar moves, even when it looks right in Blender.
 
 * **Result:** Warning or error, depending on how much of the mesh is affected.
-* **How to fix it:** Rig on the official armature from the Blender toolkit (Avatar_File.blend) without moving, scaling or re-orienting its bones, and apply the armature's transforms before export. In Weight Paint, check both sides are painted (Weights → Mirror), that small hanging parts follow the bone of the piece they hang from, and that head items are weighted to Avatar_Head. Then pose the armature (arms down, arms up, head turned) and look for spikes.
+* **How to fix it:** Rig on the official armature from the Blender toolkit (Avatar_File.blend) without moving, scaling or re-orienting its bones, and don't apply the armature's transforms (Ctrl+A): the avatar's bones keep their 0.01 scale. In Weight Paint, check that both sides are painted the same, that small hanging parts follow the bone of the piece they hang from, and that head items are weighted to Avatar_Head. Then pose the armature (arms down, arms up, head turned) and look for spikes.
 * **Learn more:** [Creating Wearables](../wearables/creating-wearables.md#skin-weighting)
 
 ## Emotes
@@ -347,6 +347,14 @@ Social emotes may define up to 3 outcomes, each pointing to an animation that ex
 * **How to fix it:** Define at most 3 outcomes and make each one point to an animation clip that exists in the GLB.
 * **Learn more:** [Creating Emotes](../emotes/creating-emotes.md#number-of-animations)
 
+### Prop area {#prop-area}
+
+Props can move freely inside the animation area, a 4 x 4 x 4 m cube centred on the avatar, but must not leave it at any moment of the emote. How far a prop goes below the ground is not limited.
+
+* **Result:** Warning when a prop goes up to 25 cm outside the cube. Error when it goes further, or when the props have too many vertices to measure.
+* **How to fix it:** Open the Animation_Area_Reference collection of the avatar file in Blender, play the whole clip and move or scale down every prop that leaves the cube. A prop that waits outside until it appears must be scaled to 0 until then.
+* **Learn more:** [Creating Emotes](../emotes/creating-emotes.md#ground-reference-and-animation-area)
+
 ## Content
 
 This check runs on every texture and thumbnail, in the automated review, after you publish the collection.
@@ -355,7 +363,7 @@ This check runs on every texture and thumbnail, in the automated review, after y
 
 Scannable QR codes are rejected — their target can change after review.
 
-* **Result:** Error.
+* **Result:** Error. Warning when an image couldn't be checked, for example because it is too large.
 * **How to fix it:** Remove the QR code from the texture or thumbnail — QR targets can change after review, so they're rejected outright.
 * **Learn more:** [Content Policy](https://decentraland.org/content-policy/)
 

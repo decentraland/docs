@@ -100,8 +100,8 @@ Esta es una breve declaración describiendo tu ítem que se mostrará en el mark
 
 Los overrides determinan qué categorías de Wearable o partes del cuerpo del avatar tu ítem ocultará. Por ejemplo, un sombrero con cabello adjunto podría necesitar ocultar la categoría _Hair_. Un casco de buzo de aguas profundas puede requerir ocultar accesorios de cabeza como aretes, eyewear, tiaras, etc., que no serían visibles. Se pueden seleccionar múltiples opciones para cada override.
 
-* **Base Body**: Esto se refiere a partes centrales del avatar como la _head_ y las _hands_. Por ejemplo, si estás creando un ítem de **Handwear** como una mano mecánica de robot, probablemente necesitarás ocultar _hands_ para prevenir superposición y clipping.
-* **Wearables**: Esto incluye otras categorías de Wearable. Puedes ocultar múltiples categorías. Para más detalles sobre cada categoría y cómo interactúan los ítems, consulta [**Creating Wearables**](https://docs.decentraland.org/creator/wearables/creating-wearables/).
+* **Hidden base body parts**: Esto se refiere a partes centrales del avatar como la _head_ y las _hands_. Por ejemplo, si estás creando un ítem de **Handwear** como una mano mecánica de robot, probablemente necesitarás ocultar _hands_ para prevenir superposición y clipping.
+* **Hidden wearable categories**: Esto incluye otras categorías de Wearable. Puedes ocultar múltiples categorías. Para más detalles sobre cada categoría y cómo interactúan los ítems, consulta [**Creating Wearables**](https://docs.decentraland.org/creator/wearables/creating-wearables/).
 
 {% hint style="warning" %}
 Nota: Los overrides que selecciones serán la configuración predeterminada sugerida para tu Wearable. Sin embargo, los usuarios pueden personalizar qué Wearables están ocultos o mostrándose desde el Backpack.
@@ -113,7 +113,7 @@ El Builder revisa que los overrides coincidan con el modelo:
 * **Oculta la cabeza solo si el ítem la reemplaza.** Un ítem que oculta la _head_ tiene que encerrarla, como un casco o una máscara completa. Un sombrero o un ítem top-head que oculta la cabeza deja al avatar sin cabeza, y recibe un error.
 * **Oculta las manos solo si el ítem modela las dos manos.** Si no, los brazos del avatar terminan en la muñeca, y el ítem recibe un error.
 * **Las prendas largas deberían ocultar el lower body.** Un vestido, abrigo o jumpsuit hecho como upper body que llega a la parte baja de las piernas debería ocultar la categoría _lower body_. Si no, los pantalones o la falda que usa el jugador lo atraviesan, y el ítem recibe una advertencia.
-* **Los skins deberían ocultar todos los accesorios.** Un skin reemplaza todo el avatar, pero una mask, eyewear, earring, tiara, ítem top-head, hat o helmet que el jugador también usa se sigue dibujando encima. En **Wearables**, selecciona todas esas categorías. Un skin que no las oculta recibe una advertencia.
+* **Los skins deberían ocultar todos los accesorios.** Un skin reemplaza todo el avatar, pero una mask, eyewear, earring, tiara, ítem top-head, hat o helmet que el jugador también usa se sigue dibujando encima. En **Hidden wearable categories**, selecciona todas esas categorías. Un skin que no las oculta recibe una advertencia.
 
 Ocultar otras categorías también cambia el presupuesto de triángulos del ítem. Consulta [Limitaciones de tris, materiales y texturas](../wearables/creating-wearables.md#tris-materials-and-texture-limitations).
 

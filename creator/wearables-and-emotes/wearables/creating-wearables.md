@@ -234,7 +234,7 @@ Also you can create hand accessories like watches, bracelets, rings, etc. In tha
 {% hint style="warning" %}
 Note: The **handwear** category is for hand accessories and items that replace the hands. All of them must follow the avatar armature with proper skinning: at least half of the item's skin weight has to be on the hand bones (`Avatar_LeftHand`, `Avatar_RightHand` and the fingers). An item that isn't skinned to the hands, like a sword or another prop held in the hand, gets a warning and a curator decides.
 
-An item can only hide the base hands (in the Builder, **Overrides > Base Body > Hands**) when it models both hands. Otherwise the avatar's arms end at the wrist, and the item gets an error.
+An item can only hide the base hands (in the Builder, **Overrides > Hidden base body parts > Hands**) when it models both hands. Otherwise the avatar's arms end at the wrist, and the item gets an error.
 {% endhint %}
 
 #### **Hair and Facial Hair**
@@ -340,8 +340,8 @@ The "key" bones to use when skin weighting are:
 The Builder skins your mesh the same way the Decentraland client does and looks for parts that would break when the avatar moves. Most of these problems don't show in Blender:
 
 * **Unknown or leftover bones.** Every bone the mesh is weighted to must be one of the 62 bones of the avatar armature or a spring bone. Renamed bones and leftover _"\_end"_ or _"\_neutral"_ bones are an error.
-* **Changed armature.** The client matches bones by their position in the file, not by their name. An armature that was moved, scaled, re-oriented or reordered makes the mesh collapse or spike in-world. Use the armature from the reference files as it is, and apply its transforms before exporting.
-* **One side without weights.** When a mesh is the same on both sides, its left and right weights should match. In Weight Paint mode, use **Weights > Mirror**.
+* **Changed armature.** The client matches bones by their position in the file, not by their name. An armature that was moved, scaled, re-oriented or reordered makes the mesh collapse or spike in-world. Use the armature from the reference files as it is, and don't apply its transforms (Ctrl+A): the avatar's bones keep their 0.01 scale.
+* **One side without weights.** When a mesh is the same on both sides, its left and right weights should match. The quickest fix is to attach the mesh to the armature again: **Alt+P > Clear and Keep Transformation**, then **Ctrl+P > With Automatic Weights**. **Weights > Mirror** doesn't work with the avatar's bone names.
 * **Parts that stretch.** The Builder moves the arms, head, torso and legs through standard poses and measures how much the edges of the mesh stretch. Small hanging parts should follow the bone of the piece they hang from.
 * **Head items.** Hats, hair and other head items should have at least half of their weight on `Avatar_Head`.
 

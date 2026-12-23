@@ -350,6 +350,8 @@ VirtualCamera.create(myCustomCamera1, {
 
 If an entity is being followed by the camera, this will only change the rotation, not the position of the camera.
 
+The entity you follow must already have a `Transform` when the camera becomes active, or when you set `lookAtEntity`. Otherwise the camera doesn't follow it, even if you add the `Transform` later.
+
 As the camera rotates, the Transform of the entity with the `VirtualCamera` component does not change. However, you can read the camera's rotation from the Transform on `engine.CameraEntity`. The rotation and position of this entity will be absolute, it won't be conditioned by that of the entity with the `VirtualCamera` component. The rotation of this transform is affected as by the `lookAtEntity` behavior.
 
 {% hint style="warning" %}

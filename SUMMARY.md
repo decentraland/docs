@@ -444,6 +444,7 @@
       * [NPCs and Player Avatars](creator/scene-editor/build/avatars-and-npcs.md)
       * [Import custom assets](creator/scene-editor/build/import-items.md)
       * [NFTs](creator/scene-editor/build/nfts.md)
+      * [Terrain](creator/scene-editor/build/terrain.md)
       * [UI Editor](creator/scene-editor/build/ui-editor.md)
     * [Overview](creator/scene-editor/code/README.md)
       * [Combine with code](creator/scene-editor/code/overview.md)

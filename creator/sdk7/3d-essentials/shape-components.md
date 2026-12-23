@@ -229,7 +229,11 @@ MeshRenderer.setBox(child)
 {% hint style="warning" %}
 **📔 Note**: If an entity has its own `VisibilityComponent`, this overrides any configuration from parents. 
 
-If an entity doesn't have its own `VisibilityComponent`, then its visibility is determned by its nearest parent with a `VisibilityComponent` and `propagateToChildren` set to _true_.
+If an entity doesn't have its own `VisibilityComponent`, then its visibility is determined by its nearest parent with a `VisibilityComponent` and `propagateToChildren` set to _true_.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: The mobile app ignores `propagateToChildren`. To hide a whole tree of entities for mobile players too, add a `VisibilityComponent` to each child.
 {% endhint %}
 
 

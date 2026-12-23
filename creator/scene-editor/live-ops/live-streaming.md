@@ -39,7 +39,7 @@ Once your scene is published, you can enter as a user with admin permissions and
 {% endhint %}
 
 {% hint style="info" %}
-**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same video player, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
+**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
 {% endhint %}
 
 ## DCL Cast (easy)

@@ -38,7 +38,7 @@ To find your way around the Scene Editor:
 - Use **W** and **S** to move close or far. You can also use the mouse scroll wheel, or **+** and **-** keys
 - Use **A** and **D** to move sideways.
 - Use **Q** and **E** to move up and down.
-- Use the **Left Mouse Button** to click and select items and to move them around.
+- Use the **Left Mouse Button** to click and select items, and to drag the gizmos that move them. Drag over the canvas to [select several items at once](scene-editor-essentials.md#select-several-items).
 - Use the **Right Mouse Button** and drag to rotate the camera.
 
 {% hint style="info" %}
@@ -57,7 +57,7 @@ To place an item, click and drag it in from the asset pack menu into a location 
 
 ![](../../images/editor/drop-item.webp)
 
-Click and drag a selected item to move it freely around the scene at ground level. See [Scene editor essentials](scene-editor-essentials.md#position-items) for more details.
+Click an item to select it, then drag the handles of its gizmo to move it. See [Scene editor essentials](scene-editor-essentials.md#position-items) for more details.
 
 {% hint style="info" %}
 **💡 Tip**: Some items are **Smart items**, these come with built-in interactive behaviors. See [Smart items](../interactivity/smart-items.md) for more details.
@@ -103,7 +103,7 @@ To use the older **Babylon** renderer instead:
 
 Open scenes reload when you change this setting. Turn it back on to return to Bevy. See [The Babylon renderer](#the-babylon-renderer) for what changes.
 
-A scene on an SDK older than 7.24 always opens with Babylon, and a notice tells you why. Update its dependencies to edit it with Bevy.
+A scene on an SDK older than 7.24 always opens with Babylon, and a notice tells you why. Click **Update dependencies** in the notice, and the editor switches to Bevy once the update is done.
 
 The Bevy editor also loads [custom items](../interactivity/custom-items.md), shows placeholder markers for broken or missing assets, and provides friendly error messages with fix actions when your scene's SDK dependencies are outdated.
 
@@ -116,6 +116,7 @@ The toolbar above the canvas holds, from left to right:
 * **Snap to grid**: click the grid icon to turn snapping on or off, and the arrow beside it to set the increments. See [Position items](scene-editor-essentials.md#position-items).
 * The sound button, to mute or unmute the scene. See [Scene sound](#scene-sound).
 * In the middle, the buttons that run the scene. See [Run the scene in the editor](#run-the-scene-in-the-editor).
+* **Terrain** (the mountain icon), if you turned on the experimental Terrain tool. See [Terrain](../build/terrain.md).
 * **Edit scene settings** (the pencil icon). See [Scene settings](#scene-settings).
 * **More options** (the **⋮** icon): pick the camera, and open the **Scene info** panel when the scene has one.
 
@@ -153,7 +154,8 @@ These views only change what the editor shows. Nothing is written to your scene'
 
 With the free camera:
 
-- Fly with **W**, **A**, **S** and **D**, and move up and down with **Space**, **E** and **Q**. The avatar is hidden, so these keys never walk it around. It appears when you run the scene or pick **Follow player**.
+- Fly with **W**, **A**, **S** and **D** or the arrow keys, and move up and down with **Space**, **E** and **Q**. The avatar is hidden, so these keys never walk it around. It appears when you run the scene or pick **Follow player**.
+- Hold the **Right Mouse Button** and drag to look around. Or right-click once: the pointer hides and the camera follows your mouse, even past the edge of the canvas. Right-click again or press **Esc** to get the pointer back.
 - Zoom with the mouse wheel or a trackpad.
 - The camera can't go below the ground.
 
@@ -165,7 +167,7 @@ Scenes open muted under the Bevy renderer, so the editor stays quiet while you w
 
 ### Saving
 
-Under the Bevy renderer, the editor saves every change as you make it. There is no save button, and **Ctrl+S** (**Cmd+S** on Mac) does nothing.
+Under the Bevy renderer, the editor saves every change as you make it. There is no save button, and **Ctrl+S** (**Cmd+S** on Mac) does nothing. Autosave can't be turned off here: opening a scene that had it off turns it back on.
 
 The title bar shows the save status after the scene's name: **Saving...** while a change is written, then a tick. Rest the pointer on the tick to read **All changes saved**.
 
@@ -182,7 +184,7 @@ If your scene uses a [Multiplayer Server](../../sdk7/networking/authoritative-se
 With **Use the Bevy renderer** turned off, the editor works differently:
 
 * You can't run the scene in the canvas, and the scene's sound doesn't play. Use [Preview](#preview) to test it.
-* The toolbar has a **Preferences** button (the gear icon) with **Enable autosave** and **Invert camera rotation**. While autosave is off, save with the **Save changes** button or **Ctrl+S** (**Cmd+S** on Mac).
+* The toolbar has a **Preferences** button (the gear icon) with **Enable autosave** and **Invert camera rotation**. Autosave stays on for scenes you've opened with Bevy, until you turn it off here. While autosave is off, save with the **Save changes** button or **Ctrl+S** (**Cmd+S** on Mac).
 * The title bar shows the save status only while autosave is on.
 * The camera moves as described in [Moving around](#moving-around).
 

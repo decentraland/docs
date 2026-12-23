@@ -111,6 +111,7 @@ The assistant works on the scene you have open. It can:
 * **Edit the scene**: create and delete entities, change components, place [smart items](../interactivity/smart-items.md), attach [scripts](script-component.md), and read and write `scene.json`.
 * **Write code** in your scene's files.
 * **Run the preview** and drive it: take screenshots, walk around, click things, read the logs, and check performance.
+* **Add many items in one step**: ask for a forest or a row of street lights, and one undo takes them all back.
 * **Read your selection**, so you can select an entity and say "make this one taller".
 
 Changes are saved as they happen and go into the normal undo history. To take back a whole exchange at once, use **Undo AI changes** on the assistant's reply.
@@ -121,12 +122,31 @@ While the assistant works, its changes show up live in the entity tree and the c
 
 ![The full Scene Editor with the AI Assistant panel docked on the right, the renamed Stage entity visible in the entity tree, and the assistant's reply ending with Undo AI changes.](../../images/editor/ai-assistant-docked.webp)
 
+## Plan or promote your game
+
+A new chat shows two quick actions under the message box:
+
+* **Plan Game**: work out your game's idea and write it down as a plan, saved in `design/gdd.md`.
+* **Promote Game**: write social media posts for your scene, collected in a `promote/index.html` page.
+
+Click one to fill the message box with a prompt. Nothing is sent yet: complete it with your own details, then send it. The buttons go away after your first message, and come back when you start a new chat.
+
+Once the files exist, open them from the two icons at the top of the folder tree in the [**Local Assets**](../build/import-items.md#find-a-file) tab.
+
+## Get your scene ready to publish
+
+Before you publish, ask the assistant: "Get this scene ready to publish". It looks for leftovers such as debug settings, unused files and template text you never changed, and tells you what it found. It asks before it deletes anything.
+
+Then follow [Publish Scene](../publish/publish-scene.md).
+
 ## Working with the chat
 
-* **New chat** starts a fresh conversation.
+* **New Chat** starts a fresh conversation.
 * **Chat history** lists earlier conversations with how long ago they ran. Conversations are saved per project, so reopening a scene brings its chats back.
 * **Open in a separate window** pops the assistant out into its own window, which is handy on a second monitor. **Dock back in the editor** returns it.
 * The panel can be dragged wider or narrower.
+
+When a reply names a file of your scene, click it to open it. Code and text files open in your code editor, and web pages in your browser.
 
 An **About AI usage** card reminds you that the assistant consumes tokens from your connected account. Keep an eye on that account's usage.
 

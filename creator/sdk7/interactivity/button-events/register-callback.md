@@ -184,7 +184,7 @@ pointerEventsSystem.onPointerDown(
 ```
 
 {% hint style="warning" %}
-**📔 Note**: `maxCameraDistance` requires `@dcl/sdk` version 7.28.0 or newer. Support for it is already available in the Bevy-based explorer. If your scene must behave identically on every client today, rely on `maxDistance` and treat `maxCameraDistance` as an enhancement.
+**📔 Note**: `maxCameraDistance` requires `@dcl/sdk` version 7.28.0 or newer. If your scene must behave identically on every client today, rely on `maxDistance` and treat `maxCameraDistance` as an enhancement.
 {% endhint %}
 
 ### maxPlayerDistance is deprecated

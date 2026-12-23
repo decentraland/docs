@@ -106,7 +106,7 @@ function teleportThen(target: Vector3, onArrive: () => void) {
 ```
 {% endhint %}
 
-If the player attempts to move during the duration of their transition, the transition will be interrupted and the `movePlayerTo` function will never resolve. You can prevent this behavior by disabling all inputs while the transition is in progress using the `InputModifier` component, see [Restrict locomotion](locomotion.md#restrict-locomotion).
+On the desktop client, if the player attempts to move during the duration of their transition, the transition is interrupted: the player stays where they are, and `movePlayerTo` resolves with `success` set to _false_. You can prevent this behavior by disabling all inputs while the transition is in progress using the `InputModifier` component, see [Restrict locomotion](locomotion.md#restrict-locomotion).
 
 ```ts
 import { movePlayerTo } from '~system/RestrictedActions'
@@ -141,7 +141,7 @@ pointerEventsSystem.onPointerDown(
 ```
 
 {% hint style="warning" %}
-**📔 Note**: Additionally the result of the await can be stored to evaluate its `success` property to know if the movement was interrupted (e.g. by input movement) or completed successfully.
+**📔 Note**: To find out if a move was interrupted, compare with _false_: `if (result.success === false)`. Don't use `if (!result.success)`: the mobile app never sets `success`, so that check would treat every move as failed. The mobile app also ignores `duration` and moves the player at once. If your code needs to be sure that the player arrived, check their position, as in `teleportThen()` above.
 {% endhint %}
 
 {% hint style="info" %}

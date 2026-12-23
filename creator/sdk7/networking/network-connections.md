@@ -69,7 +69,7 @@ The fetch command returns a `response` object with the following data:
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: Each Decentraland scene is only permitted to perform one `fetch` command at a time. This has no effect on how the scene code must be structured, as requests are queued internally. If your scene requires sending multiple requests to different endpoints, keep in mind that each request is only sent when the previous one has been responded.
+**📔 Note**: Don't count on many `fetch` calls running at the same time. The mobile app sends at most two at once for each scene, and the others wait for their turn. You don't need to change how you write your code, but a slow request can delay the next ones. Code that runs on a [Multiplayer Server](authoritative-servers.md#external-fetch) has a different limit, and there the extra calls fail.
 {% endhint %}
 
 ## Signed requests
@@ -179,7 +179,15 @@ socket.onmessage = function (event) {
 }
 ```
 
-The syntax to use WebSockets is no different from that implemented natively by JavaScript. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+The basic syntax to use WebSockets is the same as in a browser. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+
+{% hint style="warning" %}
+**📔 Note**: The desktop client supports only part of the browser's WebSocket:
+
+* Handle events with `onopen`, `onmessage`, `onerror` and `onclose`. There is no `addEventListener()`.
+* The second argument of `new WebSocket(url, protocols)` is ignored.
+* The `onclose` event doesn't include a `code` or a `reason`. If your scene needs to know why the server closed the connection, make the server send a message before it closes.
+{% endhint %}
 
 {% hint style="info" %}
 **💡 Tip**: One library that simplifies the use of websocket connections and has been proven to work very well with Decentraland is [Colyseus](https://colyseus.io/). Several other websocket libraries aren't compatible with the Decentraland SDK.

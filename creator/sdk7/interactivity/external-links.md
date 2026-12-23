@@ -75,8 +75,10 @@ To add a link to an external website, use the `openExternalUrl()` command.
 ```ts
 import { openExternalUrl } from '~system/RestrictedActions'
 
-openExternalUrl({ url: 'google.com' })
+openExternalUrl({ url: 'https://decentraland.org' })
 ```
+
+Always write the full URL, starting with `https://` or `http://`.
 
 To prevent any abusive usage of this feature to spam players, it's only possible to call the `openExternalUrl` from an explicit click or button event on an entity. It's not possible to call this function as a result of a timer, or a collision area, or a global click event. See [Button events](../interactivity/button-events/click-events.md) for details on how to do this.
 

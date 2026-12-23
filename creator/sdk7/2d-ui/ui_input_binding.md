@@ -10,6 +10,10 @@ Use it to build your own touch controls. It's typically paired with [On-screen C
 
 <figure><img src="../../images/touch-controls/ui-input-binding.webp" alt="A retro-style gamepad assembled from custom UI elements, each wired to an input action"><figcaption><p>A fully custom gamepad built from UI elements — each button is a UI entity bound to an input action</p></figcaption></figure>
 
+{% hint style="warning" %}
+**📔 Note**: `UiInputBinding` only works in the mobile app. On desktop, pressing the element does nothing. If desktop players also need the button, add an `onMouseDown` callback that runs the same effect in your code. See [UI Button Events](ui_button_events.md).
+{% endhint %}
+
 ## Bind an action to a UI element
 
 Add a `uiInputBinding` prop to any element in your `.tsx` UI and list the actions to hold while it's pressed. The prop is available on every UI element ([`UiEntity`](onscreen-ui.md#ui-entities), [`Button`](onscreen-ui.md#ui-entities), [`Label`](onscreen-ui.md#ui-entities), …), just like `uiTransform` and `uiBackground`.

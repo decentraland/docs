@@ -471,8 +471,8 @@ const rayCastSystem = (t: number) => {
     if (cooldown < rayFrequency) return
     cooldown = 0
 
-    const pointerInfo = PrimaryPointerInfo.getOrCreateMutable(engine.RootEntity)
-    let dir = pointerInfo.worldRayDirection
+    const dir = PrimaryPointerInfo.getOrNull(engine.RootEntity)?.worldRayDirection
+    if (!dir) return
 
     raycastSystem.registerGlobalDirectionRaycast(
       {
@@ -483,10 +483,11 @@ const rayCastSystem = (t: number) => {
         },
       },
       function (raycastResult) {
-        let result = raycastResult.hits[0]
+        const result = raycastResult.hits[0]
+        if (!result) return // the ray didn't hit anything
 
         // do something in the hit position
-        if (result && result.position) {
+        if (result.position) {
           console.log("x:", result.position.x, ", y:", result.position.y, ", z:", result.position.z)
         }
 

@@ -111,6 +111,8 @@ The **Payouts** tab of the **Earn** section lists each ended Cycle in which at l
 - **Paid:** the Reward was sent. The amount shows in USDC.
 - **Not Eligible:** nothing was paid for the experience in that Cycle, because it didn't have enough activity to be eligible for Rewards. One reason is a Reward below the **Minimum Reward** in [Payout Process](#payout-process), which applies across all your experiences.
 
+A World with several scenes in the Program shows as one row, because a World earns one Reward. The row shows its status, how many scenes it has and the total Reward. Click it to see the scenes. A scene that has no Reward of its own in a paid World reads **Included in World Reward**: its activity counted towards the World's Reward.
+
 A Cycle shows **Processing** while any of its experiences is still processing. Each paid Cycle has one **View transaction** link, which opens the payment on Etherscan or Polygonscan. If a Cycle was paid in several transactions, only the first is linked.
 
 Before your first payout, the tab reads "Your first payout will be made after your first eligible cycle ends." While a Cycle that just ended is being paid, it also shows the date by which payouts will be made.
@@ -118,6 +120,14 @@ Before your first payout, the tab reads "Your first payout will be made after yo
 ## Your dashboard and results
 
 Creator Hub shows your experience's metrics during the Cycle so you can follow how it is doing. These figures are for information only: Rewards are calculated after our review and further bot filtering, so the numbers used for your Reward may differ from your dashboard.
+
+The **My Places** tab of the **Earn** section shows three metrics for each experience, counted from the start of the current Cycle:
+
+- **New Players Attributable:** the new Decentraland players your experience brought in.
+- **D3 Retention:** the share of new users who came back to your place within 3 days of their first visit. It reads **No data** for the first few days of a Cycle.
+- **Active Playtime:** the time players spent playing. Time spent away from the keyboard (AFK) isn't counted.
+
+To see your totals for a past Cycle, pick it from the Cycle dropdown. Until its results are final, the tab shows the date they were last updated.
 
 After each Cycle we may publish rankings and leaderboards showing each experience's rank, metrics and Rewards. We don't publish wallet addresses. The **Leaderboard** tab of the **Earn** section lists only the ended Cycles whose leaderboard is published, newest first. Until the first one is published, that tab is called **Home**. Your full results are available on the **Payouts** tab, see [Follow your payouts](#follow-your-payouts).
 

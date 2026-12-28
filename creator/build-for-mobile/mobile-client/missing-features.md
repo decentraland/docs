@@ -12,10 +12,9 @@ Last updated: **December 2026** (mobile app v1.16.5).
 
 ## Recently Shipped
 
-These are no longer gaps as of mobile app **v1.16.5**, released in December 2026. Mobile players may still be on an earlier version, which has them:
+This is no longer a gap as of mobile app **v1.16.5**, released in December 2026. Mobile players may still be on an earlier version, which has it:
 
 - [`AvatarNametag`](../../sdk7/interactivity/avatars/avatar-nametags.md) shows on the player's own avatar and on NPCs. It doesn't show on other players yet — v1.16.5
-- [`fov` on `VirtualCamera`](../../sdk7/3d-essentials/camera.md#field-of-view). Earlier versions show every scene camera at about 60 degrees — v1.16.5
 
 These gaps closed between **v1.15.0** and **v1.16.5**:
 
@@ -24,6 +23,10 @@ These gaps closed between **v1.15.0** and **v1.16.5**:
 - [Emotes from Bevy Web and Unity players that didn't play on mobile](https://github.com/decentraland/godot-explorer/issues/2986)
 - [In a Creator Hub mobile preview, the mobile player's avatar wasn't visible to desktop testers](https://github.com/decentraland/godot-explorer/issues/2773)
 - ["Session ended" notice when the same account signs in on another device](https://github.com/decentraland/godot-explorer/issues/2880)
+
+This is no longer a gap as of mobile app **v1.16.3**:
+
+- [`fov` on `VirtualCamera`](../../sdk7/3d-essentials/camera.md#field-of-view). Earlier versions show every scene camera at about 60 degrees — v1.16.3
 
 These are no longer gaps as of mobile app **v1.16.2**:
 

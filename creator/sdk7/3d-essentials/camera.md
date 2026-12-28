@@ -453,7 +453,7 @@ InputModifier.createOrReplace(engine.PlayerEntity, {
 
 ### Camera bounds
 
-A `VirtualCamera` can't leave your scene. If its position goes past the scene's parcels or height limit, the desktop client holds the view at the nearest edge, so it no longer matches the position in the camera's `Transform`. To keep the two in step, clamp the position yourself every frame, with a small margin inside the scene's bounds.
+A `VirtualCamera` can't leave the sides of your scene. If its position goes past the scene's parcels, the desktop client holds the view at the nearest edge, so it no longer matches the position in the camera's `Transform`. The client doesn't hold the camera at the scene's height limit, so it can go above it. To stay within the scene in every direction, clamp the position yourself every frame, with a small margin inside the scene's bounds.
 
 ```ts
 // Example bounds for a 1x1 parcel scene (16m x 16m)

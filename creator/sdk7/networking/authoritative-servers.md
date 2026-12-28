@@ -414,7 +414,7 @@ room.send("gameEnded", { winnerId: "Alice" }, { to: [playerAddress] })
 An empty list sends to everyone: `{ to: [] }` is the same as leaving `to` out. If you build the list in code, check that it isn't empty before you send.
 
 {% hint style="warning" %}
-**📔 Note**: A message can be up to about 13 KB. Larger messages aren't sent, and the scene only logs this the first time it happens. An update to a synced component has a similar limit of 12 KB, so moving the data to a component doesn't avoid it. Keep payloads small, and split larger data into several messages.
+**📔 Note**: A message can be up to about 13 KB. Larger messages are dropped, and your code doesn't get an error. An update to a synced component has a similar limit of 12 KB, so moving the data to a component doesn't avoid it. Keep payloads small, and split larger data into several messages.
 {% endhint %}
 
 ### Receive Messages
@@ -1059,11 +1059,11 @@ The Multiplayer Server has hard limits that a scene can't raise. Going over them
 
 ### Memory
 
-The server has **512 MB** of memory for JavaScript objects, plus **512 MB** for `ArrayBuffer` data. If your scene goes over the limit for JavaScript objects, the server stops for all connected players. Keep working state lean and remove per-player data when players leave.
+The server has **512 MB** of memory for JavaScript objects, plus **512 MB** for `ArrayBuffer` data. If your scene goes over either limit, the server stops for all connected players, and anything you only kept in memory is lost. Keep working state lean and remove per-player data when players leave.
 
 ### CPU
 
-A long loop that runs without pausing freezes the scene for every player. Spread heavy work across multiple ticks using a `dt` accumulator in `engine.addSystem()`.
+A long loop that runs without pausing freezes the scene for every player. If a single tick takes longer than **10 seconds**, the server stops, and anything you only kept in memory is lost. Spread heavy work across multiple ticks using a `dt` accumulator in `engine.addSystem()`.
 
 ### Inbound message rate
 

@@ -167,7 +167,7 @@ Once removed, the entity is no longer reactive to that proximity event.
 
 Use `pointerEventsSystem.onProximityEnter` to run a callback when the player walks into the entity's proximity range, and `pointerEventsSystem.onProximityLeave` when they walk out. This can be used to display extra feedback hints to the player, for example a sound or an animation when an item can be interacted with.
 
-Set `button` to `InputAction.IA_POINTER` or `InputAction.IA_ANY`, or leave it out. With any other button, such as `InputAction.IA_PRIMARY`, these two events never fire.
+Always set `button` to `InputAction.IA_POINTER`. If you leave it out, or use any other value, including `InputAction.IA_ANY`, the callback never runs.
 
 {% hint style="warning" %}
 **📱 Mobile**: `onProximityEnter` and `onProximityLeave` don't fire on the mobile app. For anything that mobile players need, use a [trigger area](../../3d-essentials/trigger-areas.md) instead.

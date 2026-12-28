@@ -668,7 +668,7 @@ With helpers like `pointerEventsSystem.onProximityDown`, an entity can hold one 
 
 You can also use `inputSystem.isTriggered()` with the `PET_PROXIMITY_ENTER` and `PET_PROXIMITY_LEAVE` event types to react when a player enters or leaves the proximity range of an entity. This is useful to display extra feedback for proximity-activated entities, for example playing a sound or an animation.
 
-For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined, marked with `InteractionType.PROXIMITY`. The `button` must be `InputAction.IA_POINTER` or `InputAction.IA_ANY`: with any other button these events never fire. They also don't fire on the mobile app, see [Proximity enter and leave](proximity-events.md#proximity-enter-and-leave).
+For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined, marked with `InteractionType.PROXIMITY`. Use `InputAction.IA_POINTER` as the `button`, both in the component and when you call `inputSystem.isTriggered()`. These events don't fire on the mobile app, see [Proximity enter and leave](proximity-events.md#proximity-enter-and-leave).
 
 ```ts
 PointerEvents.create(myEntity, {

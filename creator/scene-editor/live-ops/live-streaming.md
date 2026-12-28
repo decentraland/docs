@@ -22,15 +22,15 @@ The following steps are common to both DCL Cast and Stream methods:
 
 1.  Add a **Video Screen** smart item to your scene.
 
-    ![ ](../../images/editor/admin/video-player-item.webp)
+    ![The Video Screen smart item, a white screen with a lightning icon.](../../images/editor/admin/video-player-item.webp)
 
-2.  Add an **Admin Tools** smart item and enable the **Video Screens** section. Select each screen from the dropdown and give it a friendly name for the admin UI.
+2.  Add an **Admin Tools** smart item and expand its **Video Control** group. Under **Video Players**, click **Add**, pick the screen in the **Entity** field and give it a friendly **Custom Name** for the admin UI. Repeat for each screen.
 
-    ![ ](../../images/editor/admin/multi-video-setup.webp)
+    ![The Admin Tools settings with the Video Control group open: Is Enabled is checked, and two video players are listed with an entity and a custom name each.](../../images/editor/admin/multi-video-setup.webp)
 
 3.  Publish your scene (World or Genesis City) and enter as a user with admin permissions.
 
-    ![ ](../../images/editor/publish-button.webp)
+    ![The Publish button](../../images/editor/publish-button.webp)
 
 Once your scene is published, you can enter as a user with admin permissions and configure the streaming settings.
 
@@ -39,7 +39,7 @@ Once your scene is published, you can enter as a user with admin permissions and
 {% endhint %}
 
 {% hint style="info" %}
-**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
+**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../../sdk7/media/video-playing.md#show-the-same-video-on-several-screens) for more details.
 {% endhint %}
 
 ## DCL Cast (easy)
@@ -198,7 +198,7 @@ You should be able to paste a URL pointing to a video from most popular video st
 
 To stream from a video file you have on your local machine, the easiest path is to upload this video to a public Google Drive and paste the link.
 
-- The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#about-external-streaming).
+- The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#stream-from-a-url).
 - Recommended providers include [Vimeo](https://vimeo.com/), [Bunny](https://bunny.net), [Livepeer Studio](https://livepeer.studio/) and [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback).
 - Tips for encoder setup: [Setting up OBS for successful streaming](../../sdk7/media/video-playing.md#setting-up-obs-for-successful-streaming).
 

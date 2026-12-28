@@ -11,7 +11,13 @@ The Creator Hub already resizes oversized PNG and JPEG textures when you [import
 ## Run it
 
 1. Open your scene and click the **Optimize** button (the speedometer icon) in the title bar.
+
+   ![The Optimize button, with a speedometer icon.](../../images/editor/optimize-button.webp)
+
 2. The first time you run it, the Creator Hub asks permission to download the tools it needs. Click **Continue**.
+
+   ![The Optimize models dialog, explaining that the tools run on your machine and that the original models are backed up, with the Continue and Cancel buttons.](../../images/editor/optimize-models-dialog.webp)
+
 3. Review the options, then start the run.
 
 {% hint style="info" %}

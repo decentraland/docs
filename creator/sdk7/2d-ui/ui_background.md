@@ -22,14 +22,14 @@ The following fields can be configured, all of them are optional:
 
     * `src`: The path to the image file to use as a texture. (string)
     * `filterMode`: _(optional)_ Determines how pixels in the texture are stretched or compressed when rendered. . See [Texture Scaling](../3d-essentials/materials.md#texture-scaling). (FilterMode = 'point' | 'bi-linear' | 'tri-linear')
-    * `wrapMode`: _(optional)_ Determines how a texture is tiled onto an entity. This takes a value from the `TextureWrapMode` enum. See \[Texture Wrapping]\(([See documentation](../)). (WrapMode = 'repeat' | 'clamp' | 'mirror')
+    * `wrapMode`: _(optional)_ Determines how a texture is tiled onto an entity. This takes a value from the `TextureWrapMode` enum. See [Texture wrapping](../3d-essentials/materials.md#texture-wrapping). (WrapMode = 'repeat' | 'clamp' | 'mirror')
 
     > Tip: You can combine both `texture` and `color` properties on a single `uiBackground` component to produce a tinted texture.
 * `textureMode`: Selects how you want the texture to adapt to the size of the entity that it's applied to. (TextureMode = 'nine-slices' | 'center' | 'stretch')enum, which supports the following vales:
   * `center`: The texture is not stretched, it's positioned centered on the entity and parts of it may be cropped depending on the entity's size.
   * `stretch`: The texture is stretched to match the entire surface of the entity.
   * `nine-slices`: Parts of the texture are stetched to match the entire surface of the entity, leaving margins unstretched. See [nine-slice textures](ui_background.md#nine-slice-textures).
-* `avatarTexture`: Display an avatar profile thumbnail, based on an avatar ID. See \[Avatar Portraits]\(([See documentation](../)).
+* `avatarTexture`: Display an avatar profile thumbnail, based on an avatar ID. See [Avatar portraits](../3d-essentials/materials.md#avatar-portraits).
 * `textureSlices`: Determine the margins to use when using the nine-slice texture mode, see [nine-slice textures](ui_background.md#nine-slice-textures). Set a number smaller than 1, as a fraction of the total width or height of the image.
 
 Simple color:
@@ -95,7 +95,7 @@ export const uiMenu = () => (
 A few properties are used to set a border around a UI entity. These properties exist on the `uiTransform` component. They each allow you to set either a single value for all sides of the border, or different values for each side.
 
 * `borderColor`: The color to use on the entity, as a [Color4](../3d-essentials/color-types.md) value.
-* `borderWidth`: The width of the border, as a number in pixels. It also supports values in percentages, for example `borderWidth: '2%'` will set the border width to 2% of the entity's width.
+* `borderWidth`: The width of the border, as a number in pixels. Don't use a percentage such as `borderWidth: '2%'`: it's ignored, and no border is drawn.
 * `borderRadius`: Use this property to give the corners of the entity a rounded border. It sets the radius of the corners in pixels.
 
 ```ts

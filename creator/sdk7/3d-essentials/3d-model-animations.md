@@ -36,6 +36,8 @@ To avoid this behavior, add an `Animator` component to the entity that has the m
 
 {% hint style="info" %}
 **💡 Tip**: In the [Scene Editor](../../scene-editor/get-started/about-editor.md), you can add an **Animator** component visually. See [Add Components](../../scene-editor/build/components.md#add-components). You can also control animations in a no-code way via **Actions**, see [Make any item smart](../../scene-editor/interactivity/make-any-item-smart.md).
+
+<img src="../../images/editor/animator-component.webp" alt="The Animator component, with a clip name, Start Playing and Loop checkboxes, Weight and Speed sliders, and Should Reset." width="400">
 {% endhint %}
 
 ## Handle animations explicitly

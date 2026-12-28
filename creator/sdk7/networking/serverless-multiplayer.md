@@ -20,7 +20,7 @@ The first two options are covered in this document. They are simpler, as they re
 
 In the [Creator Hub](../../scene-editor/get-started/about-editor.md), mark an entity as synced by adding a **Multiplayer component** to it. It includes a checkbox for each of the other components on the entity, allowing you to select which ones to update.
 
-![](../../images/editor/multiplayer-component.webp)
+![The Multiplayer component, with a checkbox for each component of the item and only States checked.](../../images/editor/multiplayer-component.webp)
 
 To mark an entity as synced via code, use the `syncEntity` function:
 
@@ -371,7 +371,7 @@ Interact with the scene on one window, then switch to the other to see that the 
 
 Using the Creator Hub, turn on **Multi-Instance Preview** in the **Desktop Client** submenu of **Play Options**, then click the **Play** button a second time to open a second Decentraland explorer window. You must connect on both windows with different addresses. The same sessions will remain open as the scene reloads.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 As an alternative, you can open a second Decentraland explorer window by writing the following into a browser URL:
 
@@ -379,7 +379,7 @@ As an alternative, you can open a second Decentraland explorer window by writing
 
 ## Single player scenes
 
-If your scene is deployed to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds), you can make it a single player scene. Players won't see each other, won't be able to chat or see the effects of each other's actions.
+If your scene is deployed to a [Decentraland World](../projects/kinds-of-project.md#decentraland-worlds), you can make it a single player scene. Players won't see each other, won't be able to chat or see the effects of each other's actions.
 
 To do this, configure the scene's `scene.json` file to set the **fixedAdapter** to `offline:offline`. The scene will have no Communication Service at all and each user joining that world will always be alone.
 

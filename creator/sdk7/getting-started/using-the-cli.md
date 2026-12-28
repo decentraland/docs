@@ -70,7 +70,7 @@ Run `npm run start` on the root level of a scene, workspace, or smart wearable p
 npm run start
 ```
 
-To preview your scene on the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md) instead, run `npm run start -- --mobile` (alias `-- -m`). The CLI prints a QR code that opens the scene on a phone connected to the same Wi-Fi network as your computer. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md) for the full guide.
+To preview your scene on the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md) instead, run `npm run start -- --mobile` (alias `-- -m`). The CLI prints a QR code that opens the scene on a phone connected to the same Wi-Fi network as your computer. See [Preview on a phone](preview-scene.md#preview-on-a-phone) for the full guide.
 
 ```bash
 npm run start -- --mobile
@@ -96,7 +96,7 @@ The build command runs more rigurous type checks than those that run with `npm r
 
 Run `npm run deploy` to publish your scene to Decentraland. This command opens a browser window where you can sign with your wallet to authorize the deployment.
 
-See [publishing](../publishing/publishing.md) for details and special options when publishing a scene.
+See [Publish from the CLI](../publishing/publishing.md) for details and special options when publishing a scene.
 
 ## Troubleshooting
 

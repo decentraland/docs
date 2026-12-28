@@ -14,13 +14,17 @@ Supported sound formats vary depending on the browser, but it's recommended to u
 
 _.wav_ files are also supported but not generally recommended as they are significantly heavier.
 
-## Play sounds
+## In the Scene Editor
 
 The easiest way to play a sound is to add an **Audio Source** component visually on the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md) and set it to **Start Playing** and **Loop**. See [Add Components](../../scene-editor/build/components.md#add-components).
 
-![](../../images/editor/AudioSource-component.webp)
+![The AudioSource component, with the path set to sound.mp3, the Start Playing and Loop boxes checked, Global unchecked, and sliders for Volume and Pitch.](../../images/editor/AudioSource-component.webp)
 
 You can also trigger the playing of a sound in a no-code way via **Actions**, see [Make any item smart](../../scene-editor/interactivity/make-any-item-smart.md).
+
+**Pitch** multiplies the playback speed and shifts the pitch with it. `1` plays the original sound, `2` plays it twice as fast (one octave up), `0.5` half as fast (one octave down). It must be greater than 0, and defaults to `1`.
+
+## Play sounds
 
 To play a sound via code, use the `AudioSource.playSound` function.
 

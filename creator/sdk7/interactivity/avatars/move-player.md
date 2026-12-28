@@ -6,10 +6,6 @@ description: Teleport the player, or walk them to a new position inside your sce
 
 To change the player's position in the scene, use the `movePlayerTo()` function. Use it to respawn players, set up checkpoints, or make a player walk to a spot as part of a cutscene.
 
-{% hint style="info" %}
-**💡 Tip**: The easiest way to move the player is to use the [Scene Editor in Creator Hub](../../../scene-editor/get-started/about-editor.md). Use the no-code **Move player** or the **Move player here** Actions, see [Make any item smart](../../../scene-editor/interactivity/make-any-item-smart.md).
-{% endhint %}
-
 This function takes an object with the following properties:
 
 * `newRelativePosition`: Where to position the player, expressed as a Vector3.

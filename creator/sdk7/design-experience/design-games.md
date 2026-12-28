@@ -20,7 +20,7 @@ Players that step outside your scene keep rendering it as long as it’s at a vi
 
 You could also build a game that spreads out throughout several disconnected plots of land that are unknown to players, and where the exploration of the rest of the world becomes part of the gameplay. A game like that would be made up of multiple separate _scenes_, that could share data with each other via a server.
 
-If your game is published to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds), you have more control over what players see beyond your scene's boundaries. Worlds are normally surrounded by an auto-generated landscape of grassland, trees, and sea, but you can [disable this landscape](../projects/scene-metadata.md#landscape-terrain) if it clashes with your game's setting, for example a game that takes place in open water or in space.
+If your game is published to a [Decentraland World](../projects/kinds-of-project.md#decentraland-worlds), you have more control over what players see beyond your scene's boundaries. Worlds are normally surrounded by an auto-generated landscape of grassland, trees, and sea, but you can [disable this landscape](../projects/scene-metadata.md#landscape-terrain) if it clashes with your game's setting, for example a game that takes place in open water or in space.
 
 ### User inventory
 
@@ -141,7 +141,7 @@ Keep in mind that the SDK doesn't provide a full physics engine for entities. Yo
 
 ## Controller Inputs
 
-**Your game controls should be limited to the set of input actions supported by the SDK**: the movement keys, jumping, point and click, the primary (E) and secondary (F) buttons, and the numbered action buttons (1 to 4). These inputs are abstracted away from the physical keys, so that they can also map to the on-screen controls of the mobile app or to other devices, don't assume that everyone has a keyboard. See [Pointer buttons](../interactivity/button-events/click-events.md#pointer-buttons) for the full list, and [Input on mobile](../../build-for-mobile/develop/input-on-mobile.md) for what to prefer when targeting mobile players.
+**Your game controls should be limited to the set of input actions supported by the SDK**: the movement keys, jumping, point and click, the primary (E) and secondary (F) buttons, and the numbered action buttons (1 to 4). These inputs are abstracted away from the physical keys, so that they can also map to the on-screen controls of the mobile app or to other devices, don't assume that everyone has a keyboard. See [Pointer buttons](../interactivity/button-events/click-events.md#pointer-buttons) for the full list, and [Clicks, taps and buttons](../interactivity/button-events/click-events.md#on-phones) for what to prefer when targeting mobile players.
 
 All of these inputs support both global _button up_ and _button down_ events, and hit events that let you identify if an entity was in the player's aim.
 

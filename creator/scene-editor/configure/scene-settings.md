@@ -6,7 +6,7 @@ description: Edit your scene's metadata
 
 Click the **Pencil icon** on the top-right of the screen. This opens a series of scene-level properties to edit.
 
-![](../../images/editor/pencil-icon.webp)
+![The pencil icon](../../images/editor/pencil-icon.webp)
 
 Here you can configure multiple properties including title and thumbnail, scene size, scene categories, and feature toggles.
 
@@ -31,7 +31,7 @@ The following fields are available:
 See [scene metadata](../../sdk7/projects/scene-metadata.md) for more details on these fields.
 
 {% hint style="info" %}
-**📔 Note**: If you publish your scene to a [World](../../sdk7/publishing/publishing-options.md#decentraland-worlds), the World has its own name, description, and thumbnail, separate from the scene's. If the World contains a single scene, the World's metadata is updated to match the scene's details on every publish, so this panel is all you need to edit. If the World contains multiple scenes, the World's metadata can only be edited on the World's **Details** tab, in the **Manage** page of the Creator Hub. See [World metadata vs scene metadata](../publish/publish-scene.md#world-metadata-vs-scene-metadata).
+**📔 Note**: If you publish your scene to a [World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds), the World has its own name, description, and thumbnail, separate from the scene's. If the World contains a single scene, the World's metadata is updated to match the scene's details on every publish, so this panel is all you need to edit. If the World contains multiple scenes, the World's metadata can only be edited on the World's **Details** tab, in the **Manage** page of the Creator Hub. See [World metadata vs scene metadata](../publish/publish-scene.md#world-metadata-vs-scene-metadata).
 {% endhint %}
 
 {% hint style="warning" %}
@@ -79,7 +79,7 @@ Save your own cover under a different name, such as `assets/Images/cover.png`, a
 
 You can receive tips from players who visit your scene. To enable tipping, got to the **Details** tab on the scene settings and provide an Ethereum address under **Creator wallet address**.
 
-![](../../.gitbook/assets/creator-wallet-address.webp)
+![The Creator Wallet Address field, optional, for the address that receives the tips.](../../.gitbook/assets/creator-wallet-address.webp)
 
 When a player visits your scene, they will see a piggy bank icon on the top-left of the screen. Clicking on it opens a modal where they can send you a tip. This menu can also be accessed by opening your scene's info on the map.
 
@@ -99,27 +99,27 @@ Scenes in Decentraland occupy one or several adjacent LAND parcels. Each LAND pa
 
 Set the number of parcels for the rows and columns and click **Apply layout** for it to affect how your scene looks on the Scene Editor canvas.
 
-![](../../images/editor/scene-layout.webp)
+![The Layout tab of the scene settings, with a grid of 4 parcels, the Rows and Columns dropdowns and the Apply Layout button.](../../images/editor/scene-layout.webp)
 
 To build something to deploy to LAND parcels you own, make sure the shape of the scene matches the shape of where you want it deployed.
 
 {% hint style="info" %}
 **💡 Tip**: You can toggle each tile on the grid off by clicking on it. This allows you to draw non-rectangular shapes for your scene layout.
 
-<img src="../../images/editor/non-rectangular.webp" alt="" data-size="original">
+<img src="../../images/editor/non-rectangular.webp" alt="The Layout tab with a grid of 3 rows and 2 columns, where two tiles are toggled off." data-size="original">
 {% endhint %}
 
-If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/publishing/publishing-options.md#decentraland-worlds). In that case, you can use any layout without needing to own the parcels, but you will have a size limit in MB.
+If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds). In that case, you can use any layout without needing to own the parcels, but you will have a size limit in MB.
 
 A scene can be at most 100x100 parcels, in Genesis City or in a World: no more than 100 parcels from its westmost to its eastmost parcel, and the same from south to north.
 
-See [Kinds of project](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
+See [LAND or World](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
 
 ### Advanced view
 
 You can also click the **Set Coordinates (Advanced)** button to manually list the coordinates of your scene.
 
-![](../../images/editor/advanced-coordinates.webp)
+![The Set Coordinates screen, with a 2x2 grid, the Custom Coordinates field, the Origin Point field, and Back and Confirm buttons.](../../images/editor/advanced-coordinates.webp)
 
 In **Custom Coordinates**, write the coordinates of each of the parcels where you wish to publish. Separate the x and y coordinate with a comma, and each set of coordinates separated by spaces. Remember that these coordinates must all be adjacent to be valid. For example:
 
@@ -131,7 +131,7 @@ In the **Origin Point** field, define which of the coordinates in the scene shou
 
 You can disable certain functionalities on your scene if you chose, in case they might be abused or clash with the kind of experience you want to create.
 
-![](../../images/editor/scene-restrictions.webp)
+![The Scene Restrictions checkboxes: Silence Voice Chat, Disable Smart Wearables & Portable Experiences and Disable Nearby Voice Chat.](../../images/editor/scene-restrictions.webp)
 
 - **Silence Voice Chat**: Prevent players on your scene from using voice chat.
 - **Disable Nearby Voice Chat**: Prevent players on your scene from using the nearby (proximity-based) voice chat.
@@ -143,9 +143,11 @@ You can control the skybox time of day in the **Settings** tab. You can set a fi
 
 In the Creator Hub, open the scene settings and click on the **Settings** tab to find the **Skybox** section. Uncheck the **Auto** option to avoid using the day/night cycle and set the time of day you want.
 
-![](../../images/fixed-time-of-day.webp)
+![The Skybox settings, with Auto (decentraland time) unchecked, the time slider at 12:00 PM and Transition Mode set to Forward.](../../images/fixed-time-of-day.webp)
 
 To change the colours of the sky, the clouds and stars, the sunlight or the fog, or to replace the sky with an image, use the [Skybox smart item](../interactivity/smart-items.md#skybox).
+
+![The Skybox smart item in the asset catalog.](../../images/editor/skybox-item.webp)
 
 ## Multiplayer Server
 

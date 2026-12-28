@@ -1,25 +1,14 @@
 ---
-description: How to publish my project?
+description: >-
+  Publish your scene with the command line: to LAND, to a World, to a custom
+  server, or automatically from GitHub.
 ---
 
-# Publishing
+# Publish from the CLI
 
-## Before you begin
+Use the command line to publish if you work outside the Creator Hub, or if you want to automate your deployments. To publish with a few clicks instead, see [Publish your scene](../../scene-editor/publish/publish-scene.md).
 
-Make sure of the following:
-
-- Your scene complies with all of the [scene limitations](../optimizing/scene-limitations.md). Most of these are validated each time you run a preview of your scene.
-- If you want your scene to work well for mobile players, preview and test it on a real device first — see [Building for Mobile](../../build-for-mobile/mobile-client/overview.md) and [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md). Once published, your scene is reachable from the Decentraland mobile app the same way as from desktop.
-- You have a [Metamask](https://metamask.io/) account, with your LAND parcels assigned to it.
-- You own the necessary amount of adjacent LAND parcels or a Decentraland NAME. Otherwise you can purchase LAND in the [Market](https://market.decentraland.org) or a NAME in the [Marketplace](https://decentraland.org/shop/items?category=names).
-
-{% hint style="warning" %} **📔 Note**: Multi-parcel scenes can only be deployed to adjacent parcels. {% endhint %}
-
-{% hint style="danger" %}
-**❗Warning**: When planning live events, don't make last minute changes to the scene right before the event. Publish your final version at least an hour before the event starts.
-
-After each publish, an internal process optimizes all 3D models before they can be rendered. This usually takes just a few seconds, but can take longer for very large scenes or when the servers are busy. Until it's done, players are served the previous version of your scene.
-{% endhint %}
+Before you start, go through the same [checklist](../../scene-editor/publish/publish-scene.md#before-you-begin) as for publishing from the Creator Hub.
 
 ## Check scene data
 
@@ -40,32 +29,13 @@ Open your scene's _scene.json_ file and complete the following data:
 **📔 Note**: See [scene metadata](../projects/scene-metadata.md) for more details on how to set these parameters.
 {% endhint %}
 
-## To publish the scene
-
-### Using the Scene Editor in Creator Hub
-
-The Scene Editor in Creator Hub provides an easy way to publish your scenes. Make sure you've [installed the Creator Hub](../../scene-editor/get-started/editor-installation.md).
-
-1. Open your scene project.
-2. Click the **Publish** button on the top-right corner.
-3. A prompt will ask if you want to publish to a **WORLD** or to **LAND**.
-   - Select **PUBLISH TO WORLD** to make your scene available in one of your [WORLDs](publishing-options.md#decentraland-worlds). Then select which of your NAMEs or ENS Domains to publish to.
-   - Select **PUBLISH TO LAND** if you own land, or have been given deploy permissions by an owner. Then select the parcels where you want it deployed on the map. Parcels where you are allowed to deploy are shown in pink.
-   - Select **Alternative servers** to publish to a [custom server](publishing.md#custom-servers).
-
-![](../../images/editor/publish-options.webp)
-
-4. This opens a new tab on your browser, showing details about the upload. Sign the deployment with your wallet. This is only a signature to prove ownership, it's free and doesn't involve any blockchain transaction.
-   - For LAND on a Metamask browser account, confirm the deployment. Then sign the message on the Metamask browser extension.
-   - For LAND linked to a wallet you can use via Wallet Connect, click **Connect wallet**, then scan the QR code with your mobile device and follow the steps on Wallet Connect.
-
-### Via the CLI
+## Publish to LAND
 
 1. Log into your Metamask account with the same public address associated with your parcels in Decentraland.
 2. Run `npm run deploy` from the scene's folder.
 
 {% hint style="info" %}
-\*\*💡 Tip\*\*: If there are files in your project folder that you don't want to deploy, list them in the \_.dclignore\_ file before deploying.
+**💡 Tip**: If there are files in your project folder that you don't want to deploy, list them in the _.dclignore_ file before deploying.
 {% endhint %}
 
 3. A browser tab will open, showing what parcels you're deploying to. Click **Sign and Deploy**.
@@ -81,7 +51,7 @@ The Scene Editor in Creator Hub provides an easy way to publish your scenes. Mak
 
 ## Publishing to Worlds
 
-To publish your scene to a Decentraland World, you need to own a Decentraland NAME or ENS domain. See [Publishing Options](publishing-options.md#decentraland-worlds) for information on how to obtain one.
+To publish your scene to a Decentraland World, you need to own a Decentraland NAME or ENS domain. See [How to get a World](../projects/kinds-of-project.md#how-to-get-a-world).
 
 ### Configure scene.json
 
@@ -103,36 +73,37 @@ Keep the following in mind:
 - You don't need to own the parcels, but the scene can be at most 100x100 parcels, like any scene
 - All Worlds are automatically listed on the Places page unless you opt out as detailed below
 
+### Deploy to a World
+
+Use the following command:
+
+```bash
+npm run deploy -- --target-content https://worlds-content-server.decentraland.org
+```
+
+Once you run the command, you will be prompted to sign the deployment with your wallet and a set of validations will be executed to allow or reject the scene.
+
+{% hint style="warning" %}
+**📔 Note**: When your `scene.json` has a `worldConfiguration` section, `npm run deploy` needs the `--target-content` flag (or `--target`). Without either, the command stops with the error `DEPLOY_MISSING_TARGET_CONTENT`.
+{% endhint %}
+
 ### World metadata
 
 A World has its own name, description, and thumbnail, separate from the metadata of the scenes published to it. When you publish to an empty World, or to a World that contains a single scene, the World's metadata is updated to match the scene's metadata on every publish. If the World contains more than one scene, its metadata is independent: publishing a scene doesn't change it, and it can only be edited in the **Manage** section of the Creator Hub. See [World metadata vs scene metadata](../../scene-editor/publish/publish-scene.md#world-metadata-vs-scene-metadata).
 
 ### Worlds storage budget
 
-Scenes deployed to Worlds count against a storage budget that is shared across all the Worlds owned by your wallet. The budget grows with your Decentraland holdings:
-
-- Each Decentraland NAME you own grants 100 MB.
-- Each LAND parcel you own grants an additional 100 MB.
-- Every 2,000 MANA held in your wallet grants an additional 100 MB.
-
-You're free to distribute this budget between your Worlds however you like. For example, with a 500 MB budget you could deploy one 300 MB scene and one 200 MB scene, or five 100 MB scenes. Worlds published to ENS domains don't draw from this budget, they have a fixed limit of 36 MB per World instead.
-
-You can check how much of your budget is used and how much remains in two places:
-
-- The **Manage** section of the Creator Hub. Click **View Details** for a breakdown of how your MANA, LAND, and NAME holdings add up.
-- The **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds).
-
-If you exceed your budget (for example after selling or transferring assets), you have 48 hours to free up space or increase your budget before your Worlds become inaccessible. See [Worlds size limits](../projects/kinds-of-project.md#size-limits) for more details.
+Scenes in Worlds count against a storage budget shared by all the Worlds your wallet owns. See [World storage budget](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget).
 
 ### Multi-scene worlds
 
 By default, when deploying to a world via the CLI your scene will be treated as a single-scene world. If your world already contains a scene, deploying a new scene will overwrite that older scene, even if the coordinates are different.
 
-To deploy as a multi-scene world, add the paramter `--multi-scene` to the deploy command:
+To deploy as a multi-scene world, add the parameter `--multi-scene` to the deploy command:
 
 `npm run deploy -- --multi-scene --target-content https://worlds-content-server.decentraland.org`
 
-When using this paramter, if the scene you're publishing has different coordinates from existing scenes in that world, these scenes will all exist together.
+When using this parameter, if the scene you're publishing has different coordinates from existing scenes in that world, these scenes will all exist together.
 
 {% hint style="warning" %} **📔 Note**: If you have operator rights to a world you don't own, and are given rights only on specific parcels of that world, then you will only be able to publish to those parcels and won't be able to affect content on other parcels of the world.
 {% endhint %}
@@ -151,27 +122,6 @@ If you wish to opt-out from your Worlds being indexed in Places, you can add the
 	}
 }
 ```
-
-### Using the Scene Editor in Creator Hub
-
-1. Open your scene project.
-2. Click the **Publish** button on the top-right corner.
-3. Select **PUBLISH TO WORLD**.
-4. Select which of your NAMEs or ENS Domains to publish to.
-
-### Via the CLI
-
-Use the following command:
-
-```bash
-npm run deploy -- --target-content https://worlds-content-server.decentraland.org
-```
-
-Once you run the command, you will be prompted to sign the deployment with your wallet and a set of validations will be executed to allow or reject the scene.
-
-{% hint style="warning" %}
-**📔 Note**: When your `scene.json` has a `worldConfiguration` section, `npm run deploy` needs the `--target-content` flag (or `--target`). Without either, the command stops with the error `DEPLOY_MISSING_TARGET_CONTENT`.
-{% endhint %}
 
 ### Accessing a World
 
@@ -203,7 +153,7 @@ How the upload works:
 Batching doesn't change the size limits. Each file must still be under 50 MB, and the whole scene must fit the [total file size limit](../optimizing/scene-limitations.md) of its parcels or your [Worlds storage budget](#worlds-storage-budget).
 
 {% hint style="warning" %}
-**📔 Note**: If the server you deploy to doesn't support batched uploads, as can happen with a [custom server](#custom-servers), the CLI checks which files the server is missing. If those add up to 200 MB or less, it shows the warning `The target server does not support batched uploads, uploading in a single request.` and uploads them in one request. If they add up to more, the deployment fails with the error `DEPLOY_PARTIAL_NOT_SUPPORTED`. A single request can't be larger than 200 MB because the infrastructure in front of the content servers times it out.
+**📔 Note**: If the server you deploy to doesn't support batched uploads, as can happen with a [custom server](#publish-to-a-custom-server), the CLI checks which files the server is missing. If those add up to 200 MB or less, it shows the warning `The target server does not support batched uploads, uploading in a single request.` and uploads them in one request. If they add up to more, the deployment fails with the error `DEPLOY_PARTIAL_NOT_SUPPORTED`. A single request can't be larger than 200 MB because the infrastructure in front of the content servers times it out.
 {% endhint %}
 
 ### Cancel a deployment
@@ -235,48 +185,9 @@ With `--programmatic`, the result of the command includes this token as `deployT
 | `DEPLOY_CANCEL_OUTCOME_UNCERTAIN` | The deployment was cancelled, but the CLI couldn't confirm whether the server published it. |
 | `DEPLOY_MISSING_TARGET_CONTENT` | The scene has a `worldConfiguration` but the command has no `--target-content` or `--target`. |
 
-## Publish from a hardware wallet
+## Publish to a custom server
 
-Instead of storing your LAND tokens in a Metamask account, you may find it more secure to store them in a hardware wallet device, such as a [Ledger](https://www.ledger.com/) or a [Trezor](https://trezor.io/), that's physically plugged in to your computer.
-
-If you're using one of these devices, you can link the hardware wallet to Metamask to enable signing messages, while keeping the tokens more secure. See [this article from Metamask](https://metamask.zendesk.com/hc/en-us/articles/360020394612-How-to-connect-a-Trezor-or-Ledger-Hardware-Wallet) for instructions to connect your account.
-
-Once your hardware wallet can be used via Metamask, you can deploy following the same steps as if your tokens were on a Metamask account.
-
-## Scene overwriting
-
-When a new scene is deployed, it overwrites older content that existed on the parcels it occupies.
-
-If a scene that takes up multiple parcels is only partially overwritten by another, all of its parcels are either overwritten or erased.
-
-Suppose you deployed your scene _A_ over two parcels _\[100, 100]_ and _\[100, 101]_. Then you sell parcel _\[100, 101]_ to a user who owns adjacent land and that deploys a large scene (_B_) to several parcels, including _\[100, 101]_.
-
-Your scene _A_ can't be partially rendered in just one parcel, so _\[100, 100]_ won't display any content. You must build a new version of scene _A_ that only takes up one parcel and deploy it to only parcel _\[100, 100]_.
-
-## What are the content servers
-
-The content servers are a network of community-owned servers with a filesystem that's content-addressed, meaning that each file is identified by its contents, not by an arbitrary file name.
-
-We use the content servers to host and distribute all scene content in a similar way to BitTorrent, keeping the Decentraland network distributed.
-
-1. The content servers store and distribute all of the assets required to render your scenes.
-2. The `npm run deploy` command links these assets to the LAND parcel specified in your **scene.json** file. Whenever you redeploy your scene, the content servers update their records to point the parcels to the most recent content. Deploying doesn't involve any blockchain transaction, you only sign the new scene entity with your wallet to prove ownership.
-
-The information on each copy of the server is verifiable, as each scene is signed by the LAND owner's hash. This means that someone hosting a copy of the server won't be able to tamper with the content to display something illegitimate. The community can also vote to approve or remove any of these servers using the DAO.
-
-## Custom servers
-
-You can deploy content to a custom server that doesn't belong to the official DAO-maintained network of catalyst servers. To do this, you don't need to own any LAND or NAME tokens, as you can configure the server to use any validation logic you prefer to control who can deploy where. Custom servers can choose to include content from the official servers (which you can overwrite), or start from a blank slate and publish entirely new content.
-
-See the [catalyst-owner repository](https://github.com/decentraland/catalyst-owner) for more info on what you can do with your own server and how to set it up.
-
-{% hint style="warning" %}
-**📔 Note**: Players will need to manually type in a URL to access your custom server. Certain validations from services like the [rewards server](../../rewards/getting-started.md) might fail in these contexts, as often these services require that the request comes from an official server.
-{% endhint %}
-
-Players are never directed to this server, the only way to access it is to explicitly type in the URL to connect to it.
-
-### Via the CLI
+You can deploy content to a [custom server](../../scene-editor/publish/publish-scene.md#custom-servers) that doesn't belong to the official network of catalyst servers. See the [catalyst-owner repository](https://github.com/decentraland/catalyst-owner) for what you can do with your own server and how to set it up.
 
 To deploy to a custom server, run:
 
@@ -337,3 +248,14 @@ jobs:
 ```
 
 > Important: For this process to run, you must set a wallet's private key as an environment variable in GitHub, which is used to sign the deployment. As always, be very careful with keeping private keys secure. Do NOT use the private key of the account that actually owns the land tokens, as that would pose significant security risks. Instead, delegate operator rights to a disposable wallet that owns no valuable tokens. If this private key is ever leaked, you can easily revoke those operator rights from the account and set up a new wallet.
+
+## What are the content servers
+
+The content servers are a network of community-owned servers with a filesystem that's content-addressed, meaning that each file is identified by its contents, not by an arbitrary file name.
+
+We use the content servers to host and distribute all scene content in a similar way to BitTorrent, keeping the Decentraland network distributed.
+
+1. The content servers store and distribute all of the assets required to render your scenes.
+2. The `npm run deploy` command links these assets to the LAND parcel specified in your **scene.json** file. Whenever you redeploy your scene, the content servers update their records to point the parcels to the most recent content. Deploying doesn't involve any blockchain transaction, you only sign the new scene entity with your wallet to prove ownership.
+
+The information on each copy of the server is verifiable, as each scene is signed by the LAND owner's hash. This means that someone hosting a copy of the server won't be able to tamper with the content to display something illegitimate. The community can also vote to approve or remove any of these servers using the DAO.

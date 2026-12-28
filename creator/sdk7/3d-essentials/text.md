@@ -14,11 +14,16 @@ Text in Decentraland supports all _utf8_ characters, this includes oriental and 
 
 To add text as a label on an existing entity, a good practice is to create a second entity that has the `TextShape` component and set it as a child of the other entity.
 
-## Use the Scene Editor in Creator Hub
+## In the Scene Editor
 
 The easiest way to place text in-world is add a **Text** [Smart item](../../scene-editor/interactivity/smart-items.md) visually on the Scene Editor. You can then set all the available fields on the Scene Editor's UI.
 
-![](../../images/editor/text-smart-item.webp)
+![The Text smart item, a white letter T with a lightning icon.](../../images/editor/text-smart-item.webp)
+
+Two of the fields are easy to miss:
+
+* **Size**: the width (**W**) and height (**H**) of the text box, in meters. Alignment and padding are measured against this box.
+* **Text Wrapping**: breaks the text into new lines when it reaches the width set in **Size**. With it off, the text stays on one line.
 
 ## Create a text component
 
@@ -70,7 +75,7 @@ The `TextShape` component has several properties that can be set to style the te
 
 * `font`: Value from the enum `Font`.
 * `fontSrc`: _string_. Path to a `.ttf` font file in your scene, or a Google Fonts family name, to render the text with a custom font. See [Custom fonts](#custom-fonts).
-* `fontSize`: _number_. An entiy with font 10 is 1 meter tall.
+* `fontSize`: _number_. An entity with font 10 is 1 meter tall.
 * `textColor`: _Color4_ object. _Color4_ objects store an _RBG_ color as three numbers from 0 to 1, plus _alpha_ for transparency. See [color types](../3d-essentials/color-types.md) for more details.
 
 ```ts
@@ -84,20 +89,20 @@ TextShape.create(sign, {
 
 ## Fonts
 
-Text shapes can use fonts from the enum `Font`. This enum currently includes the following fonts:
+Text shapes can use one of the three built-in fonts, or a custom one: a TrueType font file that you add to your scene, or a Google Fonts family. See [Custom fonts](#custom-fonts).
 
-* `Font.F_SANS_SERIF`
+The built-in fonts are the values of the `Font` enum:
+
+* `Font.F_SANS_SERIF` (the default)
 * `Font.F_SERIF`
 * `Font.F_MONOSPACE`
-
-By default uses it uses `Font.F_SANS_SERIF`.
 
 ```ts
 TextShape.create(sign, {
 	text: 'Hello World',
 	textColor: { r: 1, g: 0, b: 0, a: 1 },
 	fontSize: 5,
-	font: Font.F_SANS_SERIF,
+	font: Font.F_SERIF,
 })
 ```
 

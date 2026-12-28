@@ -10,7 +10,9 @@ You can add links from your scene out to other content, either to other scenes o
 
 The easiest way to add an external link or a teleport is to use the Scene Editor. Use the **Teleport** [Smart Item](../../scene-editor/interactivity/smart-items.md) to add teleport to another scene in Genesis City, or use any of the **Social Links** smart items to add links to external sites.
 
-![](../../images/editor/social-links.webp)
+![The Teleport smart item in the asset catalog.](../../images/editor/teleport-item.webp)
+
+![The Social category of the Smart Items pack, with items for Discord, Facebook, Github, Instagram, Reddit and generic links.](../../images/editor/social-links.webp)
 
 ## Teleports
 
@@ -32,7 +34,7 @@ To move a player to another set of coordinates inside the current scene, use the
 
 ## Teleport to a WORLD
 
-To send a player to a scene that is not published on the open Genesis City map, but instead to an isolated [Decentraland WORLD](../publishing/publishing-options.md#decentraland-worlds), pass a `realm` to `teleportTo()`.
+To send a player to a scene that is not published on the open Genesis City map, but instead to an isolated [Decentraland WORLD](../projects/kinds-of-project.md#decentraland-worlds), pass a `realm` to `teleportTo()`.
 
 ```ts
 import { teleportTo } from "~system/RestrictedActions"

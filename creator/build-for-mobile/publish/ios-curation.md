@@ -32,6 +32,6 @@ Submissions are reviewed within **24 hours**. You will be notified in the channe
 
 ## Related
 
-* [Get featured](get-featured.md)
-* [UI best practices for mobile](../develop/ui-best-practices.md)
-* [Preview on mobile](../develop/preview-on-mobile.md)
+* [Get featured](../../sdk7/publishing/make-discoverable.md#get-featured-on-mobile-discover)
+* [Fit every screen](../develop/safe-area.md)
+* [Preview on a phone](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone)

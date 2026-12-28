@@ -234,4 +234,13 @@ If a wearable is “hidden” but not “removed” by other wearables being wor
 
 ## Examples
 
-[Smart wearable sample](https://github.com/decentraland/smart-wearable-sample))
+[Smart wearable sample](https://github.com/decentraland/smart-wearable-sample)
+
+## Related pages
+
+* [Creating Wearables](../../wearables-and-emotes/wearables/creating-wearables.md): make the 3D model of the wearable.
+* [Uploading Smart Wearables](../../wearables-and-emotes/manage-collections/uploading-smart-wearables.md): add your smart wearable to a collection.
+* [Scene code](../../create-a-scene/scene-code.md): write the code, it works the same as in a scene.
+* [Interactivity](../../create-a-scene/interactivity.md): react to what players do.
+* [Portable experiences](portable-experiences.md): global scenes that aren't linked to a wearable.
+

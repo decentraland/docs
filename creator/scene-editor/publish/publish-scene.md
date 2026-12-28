@@ -10,7 +10,7 @@ Make sure of the following:
 
 - Your scene complies with all of the [scene limitations](../../sdk7/optimizing/scene-limitations.md). Most of these are validated each time you run a preview of your scene.
 - You have a [Metamask](https://metamask.io/) account, with your LAND parcels or NAME assigned to it.
-- You own the necessary amount of adjacent LAND parcels or a Decentraland NAME. Otherwise you can purchase LAND in the [Marketplace](https://decentraland.org/marketplace/) or a NAME in the [Marketplace](https://decentraland.org/shop/items?category=names).
+- You own the necessary amount of adjacent LAND parcels or a Decentraland NAME, or someone gave you permission to publish to theirs. See [LAND or World](../../sdk7/projects/kinds-of-project.md) for how to get one. Otherwise you can purchase LAND in the [Marketplace](https://decentraland.org/marketplace/) or a NAME in the [Marketplace](https://decentraland.org/shop/items?category=names).
 
 {% hint style="warning" %}
 **📔 Note**: Multi-parcel scenes can only be deployed to adjacent parcels.
@@ -21,21 +21,33 @@ Check your [scene's details](../configure/scene-settings.md#scene-details), make
 {% hint style="danger" %}
 **❗Warning**: When planning live events, don't make last minute changes to the scene right before the event. Publish your final version at least an hour before the event starts.
 
+After each publish, all the 3D models are optimized before they can be rendered. This usually takes just a few seconds, but can take longer for very large scenes or when the servers are busy. Until it's done, players are served the previous version of your scene.
+
 Players who already had loaded the scene in the current session before your updates will continue to see a cached version of the scene. To see the renewed version they must close and re-enter Decentraland.
 {% endhint %}
 
 {% hint style="info" %}
-**💡 Tip**: The [AI Assistant](../code/ai-assistant.md#get-your-scene-ready-to-publish) can check your scene for leftovers, like debug settings and unused files, before you publish.
+**💡 Tip**: The [AI Assistant](../../sdk7/getting-started/vibe-coding.md#get-your-scene-ready-to-publish) can check your scene for leftovers, like debug settings and unused files, before you publish.
 {% endhint %}
+
+### Check your scene on a phone
+
+Once published, your scene is available in the Decentraland mobile app the same way as on a computer. Before you publish, make sure that:
+
+* [ ] You have tried the scene on a real device. See [Preview on a phone](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone).
+* [ ] The scene is under the hard [mobile limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits). Over them, it may run poorly or run out of memory.
+* [ ] All critical UI elements stay clear of the notch and the touch controls, and are large enough to tap. See [Fit every screen](../../build-for-mobile/develop/safe-area.md).
+* [ ] Key actions are not bound to `IA_SECONDARY` or `IA_ACTION_3` to `IA_ACTION_6` (the `F` and `1`/`2`/`3`/`4` keys), whose buttons are hidden by default on mobile, unless your scene shows them. See [Clicks, taps and buttons](../../sdk7/interactivity/button-events/click-events.md#on-phones).
+* [ ] Performance is above 90% on the High graphics profile on a mid-range phone. See [Measure performance on a phone](../../sdk7/optimizing/performance-optimization.md#measure-performance-on-a-phone).
 
 ## Publish your scene
 
 To publish your scene:
 
 1. Open your scene in the Scene Editor and click **Publish**. This opens a window showing details about the publication.
-2. Select if you want to publish to LAND or to a WORLD. See [Kinds of projects](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
+2. Select if you want to publish to LAND or to a WORLD. See [LAND or World](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
 
-![](../../images/editor/publish-options.webp)
+![The Publish dialog, asking where to deploy the scene, with the options Worlds and My Land, and a Publish to a different server link below.](../../images/editor/publish-options.webp)
 
 3. If publishing to LAND, select the location on the map. You'll see your eligible parcels marked in red. If publishing to a WORLD, you'll see your eligible NAMEs in a dropdown. The scene is published to the parcels or the World you pick here, whatever coordinates its `scene.json` had before.
 
@@ -44,7 +56,8 @@ To publish your scene:
 {% endhint %}
 
 4. The next screen shows all of the files you're currently uploading and their sizes, confirm the operation. See [Check the scene size](#check-the-scene-size). If a file is missing from the list, see [Choose what gets published](../build/import-items.md#choose-what-gets-published).
-5. The publication process will then start. It has two stages, and once both are done a **Jump In** button appears.
+5. If a browser tab opens asking you to sign, sign the deployment with your wallet. This is only a signature to prove ownership, it's free and doesn't involve any blockchain transaction. With Metamask, confirm the message on its browser extension. For a wallet you use via Wallet Connect, click **Connect wallet**, scan the QR code with your phone, and follow the steps.
+6. The publication process will then start. It has two stages, and once both are done a **Jump In** button appears.
 
 {% hint style="info" %}
 **💡 Tip**: The success screen also shows a web link to your scene, with a button to copy it. Anyone can open that link in a browser, whether or not they have the desktop client installed, so it's the one to paste into a Discord message or an event page. It looks like `https://decentraland.org/jump?realm=<your-world-name>` for a World, or `https://decentraland.org/jump?position=<x>,<y>` for a scene in Genesis City.

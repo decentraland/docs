@@ -12,6 +12,36 @@ The wearables can be any catalog item, whether or not the player owns it, or `.g
 **📔 Note**: Scene wearables are supported in the Decentraland desktop explorer.
 {% endhint %}
 
+## In the Scene Editor
+
+1. Select the **Player** entity in the entity tree.
+2. Click **+ Add Component** at the top of the properties panel and choose **Avatar Shape**.
+3. Pick the wearables, colors and body shape you want.
+
+<img src="../../../images/editor/player-avatar-shape.webp" alt="The properties of the Player entity, with the Avatar Shape component: body shape, skin colour and wearables." width="400">
+
+This changes how each visitor's avatar looks while they are inside your scene. Only they see the change. To change how other players look too, use [code](#dress-other-players).
+
+The panel works as on an [NPC](npc-avatars.md#dress-an-avatar), except that anything you leave unset keeps each visitor's own look. It has no preview, **Name Tag** or **Animation**, because those don't apply to players.
+
+* **Body Shape** has a **Profile** option, which keeps each visitor's own body.
+* An unset colour reads **Profile**. In the colour panel, **Use each visitor's own colour** clears it.
+* Leave the wearables list empty to keep each visitor's own wearables. A list replaces all of them, so add a row for every slot you want filled. The panel warns you above 32 items, the most an avatar uses.
+
+See [How the fields apply on a player](#how-the-fields-apply-on-a-player) for exactly what each field does.
+
+### Use wearables from your scene's files
+
+A `.glb` file in your scene works as a wearable, with nothing to publish to the Marketplace. Its file name sets the slot it takes: `<name>_<category>.glb`, for example `jersey_upper_body.glb` or `crown_tiara.glb`. Eyes, eyebrows and mouth can't come from a scene file. See [below](#wearables-from-your-scene-files) for how to name, model and place them.
+
+The editor also finds models rigged to the avatar skeleton whatever their name, and suggests a slot for them. When you pick one of those, the editor puts a copy named `<name>_<slot>.glb` on the avatar, next to the original. The original file, and any code that loads it, stay as they were.
+
+To see all the wearables in your project, open the **Local Assets** tab and pick the **Wearables** filter. Select one to see it on a default avatar in the preview pane.
+
+{% hint style="warning" %}
+**📔 Note**: The avatar preview in the panel doesn't show wearables from your scene's files. Check them in a [preview of your scene](../../getting-started/preview-scene.md).
+{% endhint %}
+
 ## Ask your AI assistant
 
 If you use an AI coding assistant, install or update the [Decentraland SDK Skills](../../getting-started/vibe-coding.md). The `player-avatar` skill covers dressing players, so you can describe the outfit and let the assistant write the code, for example:

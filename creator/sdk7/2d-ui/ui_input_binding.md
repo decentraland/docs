@@ -75,5 +75,5 @@ Pair this with [`TouchScreenControls`](../interactivity/touch-screen-controls.md
 
 * [On-screen Controls](../interactivity/touch-screen-controls.md)
 * [UI Button Events](ui_button_events.md)
-* [Input on mobile](../../build-for-mobile/develop/input-on-mobile.md)
+* [Clicks, taps and buttons](../interactivity/button-events/click-events.md#on-phones)
 * [Click events](../interactivity/button-events/click-events.md)

@@ -1,8 +1,10 @@
 ---
-description: Stream video into a scene
+description: >-
+  Show videos and live streams on a screen in your scene, with the Video
+  Screen smart item or in code.
 ---
 
-# Video Playing
+# Video
 
 There are three different ways you can show a video in a scene:
 
@@ -10,35 +12,104 @@ There are three different ways you can show a video in a scene:
 - Stream the video from an external source
 - Stream live via Decentraland cast
 
-{% hint style="info" %}
-**💡 Tip**: In the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md), you can use a **Video Screen** [Smart Item](../../scene-editor/interactivity/smart-items.md) for a no-code way to achieve this.
+You can set up all three without code in the Scene Editor, or write them in code. If you're not sure where to start, ask the [AI Assistant](../getting-started/vibe-coding.md#ai-assistant), for example: "Put a video screen on the back wall that starts playing when a player walks into the room".
+
+## In the Scene Editor
+
+To play pre-recorded or streamed videos on a screen in your scene, use the **Video Screen** [Smart Item](../../scene-editor/interactivity/smart-items.md).
+
+![The Video Screen smart item, a white screen with a lightning icon.](../../images/editor/admin/video-player-item.webp)
+
+### General settings
+
+These settings are relevant for all scenarios, either if you're playing videos or streaming.
+
+![The Video Screen settings, with the volume, the default media source set to Video URL, the video's path, and the Auto Play and Loop checkboxes.](../../images/editor/admin/video-automatic.webp)
+
+You can configure the volume of the video's audio. By default the audio isn't positional: it's heard at an even volume through all your scene. To make it fade with distance, turn on [Spatial Audio](#video-player-settings).
+
+The **Default Media Sources** dropdown lets you pick between two different kinds of sources:
+
+- **Video URL**: Fetch a video or a stream from a URL or local video file
+- **Live Stream**: Use Decentraland's free streaming infrastructure to display a stream. To use this, you must also include an [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item in your scene.
+
+{% hint style="warning" %}
+**Note:** A newly placed Video Screen already has a demo `.m3u8` stream in its URL field, set to play, loop, and at full volume. If your scene has its own music, clear that URL so the screen stays silent until you or an admin start something.
 {% endhint %}
 
-In all cases, you'll need:
+### Play Videos
+
+You can Play pre-recorded videos from either:
+
+- **Local files**: Upload a video file as part of the scene, then point the _URL_ field to the path to that file.
+- **Stream from a URL**: Point to a live or pre-recorded stream on the web, for example from a provider like Bunny. See [Stream from a URL](#stream-from-a-url).
+
+The timing of when the Video Screen smart item plays a video can depend on different things:
+
+- **Automatic**: The video starts playing as soon as the scene loads. For this, set the default media source dropdown to **Video URL** and paste a URL directly into the **Video Path or .m3u8 URL** field.
+
+  ![The Video Screen settings, with the volume, the default media source set to Video URL, the video's path, and the Auto Play and Loop checkboxes.](../../images/editor/admin/video-automatic.webp)
+
+- **Triggered by an admin**: A [Scene admin](../../scene-editor/live-ops/scene-admin.md) who's currently in the scene can use the Admin UI to paste a video URL and play it for all players who are currently in the scene.
+- **Based on player actions**: Define an Action of type **Play Video**. This lets you trigger the playing of the video as the result of interacting with some other smart item, like walking into a room, or pushing a button. See [Smart Items - Advanced](../../scene-editor/interactivity/smart-items-advanced.md).
+
+  ![A Play Video action, with the URL of a video, the play mode and the volume.](../../images/editor/video-from-action.webp)
+
+In all cases you configure the video to either loop or play once.
+
+### Show the same video on several screens
+
+You can play the same video on multiple screens at the same time. To do this, you must edit the advanced properties of the Video Screen smart item.
+
+{% hint style="warning" %}
+**📔 Note**: Avoid having more than one different video playing at the same time, as that hurts performance a lot.
+
+If you simply paste the same URL on two video screens, the engine won't know these are the same video, and will play them both separately. Follow the steps below to configure the second screen to play the same video as the first one.
+{% endhint %}
+
+1. Add two Video Screen smart items to the scene, one for each screen.
+2. Configure the first one normally, as described in the [Play Videos](#play-videos) section.
+3. On the second screen, remove the **Video Player** component.
+
+![The three dots menu of the VideoPlayer component, open, with the option Delete Component at the bottom.](../../images/editor/delete-video-player.webp)
+
+{% hint style="warning" %}
+**📔 Note**: This step is important, otherwise the engine plays a second video, even if nobody sees it.
+{% endhint %}
+
+4. Still on the second screen, open the **Swap Materials** component. Expand **Swap 1**, **Material** and **Texture**, and use the **Video Source Entity** dropdown to point to the first screen.
+
+![The Swap Materials component, with the Texture section open, its type set to VideoTexture and Video Source Entity set to Video Screen.](../../images/editor/point-to-video.webp)
+
+You can do the same for any number of screens, as long as you configure each one to point to the first screen.
+
+When doing [live streaming](../../scene-editor/live-ops/live-streaming.md), both screens will also display the same stream.
+
+{% hint style="info" %}
+**💡 Tip**: You can turn any 3D model into a video screen. Add a **Swap Material** component to it and set its **Texture** section in the same way, to point to the entity of the first screen.
+{% endhint %}
+
+### Video Player settings
+
+These fields are on the item's **Video Player** component. To use them on an item of your own, [add the component](../../scene-editor/build/components.md#add-components) to it.
+
+* **Playback Rate**: how fast the video plays. `1` is normal speed, `2` is twice as fast. Leave it empty for the default.
+* **Start Position (seconds)**: where playback begins when the video starts. Leave it empty to start from the beginning.
+* **Spatial Audio**: turn on **Spatial** to make the video's sound positional, so it fades as the player walks away. **Spatial Distance** then sets the range: the audio plays at full volume up to **Min** meters and fades to silence at **Max** meters. The defaults are 0 and 60.
+
+With **Spatial** off, the audio plays at the same volume everywhere in the scene.
+
+## In code
+
+### Show a video
+
+To show a video from code, you need:
 
 - An entity with a [primitive shape](../3d-essentials/shape-components.md) like a plane, cube, or even a cone.
-- A [material](../3d-essentials/materials.md) with a `VideoTexture` assigned to its texture
+- A [material](../3d-essentials/materials.md) with a `VideoTexture` assigned to its texture.
 - A `VideoPlayer` component to control the state of the video.
 
-## Performance considerations
-
-Keep in mind that streaming video demands a significant effort from the player's machine. It's recommended to avoid playing more than one video at a time.
-
-If too many videos are playing at the same time in your scene, some will be paused by the engine. The priority for pausing a screen is determined based on several factors, including proximity to the player, size, and whether the screen is in the player's field of view. The maximum number of simultaneous videos depends on the player's quality settings.
-
-- Low: 1
-- Medium: 5
-- High: 10
-
-We also recommend starting to play the video when the player is near or performs an action to do that. Starting to play a video when your scene is loaded far in the horizon will unnecessarily affect performance while players visit neighboring scenes.
-
-Also avoid streaming videos in very high resolution. Don't use anything above _HD_.
-
-It's also ideal to play videos on Basic (unlit) materials, to reduce the performance load, as is the case on all of the example snippets below.
-
-## Show a video
-
-The following instructions apply to all three video showing options:
+The following instructions apply to video files, external streams and live streams alike:
 
 1. Create an entity to serve as the video screen. Give this entity a `MeshRenderer` component so that it has a visible shape.
 2. Create a `VideoPlayer` component, either referencing a streaming URL or a path to a video file. Here you can also set the video's `playing` state and its volume. This component can be assigned to the video screen entity or to any other entity in the scene.
@@ -78,88 +149,11 @@ VideoPlayer.create(screen, {
 })
 ```
 
-See [Live streaming](video-playing.md#live-streaming) for details on how to use this third alternative method.
-
-## About External Streaming
-
-The source of the streaming must be an _https_ URL (_http_ URLs aren't supported).
-
-You should be able to paste a URL pointing to a video from most popular video streaming sites. Be mindful of the terms of service with these platforms.
-
-To stream from a video file you have on your local machine, the easiest path is to upload this video to a public Google Drive and paste the link.
-
-Another option is to use a managed hosting provider like [Vimeo](https://vimeo.com/) , [Livepeer Studio](https://livepeer.studio/) or [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback) where you pay a fee to the provider to manage all the streaming infrastructure.
-
-The most powerful approach is to set up your own server, using free software but paying for hosting on a platform like [Digital Ocean](https://try.digitalocean.com/developerbrand/?_campaign=emea_brand_kw_en_cpc&_adgroup=digitalocean_exact_exact&_keyword=digitalocean&_device=c&_adposition=&_content=conversion&_medium=cpc&_source=bing&msclkid=160bfc160a2a1bab9bbf9933594bd9c5&utm_source=bing&utm_medium=cpc&utm_campaign=emea_brand_kw_en_cpc&utm_term=digitalocean&utm_content=DigitalOcean%20Exact_Exact) or [Cloudflare](https://www.cloudflare.com/products/cloudflare-stream/). You can deploy something like a [Node Media Server](https://github.com/illuspas/Node-Media-Server), which provides most of what you need out of the box.
-
-All these options have pros and cons for different scenarios. You should evaluate what's best for you taking into account your needs, technical skills and budget.
-
-## Setting up OBS for successful streaming
-
-[OBS](https://obsproject.com/) is a popular and free tool for managing your streams.
-
-Whether you are using a venue’s stream key or your own RTMP server, your settings in OBS are important for the success of your stream. You should aim for a solid, consistent connection.
-
-### Simple OBS set-up
-
-The following simple set-up is recommended:
-
-- Bitrate 2500kbps (which will work with all Decentraland venues)
-- Audio bitrate 160kbps
-- Video encoder preset: Hardware NVENC
-- Audio Encoder AAC
-- Broadest Resolution: 720 (any greater causes issues in DCL)
-- Frame rate 30fps
-
-{% hint style="warning" %}
-**📔 Note**: Make sure you disable Multitrack streaming in OBS. You can find this in Settings > Stream.
-{% endhint %}
-
-### Advice for new streamers
-
-- Early sound checks are essential to test your set up with the venue.
-- Small errors like a digit wrong in the stream key are the most likely to mess up the stream.
-- Do not go above 720 resolution or a bitrate of 2500 kbps.
-
-## Live streaming
-
-You can livestream from your camera or share your screen using the [Live streaming](../../scene-editor/live-ops/live-streaming.md) feature of the [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item.
-
-This streaming method uses the same comms architecture used for live communications between players. It's easy to set up and has much less delay than streaming from external sources.
-
-1. Add an [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item to your scene, as well as a [Video Screen](../../scene-editor/interactivity/video-screen.md) smart item.
-2. Publish your scene, either to a World or to Genesis City.
-3. Enter the scene as a player with the permission to use the Admin tools.
-4. Open the Admin console, select the **Video** tab, then select the **Live** functionality and click the **Get Stream Key** button.
-5. Copy the **Server URL** and _Streaming key_\* to your streaming software (for example OBS).
-6. Press the **Activate** button to start streaming.
-
-Instead of adding a Video Screen smart item to your scene, you can also use the URL `livekit-video://current-stream` as the video source, to play the stream in your scene. You will still need the Admin tools to get the stream key.
-
-```ts
-// #1
-const screen = engine.addEntity()
-MeshRenderer.setPlane(screen)
-Transform.create(screen, { position: { x: 4, y: 1, z: 4 } })
-
-// #2
-VideoPlayer.create(screen, {
-	src: `livekit-video://current-stream`,
-	playing: true,
-})
-
-// #3
-const videoTexture = Material.Texture.Video({ videoPlayerEntity: screen })
-
-// #4
-Material.setBasicMaterial(screen, {
-	texture: videoTexture,
-})
-```
+To show a live stream instead, see [Live streaming](#live-streaming).
 
 To know from code whether a stream is live, keep the screen in the picture's shape, or control DCL Cast slides and the stream key, use the `@dcl/sdk/cast` module. See [Live Stream and Cast in Code](stream-and-cast.md).
 
-## Video Materials
+### Video Materials
 
 Most of the time, you'll want to play videos on an unlit [Basic material](../3d-essentials/materials.md#unlit-materials), rather than a PBR material. This results in a much brighter and crisper image and is better for performance.
 
@@ -189,19 +183,7 @@ Material.setPbrMaterial(screen, {
 See [materials](../3d-essentials/materials.md) for more details.
 {% endhint %}
 
-## About Video Files
-
-The following file formats are supported:
-
-- _.mp4_
-- _.ogg_
-- _.webm_
-
-Keep in mind that a video file adds to the total size of the scene, which makes the scene take longer to download for players walking into your scene. The video size might also make you go over the [scene limitations](../optimizing/scene-limitations.md), as you have a maximum of 15 MB per parcel to use. We recommend compressing the video as much as possible, so that it's less of a problem.
-
-We also recommend starting to play the video when the player is nearby or performs an action to trigger it. Starting to play a video when your scene is loaded far in the horizon will unnecessarily affect performance while players visit neighboring scenes.
-
-## Start pause and stop a video
+### Start pause and stop a video
 
 To start playing the video or pause it, set the `playing` property to _true_ or _false_. If `playing` is set to false, the video is paused at the last frame shown.
 
@@ -236,14 +218,14 @@ pointerEventsSystem.onPointerDown(
 )
 ```
 
-## Configure the video player
+### Configure the video player
 
 The following optional properties are available to set on the `VideoPlayer` component:
 
 - `playing`: Determines if the video is currently playing. If false, the video is paused.
 
 {% hint style="warning" %}
-**📔 Note**: Only a limited number of videos can play at the same time, depending on the player's quality settings. If the scene plays more than that, the engine pauses the lowest-priority ones. See [Performance considerations](video-playing.md#performance-considerations).
+**📔 Note**: Only a limited number of videos can play at the same time, depending on the player's quality settings. If the scene plays more than that, the engine pauses the lowest-priority ones. See [Performance considerations](#performance-considerations).
 {% endhint %}
 
 - `playbackRate`: Changes the speed at which the video is played. _1_ by default.
@@ -251,9 +233,9 @@ The following optional properties are available to set on the `VideoPlayer` comp
 - `position`: Allows you to set a different starting position on the video. It's expressed in seconds after the video's original beginning. _0_ by default, which makes it start at the actual start of the video.
 - `loop`: Boolean that determines if the video is played continuously in a loop, or if it stops after playing once. _false_ by default.
 
-## Play multiple videos
+### Play multiple videos
 
-To avoid running into performance problems, keep the amount of different videos playing at the same time low; the engine only allows a limited number of simultaneous videos, depending on the player's quality settings (see [Performance considerations](video-playing.md#performance-considerations)). A scene can however play multiple copies of the same video texture on several different screens. This is not restricted, as it impacts performance considerably less than playing separate videos. To play the same video on multiple entities, simply assign the same instance of the video texture object to the `Material` components of each screen entity.
+To avoid running into performance problems, keep the amount of different videos playing at the same time low; the engine only allows a limited number of simultaneous videos, depending on the player's quality settings (see [Performance considerations](#performance-considerations)). A scene can however play multiple copies of the same video texture on several different screens. This is not restricted, as it impacts performance considerably less than playing separate videos. To play the same video on multiple entities, simply assign the same instance of the video texture object to the `Material` components of each screen entity.
 
 ```ts
 // #1
@@ -286,7 +268,7 @@ Material.setBasicMaterial(screen2, {
 
 Note that in the example above, it's only necessary to create one `VideoPlayer` component, which controls the state of both video screens. In this case, the component is assigned to the `screen1` entity, but it could also be assigned to any other entity in the scene, not necessarily one of the screens.
 
-## Video events
+### Video events
 
 Easily handle state changes in a video, to respond to when a video starts playing, is paused, etc. This can be used for example to play animations in perfect sync with a video, ensuring they start at the same time as the video.
 
@@ -363,7 +345,7 @@ The videoEvent object passed as an input for the function contains the following
 
 If you re-register a callback on an entity that already has one (for example, to change what happens on state change), the new callback replaces the old one, and the last-reported state is preserved. This means the new callback is not called again for a state that was already reported to the previous callback.
 
-### Check if an entity is registered
+#### Check if an entity is registered
 
 Use `videoEventsSystem.hasVideoEventsEntity()` to check whether an entity already has a registered video events callback.
 
@@ -373,7 +355,7 @@ if (videoEventsSystem.hasVideoEventsEntity(videoPlayerEntity)) {
 }
 ```
 
-### Latest video event
+#### Latest video event
 
 Query a video for its last state change by using `videoEventsSystem.getVideoState()`. This returns the latest `VideoEvent` value for the entity, or `undefined` if no event has been reported yet. You can call this from a system to poll the video state each frame without registering a callback.
 
@@ -388,7 +370,7 @@ function mySystem() {
 }
 ```
 
-## Alpha masks on videos
+### Alpha masks on videos
 
 A neat trick to have non-rectangular video screens is to apply an alpha texture on top of a plane. You can cut away part of the plane into whatever shape you want.
 
@@ -417,7 +399,7 @@ Material.setBasicMaterial(screen, {
 **📔 Note**: In previous versions, the `alphaTexture` property was only present in PBR materials. Currently, it only works in basic materials.
 {% endhint %}
 
-## Play a video on a glTF model
+### Play a video on a glTF model
 
 You can play a video on a _glTF_ model by using the [GltfNodeModifiers](../3d-essentials/materials.md#modify-gltf-materials) component. See [Modify glTF materials](../3d-essentials/materials.md#modify-gltf-materials) for more details.
 
@@ -462,7 +444,7 @@ The mapping of the video will follow the original UV mapping that the model uses
 
 You can also use the `GltfNodeModifiers` component to play a video only on a specific mesh inside the model. For example, you can play it on a specific wall of a building, even though the model spans the entire building. See [Modify glTF materials](../3d-essentials/materials.md#modify-gltf-materials) for more details.
 
-## Spatial audio
+### Spatial audio
 
 By default, the video from a `VideoPlayer` component is global, meaning it will be heard at a consistent volume throughout your entire scene. If a player steps out of the scene, they will not hear the streaming at all.
 
@@ -509,10 +491,121 @@ Material.setBasicMaterial(videoPlayerEntity, {
 **📔 Note**: Some video formats don't support spatial audio. Make sure the stream is encoded in _mp4_, _m4a_, or _mov_.
 {% endhint %}
 
-## Audio analysis
+### Audio analysis
 
 You can read real-time amplitude and frequency data from the audio track of a `VideoPlayer` entity to drive reactive visuals that sync with the video's soundtrack. See [Audio analysis](audio-analysis.md).
 
 {% hint style="info" %}
 **💡 Tip**: To see video played on a GLTF model rather than a primitive, see the [`74,-8-gltfnodemodifier`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/74,-8-gltfnodemodifier) test scene, which drives an HLS stream onto specific GLTF nodes using `GltfNodeModifiers` video textures.
 {% endhint %}
+
+## Performance considerations
+
+Keep in mind that streaming video demands a significant effort from the player's machine. It's recommended to avoid playing more than one video at a time.
+
+If too many videos are playing at the same time in your scene, some will be paused by the engine. The priority for pausing a screen is determined based on several factors, including proximity to the player, size, and whether the screen is in the player's field of view. The maximum number of simultaneous videos depends on the player's quality settings.
+
+- Low: 1
+- Medium: 5
+- High: 10
+
+We also recommend starting to play the video when the player is near or performs an action to do that. Starting to play a video when your scene is loaded far in the horizon will unnecessarily affect performance while players visit neighboring scenes.
+
+Also avoid streaming videos in very high resolution. Don't use anything above _HD_.
+
+It's also ideal to play videos on Basic (unlit) materials, to reduce the performance load, as is the case on all of the example snippets below.
+
+## About Video Files
+
+The following file formats are supported:
+
+- _.mp4_
+- _.ogg_
+- _.webm_
+
+Keep in mind that a video file adds to the total size of the scene, which makes the scene take longer to download for players walking into your scene. The video size might also make you go over the [scene limitations](../optimizing/scene-limitations.md), as you have a maximum of 15 MB per parcel to use. We recommend compressing the video as much as possible, so that it's less of a problem.
+
+## Stream from a URL
+
+In the Scene Editor, set the Video Screen's media source to **Video URL** and paste the URL into the **Video Path or .m3u8 URL** field. In code, set it as the `src` of the `VideoPlayer` component.
+
+The source of the streaming must be an _https_ URL (_http_ URLs aren't supported). If you host the video yourself, the server must also have [CORS policies (Cross Origin Resource Sharing)](https://en.wikipedia.org/wiki/Cross-origin_resource_sharing) that permit accessing it from other sites.
+
+You should be able to paste a URL pointing to a video from most popular video streaming sites. Be mindful of the terms of service with these platforms.
+
+{% hint style="warning" %}
+**📱 Mobile**: YouTube and Google Drive links don't play in the [mobile app](../../build-for-mobile/mobile-client/missing-features.md). To reach players on phones, use a managed hosting provider or a video file in your scene.
+{% endhint %}
+
+To stream from a video file you have on your local machine, the easiest path is to upload this video to a public Google Drive and paste the link.
+
+Another option is to use a managed hosting provider like [Vimeo](https://vimeo.com/), [Bunny](https://bunny.net), [Livepeer Studio](https://livepeer.studio/) or [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback) where you pay a fee to the provider to manage all the streaming infrastructure.
+
+The most powerful approach is to set up your own server, using free software but paying for hosting on a platform like [Digital Ocean](https://try.digitalocean.com/developerbrand/?_campaign=emea_brand_kw_en_cpc&_adgroup=digitalocean_exact_exact&_keyword=digitalocean&_device=c&_adposition=&_content=conversion&_medium=cpc&_source=bing&msclkid=160bfc160a2a1bab9bbf9933594bd9c5&utm_source=bing&utm_medium=cpc&utm_campaign=emea_brand_kw_en_cpc&utm_term=digitalocean&utm_content=DigitalOcean%20Exact_Exact) or [Cloudflare](https://www.cloudflare.com/products/cloudflare-stream/). You can deploy something like a [Node Media Server](https://github.com/illuspas/Node-Media-Server), which provides most of what you need out of the box.
+
+All these options have pros and cons for different scenarios. You should evaluate what's best for you taking into account your needs, technical skills and budget.
+
+## Setting up OBS for successful streaming
+
+[OBS](https://obsproject.com/) is a popular and free tool for managing your streams.
+
+Whether you are using a venue’s stream key or your own RTMP server, your settings in OBS are important for the success of your stream. You should aim for a solid, consistent connection.
+
+### Simple OBS set-up
+
+The following simple set-up is recommended:
+
+- Bitrate 2500kbps (which will work with all Decentraland venues)
+- Audio bitrate 160kbps
+- Video encoder preset: Hardware NVENC
+- Audio Encoder AAC
+- Broadest Resolution: 720 (any greater causes issues in DCL)
+- Frame rate 30fps
+
+{% hint style="warning" %}
+**📔 Note**: Make sure you disable Multitrack streaming in OBS. You can find this in Settings > Stream.
+{% endhint %}
+
+### Advice for new streamers
+
+- Early sound checks are essential to test your set up with the venue.
+- Small errors like a digit wrong in the stream key are the most likely to mess up the stream.
+- Do not go above 720 resolution or a bitrate of 2500 kbps.
+
+## Live streaming
+
+You can livestream from your camera or share your screen using the [Live streaming](../../scene-editor/live-ops/live-streaming.md) feature of the [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item.
+
+This streaming method uses the same comms architecture used for live communications between players. It's easy to set up and has much less delay than streaming from external sources.
+
+1. Add an [Admin tools](../../scene-editor/live-ops/scene-admin.md) smart item to your scene, as well as a [Video Screen](video-playing.md) smart item.
+2. Publish your scene, either to a World or to Genesis City.
+3. Enter the scene as a player with the permission to use the Admin tools.
+4. Open the Admin console, select the **Video** tab, then select the **Live** functionality and click the **Get Stream Key** button.
+5. Copy the **Server URL** and _Streaming key_ to your streaming software (for example OBS).
+6. Press the **Activate** button to start streaming.
+
+For the full guide, see [Live Streaming](../../scene-editor/live-ops/live-streaming.md).
+
+Instead of adding a Video Screen smart item to your scene, you can also use the URL `livekit-video://current-stream` as the video source, to play the stream in your scene. You will still need the Admin tools to get the stream key.
+
+```ts
+// #1
+const screen = engine.addEntity()
+MeshRenderer.setPlane(screen)
+Transform.create(screen, { position: { x: 4, y: 1, z: 4 } })
+
+// #2
+VideoPlayer.create(screen, {
+	src: `livekit-video://current-stream`,
+	playing: true,
+})
+
+// #3
+const videoTexture = Material.Texture.Video({ videoPlayerEntity: screen })
+
+// #4
+Material.setBasicMaterial(screen, {
+	texture: videoTexture,
+})
+```

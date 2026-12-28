@@ -13,7 +13,7 @@ Keep in mind that many players may be visiting Decentraland using hardware that 
 Check out [Useful Resources](../getting-started/useful-resources.md) for tools that can help, like the Decentraland Scene Optimizer, which extracts, deduplicates, and compresses textures from your scene's 3D models.
 
 {% hint style="info" %}
-**📱 Mobile**: Mobile devices are usually the most resource-constrained client. If your scene targets mobile players, also see [Building for Mobile](../../build-for-mobile/mobile-client/overview.md) for mobile-specific guidance.
+**📱 Mobile**: Phones are usually the most resource-constrained device. A scene that goes over the [mobile limits](scene-limitations.md#mobile-limits) still loads, but it may run poorly or run out of memory. See [Measure performance on a phone](#measure-performance-on-a-phone).
 {% endhint %}
 
 The Decentraland explorer enforces many optimizations at engine level. These optimizations make a big difference, but the challenge of rendering multiple user-generated experiences simultaneously in a browser is a big one. We need your help to make things run smoothly.
@@ -80,11 +80,11 @@ There are several ways in which your 3D models can be optimized to be lighter.
 
 When working with the [Creator Hub](../../scene-editor/get-started/editor-installation.md), you can see stats about the resources used by 3D models in your scene, and if they pass any of the [scene limitations](../optimizing/scene-limitations.md).
 
-![](../../images/editor/triangle-limit1.webp)
+![The scene metrics icon in orange, with a dot that marks a warning.](../../images/editor/triangle-limit1.webp)
 
-You can expand this menu to view details.
+Click the icon to view the details. The icon only works with the [Babylon renderer](../../scene-editor/get-started/about-editor.md#the-babylon-renderer).
 
-![](../../images/editor/triangle-limit2.webp)
+![The Scene Optimization panel, with the triangles, entities, bodies, materials and textures of the scene next to the suggested numbers, the textures in orange, and a list of warnings.](../../images/editor/triangle-limit2.webp)
 
 Here are some tips for improving on these metrics:
 
@@ -97,7 +97,7 @@ Here are some tips for improving on these metrics:
 - Avoid skinned meshes. They can drag down the performance significantly.
 
 {% hint style="info" %}
-**💡 Tip**: Read more on 3D model best practices in the \[3D Modeling Section]\(/creator/3d-modeling/3d-models
+**💡 Tip**: Read more on 3D model best practices in the [3D Modeling section](../../3d-modeling/3d-models.md).
 {% endhint %}
 
 ### Rescue a heavy model in Blender
@@ -209,7 +209,7 @@ Avoid having many hidden UI elements, these also have an effect on performance e
 
 ## Landscape terrain in Worlds
 
-Scenes published to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds) are surrounded by an auto-generated landscape of grassland, trees, and sea. Rendering this landscape consumes part of the player's rendering budget. If your scene doesn't need it, you can [disable the landscape terrain](../projects/scene-metadata.md#landscape-terrain) in your `scene.json` to free up those resources for your scene's own content.
+Scenes published to a [Decentraland World](../projects/kinds-of-project.md#decentraland-worlds) are surrounded by an auto-generated landscape of grassland, trees, and sea. Rendering this landscape consumes part of the player's rendering budget. If your scene doesn't need it, you can [disable the landscape terrain](../projects/scene-metadata.md#landscape-terrain) in your `scene.json` to free up those resources for your scene's own content.
 
 ## Monitor Performance
 
@@ -225,7 +225,29 @@ When running a scene in preview on the desktop client, you can open a panel that
 
 The panel counts the scene's triangles, entities, bodies, and textures against their limits, showing what percentage of each budget is in use. A value turns orange once it reaches 80% of its limit. It also shows plain counts of materials, geometries, colliders, and external videos or audios. Hover over the info icon next to each metric for an explanation of what it counts and why it matters.
 
-The numbers update in real time as content loads and unloads, which makes the panel handy for checking how strategies like [lazy loading](performance-optimization.md#lazy-loading) affect what the engine is actually handling at any given moment. See [scene limitations](scene-limitations.md) for details on each limit. Keep in mind these are soft limits: exceeding one won't block your scene, but it can degrade performance for players.
+The numbers update in real time as content loads and unloads, which makes the panel handy for checking how strategies like [lazy loading](performance-optimization.md#lazy-loading) affect what the engine is actually handling at any given moment. See [scene limitations](scene-limitations.md) for details on each limit. Keep in mind these are guidelines: exceeding one won't block your scene, but it can degrade performance for players. Phones have [budgets of their own](scene-limitations.md#mobile-limits).
+
+### Measure performance on a phone
+
+You can check how your scene performs on a phone without publishing it.
+
+1. Open your scene in **Creator Hub**.
+2. Click the arrow next to the **Play** button, choose **Show QR Code for Mobile**, and scan the code with your phone. See [Preview on a phone](../getting-started/preview-scene.md#preview-on-a-phone).
+3. On your phone, open the **Scene Limits Preview** from the icon at the top right (a monitor with statistics in red).
+
+![The scene limits panel in the mobile app](../../.gitbook/assets/mobile_scene_limits.webp)
+
+{% hint style="warning" %}
+**Keep Performance above 90% on High Graphics**
+
+The **Performance** value is a percentage of the FPS budget set by the active graphic profile. A score of **100%** means the scene is hitting the full FPS target.
+
+Always test on a mid-spec device like the **Samsung Galaxy A54** and aim for a **Performance score above 90% on the High graphic profile**. This ensures a smooth experience for the majority of mobile players. See [Phone requirements](../../build-for-mobile/mobile-client/overview.md#phone-requirements) for reference devices.
+
+You can change the graphic profile from **In-Game Menu → Settings → Graphics → set Dynamic Graphics to Off → switch Profiles**.
+{% endhint %}
+
+The panel compares your scene with the [mobile limits](scene-limitations.md#mobile-limits).
 
 ### Messages between the scene and the engine
 
@@ -245,7 +267,7 @@ Keep in mind that the performance you experience in preview may differ from that
 - The compression of the scenes' 3D models into asset bundles can have a positive impact
 - Some players visiting your scene may be running on less powerful hardware
 
-It's always a good practice to try deploying your scene first to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds) to do some more thorough testing.
+It's always a good practice to try deploying your scene first to a [Decentraland World](../projects/kinds-of-project.md#decentraland-worlds) to do some more thorough testing.
 
 Always ask players for feedback. Never take for granted that how you experience the scene is the same for everyone else.
 
@@ -367,8 +389,8 @@ This turns optimization into something you can simply ask for:
 
 > "Check if my scene is within limits, find whatever is dragging the frame rate down near the spawn point, fix it, and show me before and after numbers."
 
-### Combine with the Blender MCP server
+### Let the agent edit models in Blender
 
-The Decentraland tools tell the agent which models are the heaviest, but they don't edit the models themselves. To go further, you can try combining them with the [Blender MCP server](https://www.blender.org/lab/mcp-server/), which gives the agent access to Blender's editing tools. This allows the agent to open a heavy model in Blender, reduce its triangle count, merge its materials, or shrink its textures, and export the result back into the scene as a `.glb` file, where it can then re-measure the frame rate in-world.
+The Decentraland tools tell the agent which models are the heaviest, but they don't edit the models themselves. To go further, [install Blender](../getting-started/vibe-coding.md#create-3d-models-with-blender). The agent can run it in the background, or work in your open Blender window through the [Blender MCP server](https://www.blender.org/lab/mcp-server/). This allows the agent to open a heavy model in Blender, reduce its triangle count, merge its materials, or shrink its textures, and export the result back into the scene as a `.glb` file, where it can then re-measure the frame rate in-world.
 
 Keep in mind that automated mesh edits can visibly change how a model looks, so always review the results and keep backups of your original files.

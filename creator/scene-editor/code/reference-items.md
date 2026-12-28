@@ -31,7 +31,7 @@ function main() {
 }
 ```
 
-![](../../images/editor/door-names.webp)
+![The entity tree filtered by the word door, listing Wooden Door, Door 1 and Door 2, with the three doors on the canvas.](../../images/editor/door-names.webp)
 
 The `EntityNames` enum contains the full list of entities added by the Creator Hub and is updated immediately as soon as you make any changes. If you import `EntityNames.` into your code, your IDE will present you with a dropdown including all the names of the entities available.
 
@@ -96,12 +96,12 @@ You can also fetch entities by their tags. Tags are a way to group entities toge
 
 Add Tags to an entity via the **Tags** section at the top of the item's properties panel. You can pick from the generic tags like **Tag Group 1** through to **Tag Group 4**, or create your own with a more specific name.
 
-![](../../images/editor/tags.webp)
+![The Tags dropdown, open, with Tag Group 1 to Tag Group 4 and the option Create a new tag.](../../images/editor/tags.webp)
 
 {% hint style="info" %}
 **💡 Tip**: A single entity can have multiple tags assigned to it.
 
-<img src="../../images/editor/tags-multiple.webp" alt="" data-size="original">
+<img src="../../images/editor/tags-multiple.webp" alt="An item with two tags, Breakable and Collectible." data-size="original">
 {% endhint %}
 
 You can then fetch all entities that have a specific tag by using the `engine.getEntitiesByTag()` function. This is ideal for when you want to iterate over a group of entities that have the same purpose or behavior.
@@ -155,7 +155,7 @@ Use `getTriggerEvents` to fetch an object that can handle trigger events on from
 
 For example, if a scene has a button with the following generic **On Click** event, you can write the code below to run custom code whenever the button is activated.
 
-![](../../images/editor/restart-button.webp)
+![The Triggers component of Restart_Button, with an On Click event that plays an animation and a sound.](../../images/editor/restart-button.webp)
 
 ```ts
 import { engine } from '@dcl/sdk/ecs'
@@ -184,7 +184,7 @@ Use `getActionEvents` to fetch an object for handling the actions of a specific 
 
 For example, if a scene has a door with the following default **Open** action, you can write the code below to run custom code whenever the door is opened.
 
-![](../../images/editor/door-actions.webp)
+![The Actions component of a door, with the actions Open, Close and Play Open Animation.](../../images/editor/door-actions.webp)
 
 ```ts
 import { engine } from '@dcl/sdk/ecs'

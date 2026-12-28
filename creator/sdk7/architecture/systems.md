@@ -6,7 +6,7 @@ description: Learn how systems are used to update the scene state
 
 Decentraland scenes rely on _systems_ to update any data over time, including information stored in each entity's [components](../architecture/entities-components.md).
 
-![](../../images/media/ecs-big-picture.webp)
+![Components and Systems both connect to the Engine, which runs the systems and renders the scene. Components are linked to Entities by reference.](../../images/media/ecs-big-picture.webp)
 
 _systems_ are what make scenes dynamic, they're functions that are executed periodically on every tick of the scene's game loop, changing what will be rendered.
 
@@ -41,7 +41,7 @@ engine.addSystem(moveSystem)
 
 In the example above, the system `MoveSystem` is a function that runs on each tick of the game loop, changing position of every entity in the scene that has a Transform.
 
-![](../../images/media/ecs-system-new.webp)
+![The same entity in two consecutive frames. Between them moveSystem adds 0.01 to the Z position, which goes from 1 to 1.01. Everything else stays the same.](../../images/media/ecs-system-new.webp)
 
 You can have multiple systems in your scene to decouple different behaviors, making your code cleaner and easier to scale and reuse. For example, one system might handle physics, another might make an obstacle entity move back and forth continuously, another could handle the AI of characters.
 
@@ -134,11 +134,11 @@ The smoother a scene runs, the more frequently ticks occur and the smaller each 
 
 The scene's game loop runs at the same rate as the engine renders frames. For example, if the player's machine renders at 60 FPS, your systems run 60 times per second and `dt` is roughly _1/60_ (0.0166...). This applies to the scene the player is standing in. Other nearby scenes that are loaded update less often.
 
-![](../../images/media/ecs-framerate.webp)
+![A timeline of six evenly spaced frames. Each frame finishes processing before the next one starts, so dt, the time between frames, is always the same.](../../images/media/ecs-framerate.webp)
 
 When the player's machine takes longer to process a frame, the frame rate drops: ticks happen less often, and the `dt` passed on the next tick reflects that longer interval. The engine doesn't compensate for the delay retroactively; `dt` always reports the actual elapsed time so your systems can adjust to it.
 
-![](../../images/media/ecs-framerate-heavy.webp)
+![A timeline where processing takes too long, so Frame 2 and Frame 3 start late and dt is longer for them. From Frame 4 on the spacing returns to normal.](../../images/media/ecs-framerate-heavy.webp)
 
 Ideally, you should avoid your scene dropping frames, as it impacts the quality of the player's experience. Since this is dependant on the processing power of the player's machine, it's always a possibility that your scene should be ready to handle gracefully.
 

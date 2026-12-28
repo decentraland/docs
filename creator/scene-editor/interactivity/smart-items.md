@@ -10,11 +10,15 @@ Some of the items in the catalog of the Scene Editor are **Smart Items**. Player
 
 You can recognize these items in the asset pack explorer because they have a lightning icon and a different colored background.
 
-![ ](../../images/editor/smart-items.webp)
+![Five smart items in an asset pack, each with a purple background and a lightning icon.](../../images/editor/smart-items.webp)
+
+You'll find most of them in the **Smart Items** pack, grouped by category:
+
+![The Smart Items pack open in the Asset Packs tab, showing the Utils and Buttons categories.](../../images/editor/smart-items-pack.webp)
 
 You can recognize which items in your scene are smart because they have the lightning icon next to them in the entity tree.
 
-![ ](../../images/editor/smart-item-icon.webp)
+![The entity tree, where the smart items Pirate Lever and Treasure Chest have a lightning icon and the regular items have a hexagon icon.](../../images/editor/smart-item-icon.webp)
 
 ## Using items
 
@@ -28,8 +32,8 @@ Here are some common items and their default behaviors:
 - **Chests**: They behave like doors, by default are opened or closed when clicking. You can place smaller items inside them.
 - **Platforms**: They move between two positions. Use their tween actions to control where they move to, their speed, etc.
 - **Trigger area**: An invisible item that can trigger other smart items when the player walks into its area. See [About trigger areas](smart-items.md#trigger-areas).
-- **Avatar Modifier Area**: An invisible area that changes how avatars behave or appear inside it, for example hiding avatars or disabling passport popups. See [Modifier Areas](modifier-areas.md).
-- **Camera Modifier Area**: An invisible area that forces the player's camera into first or third person while inside. See [Modifier Areas](modifier-areas.md).
+- **Avatar Modifier Area**: An invisible area that changes how avatars behave or appear inside it, for example hiding avatars or disabling passport popups. See [Modifier Areas](../../sdk7/interactivity/avatars/modifier-areas.md).
+- **Camera Modifier Area**: An invisible area that forces the player's camera into first or third person while inside. See [Modifier Areas](../../sdk7/interactivity/avatars/modifier-areas.md).
 - **Video Screen**: A screen for showing videos or live streams. See [Playing Videos](smart-items.md#playing-videos).
 - **Audio Stream**: Play audio from a live stream. See [Playing Audio Streams](smart-items.md#playing-audio-streams)
 - **NFT**: Display an NFT image as a portrait. See [Displaying NFTs](smart-items.md#displaying-nfts)
@@ -38,6 +42,10 @@ Here are some common items and their default behaviors:
 - **Water Plane** and **Water Cylinder**: Water surfaces that splash when a player walks or jumps into them. See [Water](#water).
 - **Skybox**: Sets the sky, sunlight and fog of the whole scene. See [Skybox](#skybox).
 - **NPC**: A character players can click to talk to. See [NPC](#npc).
+
+The **Floor Pressure Button** and the **Padlock** look like this in the catalog:
+
+![The Floor Pressure Button and Padlock smart items in the asset catalog.](../../images/editor/pressure-button-and-padlock.webp)
 
 All smart items can be configured to behave in custom ways. For example how far a platform moves, or what a button activates.
 
@@ -69,7 +77,7 @@ Select an item in the Scene Editor to view all of its properties on the right.
 
 Most smart items keep their behavior in a [Script component](../code/script-component.md). Their settings appear in the **Script** panel, one field per parameter, each with a tooltip explaining what it does. You don't need to write any code to use them.
 
-<!-- [Screenshot: the Script panel of a selected door smart item, showing its parameters with an info tooltip open on one of them] -->
+![The Script panel of a door, with fields such as Open Animation, Open Sound and Hover Text, and the tooltip of the Open Sound field open.](../../images/editor/smart-item-script.webp)
 
 Some typical fields you can find in many items are:
 
@@ -82,27 +90,27 @@ Some typical fields you can find in many items are:
   - **Action4** is key **2**
   - **Action5** is key **3**
   - **Action6** is key **4**
-- **Hooks that react to the item**: parameters where you pick an action to run at a particular moment. Which ones an item has depends on what it does. A button has **onClick**, a lever has **onActivate** and **onDeactivate**, a moving platform has **onReachStart** and **onReachEnd**, a bell has **onRing**. Leave a hook empty and nothing happens at that moment.
+- **Hooks that react to the item**: parameters where you pick an action to run at a particular moment. Which ones an item has depends on what it does. A button has **On Click**, a lever has **On Activate** and **On Deactivate**, a moving platform has **On Reach Start** and **On Reach End**, a bell has **On Ring**. Leave a hook empty and nothing happens at that moment.
 
 Each item has its own specific settings, that may vary from one item to another.
 
-A few items keep the older **Config** panel instead. Lights, for example, still set their color and intensity there.
+A few items have a settings panel of their own instead. Lights, for example, set their color and intensity under **Light Settings**.
 
-All items have an **Advanced Mode** that lets you configure almost anything about them. This includes things like what sounds are played, or in what direction a platform moves. You can also add custom actions that include all kinds of things, like teleporting the player, playing avatar animations, attaching an item to the player's hands, etc. You can also add conditional logic, to only activate something in certain scenarios. See [Smart Items - Advanced](smart-items-advanced.md).
-
-![ ](../../images/editor/advanced-mode.webp)
+To go further, click **+ Add Component** at the top of the properties panel and add **Actions**, **Triggers** and **States** to any item. With them you can add custom actions, like teleporting the player, playing avatar animations, or attaching an item to the player's hands. You can also add conditional logic, to only activate something in certain scenarios. See [Smart Items - Advanced](smart-items-advanced.md).
 
 ## Call an action on another item
 
 Smart items can trigger actions on other smart items, so that they happen every time the item is activated. Just select the item you want to call, from a list of all items in the scene, then select an action. Different items expose different actions.
 
+![The Script panel of a button, with Wooden Door picked under On Click and the list of its actions open: Open, Close, and Open or Close.](../../images/editor/script-action-dropdown.webp)
+
 For example here's a button that opens or closes a door. Each time the button is pressed, the door will either open or close.
 
-![ ](../../images/editor/button-to-door.webp)
+![A red button and a door on the canvas, and the button's Script panel, where On Click is set to Wooden Door and Open or Close.](../../images/editor/button-to-door.webp)
 
 Here's a lever that opens a door when activated, and closes that door when deactivated.
 
-![ ](../../images/editor/lever-to-door.webp)
+![A lever and a door on the canvas, and the lever's Script panel, where On Activate opens the door and On Deactivate closes it.](../../images/editor/lever-to-door.webp)
 
 You can add as many different actions from different items to be triggered together. Just click **+ Assign Action**.
 
@@ -110,9 +118,9 @@ Remove actions by clicking the three dots next to an action and selecting _Remov
 
 The actions an item exposes keep their familiar names, such as **Open**, **Close**, **Sit Here**, **Turn On**, or **Teleport**, so wiring between items works the same way it always has.
 
-You can also chain actions. For example, if a lever's **onActivate** opens a door, and that door's own hook triggers something else, the lever sets off the whole chain indirectly.
+You can also chain actions. For example, if a lever's **On Activate** opens a door, and that door's own hook triggers something else, the lever sets off the whole chain indirectly.
 
-If you use the [Advanced mode](smart-items-advanced.md) you can also add conditional logic to these kinds of actions.
+To make an action depend on a condition, use the [Triggers component](smart-items-advanced.md#triggers), which supports [conditional logic](states-and-conditions.md).
 
 ## Special smart items
 
@@ -122,17 +130,19 @@ Some smart items have unique characteristics that make them very handy for commo
 
 Use the Trigger Area smart item to trigger an action when the player walks into an area.
 
-![ ](../../images/editor/trigger.webp)
+![The Trigger Area smart item, an orange cube with a lightning icon.](../../images/editor/trigger.webp)
 
-Drag it in, resize the box or sphere to cover the area you want, then use the **When a player enters…** and **When a player leaves…** buttons in its **Reactions** section to describe what should happen. The [AI Assistant](../code/ai-assistant.md) writes the script for you. See [Trigger area](trigger-area.md) for the full walkthrough.
+Drag it in, resize the box or sphere to cover the area you want, then use the **When a player enters…** and **When a player leaves…** buttons in its **Reactions** section to describe what should happen. The [AI Assistant](../../sdk7/getting-started/vibe-coding.md#ai-assistant) writes the script for you. See [Trigger area](../../sdk7/3d-essentials/trigger-areas.md) for the full walkthrough.
 
-![ ](../../images/editor/on_player_enters.webp)
+![The Script panel of a Trigger Area, with the Activated By and Shape fields, and the When a player enters and When a player leaves buttons under Reactions.](../../images/editor/on_player_enters.webp)
 
-See [Trigger area](trigger-area.md) for more info.
+See [Trigger area](../../sdk7/3d-essentials/trigger-areas.md) for more info.
 
 ### Invisible walls
 
 A collection of invisible shapes that block players from walking through an area: **Invisible Wall**, **Invisible Sphere**, **Invisible Dome**, **Invisible Cylinder** and **Invisible Ramp**.
+
+![The Invisible Wall, Invisible Sphere, Invisible Dome, Invisible Cylinder and Invisible Ramp smart items in the asset catalog.](../../images/editor/invisible-wall-items.webp)
 
 These invisible walls can be useful when importing a 3D model that doesn't have a collider mesh, or when you want to create a wall that is not visible to the player.
 
@@ -144,11 +154,13 @@ See [Colliders](../../sdk7/3d-essentials/colliders.md) for more info.
 
 An invisible cube that can be clicked by players to trigger actions on any other smart items. This item can be enabled or disabled by any other smart item, when disabled it won't be clickable. You can also set the text that players see when pointing their cursor at it.
 
-![ ](../../images/editor/click-area.webp)
+![The Click Area smart item, a turquoise cube with a lightning icon.](../../images/editor/click-area.webp)
 
 ### Seats
 
 Chairs, benches, and other seats let a player sit down by clicking them.
+
+![Four seats in the asset catalog: Classic Bench, Simple Chair, Large Couch and Tall Stool.](../../images/editor/seat-items.webp)
 
 - A seat only frees up when the player who took it **walks away** from it, more than 1.5 meters.
 - On an item with several spots, such as a bench, clicking it seats you on the **nearest free spot**.
@@ -157,6 +169,8 @@ Chairs, benches, and other seats let a player sit down by clicking them.
 ### Water
 
 Two items under the **Materials** category give you water the player can splash in:
+
+![The Water Plane and Water Cylinder smart items in the asset catalog.](../../images/editor/water-items.webp)
 
 - **Water Plane**: a flat 16 x 16 m surface. Scale it to cover a pond, a canal, or a sea.
 - **Water Cylinder**: a round pool, 8 m wide and 2 m deep.
@@ -178,7 +192,11 @@ They also expose **enter** and **exit** events, and a **Splash** action that mak
 
 The **Teleport** item sends the player somewhere else when they interact with it.
 
-Set the **x** and **y** parameters to send them to a parcel in Genesis City. To send them to a [World](../../sdk7/publishing/publishing-options.md#decentraland-worlds) instead, fill in the **world** parameter with the world's name, such as `myname.dcl.eth`, and leave the coordinates empty.
+![The Teleport smart item in the asset catalog.](../../images/editor/teleport-item.webp)
+
+Set the **x** and **y** parameters to send them to a parcel in Genesis City. To send them to a [World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds) instead, fill in the **world** parameter with the world's name, such as `myname.dcl.eth`, and leave the coordinates empty.
+
+<img src="../../images/editor/teleport-panel.webp" alt="The Script panel of a Teleport item, with World, X, Y and Hover Text fields." width="400">
 
 {% hint style="warning" %}
 **📔 Note**: There used to be a separate **World Teleport** item. It has been removed. Use the **Teleport** item with its **world** parameter instead.
@@ -187,6 +205,8 @@ Set the **x** and **y** parameters to send them to a parcel in Genesis City. To 
 ### Locomotion settings
 
 The **Locomotion Settings** item changes how fast players move and how high they jump while they are inside your scene. Use it to make a scene feel floaty, to slow players down in a museum, or to speed them up across a large map.
+
+![The Locomotion Settings smart item in the asset catalog.](../../images/editor/locomotion-settings-item.webp)
 
 Drag it anywhere into your scene. It applies its values when the scene starts, and its placeholder cube is only visible in the editor, never to players.
 
@@ -217,11 +237,15 @@ See [Locomotion Settings and Restrictions](../../sdk7/interactivity/avatars/loco
 
 The **Skybox** item sets the sky, the clouds and stars, the sunlight and the fog of your whole scene, while the player is inside it. Use it for a sunset, a starry night, a foggy swamp or a pitch-black cave, without writing code.
 
+![The Skybox smart item in the asset catalog.](../../images/editor/skybox-item.webp)
+
 Drag it anywhere into your scene. By default it applies its settings as soon as the scene starts, and its defaults match the regular sky at midday. The item itself is invisible to players and has no collider.
 
 **Custom Fog** and **Custom Sky Colors** are on by default, and the colors they set don't change with the time of day. So a Skybox left at its defaults keeps the midday sky, clouds, fog and ambient light all day, even at night. To keep the regular day and night cycle, turn off **Custom Sky Colors** and **Custom Fog**, and leave **Ambient Brightness** at 1. Below 1, the item darkens the midday colors, which also stay the same all day. If you keep the custom colors, you can also set a fixed time of day in the [scene settings](../configure/scene-settings.md#skybox-control), so the sun and the sky always match.
 
 Its fields include:
+
+<img src="../../images/editor/skybox-panel.webp" alt="The Script panel of a Skybox item, with Start Enabled, Skybox Texture, brightness sliders, Show Sun and Custom Fog." width="400">
 
 - **Start Enabled**: apply the settings as soon as the scene loads. Turn it off to apply them later from code.
 - **Skybox Texture**: an image that replaces the sky. Use a PNG or JPG panorama in equirectangular (latitude-longitude) format, twice as wide as it is tall, for example 2048 x 1024. The image only stays larger than 1024 x 512 in a World, and only if its file name ends in `_skybox`: see [Sky image size](../../sdk7/interactivity/skybox-control.md#sky-image-size). Cube maps and six-image skyboxes are not supported. Choose **None** to keep the regular sky.
@@ -240,6 +264,10 @@ The sky, sun and fog changes show when you [preview your scene](../../sdk7/getti
 
 ### Playing videos
 
+Use the **Video Screen** smart item to play videos in your scene.
+
+![The Video Screen smart item in the asset catalog.](../../images/editor/admin/video-player-item.webp)
+
 Play videos from either:
 
 - **Local files**
@@ -248,14 +276,16 @@ Play videos from either:
 - **Stream live from [RTMP Software](../live-ops/live-streaming.md#stream-advanced) (OBS, XSplit, StreamYard, etc.)**
 
 {% hint style="warning" %}
-**📔 Note**: Playing videos is demanding on performance, so keep the number of videos playing at the same time low. The engine limits how many videos can play simultaneously based on each player's quality settings (1 on low, 5 on medium, 10 on high), and pauses any videos beyond that limit. See [Play Videos](video-screen.md#play-videos).
+**📔 Note**: Playing videos is demanding on performance, so keep the number of videos playing at the same time low. The engine limits how many videos can play simultaneously based on each player's quality settings (1 on low, 5 on medium, 10 on high), and pauses any videos beyond that limit. See [Play Videos](../../sdk7/media/video-playing.md#play-videos).
 {% endhint %}
 
-See [Play Videos](video-screen.md) for more info.
+See [Play Videos](../../sdk7/media/video-playing.md) for more info.
 
 ### Playing audio streams
 
 Play an audio stream from a URL, using the **Audio Stream** smart item.
+
+![The Audio Stream smart item in the asset catalog.](../../images/editor/audio-stream-item.webp)
 
 {% hint style="info" %}
 **📔 Note**: Not all streaming services allow you to play their audio outside their site. The following are some examples that work in Decentraland:
@@ -271,9 +301,13 @@ JAZZ = 'https://live.vegascity.fm/radio/8010/the_flamingos.mp3'
 
 You can adjust the volume of your stream. Note that the audio from the stream is not positional, it is heard at an even volume through all your scene.
 
+<img src="../../images/editor/audio-stream-component.webp" alt="The Audio Stream component, with a stream URL, a Start Playing checkbox and a Volume slider." width="400">
+
 ### Displaying NFTs
 
 To display an NFT on a picture frame, use the **NFT** smart item. You must provide the following fields:
+
+![The NFT smart item in the asset catalog.](../../images/editor/nft-item.webp)
 
 - Network
 
@@ -284,7 +318,7 @@ To display an NFT on a picture frame, use the **NFT** smart item. You must provi
 - NFT Collection Contract: The smart contract for the NFT collection.
 - Token ID: The token ID of this particular NFT collectible.
 
-<img src="../../images/editor/nft-shape.webp" alt="NFT shape" width="400"/>
+<img src="../../images/editor/nft-shape.webp" alt="The NFT Portrait settings, with the network, collection contract, token ID, background color and frame type." width="400"/>
 
 You can obtain this information from [OpenSea](https://opensea.io), by checking the **Details** tab under the NFT image.
 
@@ -306,33 +340,41 @@ You can also configure a background color, this is particularly useful for NFTs 
 
 You can also chose a **Frame style**, to frame the NFT in a variety of different styles, classic and modern.
 
-See [NFTs](../build/nfts.md) for more details.
+See [NFTs](../../sdk7/media/display-a-certified-nft.md) for more details.
 
 ### Health bars
 
-![ ](../../images/editor/health-bar.webp)
+![The Health Bar smart item, a green bar with a lightning icon.](../../images/editor/health-bar.webp)
 
 The **Health Bar** smart item tracks the player's health and shows it as a bar floating over the avatar. Drag it anywhere into your scene: when the scene runs, it attaches itself to the player, so you don't need to nest it under anything. The health value is shared with the other players in the scene, so everyone sees the same bar.
 
 Set its **Max Health**, **Start Health**, colors, and whether to show the bar at all in the item's properties.
 
+![The Script panel of a Health Bar, with the Max Health, Start Health, Primary Color, Secondary Color and Show Bar fields, and the Reactions section below.](../../images/editor/health-bar-panel.webp)
+
 Other smart items change the player's health:
 
 - **Spikes** and the **Robot Enemy** damage the player. The **Exploding Barrel** damages everything around it when it explodes.
 
-  ![ ](../../images/editor/reduce-health.webp)
+  ![The Robot Enemy, Spikes and Exploding Barrel smart items in the asset catalog.](../../images/editor/reduce-health.webp)
 
 - **First Aid** and the **Healing Pad** restore it.
 
-  ![ ](../../images/editor/restore-health.webp)
+  ![The First Aid and Healing Pad smart items](../../images/editor/restore-health.webp)
 
-To decide what happens when the health runs out, use the Health Bar's **Reactions** section. It has a button for each of its events: **When damaged…**, **When healed…** and **When death…**. For example, respawn the player at a **Respawn Pad**, reset a score counter, or show a message. Reactions work like those of the Trigger Area, see [Trigger Area](trigger-area.md). The Health Bar also has **Damage**, **Heal**, **Reset** and **Remove** actions that other items can call. **Remove** takes the Health Bar out of the scene.
+To decide what happens when the health runs out, use the Health Bar's **Reactions** section. It has a button for each of its events: **When damaged…**, **When healed…** and **When death…**. For example, respawn the player at a **Respawn Pad**, reset a score counter, or show a message. Reactions work like those of the Trigger Area, see [Trigger Area](../../sdk7/3d-essentials/trigger-areas.md). The Health Bar also has **Damage**, **Heal**, **Reset** and **Remove** actions that other items can call. **Remove** takes the Health Bar out of the scene.
+
+![The Respawn Pad smart item in the asset catalog.](../../images/editor/respawn-pad-item.webp)
 
 Some items have health of their own instead of a Health Bar: the **Exploding Barrel**, the **Wooden Fence** and the **Robot Enemy**. Set their **Health** in their properties. When it runs out, the barrel explodes, the fence falls, and the robot is destroyed.
 
-![ ](../../images/editor/wall-with-health.webp)
+![The Exploding Barrel, Wooden Fence and Robot Enemy smart items in the asset catalog.](../../images/editor/destructible-items.webp)
+
+![A Wooden Wall item in the entity tree with a Wall Health item nested under it.](../../images/editor/wall-with-health.webp)
 
 Weapons like the **Sword** can be picked up by the player. Once picked up, the player presses the primary button to swing it, damaging the enemies and destructible items in front of them.
+
+![The Sword smart item in the asset catalog.](../../images/editor/sword-item.webp)
 
 {% hint style="info" %}
 **📔 Note**: These health and combat items are scripts that ship with the item: open the item's `.ts` file from its Script component to read it or change it. See [Using the Script Component](../code/script-component.md). Copies placed in a scene before they became scripts keep working as they are.
@@ -341,6 +383,14 @@ Weapons like the **Sword** can be picked up by the player. Once picked up, the p
 ### NPC
 
 The **NPC** item, in the **Social** category, is a character players can click to talk to. Drag it into your scene, run the scene, and click it: a conversation opens at the bottom of the screen, with a **Next** button or answers to pick.
+
+![The NPC smart item in the asset catalog.](../../images/editor/npc-item.webp)
+
+![The Script panel of an NPC, with the Dialogs File, First Line, Speaker Name, Hover Text, Talk Distance and Turn To Player fields.](../../images/editor/npc-panel.webp)
+
+Change how the NPC looks in its **Avatar Shape** component:
+
+![The Avatar Shape component of an NPC, with a preview of the avatar, its name tag, body shape and skin colour.](../../images/editor/npc-avatar-shape.webp)
 
 The conversation is written in `dialogs.json`, a file that comes with the item, so you can change it without touching code. Each line has a name, the text the NPC says, and what comes after it:
 
@@ -386,7 +436,7 @@ Its fields are:
 
 Its **Reactions** section has **When clicked…** and **When approaching…**, to make other items react when a player clicks the NPC or comes within its talk distance. Other items can use its **Talk** action to start the conversation, and **End conversation** to close it.
 
-To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../build/avatars-and-npcs.md).
+To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../../sdk7/interactivity/avatars/npc-avatars.md).
 
 ## Multiplayer
 
@@ -406,7 +456,7 @@ A push button isn't shared, but what it activates can be. If a player clicks a b
 If you want everyone to see an item that isn't shared, for example fireworks that go off for the whole crowd:
 
 1. Select the item.
-2. Click **+** in the properties panel and add a **Multiplayer** component.
+2. Click **+ Add Component** in the properties panel and add a **Multiplayer** component.
 3. Tick the components to share. See [Smart Items - Advanced](smart-items-advanced.md#multiplayer).
 
 ### Design for shared items

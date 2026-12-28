@@ -11,9 +11,11 @@ You can set the _position_, _rotation_ and _scale_ of any entity by using the `T
 
 When adding an item to your scene via the Scene Editor, it implicitly includes a **Transform** component. You then change the values in the entity's Transform component implicitly by changing the position, rotation or scale of an entity. You can also use the Scene Editor's UI to provide values numerically for more precision.
 
+<img src="../../images/editor/transform-component.webp" alt="The Transform component in the properties panel, with X, Y and Z fields for Position, Rotation and Scale." width="400">
+
 ## Code essentials
 
-![](../../images/media/ecs-simple-components-new.webp)
+![An entity called MyEntity with id 1023 and two components: a Transform with position 5, 1, 5, scale 1, 1, 1 and no rotation, and a MeshRenderer with a sphere shape.](../../images/media/ecs-simple-components-new.webp)
 
 ```ts
 // Create a new entity
@@ -95,7 +97,7 @@ When setting a position, keep the following considerations in mind:
 *   Every entity in your scene must be positioned within the bounds of the parcels it occupies at all times. If an entity leaves these boundaries, it will raise an error.
 
     > Tip: When viewing a scene in preview mode, entities that are out of bounds are highlighted in _red_.
-* Your scene is also limited in height. The maximum height is 330 meters for every scene, regardless of how many parcels it occupies. Entities placed above 200 meters may suffer multiplayer sync issues. See [scene limitations](../optimizing/scene-limitations.md) for more details.
+* Your scene is also limited in height. In Genesis City the maximum height depends on how many parcels the scene occupies: 20 meters for 1 parcel, 46 for 4. In Worlds it's always 330 meters. Entities placed above 200 meters may suffer multiplayer sync issues. See [scene limitations](../optimizing/scene-limitations.md) for more details.
 
 ## Rotation
 

@@ -1,5 +1,7 @@
 ---
-description: What you can see in a scene's preview
+description: >-
+  Run your scene on your computer or on a phone before you publish it, from the
+  Creator Hub or the command line.
 ---
 
 # Preview Your Scene
@@ -13,7 +15,7 @@ Make sure you've [installed the Creator Hub](../../scene-editor/get-started/edit
 1. Open your scene project.
 2. Click the **Play** button on the top-right corner. This will open a new window with the Decentraland Desktop Explorer, running just your scene. There you can move around the scene and interact with interactive items.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 ### Choose where to preview
 
@@ -21,7 +23,7 @@ Click the arrow next to the **Play** button to open the **Play Options** menu. T
 
 - **Desktop Client**: Opens the preview in the Decentraland Desktop Explorer. This is the default.
 - **Web (Bevy)**: Opens the preview in your browser, using the Bevy Web client. Equivalent to the `--web` CLI flag.
-- **Show QR Code for Mobile**: Displays a QR code that opens your scene preview in the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md). Scan the code with a phone on the same Wi-Fi network as your computer. Click the dark area around the popup to close it. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md) for details.
+- **Show QR Code for Mobile**: Displays a QR code that opens your scene preview in the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md). Scan the code with a phone on the same Wi-Fi network as your computer. Click the dark area around the popup to close it. See [Preview on a phone](#preview-on-a-phone).
 
 ### Desktop Client options
 
@@ -32,10 +34,6 @@ Select **Desktop Client** in the **Play Options** menu, then hover over it to op
 - **Enable MCP Server**: Launches the Explorer with the MCP automation server enabled, so AI agents can see and control the running preview. Only visible when your project uses SDK 7.25.0 or later. See [Vibe Coding with AI](vibe-coding.md#let-the-ai-see-your-scene-in-world) for the full workflow.
 
 The scene's console output doesn't need a menu option. The Creator Hub opens it for you every time you run a preview. See [The Creator Hub console](#the-creator-hub-console).
-
-{% hint style="info" %}
-**Tip:** You can also preview your scene directly on the Decentraland mobile app. Use the **Show QR Code for Mobile** option in Creator Hub, or run `npm run start -- --mobile` from the CLI. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md) for details.
-{% endhint %}
 
 ## Using the CLI
 
@@ -60,7 +58,7 @@ Every time you make changes to the scene, the preview reloads and updates automa
 You can add the following flags to the `npm run start` command to change its behavior:
 
 - `-- --web` (alias `-- --bevy-web`) Opens the preview in the Bevy Web browser client at `decentraland.org/bevy-web/` instead of the Desktop Explorer. Chromium-based browsers (Chrome 142+) require the Local Network Access permission for the hosted page to reach your local preview server — when the browser asks to access apps on your device, click "Allow".
-- `-- --mobile` (alias `-- -m`) Shows a QR code in the terminal that opens your scene in the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md) on a phone connected to the same Wi-Fi network. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md).
+- `-- --mobile` (alias `-- -m`) Shows a QR code in the terminal that opens your scene in the [Decentraland mobile app](../../build-for-mobile/mobile-client/overview.md) on a phone connected to the same Wi-Fi network. See [Preview on a phone](#preview-on-a-phone).
 - `-- --skip-build` Skip build and only serve the files in preview mode.
 - `-- --port` (alias `-- -p`) to assign a specific port to run the scene. Otherwise it will use whatever port is available.
 - `-- --no-browser` (alias `-- -b`) to prevent the preview from opening a new browser tab.
@@ -74,6 +72,49 @@ You can add the following flags to the `npm run start` command to change its beh
 {% hint style="warning" %}
 **📔 Note**: Parameters need to be added with two series of dashes, for example `npm run start -- --web3`.
 {% endhint %}
+
+## Preview on a phone
+
+You can preview your scene directly on the Decentraland mobile app. This is the only reliable way to confirm that your UI, input handling, and performance hold up on a real device.
+
+You need:
+
+* The Decentraland mobile app installed on your phone: see the [download links](../../build-for-mobile/mobile-client/overview.md#get-the-mobile-app).
+* The phone and your development machine must be on the **same local network** (Wi-Fi). The preview is served from your computer; the QR code links to a LAN URL.
+
+### From the Creator Hub
+
+1. Open your scene in the Creator Hub.
+2. Click the arrow next to the **Play** button to open **Play Options**, then choose **Show QR Code for Mobile**.
+3. Scan the displayed QR code with your phone's camera. The link opens the Decentraland mobile app and loads your scene preview. Click the dark area around the popup to close it.
+
+<figure><img src="../../.gitbook/assets/mobile-preview-creator-hub.webp" alt="Creator Hub Play Options menu with the Show QR Code for Mobile option"><figcaption><p>The "Show QR Code for Mobile" option in the Creator Hub Play Options menu.</p></figcaption></figure>
+
+### From the command line
+
+From the root of your scene project, run:
+
+```bash
+npm run start -- --mobile
+```
+
+The CLI prints a QR code in the terminal that points to your scene's LAN URL. Scan it with your phone to load the scene in the Decentraland mobile app.
+
+<figure><img src="../../.gitbook/assets/mobile-preview-cli-qr.webp" alt="QR code printed by the Decentraland CLI for mobile preview"><figcaption><p>A QR code printed by <code>npm run start -- --mobile</code>. Scan it with your phone to open the scene in the Decentraland mobile app.</p></figcaption></figure>
+
+{% hint style="info" %}
+**💡 Tip**: When you pass `--mobile`, the desktop explorer is not also launched. If you want to test on both at once, run `npm run start` in one terminal for desktop and `npm run start -- --mobile` in another for mobile.
+{% endhint %}
+
+### Hot reload
+
+Just like with desktop preview, the mobile preview reloads automatically when you change scene files. You don't need to re-scan the QR code after every edit.
+
+### If the phone preview doesn't work
+
+* **QR code doesn't open the app** — make sure the Decentraland app is installed and that you've opened it at least once on the device.
+* **Phone can't reach the preview server** — confirm the phone and the dev machine are on the same Wi-Fi network. Some corporate networks isolate clients; use a personal hotspot or a different network if so.
+* **Scene loads on the phone but looks different from desktop** — that is expected. Use this as the moment to validate your [safe area](../../build-for-mobile/develop/safe-area.md), [UI sizing](../../build-for-mobile/develop/safe-area.md#sizing), and [input bindings](../interactivity/button-events/click-events.md#on-phones).
 
 ## Preview with optimized assets
 
@@ -103,7 +144,7 @@ This setting only affects the Desktop Explorer. The mobile app and the Bevy Web 
 
 ## Upload a scene to decentraland
 
-Once you're happy with your scene, you can upload it and publish it to Decentraland. For this you must own LAND, a Decentraland NAME, or an ETH ENS name, or have permissions given by someone that does. See [publishing](../publishing/publishing.md) for instructions on how to do that.
+Once you're happy with your scene, you can upload it and publish it to Decentraland. For this you must own LAND, a Decentraland NAME, or an ETH ENS name, or have permissions given by someone that does. See [Publish your scene](../../scene-editor/publish/publish-scene.md) for instructions on how to do that.
 
 ## Preview scene size
 
@@ -111,11 +152,11 @@ The scene size shown in the preview is based on the scene's configuration.
 
 Edit this on the second tab of the scene menu in the Scene Editor.
 
-![](../../images/editor/scene-parcels-3x3.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, all 9 parcels on.](../../images/editor/scene-parcels-3x3.webp)
 
 Use the dropdowns and click **Apply Layout** to change the dimensions of your scene. You can also click each individual parcel to toggle it off from your layout.
 
-![](../../images/editor/scene-parcels-toggled.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, where three tiles are toggled off, leaving 6 parcels.](../../images/editor/scene-parcels-toggled.webp)
 
 You can also edit the _scene.json_ file to list multiple parcels in the "parcels" field. See [set parcels via the command line](../projects/scene-metadata.md#scene-parcels) for more details.
 
@@ -132,6 +173,8 @@ You can also open it by pressing the **\`** key on your keyboard. You can also p
 ## The Creator Hub console
 
 The Creator Hub shows the same output without leaving the editor, and it does so by default. Run a preview and a **CONSOLE** tab appears next to **LOCAL ASSETS**, **CUSTOM ITEMS** and **ASSET PACKS** in the panel at the bottom of the editor.
+
+![The CONSOLE tab at the bottom of the editor, with the output of a preview that compiled with no errors.](../../images/editor/debug-console.webp)
 
 To stop the console from opening, uncheck **Open Debug Console** under **Play Options** on the **EDITOR** tab of the Creator Hub settings. The same section has **Enable Landscape Terrains** and [Load Raw GLTFs](#preview-the-raw-models-instead).
 
@@ -151,41 +194,8 @@ Interact with the scene on one window, then switch to the other to see that the 
 
 Using the Creator Hub, turn on **Multi-Instance Preview** in the **Desktop Client** submenu of **Play Options**, then click the **Play** button a second time to open a second Decentraland explorer window. You must connect on both windows with different addresses. The same sessions will remain open as the scene reloads.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 As an alternative, you can open a second Decentraland explorer window by writing the following into a browser URL:
 
 > `decentraland://realm=http://127.0.0.1:8000&local-scene=true&debug=true&multi-instance=true`
-
-### Advanced: Fast iteration with remote asset bundles
-
-{% hint style="info" %}
-**💡 Tip**: For most scenes, the default preview is all you need: it [converts your models locally](preview-scene.md#preview-with-optimized-assets) and always reflects their latest version. The mode below is an alternative that reuses the bundles already published on the servers.
-{% endhint %}
-
-For heavy scenes with many 3D models, you can speed up scene loading and reloading by reusing the [asset bundles](../optimizing/performance-optimization.md#asset-bundle-conversion) that are already published on Decentraland's servers, instead of loading the raw unoptimized 3D models. This is especially useful when iterating on code-only changes.
-
-To enable this mode, launch the Decentraland Desktop client with the following arguments:
-
-```bash
-npm run start -- --realm http://127.0.0.1:8000/ --position 0,0 --local-scene true --debug --skip-version-check true --lsd-use-remote-ab <ab-source>
-```
-
-The `<ab-source>` argument changes depending on where the scene is already published:
-
-- **In Genesis City**: `--lsd-remote-ab-server Genesis`
-- **In a World**: `--lsd-remote-ab-world <world-name>.dcl.eth`
-
-For example, to preview a local copy of a scene that's already deployed to a World:
-
-```bash
-npm run start -- --realm http://127.0.0.1:8000/ --position 0,0 --local-scene true --debug --skip-version-check true --lsd-use-remote-ab --lsd-remote-ab-world myworld.dcl.eth
-```
-
-In both cases, `--realm http://127.0.0.1:8000/` points the client at your local preview server (run `npm run start` first to start it), and `--local-scene true` tells the client to load the scene's code from there.
-
-{% hint style="warning" %}
-**📔 Important**: When using this mode, it's recommended that **all** of its art are already published, with their asset bundles fully processed by the content servers. If you've added any new assets, you'll miss out on the optimized loading as they will be loaded as raw gltf files, as happens when you normally run a preview. But if you locally modified an asset that was already published, maintaining the same file name, then you'll be seeing the old published version of that asset.
-
-In that case, redeploy the scene first, wait a few minutes for the asset bundles to be generated (see [Asset bundle conversion](../optimizing/performance-optimization.md#asset-bundle-conversion)), and then resume using this mode for code-only iteration.
-{% endhint %}

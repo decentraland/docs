@@ -25,12 +25,12 @@ export function main() {
   if (!userData.isGuest) {
     console.log(userData.userId);
   } else {
-    console.log("Player is not connected with Web3");
+    console.log("Player is a guest, with address", userData.userId);
   }
 }
 ```
 
-Note that if a player has entered Decentraland as a guest, they will not have a connected ethereum wallet. If they are connected as guests, the `isGuest` field in the response from `getPlayer()` will be true. Otherwise, you can obtain the player's wallet address from the `userId` field. Learn more about the data you can obtain from a player in [get player data](../interactivity/user-data.md#get-player-data)
+The `userId` field holds the player's wallet address. Every player has one, including guests, whose wallet is tied to their device. For guests, the `isGuest` field is _true_. Learn more about the data you can obtain from a player in [get player data](../interactivity/user-data.md#get-player-data)
 
 {% hint style="warning" %}
 **📔 Note**: Even though the eth address may contain upper case characters, some browsers convert the returned string to lower case automatically. If you wish compare address values and have it work on all browsers, use the `.toLowerCase()` method to convert the value into lower case.

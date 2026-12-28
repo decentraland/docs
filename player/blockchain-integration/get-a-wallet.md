@@ -83,7 +83,7 @@ If Decentraland created the wallet for you when you signed in with **Google, Dis
 
 ### Email and guest accounts
 
-Exporting the key of a wallet created by signing in with an **email code** isn't available on the Account page at the moment. The same goes for **guest** accounts, which become email accounts when you upgrade them. Your MANA and items are still yours: you can send MANA to any address from the Account page, and sell or gift items from inside Decentraland. See [Paying and Getting Paid](paying-and-getting-paid.md#use-the-mana-youve-earned).
+Exporting the key of a wallet created by signing in with an **email code** isn't available on the Account page at the moment. The same goes for **guest** accounts, which become email accounts when you upgrade them. Your MANA and items are still yours. With an email account, you can send MANA to any address from the Account page, and sell or gift your items. With a guest account, [add an email address](#upgrade-a-guest-account) first, since guests can't sign in to the Account page. See [Paying and Getting Paid](paying-and-getting-paid.md#use-the-mana-youve-earned).
 
 ### Import the key into another wallet
 

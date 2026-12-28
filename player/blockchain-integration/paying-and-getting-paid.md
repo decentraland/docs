@@ -20,13 +20,14 @@ Guest accounts can't sign in to the Marketplace, use Credits or claim a NAME. Ad
 
 Marketplace Credits are the everyday currency for Wearables, Emotes and NAMEs. They work like a prepaid balance on your Decentraland account: no wallet, no network fees, no crypto. Creators can also use them to pay the fee for publishing a collection in the Builder.
 
-There are two kinds of Credits:
+There are three kinds of Credits:
 
 * **Purchased Credits** are worth $0.10 each and never expire. Buy a pack with a debit or credit card:
   * **In the Decentraland app** on desktop: click the **+** next to your Credits balance. If you try to buy an item and don't have enough Credits, you're offered a top-up right there.
   * **On the web**: at the [Shop](https://decentraland.org/shop).
   * **On iPhone**: as an in-app purchase. Android doesn't offer Credit packs yet.
 * **Earned Credits** are worth 1 MANA each and expire when the season ends. While a Credits season is running, you earn them by completing weekly goals in-world, like showing up regularly and attending events. Seasons aren't always running; when one is, the Credits panel in the sidebar shows your goals. See [Earning Rewards](../decentraland-in-world/earning-rewards.md).
+* **Gifted Credits** come from a studio, for example as a prize for playing its game. They never expire, and you can spend them on anything in the [Shop](https://decentraland.org/shop).
 
 To spend Credits, pick an item in-world or in the [Shop](https://decentraland.org/shop) and choose to pay with Credits. The web [Marketplace](https://decentraland.org/marketplace) only accepts earned Credits, and only for new items, not resales.
 
@@ -101,7 +102,7 @@ The Account page doesn't convert MANA into regular money. To cash out, send your
 
 ### Use your wallet in another app
 
-If Decentraland created your wallet when you signed in with a social account or email, you can export its private key and import it into a wallet app like MetaMask. From there you can use your MANA and items in any app or exchange. See [Use your wallet outside Decentraland](get-a-wallet.md#use-your-wallet-outside-decentraland).
+If Decentraland created your wallet when you signed in with Google, Discord, Apple or X, you can export its private key and import it into a wallet app like MetaMask. From there you can use your MANA and items in any app or exchange. This isn't available yet for accounts that sign in with an email code. See [Use your wallet outside Decentraland](get-a-wallet.md#use-your-wallet-outside-decentraland).
 
 ## Confirming transactions
 

@@ -69,7 +69,7 @@ The fetch command returns a `response` object with the following data:
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: Each Decentraland scene is only permitted to perform one `fetch` command at a time. This has no effect on how the scene code must be structured, as requests are queued internally. If your scene requires sending multiple requests to different endpoints, keep in mind that each request is only sent when the previous one has been responded.
+**📔 Note**: Don't count on many `fetch` calls running at the same time. The mobile app sends at most two at once for each scene, and the others wait for their turn. You don't need to change how you write your code, but a slow request can delay the next ones. Code that runs on a [Multiplayer Server](authoritative-servers.md#external-fetch) has a different limit, and there the extra calls fail.
 {% endhint %}
 
 ## Signed requests
@@ -127,6 +127,38 @@ You can find a simple example of a server performing this task in the following 
 
 [Validate player authenticity](https://github.com/decentraland-scenes/validate-player-authenticity)
 
+### What your backend should check besides the signature
+
+A valid signature proves which player signed the request. It doesn't prove which scene sent it. Any scene or smart wearable the player visits can call `getHeaders()` from `~system/SignedFetch` with your server's URL, with no prompt, and send those headers to your server. Check the signed metadata as well:
+
+* **Scene id**: accept only the scene id of your current deployment. The scene id changes every time you publish, so look it up from the content server, and accept the previous one for a short time so players who haven't reloaded still get in. On a World, also check the realm: `realm.serverName` is the World's name. Don't pin realms for a Genesis City scene, since players reach it through several realms.
+* **Signer**: requests sent from players' clients carry the signer `decentraland-kernel-scene`, for every scene and smart wearable. Checking it only rules out requests that don't come from a scene running on a player's client.
+* **Body**: the signature covers the body only through `metadata.hashPayload`, the SHA-256 hex hash of the body. When `hashPayload` is present and not empty, compare it with the hash of the body you received and refuse a mismatch. The mobile client sends no `hashPayload`, so don't require it. For calls that change state, add a single-use value (a nonce) to the body, or make the call safe to repeat.
+* **Time**: refuse expired timestamps, and also timestamps more than a few seconds in the future. Remember the signatures you have already accepted, so the same request can't be sent twice.
+* **Guests**: the mobile client always sends `isGuest: false`, so don't rely on it to tell guests apart.
+
+When your scene builds the headers itself with `getHeaders()` for a POST request, pass the same `init` (method and body) that you send. Without it, the headers are signed for a GET request with no body.
+
+```ts
+import { getHeaders } from '~system/SignedFetch'
+
+executeTask(async () => {
+	const body = JSON.stringify({ action: 'claim' })
+	// Sign for the same method and body that you send
+	const { headers } = await getHeaders({
+		url: 'https://example.com/api/claim',
+		init: { method: 'POST', body, headers: {} },
+	})
+	await fetch('https://example.com/api/claim', {
+		method: 'POST',
+		headers: { ...headers, 'Content-Type': 'application/json' },
+		body,
+	})
+})
+```
+
+Before you enforce these checks, run them in log-only mode for at least one real publish, on desktop and mobile, and log what they would refuse. If a secret or setting your backend needs is missing, refuse every request instead of treating everyone as verified.
+
 ## Request timeout
 
 If an HTTP request takes too long to be responded, it fails so that other requests can be sent. For `fetch()`, the default timeout threshold is of 30 seconds, but you can assign a different value on each request by configuring the `timeout` property. The value of `timeout` is expressed in milliseconds.
@@ -147,7 +179,15 @@ socket.onmessage = function (event) {
 }
 ```
 
-The syntax to use WebSockets is no different from that implemented natively by JavaScript. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+The basic syntax to use WebSockets is the same as in a browser. See the documentation from [Mozilla Web API](https://developer.mozilla.org/en-US/docs/Web/API/WebSocket) for details on how to catch and send messages over WebSockets.
+
+{% hint style="warning" %}
+**📔 Note**: The desktop client supports only part of the browser's WebSocket:
+
+* Handle events with `onopen`, `onmessage`, `onerror` and `onclose`. There is no `addEventListener()`.
+* The second argument of `new WebSocket(url, protocols)` is ignored.
+* The `onclose` event doesn't include a `code` or a `reason`. If your scene needs to know why the server closed the connection, make the server send a message before it closes.
+{% endhint %}
 
 {% hint style="info" %}
 **💡 Tip**: One library that simplifies the use of websocket connections and has been proven to work very well with Decentraland is [Colyseus](https://colyseus.io/). Several other websocket libraries aren't compatible with the Decentraland SDK.

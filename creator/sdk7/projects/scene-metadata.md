@@ -410,7 +410,7 @@ To display multiple parcels in the scene preview, list as many parcels as you in
 ```
 
 {% hint style="warning" %}
-**📔 Note**: The largest scene size you can set is of 300 x 300 parcels (90,000 parcels total).
+**📔 Note**: The largest scene size you can set is 100 x 100 parcels (10,000 parcels total). The limit applies to each axis: the parcels must fit within 100 columns and 100 rows, in Genesis City and in Worlds.
 {% endhint %}
 
 ### Set parcels via the command line
@@ -540,7 +540,7 @@ The `fixedAdapter` property indicates which Communication Service should be used
 ```
 
 {% hint style="warning" %}
-**📔 Note**: Setting `fixedAdapter` to `"offline:offline"` (or enabling **Single Player** in World Settings via the Creator Hub) disables live streaming. The streaming feature relies on the communications layer to deliver video to viewers. If you need live streaming in your world, do not use this option.
+**📔 Note**: Setting `fixedAdapter` to `"offline:offline"` (or enabling **Single Player** on the World's [Settings tab](../../scene-editor/publish/manage-lands-and-worlds.md#settings) in the Creator Hub) disables live streaming. The streaming feature relies on the communications layer to deliver video to viewers. If you need live streaming in your world, do not use this option.
 {% endhint %}
 
 ### Places listing configuration

@@ -62,7 +62,7 @@ The following emotes show feedback about player actions in your scene, all of th
 * `sittingGround1`
 * `sittingGround2`
 
-The four `sitting` emotes loop: the avatar holds the pose until the player moves or your scene calls `stopEmote({})`. All the others play through once and the avatar returns to idle.
+The four `sitting` emotes loop: the avatar holds the pose until the player moves or your scene calls `stopEmote({})`. `stopEmote` resolves with `{ success: boolean }`, which is `false` when the Explorer refused the call, for example because the player is no longer standing in your scene. All the others play through once and the avatar returns to idle.
 
 These emotes are available to all players in their default emote wheel, and can also be used in any scene.
 
@@ -88,6 +88,8 @@ These emotes are available to all players in their default emote wheel, and can 
 * `Waving`
 * `fistpump_short`
 
+`cry` and `dance` are also valid values for `predefinedEmote`, even though the Creator Hub's **Avatar Animations** pack doesn't list them.
+
 {% hint style="warning" %}
 **📔 Note**: Use these names exactly as listed. A wrong name fails silently in your scene: nothing plays and nothing appears in the scene console. Watch out for `handsintheair` with no separators, and `fistpump_short` with its suffix.
 {% endhint %}
@@ -106,6 +108,8 @@ Use the `triggerSceneEmote()` to make the player perform a custom animation, sto
 
 {% hint style="warning" %}
 **📔 Note**: The file's name **must** end in `_emote.glb` to work as an avatar animation.
+
+If the animation includes props with textures, keep the textures embedded in the `.glb` file. The explorer loads a scene emote as that single file, so it can't find texture files stored next to it. The animation doesn't play, and the error the explorer logs doesn't reach your scene's console.
 {% endhint %}
 
 This function takes an object with the following properties:
@@ -199,7 +203,8 @@ Some things to keep in mind:
 
 * `AvatarMask.AM_UPPER_BODY` is currently the only value in the `AvatarMask` enum. To play an animation on the full body, simply don't set the `mask` property.
 * The `loop` property behaves the same as with full-body animations: with `loop: false` the masked animation plays once and the upper body then returns to normal locomotion, with `loop: true` it repeats until stopped.
-* To stop a looping masked animation from code, call `stopEmote({})`, also imported from `~system/RestrictedActions`.
+* To stop a looping masked animation from code, call `stopEmote({})`, also imported from `~system/RestrictedActions`. It resolves with `{ success: boolean }`.
+* To switch from one masked animation to another, for example to chain sword swings or to go from holding a crate to throwing it, call `triggerSceneEmote()` again with the new clip. It replaces the playing clip in place. Only call `stopEmote({})` when the mechanic ends: calling it before each new clip shows the idle pose for a moment between clips.
 
 ### Detect when an emote finishes
 

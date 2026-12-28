@@ -11,7 +11,7 @@ Select an item by clicking on it on the canvas or on the entity tree. You'll the
 Most non-interactive items have the following components:
 
 - **Transform**: Sets the position, rotation, and scale of the item. If the item is a child of another item on the [Entity Tree](../get-started/scene-editor-essentials.md#the-entity-tree), these values are relative to those of the parent's.
-- **GLTF**: What 3D model to load. It includes the local path to the file for this 3D model. It also includes some properties for configuring [colliders](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models) on the model.
+- **GLTF**: What 3D model to load. It includes the local path to the file for this 3D model. It also includes some properties for configuring [colliders](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models) on the model. See [GLTF collisions](#gltf-collisions).
 
 The items in your scene are all **Entities**. Everything in a scene is an Entity, they are the basic building blocks of scenes. Items are Entities that have at least a position and a visible shape.
 
@@ -22,6 +22,8 @@ To add Components to any Entity, click the **+** sign at the top of the properti
 ![The add component menu open on an entity, listing components grouped under 3D Content and Interaction.](../../images/editor/add-component.webp)
 
 You can delete any Component from an Entity by clicking the three dots icon on its right, and selecting **Delete Component**.
+
+The same menu has **Reset values**, which returns the component to the values it had when it was added. With several entities selected, it resets all of them as a single undo step. The entity keeps its parent, and the ids that other items use to reference it. **Particle System**, **Actions**, **Triggers** and **States** don't offer it: triggers on other items point at actions and states by name, so emptying those lists would break them.
 
 ## Create an entity from scratch
 
@@ -66,6 +68,9 @@ The following Components can be added to any Entity via the Scene Editor UI:
 - **Avatar Modifier Area**: Changes how avatars behave or appear for players inside a region centered on this entity. The entity's scale sets the size of the region. See [Modifier Areas](../interactivity/modifier-areas.md).
 - **Camera Modifier Area**: Forces the player's camera into first or third person inside a region centered on this entity. The entity's scale sets the size of the region. See [Modifier Areas](../interactivity/modifier-areas.md).
 - **Script**: Attaches a custom code module to the Entity, with parameters you can configure from the UI. See [Script component](../code/script-component.md).
+- **Avatar Shape (NPC)**: Shows an avatar on the Entity, such as an NPC, and lets you dress it with wearables. See [NPCs and Player Avatars](avatars-and-npcs.md).
+
+The **Player** entity has its own menu, with **Avatar Shape**, **Locomotion Settings** and **Input Modifier**, which change each visitor's avatar while they are in your scene. See [Change the player's avatar](avatars-and-npcs.md#change-the-players-avatar).
 
 {% hint style="warning" %}
 **📔 Note**: Other components exist on the SDK that are currently only usable via code. You can also create your own [Custom components](../../sdk7/architecture/custom-components.md) via code, these won't have a UI representation, but can be added and edited via code.
@@ -78,6 +83,21 @@ Also note that an Entity can only hold **one** of each Component. It's not possi
 ## Settings worth knowing
 
 Most component fields map one to one onto the SDK page linked above. A few are easy to miss, or behave in a way that isn't obvious from the field name.
+
+### Pick a colour
+
+Click a colour field to open the colour panel beside it. Drag in the square to set the saturation and brightness, use the slider under it to set the hue, or type a hex value: 3, 6 or 8 digits. Press **Esc** or click outside to close the panel. In fields like **Material** colours, pick **Custom** in the field's dropdown first.
+
+When several selected entities have different colours, the field shows `--`, and opening the panel changes nothing until you pick a colour.
+
+### GLTF collisions
+
+The **GLTF** component has two collision layer fields. Hover the help icon next to each one for a reminder of what it costs.
+
+* **Invisible layer**: collisions for the model's invisible collider meshes, the ones with "collider" in their name. These are simple shapes made for collisions, so this is the cheap and recommended way to make a model solid or clickable.
+* **Visible layer**: collisions for the meshes you can see. Any value other than **None** copies the model's whole visible geometry to build the collider, which is expensive for performance. Keep it on **None** for detailed models, and give them a simpler collider instead.
+
+When the **Visible layer** is on and the model has more than 10,000 visible triangles, the component shows a warning with the model's triangle count. To fix it, set **Visible layer** to **None** and use a simpler collider mesh in the model, or add an [invisible wall](../interactivity/smart-items.md#invisible-walls) as a child entity. See [Colliders on 3D models](../../sdk7/3d-essentials/colliders.md#colliders-on-3d-models).
 
 ### Audio Source
 
@@ -101,6 +121,7 @@ With **Spatial** off, the audio plays at the same volume everywhere in the scene
 * **Color Alpha**: the opacity of the main **Color**, from 0 to 1. It has no effect while **Transparency Mode** is **Opaque**.
 * **Alpha test**: the cutoff where a pixel becomes invisible. It only appears when **Transparency Mode** is **Alpha test** or **Alpha test & blend**, since those are the only modes that use it.
 * **None**: color dropdowns now offer a **None** entry that clears the color, and the texture **Type** dropdown offers **None** to remove a texture.
+* **UI textures**: a material that your code gives a UI texture shows the texture **Type** **UiTexture** and its **UI canvas entity**, read only. Saving keeps the texture as it is. Likewise, a **Mesh Renderer** that uses a mesh from a glTF model shows the **Gltf** shape, with its **Path** and **Mesh name** read only.
 
 ### Particle System
 

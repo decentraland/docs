@@ -175,22 +175,21 @@ pointerEventsSystem.onPointerDown(
 
 Las fuentes de luz pueden tener un gran impacto en el rendimiento de tu escena. Por esta razón, el motor optimizará automáticamente la escena deshabilitando algunas de las luces o sus sombras, comenzando con las que están más lejos.
 
-El número permitido de luces activas en una escena está limitado a una por parcela, y más allá de eso depende de la configuración de calidad seleccionada por el usuario.
+El número de luces activas en una escena está limitado a una por parcela, con un máximo de 4 luces por escena. La configuración de calidad del jugador también influye:
 
-* Calidad baja: Máximo 4 luces (en una escena con suficientes parcelas)
-* Calidad media: Máximo 6 luces (en una escena con suficientes parcelas)
-* Calidad alta: Máximo 10 luces (en una escena con suficientes parcelas)
+* Calidad baja: ninguna luz de escena
+* Calidad media y alta: se aplica el límite por escena de arriba. Estos ajustes también fijan un límite de renderizado aparte (6 en calidad media, 10 en alta), pero no aumenta el límite por escena.
 
-Si hay más luces de las permitidas, el motor deshabilitará automáticamente luces basándose en la proximidad de la fuente de luz al jugador. A medida que el jugador se mueve, el motor volverá a habilitar luces que están lo suficientemente cerca del jugador.
+Si hay más luces de las permitidas, el motor apaga automáticamente las luces más lejanas a la cámara. A medida que la cámara se mueve, el motor vuelve a encender las luces que están lo suficientemente cerca. En el juego normal la cámara sigue al jugador, así que en la práctica son las luces más cercanas al jugador.
 
-En todos los casos, el motor solo renderizará sombras para hasta 3 fuentes de luz. Si hay más luces con sombras que 3, el motor deshabilitará automáticamente las sombras para las luces restantes que están más lejos.
+En todos los casos, el motor renderiza sombras para un máximo de 3 luces: las 3 luces de foco más cercanas a la cámara. Esta cuenta incluye las luces de foco que tienen `shadow` desactivado. Las luces de foco más lejanas siguen iluminando la escena, pero sin sombras. Las luces puntuales nunca proyectan sombras.
 
-Además del número máximo de luces permitidas, las sombras también dependen de la distancia del jugador.
+Las sombras también dependen de la distancia a la cámara. En escritorio, una luz de foco con `shadow` activado se comporta igual en calidad media y alta:
 
-* Menos de 10 metros de distancia: Las sombras se renderizan como sombras suaves (alta calidad)
-* Entre 10 y 20 metros de distancia: Las sombras se renderizan como sombras duras (baja calidad)
-* Entre 20 y 40 metros de distancia: Las sombras no se renderizan
-* Más de 40 metros de distancia: Las fuentes de luz no se renderizan en absoluto
+* A menos de 20 metros: la luz proyecta sombras de bordes duros. El escritorio nunca renderiza sombras suaves para las luces de escena.
+* A más de 20 metros: la luz sigue iluminando, pero no proyecta sombras.
+
+Las fuentes de luz siguen iluminando la escena a distancias mucho mayores: solo se desactivan cuando están a más de 160 metros (10 parcelas) de la cámara.
 
 También es importante notar que las luces solo se renderizan si el jugador está parado dentro de la escena. Si el jugador está fuera de la escena, las luces no se renderizarán.
 

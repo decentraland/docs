@@ -95,9 +95,15 @@ All scenes include a _.dclignore_ file, this file specifies what files in the sc
 
 For example, you might like to keep the Blender files for the 3D models in your scene inside the scene folder, but you want to prevent those files from being deployed to Decentraland. In that case, you could add `*.blend` to _.dclignore_ to ignore all files with that extension.
 
+{% hint style="warning" %}
+**📔 Note**: _.dclignore_ also applies to the local preview, not only to deployments. An ignored file isn't listed in the content the preview serves, so your scene can't load it there either. It isn't a 404 you can spot in the logs: the file is simply never requested. If an asset works in your editor but not in the preview, check _.dclignore_ first.
+{% endhint %}
+
 | What to ignore | Example     | Description                                                                             |
 | -------------- | ----------- | --------------------------------------------------------------------------------------- |
 | Specific files | `BACKUP.ts` | Ignores a specific file                                                                 |
-| Folders        | `drafts/`   | Ignores entire contents of a folder and its subfolders                                  |
+| Folders        | `/drafts`   | Ignores entire contents of the `drafts` folder at the root of your scene, and its subfolders |
 | Extensions     | `*.blend`   | Ignores all files with a given extension                                                |
 | Name sections  | `test*`     | Ignores all files with names that match the query. In this case, that start with _test_ |
+
+_.dclignore_ follows the same rules as a _.gitignore_ file, with one difference: it ignores upper and lower case, so `drafts` also matches `Drafts`. A pattern with no slash, or with only a trailing one, matches at any depth in the scene folder. For example, `wearables` or `wearables/` also ignores `assets/Wearables/`. To ignore only a folder at the root of your scene, start the pattern with a slash, like `/drafts`.

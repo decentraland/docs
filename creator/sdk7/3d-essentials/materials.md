@@ -354,7 +354,19 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-The `bumpTexture` can simulate bumps and wrinkles on a surface, by modifying how the normals of the surface behave on each pixel.
+The `bumpTexture` can simulate bumps and wrinkles on a surface, by modifying how the normals of the surface behave on each pixel. The image to use is a normal map.
+
+Normal maps set as the `bumpTexture` of a material keep their full quality in published scenes, both in Genesis City and in Worlds. Other textures are compressed in a way that can leave visible square steps on subtle normal maps, like the ripples of calm water or a polished floor, so these normal maps skip that compression. Normal maps inside a 3D model (_.glb_) are still compressed.
+
+Use a separate image file for the normal map, even if it looks identical to the one in `texture`. An image file is loaded only once, so if the same file is used as both `texture` and `bumpTexture`, one of the two renders wrong.
+
+{% hint style="info" %}
+**💡 Tip**: Since they're not compressed, normal maps use about four times the memory of other textures of the same size. Like other textures, they're scaled down to fit 1024x1024 pixels. Use 512x512 or smaller unless the detail is really visible.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: Normal maps set via `bumpTexture` are not rendered on the mobile app.
+{% endhint %}
 
 ![](../../images/editor/wood-bump.webp)
 
@@ -364,7 +376,7 @@ The `emissiveTexture` can accentuate glow on certain parts of a material, to ach
 
 Another alternative for changing a texture's scale or alignment is to configure _uv_ properties on the [MeshRenderer component](../3d-essentials/shape-components.md).
 
-You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces.
+You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces. For each face, list the corners in this order, as seen by someone looking at that face: bottom-left, top-left, top-right, bottom-right.
 
 ```ts
 const meshEntity = engine.addEntity()
@@ -374,25 +386,21 @@ Transform.create(meshEntity, {
 MeshRenderer.setPlane(
 	meshEntity,
 	[
+		// Front face
+		0, 0.75, // bottom-left corner
+		0, 1, // top-left corner
+		0.25, 1, // top-right corner
+		0.25, 0.75, // bottom-right corner
+
+		// Back face
 		0, 0.75,
-
-		0.25, 0.75,
-
-		0.25, 1,
-
 		0, 1,
-
-		0, 0.75,
-
-		0.25, 0.75,
-
 		0.25, 1,
-
-		0, 1,
+		0.25, 0.75,
 	]
 )
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/wood.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -407,9 +415,9 @@ const meshEntity = engine.addEntity()
 Transform.create(meshEntity, {
 	position: Vector3.create(4, 1, 4),
 })
-MeshRenderer.setBox(meshEntity, setUVs(3, 3))
+MeshRenderer.setPlane(meshEntity, setUVs(3, 3))
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/atlas.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -418,36 +426,22 @@ Material.setPbrMaterial(myEntity, {
 
 function setUVs(rows: number, cols: number) {
 	return [
-		// North side of unrortated plane
-		0, //lower-left corner
-		0,
+		// Front face
+		0, 0, // bottom-left corner
+		0, rows, // top-left corner
+		cols, rows, // top-right corner
+		cols, 0, // bottom-right corner
 
-		cols, //lower-right corner
-		0,
-
-		cols, //upper-right corner
-		rows,
-
-		0, //upper left-corner
-		rows,
-
-		// South side of unrortated plane
-		cols, // lower-right corner
-		0,
-
-		0, // lower-left corner
-		0,
-
-		0, // upper-left corner
-		rows,
-
-		cols, // upper-right corner
-		rows,
+		// Back face
+		0, 0,
+		0, rows,
+		cols, rows,
+		cols, 0,
 	]
 }
 ```
 
-For setting the UVs for a `box` mesh shape, the same structure applies. Each of the 6 faces of the cube takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array.
+A `box` mesh shape needs more values: each of its 6 faces takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array, so you can't reuse the array of a plane. Don't assume that every face lists its corners in the same order as a plane: check each face in a preview.
 
 {% hint style="warning" %}
 **📔 Note**: Uv properties are currently only available on `plane` and on `box` shapes. Also, _uv_ values affect all the texture layers equally, since they are set on the _shape_.
@@ -545,6 +539,12 @@ The `transparencyMode` can have the following values:
 - `MaterialTransparencyMode.MTM_ALPHA_TEST_AND_ALPHA_BLEND`: Uses a combination of both methods.
 - `MaterialTransparencyMode.MTM_AUTO`: Determines the method based on the provided texture.
 
+{% hint style="warning" %}
+**📔 Note**: Always set `transparencyMode` yourself when you want a texture's own alpha channel to show through. On the desktop client, the default `MTM_AUTO` mode ignores the texture's alpha and only blends when the `albedoColor` alpha is below 1, so a transparent `.png` comes out fully opaque. With `MTM_ALPHA_BLEND` or `MTM_ALPHA_TEST`, transparency is the texture's alpha multiplied by the `albedoColor` alpha.
+{% endhint %}
+
+A material set to `MTM_ALPHA_BLEND` is always drawn as a transparent material, even when its alpha is 1. Only `MTM_AUTO` switches to opaque when the alpha is 1. If a material doesn't need to be see-through, set `MTM_OPAQUE` or leave the mode on `MTM_AUTO`.
+
 If you set the `transparencyMode` to `MaterialTransparencyMode.MTM_ALPHA_TEST`, you can fine tune the threshold used to determine if each pixel is transparent or not. Set the `alphaTest` property between _0_ and _1_. By default its value is _0.5_.
 
 ```ts
@@ -561,14 +561,14 @@ Material.setPbrMaterial(meshEntity1, {
 When using an [unlit material](materials.md#unlit-materials), you can add an `alphaTexture` to make only certain regions of the material transparent, based on a texture.
 
 {% hint style="warning" %}
-**📔 Note**: This must be a single-channel image. In this image use the color red or black to determine what parts of the real texture should be transparent.
+**📔 Note**: Paint the mask white where the material should show and black where it should disappear. The client reads the brightness of the mask's color channels, not its alpha channel, so any channel at full value counts as opaque: a pure red mask is opaque too. Don't reuse your color texture as its own mask, or every dark pixel in it turns transparent and eats your outlines and shading.
 {% endhint %}
 
 ![](../../images/circular-video-screen.webp)
 
 ```ts
-// Using alpha test
-Material.setPbrMaterial(meshEntity1, {
+// Cut a screen down to a circle with a mask image
+Material.setBasicMaterial(meshEntity1, {
 	texture: Material.Texture.Common({
 		src: 'images/myTexture.png',
 	}),
@@ -578,6 +578,11 @@ Material.setPbrMaterial(meshEntity1, {
 	}),
 })
 ```
+
+Two more things to know about `alphaTexture` on the desktop client:
+
+* **It works on unlit materials only.** `Material.setPbrMaterial` accepts an `alphaTexture` but never uses it. For a PBR material, put the transparency in the color texture's own alpha channel and set `transparencyMode` instead.
+* **An unlit material without an `alphaTexture` is fully opaque**, and `alphaTest` has no effect on it. A `texture` plus `alphaTest` alone draws the transparent pixels' color, which is usually black.
 
 This can be used in very interesting ways together with videos. See [video playing](../media/video-playing.md).
 

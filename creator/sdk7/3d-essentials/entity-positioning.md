@@ -524,6 +524,26 @@ Entity rendering is locally determined on each instance of the scene. Attaching 
 
 The `AvatarAttach` component overwrites the values in the `Transform` component. Any values you put in the `Transform` component are replaced by the relative position of the entity to that of the player's Transform, these values are updated frame by frame as the player moves and animates.
 
+If you remove `AvatarAttach` from an entity and want to keep using that entity, write its `Transform` again a few ticks later. On the desktop client, removing the component hides the entity far away from your scene, and a `Transform` written in the same tick is lost.
+
+```ts
+import { AvatarAttach, engine, Entity, Transform } from '@dcl/sdk/ecs'
+import { Vector3 } from '@dcl/sdk/math'
+
+function detachAndPlace(entity: Entity, position: Vector3) {
+	AvatarAttach.deleteFrom(entity)
+
+	let ticks = 0
+	function placeLater() {
+		ticks++
+		if (ticks < 5) return
+		engine.removeSystem(placeLater)
+		Transform.createOrReplace(entity, { position })
+	}
+	engine.addSystem(placeLater)
+}
+```
+
 If you need to position an entity with an offset from the anchor point on the avatar, or a different rotation or scale, do this via a parent entity.
 
 1. Create an invisible entity with just a `Transform` and an `AvatarAttach` component. Its `Transform` values will be overwritten as the player moves
@@ -594,6 +614,40 @@ executeTask(async () => {
 ```
 
 See other ways to fetch other user's IDs in [Get Player Data](../interactivity/user-data.md#get-player-data).
+
+{% hint style="warning" %}
+**📔 Note**: Don't set another player's entity as the `parent` of your entity. The engine writes that entity's `Transform` for your scene to read, but it isn't a parent your entity can hang from, so the child falls back to the scene root and stays at the scene's origin. Use `AvatarAttach` with the player's address instead, as shown above.
+{% endhint %}
+
+Player entity ids get reused as people come and go, so the same entity can belong to a different person later. If you keep one marker per player, store the address you built it for and compare it every frame. When the address on an entity changes, delete the old marker and build a new one:
+
+```ts
+import { AvatarAttach, AvatarAnchorPointType, engine, Entity, PlayerIdentityData } from '@dcl/sdk/ecs'
+
+// address the marker was built for, so we can spot a reused entity id
+const markers = new Map<Entity, { address: string; marker: Entity }>()
+
+function markerSystem() {
+	// drop markers whose player left, or whose entity id now belongs to someone else
+	for (const [player, entry] of markers) {
+		if (PlayerIdentityData.getOrNull(player)?.address === entry.address) continue
+		engine.removeEntity(entry.marker)
+		markers.delete(player)
+	}
+
+	for (const [player, data] of engine.getEntitiesWith(PlayerIdentityData)) {
+		if (markers.has(player)) continue
+		const marker = engine.addEntity()
+		AvatarAttach.create(marker, {
+			avatarId: data.address,
+			anchorPointId: AvatarAnchorPointType.AAPT_NAME_TAG,
+		})
+		markers.set(player, { address: data.address, marker })
+	}
+}
+
+engine.addSystem(markerSystem)
+```
 
 ## Scene boundaries
 

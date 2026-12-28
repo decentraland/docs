@@ -47,7 +47,7 @@ Below are the maximum number of elements that a scene is allowed to render at th
 {% hint style="info" %}
 **💡 Tip**: Not all files in your scene project folder count for the file size limit, only those that are uploaded to servers. All of the contents of the _node\_modules_ folder, which are very large, are dependencies that are not uploaded and therefore don't count. The same applies to any files in the `/src` folder, since the source code is not uploaded.
 
-You can list any other files or folders you want to exclude from being uploaded in the `.dclignore` file in your project.
+You can list any other files or folders you want to exclude from being uploaded in the `.dclignore` file in your project. Note that `.dclignore` also applies to the local preview, so don't list anything your scene actually loads. See [The dclignore file](../projects/scene-files.md#the-dclignore-file).
 {% endhint %}
 
 ## Optimizing
@@ -123,4 +123,4 @@ See [Worlds Size Limit](../projects/kinds-of-project.md#size-limits) for more de
 
 Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages. You can see the full list of files being published and their sizes before you confirm a deployment.
 
-All other limits in worlds are per parcel, including triangles, materials, etc. Since adding more parcels to a world is free, you can add up to 300x300 parcels (90,000 total) to your scene, and have the corresponding limits to that parcel count.
+All other limits in worlds are per parcel, including triangles, materials, etc. Since adding more parcels to a world is free, you can add up to 100x100 parcels (10,000 total) to your scene, and have the corresponding limits to that parcel count.

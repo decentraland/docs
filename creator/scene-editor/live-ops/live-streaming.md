@@ -34,8 +34,12 @@ The following steps are common to both DCL Cast and Stream methods:
 
 Once your scene is published, you can enter as a user with admin permissions and configure the streaming settings.
 
+{% hint style="warning" %}
+**Note:** Streaming doesn't work in the local preview. The Admin Tools refuse stream key and DCL Cast requests there with the message "Try again in Genesis/World. LocalPreview not supported." Test streaming in the published scene.
+{% endhint %}
+
 {% hint style="info" %}
-**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same video player, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
+**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
 {% endhint %}
 
 ## DCL Cast (easy)
@@ -144,7 +148,7 @@ You can then switch slides, or even play and pause any videos that are embedded 
 To use the Live Streaming feature on your scene you'll need to install a streaming software that can output to an RTMP endpoint (e.g. [OBS](https://obsproject.com/), [XSplit](https://www.xsplit.com/), [StreamYard](https://streamyard.com/)).
 
 {% hint style="warning" %}
-**Warning**: Live streaming is not supported in Single Player worlds. If your world has **Single Player** enabled in World Settings (or `fixedAdapter` set to `"offline:offline"` in `scene.json`), disable it before setting up streaming. The streaming feature relies on the communications layer, which is disabled in Single Player mode.
+**Warning**: Live streaming is not supported in Single Player worlds. If your world has **Single Player** enabled on the World's [Settings tab](../publish/manage-lands-and-worlds.md#settings) in the Creator Hub (or `fixedAdapter` set to `"offline:offline"` in `scene.json`), disable it before setting up streaming. The streaming feature relies on the communications layer, which is disabled in Single Player mode.
 {% endhint %}
 
 ### Get stream credentials
@@ -197,3 +201,7 @@ To stream from a video file you have on your local machine, the easiest path is 
 - The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#about-external-streaming).
 - Recommended providers include [Vimeo](https://vimeo.com/), [Bunny](https://bunny.net), [Livepeer Studio](https://livepeer.studio/) and [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback).
 - Tips for encoder setup: [Setting up OBS for successful streaming](../../sdk7/media/video-playing.md#setting-up-obs-for-successful-streaming).
+
+## Control streaming from code
+
+To show the stream, react when it starts or ends, or control DCL Cast slides and the stream key from your scene's code, use the `@dcl/sdk/cast` module. See [Live Stream and Cast in Code](../../sdk7/media/stream-and-cast.md).

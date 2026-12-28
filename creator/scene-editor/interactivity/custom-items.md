@@ -55,6 +55,18 @@ You can spawn a Custom Item in two ways:
 * **With no code**: Use the **Spawn Entity** action in the Scene Editor. See [About spawning entities](smart-items-advanced.md#about-spawning-entities).
 * **With code**: Use `Composite.instance()` in the SDK. See [Composites](../../sdk7/architecture/composites.md).
 
+### Fix a custom item whose script actions do nothing
+
+If a trigger in a custom item should run an action of a script, and nothing happens, the item was saved with a broken link to that script. Saving it again fixes it:
+
+1. Drag the custom item into a scene.
+2. Select the entity with the action, and choose the script's action again in the **Actions** component.
+3. Run the scene to check that it works.
+4. Right-click the item in the entity tree and select **Create Custom Item** to save it as a new item.
+5. Delete the old item from the **Custom Items** tab.
+
+Copies of the old item that are already in your scenes keep the broken link. Choose the action again in each one, or replace them with the new item.
+
 ### Sharing Custom Items
 
 You can share your custom items with other creators, so they can use them on their own scenes.

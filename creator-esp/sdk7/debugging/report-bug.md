@@ -44,24 +44,13 @@ También puedes contactar al equipo de soporte del DAO en el [Discord del DAO](h
 * Evita explicaciones largas. Solo incluye salida de línea de comandos o consola relevante o código de scene cuando sea necesario.
 * Adjunta imágenes o videos si es posible. Puedes arrastrarlos y soltarlos fácilmente en el área de texto del problema, y GitHub manejará la carga y el enlace.
 
-### Usando el Decentraland Playground
+### Compartir un ejemplo reproducible
 
 Proporcionar fragmentos de código que demuestren el problema es extremadamente útil. La reproducibilidad es crucial. Si un bug no puede reproducirse, es desafiante diagnosticarlo y arreglarlo.
 
-Puedes pegar fragmentos de código dentro del texto de tu problema, pero la mejor manera de proporcionar fragmentos de código es usando el [Decentraland Playground](https://playground.decentraland.org/). Sigue estos pasos:
-
-1. Escribe tu fragmento de código a la izquierda, y ve tu scene en el panel derecho.
-2. Haz clic en el botón **Share** y pega el enlace en tu reporte de problema.
-
-![](../../.gitbook/assets/playground.webp)
-
-Usar el playground simplifica la reproducción de problemas y asegura que cualquiera que abra el enlace pueda ver la misma salida, independientemente de su sistema operativo, versión de SDK, versión de Node, etc. También facilita la iteración rápida para identificar condiciones afectadas y señalar la causa del problema.
+Pega los fragmentos de código relevantes dentro del texto de tu problema, o enlaza un repositorio público con una scene mínima que reproduzca el problema.
 
 Mantén tu ejemplo lo más conciso posible, mientras aún reproduzca el problema. Un ejemplo más simple ayuda a eliminar ambigüedad sobre el origen del problema.
-
-{% hint style="warning" %}
-**📔 Nota**: No es posible importar assets a tu scene en el Playground. Así que si reproducir el problema requiere importar un modelo 3D o un archivo de sonido, no será posible mostrarlo allí.
-{% endhint %}
 
 ### Obtener logs
 

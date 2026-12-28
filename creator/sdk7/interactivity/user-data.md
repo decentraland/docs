@@ -94,7 +94,7 @@ export function main() {
 * `isGuest`: _(boolean)_ Indicates if the player has a public key. _True_ if the player is a guest account without a public key.
 * `position`: _(Vector3)_ The position of the avatar in the scene.
 * `avatar`: A nested object with data about the player's base avatar and appearance.
-* `wearables`: An array of identifiers for each of the wearables that the player is currently wearing. For example `urn:decentraland:off-chain:base-avatars:green_hoodie`. All wearables have a similar identifier, even if they're NFTs.
+* `wearables`: An array of identifiers for each of the wearables that the player is currently wearing. For example `urn:decentraland:off-chain:base-avatars:green_hoodie`. All wearables have a similar identifier, even if they're NFTs. This is the player's profile outfit: wearables that a scene puts on the player with [Scene Wearables](avatars/scene-wearables.md) aren't listed.
 * `emotes`: An array of identifiers for each of the emotes that the player currently has equipped in the quick access wheel.
 * `entity`: A reference to the player entity. This can be handy to pass to other functions, or to add custom components to it.
 
@@ -242,8 +242,10 @@ Instead of using `getPlayer()`, you can read data directly from a series of comp
   * `skinColor`: Player skin color as a `Color3`
   * `eyesColor`: Player eye color as a `Color3`
   * `hairColor`: Player hair color as a `Color3`
+  * `talking`: _true_ while the player is speaking in voice chat, _false_ when they're silent, _undefined_ when the client reports no voice activity for them. See [Detect when a player is speaking](#detect-when-a-player-is-speaking).
 * `AvatarEquippedData`: The list of equipped wearables and emotes.
   * `wearableUrns`: The list of wearables that the player currently has equipped.
+  * `wearables`: One entry per item of `wearableUrns`, in the same order, with the item's `urn` and a `visible` flag that tells whether it actually shows or another item hides it. See [Read what the player wears](avatars/scene-wearables.md#read-what-the-player-wears).
   * `emoteUrns`: The list of emotes that the player currently has equipped in the quick access wheel.
 * `AvatarEmoteCommand`: Info about emotes that the player is currently playing. It includes:
   * `emoteUrn`: The URN for the last emote played by the player, since they entered the scene
@@ -262,7 +264,49 @@ for (const [entity, data, base, attach, transform] of engine.getEntitiesWith(
 ```
 
 {% hint style="warning" %}
-**📔 Note**: All of these components are read-only. You cannot change their values from the scene.
+**📔 Note**: All of these components are read-only. You cannot change their values from the scene. To change how a player looks while they're in your scene, write an `AvatarShape` on their entity instead, see [Scene Wearables](avatars/scene-wearables.md). These components keep reporting the player's profile.
+{% endhint %}
+
+## Detect when a player is speaking
+
+Read `talking` on the `AvatarBase` component to know whether someone is talking in voice chat right now. It works for the player running the scene and for every other player nearby.
+
+```ts
+import { AvatarBase, engine } from '@dcl/sdk/ecs'
+
+// log every time the local player starts or stops speaking
+AvatarBase.onChange(engine.PlayerEntity, (base) => {
+	console.log('talking: ', base?.talking)
+})
+```
+
+`talking` has three states, not two:
+
+| Value | Meaning |
+| --- | --- |
+| `true` | The player is speaking right now. |
+| `false` | The player is not speaking. |
+| `undefined` | The client isn't reporting voice activity for this player, for example because nearby voice chat is off. |
+
+That third state matters: `undefined` means "no data", not "silent". Check for it explicitly rather than treating any non-`true` value as quiet.
+
+```ts
+import { AvatarBase, engine, PlayerIdentityData } from '@dcl/sdk/ecs'
+
+function whoIsSpeaking() {
+	for (const [player, base] of engine.getEntitiesWith(AvatarBase)) {
+		if (base.talking === undefined) continue // no voice data for this player
+		if (base.talking) console.log(`${base.name} is speaking`)
+	}
+}
+
+engine.addSystem(whoIsSpeaking)
+```
+
+To put a marker over a speaking player's head, attach it with [`AvatarAttach`](../3d-essentials/entity-positioning.md#attach-to-other-players) using the address from `PlayerIdentityData`. Don't parent your entity to the player's entity: that doesn't work, and the marker ends up at the scene origin.
+
+{% hint style="warning" %}
+**📔 Note**: `AvatarBase.talking` reports real voice chat activity and you can't write to it. It is a different thing from `AvatarShape.talking`, which is a flag your scene sets to draw green voice bars next to an [NPC avatar](avatars/npc-avatars.md) you created.
 {% endhint %}
 
 ## Get Portable Experiences
@@ -419,7 +463,7 @@ engine.addSystem(CursorSystem)
 
 The `PrimaryPointerInfo` component returns an object with the following properties:
 
-* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards — the same coordinate space as `UiTransform` and `UiCanvasInformation`. When the cursor is locked, this reports the center of the screen.
+* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards, like in `UiTransform`. The scale is different from `UiTransform`, see [Place a UI element at the cursor](#place-a-ui-element-at-the-cursor). When the cursor is locked, this reports the center of the screen.
 * `screenDelta`: _(Vector2)_ The change in the position of the cursor since the last frame, expressed in pixels. See [Mouse Movement](mouse-movement.md) for details and examples.
 * `worldRayDirection`: _(Vector3)_ A vector that represents the direction of the ray from the camera to the cursor. The origin is the camera position. Use this to calculate the position of the cursor in the world.
 * `pointerType`: 0 for `none`, 1 for `mouse`
@@ -483,3 +527,30 @@ engine.addSystem(CursorSystem)
 ```
 
 You can use the `worldRayDirection` to set the `direction` field of a raycast to know if an entity is in the cursor's line of sight. See [Raycasting](raycasting.md) for more details.
+
+### Place a UI element at the cursor
+
+`screenCoordinates` are in screen pixels, but the sizes and positions in `uiTransform` are scaled to fit the player's screen. To place a UI element at the cursor, divide the coordinates by the UI scale:
+
+```ts
+import { engine, PrimaryPointerInfo, UiCanvasInformation } from '@dcl/sdk/ecs'
+
+// The virtual size of your UI. These are the default values on desktop
+const virtualWidth = 1920
+const virtualHeight = 1080
+
+export function getCursorUiPosition() {
+  const pointer = PrimaryPointerInfo.getOrNull(engine.RootEntity)?.screenCoordinates
+  const canvas = UiCanvasInformation.getOrNull(engine.RootEntity)
+  if (!pointer || !canvas) return undefined
+
+  const scale = Math.min(canvas.width / virtualWidth, canvas.height / virtualHeight)
+  return { x: pointer.x / scale, y: pointer.y / scale }
+}
+```
+
+If you set your own `virtualWidth` and `virtualHeight` when you call `setUiRenderer()`, use those values here.
+
+{% hint style="warning" %}
+**📔 Note**: This example is for desktop. The mobile app uses a different [virtual size](../2d-ui/onscreen-ui.md#default-virtual-size) by default, and places the UI inside the device's [safe area](../2d-ui/onscreen-ui.md#screen-inset-area), so the position would be off there.
+{% endhint %}

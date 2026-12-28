@@ -63,7 +63,7 @@ You can:
 
 - Ask players questions at specific moments during gameplay.
 - Collect 1 to 5 ratings and written comments.
-- Download responses as a CSV file from your World's Scene Storage.
+- Download the responses from your World's Scene Storage.
 
 ### What you need first
 
@@ -75,7 +75,7 @@ Scene Feedback stores answers on a server, so your scene needs a [Multiplayer Se
 2. Follow the README to install the module in your scene. You can also give the installation prompt to your AI coding agent.
 3. Choose a small set of questions that match your playtest goals.
 4. Decide when each question should appear.
-5. Download player responses as a CSV file. In Creator Hub, open **Manage**, then your World's **⋮** menu, then **View Storage**. Responses may be spread across several files for a while (newer saves that aren't merged yet, plus an older single file from earlier versions of the module). Download every file whose name starts with the same `scene-feedback-<number>`, and drop rows with duplicate `id`s.
+5. Download player responses as a CSV file. In Creator Hub, open **Manage**, then your World's **⋮** menu, then **View Storage**. Pick your scene if the World has several, go to the **Scene** tab, and click **CSV** at the bottom of the page. This downloads all the stored data of the scene in one file. Your responses are in the values whose key starts with `scene-feedback-<number>`. They may be spread across several keys, so read all the ones with the same number and drop rows with duplicate `id`s.
 
 The repository includes ready-to-use questions, examples, and guidance for choosing questions.
 

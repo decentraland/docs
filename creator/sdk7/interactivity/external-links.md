@@ -75,8 +75,10 @@ To add a link to an external website, use the `openExternalUrl()` command.
 ```ts
 import { openExternalUrl } from '~system/RestrictedActions'
 
-openExternalUrl({ url: 'google.com' })
+openExternalUrl({ url: 'https://decentraland.org' })
 ```
+
+Always write the full URL, starting with `https://` or `http://`.
 
 To prevent any abusive usage of this feature to spam players, it's only possible to call the `openExternalUrl` from an explicit click or button event on an entity. It's not possible to call this function as a result of a timer, or a collision area, or a global click event. See [Button events](../interactivity/button-events/click-events.md) for details on how to do this.
 
@@ -85,6 +87,10 @@ When `openExternalUrl` is called, players are prompted with a confirmation scree
 The link is opened in a new tab, keeping the original tab in Decentraland.
 
 If players tick the _trust this domain_ checkbox, they won't be prompted again during their session, as long as the link comes from the same scene and is to the same domain.
+
+## Open Explorer UI panels
+
+Besides external sites, your scene can open the Explorer's own panels, like the map, the settings, the backpack, the in-game shop, or the [purchase confirmation for an item](../blockchain/sell-items.md), with the `openExplorerUi()` restricted action. The call must be a direct response to something the player clicked or pressed, and its rules for what counts are not the same as the ones above. See [Open explorer panels](event-listeners.md#open-explorer-panels) for the full reference, including what counts as a player action and how to wait until the player closes the panel.
 
 ## Copy to clipboard
 

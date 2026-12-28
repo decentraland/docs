@@ -12,6 +12,10 @@ Last reviewed: **October 2026** (mobile app v1.15.0).
 
 ## Recently Shipped
 
+Coming in mobile app **v1.16.2**, the next release. Earlier versions still have these gaps:
+
+- [Custom fonts (`fontSrc` on `TextShape`, `Label`, `Button`, `Input` and `Dropdown`)](../../sdk7/2d-ui/ui_text.md#custom-fonts), including Google Fonts family names. Earlier versions ignore `fontSrc` and render the fallback `font`.
+
 These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to the app stores in October 2026:
 
 - [`stopEmote` restricted action](../../sdk7/interactivity/avatars/avatar-animations.md#animate-only-the-upper-body). Upper-body emotes started by a scene also pause when the player leaves the scene, resume on return, and stop when the scene unloads — v1.15.0
@@ -23,11 +27,10 @@ These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to t
 
 ## SDK Features Missing on Mobile
 
-- [Custom fonts (`fontSrc` on `TextShape`, `Label`, `Button`, `Input` and `Dropdown`)](../../sdk7/2d-ui/ui_text.md#custom-fonts) — the mobile app ignores `fontSrc` and renders the fallback `font` — No ETA
 - [`AvatarNametag` (scene-authored label above a player's nametag)](https://github.com/decentraland/godot-explorer/issues/2811) — No ETA
-- [Tween sequences (`TweenSequence`)](../../sdk7/3d-essentials/move-entities.md#tween-sequences) — not implemented; sequenced tweens don't animate — No ETA
 - [SDK7 UiBackground nine-slice tiles instead of stretching](https://github.com/decentraland/godot-explorer/issues/2060) — No ETA
 - Draco mesh compression (`KHR_draco_mesh_compression`) — the mobile app has no runtime Draco decoder. Draco-compressed `.gltf`/`.glb` models load only from the scene's optimized assets, where the asset server has already decompressed them. When a scene has no optimized assets, as in local preview, they fail to load without an error. Export your models without Draco compression to be safe. An error dialog for this case is tracked in [#2432](https://github.com/decentraland/godot-explorer/issues/2432) — No ETA
+- [`propagateToChildren` on `VisibilityComponent`](../../sdk7/3d-essentials/shape-components.md#propagate-visibility): the mobile app only applies the component to its own entity, so child entities stay visible
 - Smart Items — not officially supported on mobile
 
 ## Desktop Client Features Not in Mobile
@@ -58,6 +61,7 @@ These are no longer gaps as of mobile app **v1.15.0**, which is rolling out to t
   - Spawn, landing and jump animations, movement blending ([#1553](https://github.com/decentraland/godot-explorer/issues/1553), [#1554](https://github.com/decentraland/godot-explorer/issues/1554), [#2855](https://github.com/decentraland/godot-explorer/issues/2855), [#2856](https://github.com/decentraland/godot-explorer/issues/2856)) — fix in review, No ETA
 - [Some emotes from other clients don't play on mobile: scene-triggered emotes from Bevy Web players, and Unity players' emotes that arrive over LiveKit](https://github.com/decentraland/godot-explorer/issues/2986) — fix in review, No ETA
 - [In a Creator Hub mobile preview, the mobile player's avatar is not visible to desktop testers](https://github.com/decentraland/godot-explorer/issues/2773) — fix in progress, No ETA
+- [Tween sequences (`TweenSequence`)](../../sdk7/3d-essentials/move-entities.md#tween-sequences) play on mobile, including the empty-sequence back-and-forth loop. On mobile the SDK inside your scene starts each next leg once the app reports the previous one finished, so expect a short pause between legs and at the loop point. To run logic when a leg ends, use [`tweenSystem.tweenCompleted`](../../sdk7/3d-essentials/move-entities.md#on-tween-finished) instead of adding up durations, and test looping motion on a phone. App versions from before August 2026 also snapped a looping `Rotate` sequence backward at the loop point ([#2320](https://github.com/decentraland/godot-explorer/issues/2320)).
 - [Avatar teeth render dark/gray instead of white](https://github.com/decentraland/godot-explorer/issues/1994) — No ETA
 
 ## Input/Platform Constraints

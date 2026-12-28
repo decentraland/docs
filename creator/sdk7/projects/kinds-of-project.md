@@ -30,9 +30,9 @@ Scenes published to a World must be accessed via a link.
 
 These scenes are linked to NAME tokens. NAME tokens can be bought in the [Marketplace](https://decentraland.org/marketplace/names/claim). You can claim any name you want as long as it's not claimed yet. Alternatively, you can use an [ENS domain](https://ens.domains) to create a World.
 
-Scenes published to a World have a parcel limitation of 300x300. The same [size limitations](../optimizing/scene-limitations.md) per parcel apply as in scenes published to LAND parcels, but you can add more parcels to your scene without any cost.
+Scenes published to a World can be up to 100x100 parcels, like any other scene. The same [size limitations](../optimizing/scene-limitations.md) per parcel apply as in scenes published to LAND parcels, but you can add more parcels to your scene without any cost.
 
-If it's a Multi-Scene WORLD, different Collaborators (addresses) can have publishing rights to specific parcels of the WORLD, defined by the World Owner (the address that claimed the World NAME). Also, access to a World can be **Public** or **Private**. More information about [Managing Worlds](../../scene-editor/publish/publish-scene.md#managing-worlds)
+If it's a Multi-Scene WORLD, different Collaborators (addresses) can have publishing rights to specific parcels of the WORLD, defined by the World Owner (the address that claimed the World NAME). Also, access to a World can be **Public** or **Private**. More information in [Manage LANDs and Worlds](../../scene-editor/publish/manage-lands-and-worlds.md#manage-a-world).
 
 A World can be **Public** or **Private**
 
@@ -47,6 +47,8 @@ Decentraland NAME holders enjoy dynamic storage capacity within the Foundation W
 - Each Decentraland NAME you own grants 100 MB of storage capacity (as well as a World).
 - Each Decentraland LAND parcel you own grants an additional 100 MB of storage capacity.
 - For every 2,000 MANA held in your wallet, an additional 100 MB of storage capacity is granted.
+
+Each upload may use what's left of your budget after everything you have deployed in all your Worlds, not counting the scenes the upload replaces. If your Worlds already use the whole budget, every upload is refused, see [Publishing to a World fails with 0 bytes](../debugging/troubleshooting.md#issue-publishing-to-a-world-fails-with-a-size-limit-of-0-bytes).
 
 The space in the Foundation Worlds Content Server can be used to host scenes as large as users want, utilizing the Decentraland NAMEs they own and the combined space granted by their collective Decentraland assets. For instance, a user with multiple Worlds (granted by owning multiple NAMES) and a combined storage capacity of 500 MB can choose to deploy one World with a 200 MB scene file, another with a 200 MB scene file, and a third with a 100 MB scene file. Alternatively, they could opt to deploy one World with a 300 MB scene file and another with a 200 MB scene file.
 
@@ -65,7 +67,7 @@ However, Worlds granted by ENS domain ownership serve as the perfect first step 
 
 Worlds offer several advantages over LAND scenes:
 
-- No need to own LAND - add as many parcels as you want to your scene at no cost (up to 300x300)
+- No need to own LAND - add as many parcels as you want to your scene at no cost (up to 100x100)
 - Access via link - players can visit your World directly via URL
 - More storage capacity - especially for Decentraland NAME holders
 - Access control - you can allow only certain players to access your World

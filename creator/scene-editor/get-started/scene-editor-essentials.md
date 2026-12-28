@@ -19,10 +19,11 @@ To find your way around the Scene Editor:
 
 - Use **W** and **S** to move close or far. You can also use the mouse scroll wheel, or **+** and **-** keys
 - Use **A** and **D** to move sideways.
+- With the default Bevy renderer, the arrow keys work like **W**, **A**, **S** and **D**.
 - Use **Q** and **E** to move up and down.
 - Click the **Right Mouse Button** and drag to rotate the camera.
-- Press **Space bar** to reset the camera back to the default position
-- Use **Left Mouse Button** to click and select items and to move them around.
+- With the Babylon renderer, press **Space bar** to reset the camera back to the default position. With the default Bevy renderer, **Space** moves the camera up. See [Move the free camera](about-editor.md#move-the-free-camera).
+- Use **Left Mouse Button** to click and select items, and to drag the gizmos that move them.
 
 ## Preview on mobile
 
@@ -42,6 +43,8 @@ You can also add a single copy of the item by holding **Shift** while you drag t
 
 The collection of ground items appear in the [entity tree](scene-editor-essentials.md#the-entity-tree) inside a folder. Each one of them is locked, to prevent accidentally selecting. [Untoggle](scene-editor-essentials.md#lock-or-hide-items) the items to move or edit them.
 
+To make hills, valleys and ponds instead of flat ground, use the experimental [Terrain](../build/terrain.md) tool.
+
 ## Add items
 
 Navigate the themed asset pack categories on the menu on the bottom to find different items that you can place on your scene.
@@ -55,7 +58,7 @@ To place an item, click and drag it in from the asset pack menu into a location 
 ![](../../images/editor/drop-item.webp)
 
 {% hint style="info" %}
-**💡 Tip**: Your changes are saved automatically whenever you add, move, or edit properties of any of the items in your scene.
+**💡 Tip**: Your changes are saved automatically whenever you add, move, or edit properties of any of the items in your scene. The title bar shows **Saving...** and then a tick. See [Saving](about-editor.md#saving).
 {% endhint %}
 
 To duplicate an item, select it and hit **Ctrl + C** and then **Ctrl + V**. You can also find the item on the [entity tree](scene-editor-essentials.md#the-entity-tree) to right-click and select the option **Duplicate**. The new item will be perfectly overlapping the original.
@@ -67,16 +70,14 @@ See [Import items](../build/import-items.md) for adding your own custom 3D model
 {% hint style="warning" %}
 **📔 Note**: Once you dragged a 3D model into your scene, it's downloaded into your project folder and remains there even if you delete it. These unused models can increase the size of your scene.
 
-Open the **Local Assets** tab to delete any unused models.
+To delete them, see [Clean up assets](#clean-up-assets).
 {% endhint %}
 
 ## Position items
 
 {% embed url="https://www.youtube.com/watch?v=cNl02PFPdcQ" %}
 
-Click with the **Left Mouse Button** and drag a selected item to move it freely around the scene at ground level.
-
-You can also use the tools on the top menu:
+Click an item to select it, then move it with one of the tools on the top menu:
 
 ![](../../images/editor/gizmos.webp)
 
@@ -88,15 +89,32 @@ You can also use the tools on the top menu:
 
 To have greater precision while moving, rotating or scaling an item, press and hold the _Shift_ key while making adjustments. This will avoid snapping to the grid.
 
-To change the movement granularity and other settings, click the downward arrow on the right of the tools. The following settings are available:
+While you drag a gizmo, the item's **Transform** values in the properties panel follow the drag, so you can read the exact position, rotation or scale as you go. The change is saved, and goes into the undo history, once you release.
 
-- **Snap**: Toggle the grid on or off. When off, the behavior of **Shift** is inverted: you don't follow the grid by default, you do if you hold **Shift**.
-  - **Position**: The size of movement increments in meters when **Snap** is on.
-  - **Rotation**: The size of rotation increments in degree when **Snap** is on.
-  - **Scale**: The size of scale increments when **Snap** is on.
+Click the **Snap to grid** button (the grid icon) to turn snapping on or off. When it's off, the behavior of **Shift** is inverted: you don't follow the grid by default, you do if you hold **Shift**.
+
+To change the movement granularity and other settings, click the arrow beside the **Snap to grid** button. With the Babylon renderer, click the downward arrow on the right of the tools instead: there, the **Snap** checkbox at the top of the panel turns snapping on or off. The following settings are available:
+
+- **Position**: The size of movement increments in meters when snapping is on.
+- **Rotation**: The size of rotation increments in degree when snapping is on.
+- **Scale**: The size of scale increments when snapping is on.
 - **Align to world**: A single checkbox that refers to the axis used by the gizmos. When checked, the Move and Rotate tool axis always align with the world, and don't change with the object's orientation. When unchecked, they align with the object's orientation.
 
-To select multiple items at the same time, press and hold the _Control_ key while selecting them. You can then move, rotate, scale, duplicate or delete all of them in a single action.
+### Select several items
+
+Drag over the canvas to draw a rectangle. When you release, every item it touches is selected, including items behind others. You can then move, rotate, scale, duplicate or delete all of them in a single action.
+
+| Action | Result |
+| --- | --- |
+| Drag | Selects the items the rectangle touches |
+| **Shift** + drag | Adds them to the selection |
+| **Ctrl** + drag (**Cmd** on Mac) | Takes them out of the selection |
+| **Esc** while dragging | Cancels |
+| **Ctrl** + click (**Cmd** on Mac) | Adds a single item to the selection |
+
+[Locked and hidden items](#lock-or-hide-items) are never selected this way, and neither are items created by your code. Clicking a locked item, like the ground, clears the selection.
+
+You can drag to select while the scene is stopped, or paused with the free camera. With the [Babylon renderer](about-editor.md#the-babylon-renderer), select items one by one with **Ctrl** + click.
 
 ### Type an exact amount
 
@@ -189,13 +207,15 @@ Most non-interactive items have the following components:
 
 [Smart items](../interactivity/smart-items.md) can include other components.
 
+To return a component to the values it had when it was added, open its options menu and choose **Reset values**. With several items selected, it resets all of them, and one **Ctrl+Z** (**Cmd+Z** on Mac) undoes it. An item keeps its parent, and the ids that other items use to reference it. **Particle System**, **Actions**, **Triggers** and **States** don't offer it: triggers on other items point at actions and states by name, so emptying those lists would break them.
+
 See [Components](../build/components.md) to learn more.
 
 ## Scene limitations
 
-Decentraland scenes need to follow certain limitations, to be able to run them one next to another. There is a maximum number of materials, textures, triangles, etc, that is proportional to the number of parcels in the scene. See [scene limitations](../../sdk7/optimizing/scene-limitations.md) for more details.
+Decentraland scenes run one next to another, so each scene has a suggested number of materials, textures, triangles, etc, proportional to the number of parcels in the scene. See [scene limitations](../../sdk7/optimizing/scene-limitations.md) for more details.
 
-If the content in your scene exceeds any of these limits, the Scene Editor will notify this on the bottom-left corner.
+If the content in your scene goes over any of these numbers, the Scene Editor shows a warning on the bottom-left corner. These numbers are performance guidelines, not hard limits: the scene still publishes and nothing is removed from it, but it may run slower for visitors.
 
 ![](../../images/editor/triangle-limit1.webp)
 
@@ -223,16 +243,22 @@ Keep your project tidy by removing assets that are no longer used. Open the **Lo
 
 ![](../../images/editor/brush-icon.webp)
 
-A dialog opens listing all assets in your scene and highlights those not referenced by any item.
+A dialog opens listing all assets in your scene and highlights those that nothing in your scene uses.
 
 ![](../../images/editor/clean-up-assets.webp)
 
-Select the assets you want to delete using the checkboxes, then click **Remove Selected** to permanently remove them.
+Select the assets you want to delete using the checkboxes, then click **Remove Selected** to remove them.
 
 Deleting an item from the scene does not remove its files. Imported models, textures, or sounds remain in your project until you clean them up, so review unused assets periodically.
 
+### Assets your code uses
+
+The scan also reads your scene's code: the `.ts`, `.tsx`, `.js` and `.jsx` files in `src/`, and the script files in `assets/`. Any asset whose file name appears in that code counts as used, so it isn't marked as unused. The whole file name must appear, in any upper or lower case: `'assets/ui/' + 'button.png'` in your code counts as a use of `button.png`, but `red-button.png` doesn't count as one.
+
+If you tick a file that is in use, a warning icon shows next to it. Hover over the icon to see whether your scene or your code uses it. If you click **Remove Selected** with a file in use ticked, the dialog asks you to confirm first.
+
 {% hint style="warning" %}
-**Important:** If your scene contains code that references assets, some in-use assets may appear as unused. This dialog only detects assets referenced by components in the Creator Hub UI. After you click **Remove Selected**, the files are deleted from the project folder, this action is permanent and can't be undone.
+**Note:** The scan can't find a file whose name your code builds while it runs, like `'monster' + i + '.glb'`, or a file name your scene gets from a server. Those files still show as unused, so check the list before removing. After you click **Remove Selected**, the files are deleted from the project folder. If you removed something by mistake, press Ctrl+Z (Cmd+Z on Mac) to bring the files back.
 {% endhint %}
 
 ## Scene settings

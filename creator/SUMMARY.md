@@ -2,7 +2,12 @@
 
 * [Welcome Creator](README.md)
 * [Tools & Terminology](glossary.md)
-* [Get Paid to Make Games](studio-onboarding.md)
+
+## Earn in Decentraland
+
+* [How to make money in Decentraland](earn/README.md)
+* [Creator Fund: Program Rules](earn/program-rules.md)
+* [Creator Success: Get Paid To Make Games](earn/studio-onboarding.md)
 
 ## Tutorials & Examples
 
@@ -33,6 +38,7 @@
 	* [Tower of Madness](tutorials/examples/published-games/tower-of-madness.md)
 * [Gameplay and interaction](tutorials/examples/gameplay-interaction/README.md)
 	* [Input modifier](tutorials/examples/gameplay-interaction/input-modifier.md)
+	* [NPC navigation recipes](tutorials/examples/gameplay-interaction/ground-navigation-lab.md)
 	* [Particle system](tutorials/examples/gameplay-interaction/particle-system.md)
 	* [Pointer lock control](tutorials/examples/gameplay-interaction/pointer-lock-control.md)
 	* [Raycasting and collider layers](tutorials/examples/gameplay-interaction/raycasting-and-collider-layers.md)
@@ -67,6 +73,7 @@
 	* [Clap-to-claim dispenser](tutorials/examples/rewards/clap-to-claim-dispenser.md)
 	* [Reward claim dispenser](tutorials/examples/rewards/reward-claim-dispenser.md)
 <!-- example-navigation:end -->
+
 * [SDK & Editor Videos](tutorials/video.md)
 * [Emote Videos](tutorials/video-emotes.md)
 * [Wearable Tutorial Series](tutorials/creating-a-wearable-series.md)
@@ -91,6 +98,7 @@
 * [Publishing Collections](wearables-and-emotes/publishing/)
   * [Publishing Collections](wearables-and-emotes/publishing/publishing-collections.md)
   * [Curation Committee](wearables-and-emotes/publishing/curation-committee.md)
+  * [Automatic Review](wearables-and-emotes/publishing/automatic-review.md)
 
 ## Scene Editor
 
@@ -103,6 +111,8 @@
 * [Build](scene-editor/build/)
   * [Import custom assets](scene-editor/build/import-items.md)
   * [Entities and Components](scene-editor/build/components.md)
+  * [Terrain](scene-editor/build/terrain.md)
+  * [NPCs and Player Avatars](scene-editor/build/avatars-and-npcs.md)
   * [NFTs](scene-editor/build/nfts.md)
   * [Spawn Areas](scene-editor/build/spawn-areas.md)
   * [UI Editor](scene-editor/build/ui-editor.md)
@@ -124,6 +134,7 @@
   * [Scene Settings](scene-editor/configure/scene-settings.md)
 * [Publish](scene-editor/publish/)
   * [Publish a Scene](scene-editor/publish/publish-scene.md)
+  * [Manage LANDs and Worlds](scene-editor/publish/manage-lands-and-worlds.md)
 * [Operate live](scene-editor/live-ops/)
   * [Scene Admin](scene-editor/live-ops/scene-admin.md)
   * [Live Streaming](scene-editor/live-ops/live-streaming.md)
@@ -179,6 +190,7 @@
   * [Audio Analysis](sdk7/media/audio-analysis.md)
   * [Audio Streaming](sdk7/media/audio-streaming.md)
   * [Display a Certified NFT](sdk7/media/display-a-certified-nft.md)
+  * [Live Stream and Cast in Code](sdk7/media/stream-and-cast.md)
   * [Video Playing](sdk7/media/video-playing.md)
 * [Debugging](sdk7/debugging/)
   * [Debug in Preview](sdk7/debugging/debug-in-preview.md)
@@ -201,6 +213,7 @@
     * [Locomotion Settings and Restrictions](sdk7/interactivity/avatars/locomotion.md)
     * [Avatar Modifier Areas](sdk7/interactivity/avatars/modifier-areas.md)
     * [Avatar Nametags](sdk7/interactivity/avatars/avatar-nametags.md)
+    * [Scene Wearables](sdk7/interactivity/avatars/scene-wearables.md)
     * [NPC Avatars](sdk7/interactivity/avatars/npc-avatars.md)
   * [Button Events](sdk7/interactivity/button-events/)
     * [Click Events](sdk7/interactivity/button-events/click-events.md)
@@ -237,6 +250,7 @@
   * [Deploying Your Transactions Server](sdk7/blockchain/deploying-your-own-transactions-server.md)
   * [Scene Blockchain Operations](sdk7/blockchain/scene-blockchain-operations.md)
   * [Second Layer](sdk7/blockchain/second-layer.md)
+  * [Sell Wearables and Emotes in Your Scene](sdk7/blockchain/sell-items.md)
 * [Libraries](sdk7/libraries/)
   * [Manage Dependencies](sdk7/libraries/manage-dependencies.md)
   * [Library Catalog](sdk7/libraries/libraries.md)

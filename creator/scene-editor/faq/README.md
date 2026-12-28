@@ -125,7 +125,7 @@ Worlds are personal 3D spaces located beyond the boundaries of Genesis City, whi
 
 * **Access**: Worlds are accessed via link/URL, while LAND scenes are found at specific coordinates on the Genesis City map
 * **Size limits**: Worlds have dynamic storage capacity (based on your holdings for Decentraland NAMEs, or 36MB fixed for ENS domains), while LAND scenes have 15MB per parcel
-* **Parcel limitations**: Worlds can use any layout of up to 300x300 parcels without owning them, while LAND scenes are constrained to the adjacent parcels you own or have permissions on
+* **Parcel limitations**: Worlds can use any layout of up to 100x100 parcels without owning them, while LAND scenes are constrained to the adjacent parcels you own or have permissions on
 * **Cost**: A Decentraland NAME costs 100 MANA, which is typically much less than buying LAND parcels
 
 See [Publishing options](/creator/sdk7/publishing/publishing-options.md#decentraland-worlds) for more information.
@@ -180,15 +180,27 @@ See [Worlds size limits](/creator/sdk7/projects/kinds-of-project.md#size-limits)
 </details>
 
 <details>
-<summary><strong>I edited my World's name, description, or thumbnail in the Manage tab, but it changed back after I published. Why?</strong></summary>
+<summary><strong>I edited my World's name, description, or thumbnail in the Manage page, but it changed back after I published. Why?</strong></summary>
 
 A World has its own metadata (name, description, and thumbnail), separate from the metadata of each scene published to it.
 
-If your World contains a single scene, the World's metadata is updated to match the scene's metadata every time you publish. Any changes made in the World's **Settings** in the **Manage** tab will be overwritten on the next publish. To make the changes stick, edit the scene's settings instead (the pencil icon in the Scene Editor).
+If your World contains a single scene, the World's metadata is updated to match the scene's metadata every time you publish. Any changes made on the World's **Details** tab in the **Manage** page will be overwritten on the next publish. To make the changes stick, edit the scene's settings instead (the pencil icon in the Scene Editor).
 
-If your World contains multiple scenes, the World's metadata is independent from the scenes, and the **Manage** tab is the only place to edit it.
+If your World contains multiple scenes, the World's metadata is independent from the scenes, and the World's **Details** tab in **Manage** is the only place to edit it. See [Manage LANDs and Worlds](/creator/scene-editor/publish/manage-lands-and-worlds.md#details).
 
 See [World metadata vs scene metadata](/creator/scene-editor/publish/publish-scene.md#world-metadata-vs-scene-metadata) for details.
 
 </details>
 
+<details>
+<summary><strong>The Creator Hub shows "Something went wrong" or says my scene stopped unexpectedly. What should I do?</strong></summary>
+
+If part of the Creator Hub runs into an error, it shows **Something went wrong** instead of a blank window. Your scenes and files are safe. Click **Try again** to reload that part. If that doesn't help, use **Go to Home**, or **Reload** the window. If it happens while publishing, click **Close** and start the publish again.
+
+Under the Bevy renderer, the process that runs your scene in the editor can also stop. The Creator Hub restarts it for you and shows **The scene stopped unexpectedly and was reloaded. Changes from the last few seconds may not have been saved.** Check your last edits.
+
+If it keeps stopping, the editor shows **Loading failed** with the message **The scene keeps stopping unexpectedly. Retry, go back and reopen it, or check the logs.** Click **Retry** to start the scene again, or click **Back to scenes** and open the scene again. If the problem continues, use **Report an issue** in the Creator Hub's logo menu, or [report a bug](/creator/sdk7/debugging/report-bug.md).
+
+If your scene uses a [Multiplayer Server](/creator/sdk7/networking/authoritative-servers.md), with the `@dcl/sdk@auth-server` SDK, the Bevy editor also runs that server, and it can stop too, often because of an error in your server code. The Creator Hub restarts it and shows **The Multiplayer Server stopped unexpectedly. Restarting it, which reloads the editor.** If it keeps stopping, you see **The Multiplayer Server keeps stopping, so the scene runs without it. Retry restarts it and reloads the editor.** Fix the error in your server code, then click **Retry** in that message to start the server again. See [Letting an error escape a server system](/creator/sdk7/networking/authoritative-servers.md#letting-an-error-escape-a-server-system).
+
+</details>

@@ -116,7 +116,7 @@ These are the most common fields in `wearable.json`:
 
 ## The thumbnail
 
-You must include an image named `thumbnail.png` at root level in your folder. This image will be shown both in the backpack and the marketplace, to represent your wearable in 2d. The recommended required image size is 256x256.
+You must include an image named `thumbnail.png` at root level in your folder. This image will be shown both in the backpack and the marketplace, to represent your wearable in 2d. It must be a square .png file with a transparent background, up to 1024x1024 pixels and 1 MB. A size of 256x256 is enough.
 
 Chose an image that sets player expectations and properly represents your creation.
 
@@ -162,6 +162,10 @@ To publish your smart wearable:
 
 3. Open the Builder, open the Collections tab, click + to upload a new wearable.
 4. Drag your compressed `smart-wearable.zip` file into the Builder, verify that all the information is accurate.
+
+{% hint style="info" %}
+**📔 Note**: When you publish the collection, an automated review checks the smart wearable before a curator sees it. It checks that every `scene.json` has its main script next to it, that `requiredPermissions` only lists allowed permissions, and what the code does. Code that harms or deceives players (taking their data, asking for wallet signatures, running code from elsewhere, moving them or opening links on its own) or that pushes ads at them is rejected. See [Automatic Review](../../wearables-and-emotes/publishing/automatic-review.md#smart-wearable-code).
+{% endhint %}
 
 > Note: If your wearable has a different 3D model for each body shape, list one representation per body shape:
 >

@@ -147,6 +147,8 @@ The following basic types are available for using within the fields of a schema:
 * `Schemas.String`
 * `Schemas.Entity`
 
+`Schemas.Number` and `Schemas.Float` are both 32-bit floating point numbers, which only keep about 7 significant digits. They're fine for speeds, positions and fractions, but they round large values. Your own code reads back the exact value it stored. The rounding happens when the value is sent through a [synced component](../networking/serverless-multiplayer.md), so other players receive a timestamp from `Date.now()` off by up to about a minute. `Schemas.Int` is a 32-bit integer and can't hold such values either. For timestamps and other large whole numbers, use `Schemas.Int64`, and round the value first (`Math.round()`): a number with decimals makes the scene throw an error at the next engine update, not on the line that sets it, so the error doesn't point at the cause. For large numbers with decimals, use `Schemas.Double`.
+
 The following complex types also exist. They each include a series of nested properties with numerical values.
 
 * `Schemas.Vector3`

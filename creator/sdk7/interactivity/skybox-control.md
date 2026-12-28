@@ -77,6 +77,33 @@ function main() {
 }
 ```
 
+### Pick the shorter transition
+
+Nothing ever snaps: every change sweeps through all the times in between. `TM_FORWARD` always runs forward, wrapping past midnight, so going from 10:00 to 08:40 sweeps almost a whole day of sky instead of going back 80 minutes.
+
+Work out which way is shorter and pass the matching mode:
+
+```ts
+import { engine, SkyboxTime, TransitionMode } from '@dcl/sdk/ecs'
+
+const DAY = 86400
+
+// Move to a new time of day the short way round
+function setTimeOfDay(fixedTime: number) {
+  const current = SkyboxTime.getOrNull(engine.RootEntity)?.fixedTime
+  // with no SkyboxTime set yet the scene doesn't know the current time, so just go forward
+  let transitionMode = TransitionMode.TM_FORWARD
+  if (current !== undefined) {
+    const forward = (fixedTime - current + DAY) % DAY
+    // more than half a day forward means backward is the shorter way
+    if (forward > DAY / 2) transitionMode = TransitionMode.TM_BACKWARD
+  }
+  SkyboxTime.createOrReplace(engine.RootEntity, { fixedTime, transitionMode })
+}
+```
+
+For a large jump that you don't want the player to watch, hide it behind a full-screen UI: fade in, change the time, wait, then fade out.
+
 ## Custom sky, sun and fog
 
 Three components let your scene take over the environment while the player is standing inside it:
@@ -87,8 +114,12 @@ Three components let your scene take over the environment while the player is st
 
 Like `SkyboxTime`, all three can only be added to the root entity of the scene, `engine.RootEntity`. On any other entity they have no effect. Every field is optional: anything you leave out keeps its default time-of-day behavior.
 
+{% hint style="info" %}
+**💡 Tip**: In the Creator Hub, the [Skybox smart item](../../scene-editor/interactivity/smart-items.md#skybox) sets these three components for you, with sliders, checkboxes and colour pickers. The editor canvas shows them while the scene [runs or is paused](../../scene-editor/get-started/about-editor.md#stopped-running-and-paused), and goes back to the default sky, sun and fog when you stop it.
+{% endhint %}
+
 {% hint style="warning" %}
-**📔 Note**: The `Skybox`, `Sun` and `EnvironmentFog` components are not supported yet on the mobile app or on the Bevy explorer. Players on those clients see the regular sky, sun and fog, so make sure your scene still works without these overrides.
+**📔 Note**: The `Skybox`, `Sun` and `EnvironmentFog` components are not supported yet on the mobile app. Players on mobile see the regular sky, sun and fog, so make sure your scene still works without these overrides.
 {% endhint %}
 
 ```ts
@@ -131,7 +162,40 @@ function main() {
 
 The image wraps around horizontally and is filtered bilinearly. If the image fails to load, the default sky stays in place.
 
-Keep the image size reasonable: the whole panorama is downloaded and kept in memory while your scene is loaded. 2048x1024 pixels is enough for most skies; don't go above 4096x2048. Use a compressed format such as `.jpg` for photographic skies.
+#### Sky image size
+
+Images in a published scene are resized before they reach the player. How large your sky image stays depends on where the scene is published:
+
+| Where the scene is published | Largest sky image |
+| --- | --- |
+| A [World](../publishing/publishing-options.md#decentraland-worlds) | 4096x2048 pixels |
+| Genesis City | 1024x512 pixels |
+
+To get the larger size in a World:
+
+1. Name the image file so that it ends in `_skybox`, right before the extension. For example `Night_skybox.jpg`.
+2. Set the image as the `skyboxTexture` of the `Skybox` component.
+3. Publish the scene to a World.
+
+```ts
+import { engine, Skybox } from '@dcl/sdk/ecs'
+
+function main() {
+  Skybox.create(engine.RootEntity, {
+    skyboxTexture: 'images/Night_skybox.jpg'
+  })
+}
+```
+
+Larger images are scaled down to these sizes, so there is no gain in using a bigger file. Use a compressed format such as `.jpg` for photographic skies.
+
+{% hint style="info" %}
+**💡 Tip**: A 4096x2048 sky uses up to 16 times the memory of a 1024x512 one. 2048x1024 is enough for most skies. Keep the largest size for skies with fine detail, like a tree line or a city on the horizon.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: A scene preview running on your own computer loads the original image file, without resizing it. A sky can look sharper there than in the published scene, so check how it looks after publishing. A preview opened from another device on your network does resize the image.
+{% endhint %}
 
 The texture only changes what the sky looks like: the sunlight keeps following the time of day, the ambient light keeps following `skyColors` (so you can match it to your image), and the `Sun` and `EnvironmentFog` components still apply on top of it. On the High quality preset, the reflections on shiny materials follow your sky texture too.
 
@@ -162,7 +226,7 @@ function main() {
 ```
 
 * `skyColors`: the color of the sky at its `zenith` (straight up), at the `horizon`, and at its `nadir` (the sky below the horizon, visible wherever no terrain covers it, for example at high altitude or in a World with the [landscape terrain](../projects/scene-metadata.md#landscape-terrain) turned off). These colors also drive the ambient light of the scene: the zenith color lights objects from above, the horizon color from the sides and the nadir color from below, so that objects and avatars match the sky around them. `skyColors.rim` is a narrow glow drawn right on the horizon line, like a sunset glow; when you leave it unset it follows your `horizon` color if you set one (otherwise it keeps its default), so you only need it for an accent (for example an orange sunrise rim on a dark sky).
-* `clouds.opacity`: from 0 (no clouds) to 1, the default. `clouds.speed`: how fast the cloud layer turns around the sky, in radians per second: 0.01 by default (one turn every ~10 minutes), 0 for static clouds; negative values count as 0. `clouds.color`: the tint of the cloud layer; without it clouds keep their default time-of-day colors even on a recolored sky.
+* `clouds.opacity`: from 0 (no clouds) to 1, the default. `clouds.speed`: how fast the cloud layer turns around the sky, in radians per second: 0.01 by default (one turn every ~10 minutes), 0 for static clouds; negative values count as 0. The cloud layer's angle is worked out from how long the player's client has been running, multiplied by `speed`, so changing `speed` makes the whole layer jump to a new position. To fade between two looks, keep one `speed` and change only `opacity` and `color`. `clouds.color`: the tint of the cloud layer; without it clouds keep their default time-of-day colors even on a recolored sky.
 * `stars.brightness`: a multiplier on the star texture, 4.62 by default (values above 1 are HDR, 0 hides the stars, negative values count as 0). Stars are only visible during the night part of the day.
 
 While a `skyboxTexture` is set, the texture replaces the procedural sky: `clouds` and `stars` have no effect, and `skyColors` no longer color the sky but still drive the ambient light.

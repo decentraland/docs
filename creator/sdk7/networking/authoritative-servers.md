@@ -26,16 +26,29 @@ Decentraland hosts and deploys the server for you. Publishing your scene via the
 
 ### 1. Install the auth-server SDK version
 
-The native Multiplayer Server APIs (`isServer`, `registerMessages`, `Storage`, `EnvVar`, etc.) are available on a separate SDK branch. Run the following commands to install it in your project instead of the standard SDK branch:
+The native Multiplayer Server APIs (`isServer`, `registerMessages`, `Storage`, `EnvVar`, etc.) are available on a separate SDK branch.
+
+Open a terminal in your scene's folder and run the following command to install it instead of the standard SDK branch. This also applies to scenes you build in the Creator Hub, which has no setting for it.
 
 ```bash
-npm install @dcl/sdk@auth-server
-npm install @dcl/js-runtime@auth-server
+npm install --save-exact @dcl/sdk@auth-server @dcl/js-runtime@auth-server
 ```
+
+{% hint style="warning" %}
+**📔 Note**: Keep `--save-exact`. Without it, npm saves a version range like `^7.x.y-...` in `package.json`, and the next regular SDK release also matches that range. A later `npm install` can then replace the auth-server build with a regular one, which has no server APIs, and your server code stops building.
+{% endhint %}
+
+If the scene is open in the Creator Hub, close it and open it again after the install.
+
+To go back to the standard SDK later, run `npm install @dcl/sdk@latest @dcl/js-runtime@latest` and set `"authoritativeMultiplayer"` to `false` in `scene.json`.
 
 ### 2. Configure scene.json
 
-The Multiplayer Server is enabled by the flag `"authoritativeMultiplayer": true` in `scene.json`, at root level. You don't need to add it manually: when using the auth-server branch of the SDK, it's added automatically the first time you build or preview the scene. Just make sure you don't remove it, without this flag the server never runs and `isServer()` always returns _false_.
+The Multiplayer Server is enabled by the flag `"authoritativeMultiplayer": true` in `scene.json`, at root level. When the field is missing, the auth-server branch of the SDK adds it the first time you build or preview the scene. Just make sure you don't remove it, without this flag the server never runs and `isServer()` always returns _false_.
+
+{% hint style="warning" %}
+**📔 Note**: The SDK only adds the field when it's missing. If `scene.json` already has `"authoritativeMultiplayer": false`, for example from turning the server off earlier, set it to `true` yourself.
+{% endhint %}
 
 Optionally, you can also add the following to your `scene.json` at root level:
 
@@ -51,6 +64,10 @@ Add `logsPermissions` to give these wallets access to server logs and metrics af
 
 Use the standard preview command, no extra steps needed. When using the auth-server branch of the SDK, the preview automatically starts a local version of the Multiplayer Server in the background.
 
+The server's output, including what your server code writes with `console.log`, appears in the preview's output on lines that start with `[Server]`. In the Creator Hub, find them in the [CONSOLE tab](../getting-started/preview-scene.md#the-creator-hub-console). With the Bevy renderer on, the editor also runs a Multiplayer Server for the open scene, when the scene uses the `@dcl/sdk@auth-server` SDK. The preview then uses that same server, and its console shows that server's `[Server]` lines.
+
+If the server stops, for example because of an error in your server code, the output shows `Multiplayer Server exited with code ...` and the preview keeps running without a server. Fix the error and run the preview again. See [Letting an error escape a server system](#letting-an-error-escape-a-server-system).
+
 The local session of the server is not connected to the one in production, so you're free to test things without affecting players who are in your published scene.
 
 ## Server / Client Branching
@@ -63,7 +80,7 @@ import { initServer } from "./server/server"
 import { initClient } from "./client/setup"
 import { setupUi } from "./client/ui"
 
-function main() {
+export function main() {
   if (isServer()) {
     // Server-only: game logic, validation, state management
     initServer()
@@ -76,6 +93,10 @@ function main() {
 }
 ```
 
+{% hint style="danger" %}
+**❗Warning**: Only call `isServer()` inside `main()`, or in code that runs after it, like a system. At the top level of a file, outside any function, it always returns _false_, even on the server, because the answer hasn't arrived yet. Any validation you set up there is never installed, and players can cheat without you seeing any error.
+{% endhint %}
+
 The server runs your scene headlessly with no rendering. It has verified access to all player positions, wearables and other data via `PlayerIdentityData` and is the sole authority over game state.
 
 ## Synced Components and Validation
@@ -87,12 +108,14 @@ Use `syncEntity` to broadcast any changes in the indicated components of that en
 ```typescript
 import { isServer, syncEntity } from "@dcl/sdk/network"
 
-if (isServer()) {
-  syncEntity(
-    entity,
-    [Transform.componentId, GameState.componentId],
-    /* enumId */ 1
-  )
+export function main() {
+  if (isServer()) {
+    syncEntity(
+      entity,
+      [Transform.componentId, GameState.componentId],
+      /* enumId */ 1
+    )
+  }
 }
 ```
 
@@ -117,14 +140,16 @@ import { engine, Transform } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const entity = engine.addEntity()
-Transform.create(entity, { position: Vector3.create(10, 2, 10) })
+export function main() {
+  const entity = engine.addEntity()
+  Transform.create(entity, { position: Vector3.create(10, 2, 10) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(entity, (value) => {
-    // Reject any update that would place the entity at or below Y = 0
-    return value.newValue.position.y > 0
-  })
+  if (isServer()) {
+    Transform.validateBeforeChange(entity, (value) => {
+      // Reject any update that would place the entity at or below Y = 0
+      return value.newValue.position.y > 0
+    })
+  }
 }
 ```
 
@@ -141,37 +166,39 @@ import { engine, Transform, PlayerIdentityData } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const pickableEntity = engine.addEntity()
-Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
+export function main() {
+  const pickableEntity = engine.addEntity()
+  Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(pickableEntity, (value) => {
-    // Find the player who sent this change
-    for (const [playerEntity, identity] of engine.getEntitiesWith(
-      PlayerIdentityData
-    )) {
-      if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
-        continue
+  if (isServer()) {
+    Transform.validateBeforeChange(pickableEntity, (value) => {
+      // Find the player who sent this change
+      for (const [playerEntity, identity] of engine.getEntitiesWith(
+        PlayerIdentityData
+      )) {
+        if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
+          continue
 
-      const playerTransform = Transform.getOrNull(playerEntity)
-      if (!playerTransform) return false
+        const playerTransform = Transform.getOrNull(playerEntity)
+        if (!playerTransform) return false
 
-      // Get the current position of the object, before the change
-      const objectTransform = Transform.getOrNull(pickableEntity)
-      if (!objectTransform) return false
+        // Get the current position of the object, before the change
+        const objectTransform = Transform.getOrNull(pickableEntity)
+        if (!objectTransform) return false
 
-      const distance = Vector3.distance(
-        playerTransform.position,
-        objectTransform.position
-      )
+        const distance = Vector3.distance(
+          playerTransform.position,
+          objectTransform.position
+        )
 
-      // Only allow the change if the player is within 5 meters
-      return distance <= 5
-    }
+        // Only allow the change if the player is within 5 meters
+        return distance <= 5
+      }
 
-    // Sender not found among connected players — reject
-    return false
-  })
+      // Sender not found among connected players, so reject
+      return false
+    })
+  }
 }
 ```
 
@@ -240,6 +267,14 @@ export async function main() {
 
 See [Scene Admin](../../scene-editor/live-ops/scene-admin.md) for more context about how players become admins on a scene.
 
+#### Send intent, never results
+
+Whenever scores, prizes or shared resources are at stake, design your client messages around what the player is **trying to do**, not around the outcome. A client sends `claimPoint` or `harvest`. It never sends "my score is now 40".
+
+The server then checks the message: who sent it, whether the game is in a phase that allows it, whether the player is close enough, and whether anything is left to claim. Only then does it work out the new value and write it. The server is the only writer of game state.
+
+A client that can name its own score can name any score.
+
 #### Only allow changes by the server
 
 The strictest case is to only accept writes that originate from the server itself, rejecting any change coming from a client. This is the go-to pattern for state that should be fully authoritative: scores, game phase, spawned entities, etc.
@@ -272,12 +307,14 @@ function protectServerEntity(
   }
 }
 
-if (isServer()) {
-  // After creating a server-managed entity:
-  const entity = engine.addEntity()
-  Transform.create(entity, { position: Vector3.create(10, 5, 10) })
-  GltfContainer.create(entity, { src: "assets/model.glb" })
-  protectServerEntity(entity, [Transform, GltfContainer])
+export function main() {
+  if (isServer()) {
+    // After creating a server-managed entity:
+    const entity = engine.addEntity()
+    Transform.create(entity, { position: Vector3.create(10, 5, 10) })
+    GltfContainer.create(entity, { src: "assets/model.glb" })
+    protectServerEntity(entity, [Transform, GltfContainer])
+  }
 }
 ```
 
@@ -287,9 +324,10 @@ if (isServer()) {
 
 #### Custom Components
 
-You can also apply `validateBeforeChange()` on custom components defined by the scene.
+You can also apply `validateBeforeChange()` on custom components defined by the scene. Export a function that sets up the validation from the file that defines the component:
 
 ```typescript
+// src/shared/schemas.ts
 import { engine, Schemas } from "@dcl/sdk/ecs"
 import { isServer } from "@dcl/sdk/network"
 import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
@@ -301,12 +339,28 @@ export const GameState = engine.defineComponent("game:State", {
 })
 
 // Only the server can modify this component
-if (isServer()) {
+export function protectGameState() {
+  if (!isServer()) return
   GameState.validateBeforeChange((value) => {
     return value.senderAddress === AUTH_SERVER_PEER_ID
   })
 }
 ```
+
+Then call it from `main()`:
+
+```typescript
+// src/index.ts
+import { protectGameState } from "./shared/schemas"
+
+export function main() {
+  protectGameState()
+}
+```
+
+{% hint style="warning" %}
+**📔 Note**: Only the `main()` of `index.ts` runs. If you write the validation in a `main()` of another file, it's never installed, and you don't see any error.
+{% endhint %}
 
 ## Messages
 
@@ -357,6 +411,8 @@ room.send("gameStarted", { roundNumber: 1 })
 room.send("gameEnded", { winnerId: "Alice" }, { to: [playerAddress] })
 ```
 
+An empty list sends to everyone: `{ to: [] }` is the same as leaving `to` out. If you build the list in code, check that it isn't empty before you send.
+
 {% hint style="warning" %}
 **📔 Note**: Messages have a maximum size of around 13 KB. Larger messages are silently dropped by the transport, without producing any error. Keep payloads small; if you need to share larger data, split it into multiple messages or use synced components.
 {% endhint %}
@@ -399,6 +455,8 @@ engine.addSystem(() => {
   room.send("playerReady", { displayName: "Alice" })
 })
 ```
+
+While `isStateSyncronized()` returns _false_, show the player a waiting state, such as a **Connecting…** label, instead of an empty screen. That way players know the game is loading rather than broken.
 
 {% hint style="info" %}
 **💡 Tip**: `isStateSyncronized()` only tells you that the client's state is synced, it doesn't guarantee that the server has finished initializing. For a more robust readiness check, have the server broadcast a "ready" or heartbeat message, and have clients wait for it before sending gameplay messages.
@@ -651,6 +709,10 @@ npx sdk-commands storage player clear --confirm
 
 Each scene value can be up to 512 KB, and all the scene values of a World share 10 MB. Each player value can be up to 100 KB, with 1 MB per player.
 
+{% hint style="warning" %}
+**📔 Note**: Your code has no way to list which players have stored data. `Storage.player.getValues(address, { prefix, offset })` lists the keys of one player you already know, but neither the SDK nor the `storage player` commands list player addresses. Only the [storage UI](#access-stored-data) does. If you may ever need to go through all your players, for example to migrate their saves or build a leaderboard from them, also keep your own index of addresses in a scene key.
+{% endhint %}
+
 ### Load a save without overwriting it
 
 Never assign default data when a player joins and then save it: if their saved data exists but wasn't loaded yet, the defaults replace it. Read first, and create defaults only when `get()` resolves to `null`. If the read throws, leave the player unloaded and try again later.
@@ -747,17 +809,17 @@ You can see and edit the live stored data on your server via the storage UI, by 
 
 [decentraland.org/storage](https://decentraland.org/storage)
 
-You can also reach this page via the Creator Hub. Open the **Manage** tab, click the three dots next to a place where you have published content, and select **View Storage**.
+For a World, you can also reach this page via the Creator Hub. Open the **Manage** page, click the three dots on the World's card, and select **View Storage**.
 
 There you can see a list of all the worlds and land where you can publish scenes.
 
-Open your scene and then the **Scene** or **Player** tab.
+Open your scene and then the **Scene** or **Players** tab.
 
-In the **Scene** tab you'll see a list of all the stored variables. From here you can edit or remove any of these variables by clicking the pencil or trash icon.
+In the **Scene** tab you'll see a list of all the stored variables. Click **Edit** to change one, or tick the ones you want to remove and click **Delete selected**.
 
 <img src="../../images/scene-data.webp" alt="Activate stream"/>
 
-In the **Player** tab you'll see a list of all the players who have any data stored on your server. You can search them by address or name, and then see all their associated data. You can also edit or remove this data by clicking the pencil or trash icon.
+In the **Players** tab you'll see the addresses of all the players who have any data stored on your server. Click one to see and change its data in the same way. See [Server Data](../../scene-editor/live-ops/server-data.md) for everything the storage UI can do.
 
 ### Changing the data structure
 
@@ -819,7 +881,7 @@ Configure your scene without hardcoding values into the code. Environment variab
 
 Environment variables are **server-only**. Guard them with `isServer()`. The server can read environment variables, but not change their values.
 
-`EnvVar.get()` returns a `Promise<string>` and resolves to an empty string when the variable isn't set, so always provide a fallback for missing values:
+`EnvVar.get()` returns a `Promise<string>` and resolves to an empty string when the variable isn't set. For game settings like these, provide a fallback for missing values:
 
 ```typescript
 import { EnvVar } from "@dcl/sdk/server"
@@ -839,6 +901,23 @@ export async function main() {
 Environment variables are especially useful for storing private keys, reward claim codes, and other sensitive data that would be risky to expose in the public scene's compiled code.
 
 You can store private keys in the server's storage, and have only the server read these with `isServer()`. That way the sensitive data never travels through the player's machine.
+
+Never give a secret or a security switch a fallback value. A missing variable reads as an empty string, so a line like `(await EnvVar.get("API_KEY")) || "dev"` silently runs with the default after a rollback or in a new environment. Check for the empty string and refuse the protected action instead:
+
+```typescript
+import { EnvVar } from "@dcl/sdk/server"
+
+// Returns the key, or undefined when it isn't set
+async function getApiKey(): Promise<string | undefined> {
+  const apiKey = await EnvVar.get("API_KEY")
+  if (apiKey === "") {
+    // No default: refuse instead of running unprotected
+    console.error("[SERVER] API_KEY is not set, rewards are turned off")
+    return undefined
+  }
+  return apiKey
+}
+```
 
 ### Local Development
 
@@ -860,7 +939,7 @@ You can access the data that is stored by the scene's storage by entering this l
 
 [decentraland.org/storage](https://decentraland.org/storage)
 
-You can also reach this page via the Creator Hub. Open the **Manage** tab, click the three dots next to a place where you have published content, and select **View Storage**.
+For a World, you can also reach this page via the Creator Hub. Open the **Manage** page, click the three dots on the World's card, and select **View Storage**.
 
 There you can see a list of all the worlds and land where you can publish scenes.
 
@@ -868,7 +947,7 @@ Open your scene and then the **Environment** tab. You should see all of the envi
 
  <img src="../../images/environment-variables.webp" alt="Activate stream"/>
 
-Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Simply click the pencil or trash-can icon.
+Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Click **Replace** to overwrite one, or tick the ones to remove and click **Delete selected**.
 
 You can also manage environment variables via the command line, using `npx sdk-commands storage env`:
 
@@ -909,7 +988,7 @@ src/
 │   ├── server.ts         # Game loop, message handlers, state mutations
 │   └── gameState.ts      # Helper functions for server state
 └── shared/
-    ├── schemas.ts        # Component definitions + validateBeforeChange
+    ├── schemas.ts        # Component definitions + functions that set up their validation
     └── messages.ts       # registerMessages() — imported by both sides
 ```
 
@@ -1002,7 +1081,7 @@ Each connected peer can send up to approximately **300 messages per 1,000 ms**. 
 
 ### External fetch
 
-Concurrent `signedFetch` calls are capped at **32** in-flight. Additional fetches queue until a slot opens. Each fetch attempt has a **15-second** timeout. Fetch responses are capped at **10 MB**. WebSocket connections are limited to **32** concurrent sockets, with a maximum message size of **1 MB** per message.
+A scene can have up to **32** `fetch` calls in progress at once. Any extra call fails right away with `fetch: too many concurrent requests`, it doesn't wait for its turn. `signedFetch` has no limit of its own, but it counts towards the [host call limit](#in-flight-host-calls) below. For both, each attempt has a **15-second** timeout, and responses are capped at **10 MB**. WebSocket connections are limited to **32** concurrent sockets, with a maximum message size of **1 MB** per message.
 
 ### In-flight host calls
 
@@ -1022,9 +1101,11 @@ import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
 // ❌ BAD — clients can cheat
 const Score = engine.defineComponent("Score", { value: Schemas.Int })
 
-// ✅ GOOD — server-only
-if (isServer()) {
-  Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+export function main() {
+  // ✅ GOOD: only the server can write
+  if (isServer()) {
+    Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+  }
 }
 ```
 
@@ -1085,6 +1166,38 @@ engine.addSystem(() => {
   // safe to send messages
 })
 ```
+
+### Letting an error escape a server system
+
+An error thrown inside a system stops the rest of that tick, and because the system stays registered, it throws again on the next tick. On the server, this makes the local Multiplayer Server exit almost at once, and players stop syncing. An error in a `room.onMessage` handler can do the same.
+
+Wrap each server system and each message handler in a `try/catch` that logs the error and skips that tick or message:
+
+```typescript
+import { engine } from "@dcl/sdk/ecs"
+import { room } from "./shared/messages"
+
+// A server system that logs errors instead of crashing the server
+engine.addSystem((dt) => {
+  try {
+    updateRound(dt) // Your game logic
+  } catch (error) {
+    console.error("[SERVER] Round update failed, skipping this tick:", error)
+  }
+})
+
+// A message handler with the same protection
+room.onMessage("playerReady", (data, context) => {
+  try {
+    if (!context) return
+    addPlayer(context.from.toLowerCase(), data.displayName) // Your game logic
+  } catch (error) {
+    console.error("[SERVER] playerReady failed:", error)
+  }
+})
+```
+
+Also decide what the game falls back to when something fails, for example sending everyone back to the lobby.
 
 ### Wait for the server to start up
 
@@ -1207,10 +1320,12 @@ As an alternative, you can open a second Decentraland explorer window by writing
   ```typescript
   import { isServer } from "@dcl/sdk/network"
 
-  if (isServer()) {
-    console.log("[SERVER] Starting...")
-  } else {
-    console.log("[CLIENT] Starting...")
+  export function main() {
+    if (isServer()) {
+      console.log("[SERVER] Starting...")
+    } else {
+      console.log("[CLIENT] Starting...")
+    }
   }
   ```
 
@@ -1246,7 +1361,7 @@ You can access the data that is stored by the scene's storage by entering this l
 
 [decentraland.org/storage](https://decentraland.org/storage)
 
-You can also reach this page via the Creator Hub. Open the **Manage** tab, click the three dots next to a place where you have published content, and select **View Storage**.
+For a World, you can also reach this page via the Creator Hub. Open the **Manage** page, click the three dots on the World's card, and select **View Storage**.
 
 There you can see a list of all the worlds and land where you can publish scenes.
 

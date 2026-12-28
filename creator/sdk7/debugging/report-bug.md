@@ -4,7 +4,19 @@ description: How you can report a bug so that it gets reviewed and fixed
 
 # Report a Bug
 
-If you encounter any bugs or issues with the Decentraland SDK and the Scene Editor in Creator Hub, please report them on our GitHub repository [here](https://github.com/decentraland/sdk/issues/new/choose).
+If you encounter any bugs or issues with the Decentraland SDK and the Scene Editor in Creator Hub, please report them on our GitHub repository [here](https://github.com/decentraland/sdk/issues/new/choose). For problems with the Creator Hub app itself, you can also [report an issue from the Creator Hub](#report-an-issue-from-the-creator-hub).
+
+## Report an issue from the Creator Hub
+
+The Creator Hub has a built-in form to report a problem without leaving the app. You don't need a GitHub account.
+
+1. Click the Creator Hub logo in the top-left corner and select **Report an issue**. When a publish fails, the error dialog also offers **Report an issue**.
+2. Under **What went wrong?**, describe what you were doing and what went wrong, in up to 4096 characters.
+3. Optionally, under **How can we reach you?**, leave your Discord username or email if you'd like the team to follow up.
+4. Leave **Include app logs** ticked to attach the Creator Hub's recent log. The log includes your wallet address and scene names, so untick it if you'd rather not share them.
+5. Click **Send**.
+
+If you're offline, the Creator Hub saves your report and sends it as soon as you're back online.
 
 ## Before you report a bug
 
@@ -40,24 +52,13 @@ You can also contact the DAO support team on the [DAO Discord](https://discord.g
 * Avoid lengthy explanations. Only include relevant command-line or console output or scene code when necessary.
 * Attach images or videos if possible. You can easily drag and drop them into the issue text area, and GitHub will handle the upload and linking.
 
-## Using the Decentraland Playground
+## Sharing a reproduction
 
 Providing code snippets that demonstrate the problem is extremely useful. Reproducibility is crucial. If a bug can't be reproduced, it's challenging to diagnose and fix.
 
-You can paste code snippets within your issue text, but the best way to provide code snippets is by using the [Decentraland Playground](https://playground.decentraland.org/). Follow these steps:
-
-1. Write your code snippet on the left, and view your scene on the right panel.
-2. Click the **Share** button and paste the link into your issue report.
-
-![](../../images/playground/playground.webp)
-
-Using the playground simplifies issue reproduction and ensures that anyone opening the link can see the same output, regardless of their operating system, SDK version, Node version, etc. It also facilitates quick iteration to identify affected conditions and pinpoint the issue's cause.
+Paste the relevant code snippets within your issue text, or link to a public repository with a minimal scene that reproduces the problem.
 
 Keep your example as concise as possible, while still reproducing the issue. A simpler example helps eliminate ambiguity about the problem's source.
-
-{% hint style="warning" %}
-**📔 Note**: It's not possible to import assets to your scene on the Playground. So if reproducing the issue requires importing a 3D model or a sound file, it won't be possible to display there.
-{% endhint %}
 
 ## Getting logs
 

@@ -23,10 +23,12 @@ To assign admins, you need to add the **Admin Tools** smart item to your scene.
 ![ ](../../images/editor/admin/admin-smart-item.webp)
 
 {% hint style="warning" %}
-**📔 Note**: Update your scene to use the latest dependencies.
+**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.35.1 or later in your scene. If your scene has an older SDK, the Creator Hub doesn't add the item and shows a **Dependency Update Required** message instead. Click **Update SDK**, then add Admin Tools again. You can also update ahead of time with **Update** on the "New dependencies version detected" notice.
 
 <img src="../../images/editor/admin/update-dependencies.webp" alt=" " data-size="original">
 {% endhint %}
+
+Admin Tools is a script: its settings appear as groups of fields in the item's Script component. You can also change how the admin panel looks, see [Customize the admin panel](#customize-the-admin-panel).
 
 While you're developing the scene and trying it locally, you are always an admin. Once the scene is published, anyone with publish permissions to the scene is also automatically an admin. This includes:
 
@@ -34,7 +36,7 @@ While you're developing the scene and trying it locally, you are always an admin
 - Anyone who is granted **Operator rights** on these parcels or name. See [Give permissions](https://docs.decentraland.org/player/marketplace/land-manager/#give-permissions).
 - Any user renting that land. See [Rentals](https://docs.decentraland.org/player/marketplace/rentals/).
 
-To assign additional admins that don't have publish permission but can do live-ops in the scene:
+To assign additional admins that don't have publish permission but can do live-ops in the scene, add their wallet addresses before publishing, in the **Admin Allow List** of the **Authorized Admin Users** group. Or add them once the scene is live:
 
 1. Publish the scene and visit the live version as an admin
 2. Open the **Permissions** tab (via the icon tabs at the top of the admin panel).
@@ -78,13 +80,13 @@ async function onPlayerSpawn() {
 
 One of the most common actions for admins to do is to play videos. The admin panel includes a video player section where they can control anything related to videos.
 
-To enable this, you need to add a **Video Player** smart item to your scene and link it to the Admin Tools smart item.
+To enable this, you need to add a **Video Screen** smart item to your scene and link it to the Admin Tools smart item.
 
-1.  Add a **Video Player** smart item to your scene
+1.  Add a **Video Screen** smart item to your scene
 
     ![ ](../../images/editor/admin/video-player-item.webp)
 
-    See [Video Screen](../interactivity/video-screen.md) for more details on how you can configure the default media source and other settings of the Video Player smart item. Most of these configurations can be overriden by the admin once the scene is running.
+    See [Video Screen](../interactivity/video-screen.md) for more details on how you can configure the default media source and other settings of the Video Screen smart item. Most of these configurations can be overriden by the admin once the scene is running.
 
     {% hint style="warning" %}
     **📔 Note**: An admin can only manage videos that play on the Video Screen smart item, not on screens added via SDK code.
@@ -92,7 +94,7 @@ To enable this, you need to add a **Video Player** smart item to your scene and 
     You can include as many video screens as you want. In general, avoid having more than one different video playing at the same time, as that hurts performance a lot.
     {% endhint %}
 
-2.  Open the Admin Tools Smart Item, make sure the **Video Screens** checkbox is enabled for this section to show. Then select the screen from a dropdown list and give it a friendly name to display on the Admin UI. You can add as many Video Screens as you want, each screen is controlled independently.
+2.  Open the Admin Tools smart item and expand the **Video Control** group. Make sure **Is Enabled** is checked. Under **Video Players**, click **Add**, pick the screen in the **Entity** field (it only lists Video Screen items) and give it a **Custom Name** to display on the admin panel. You can add as many screens as you want, each screen is controlled independently.
 
     <img src="../../images/editor/admin/multi-video-setup.webp" alt="Scene name" width="300"/>
 
@@ -110,7 +112,7 @@ If your scene has multiple independent video screens, the **Screen** dropdown le
 
 A segmented control at the top of the video section lets you switch between three media sources. The currently active source is indicated by a pill label. Switching tabs only shows the settings for that source, it does not interrupt what's currently playing until you click **Activate**.
 
-- **Video URL**: Play a video from a URL. Paste a video URL into the field and click **Activate**. The video will start playing on the selected screen for all players. You can also stop, pause, restart, and adjust the volume.
+- **Video URL**: Play a video from a URL. Paste a video URL into the field and click **Activate**. The video will start playing on the selected screen for all players. You can also stop, pause, restart, and adjust the volume. **Restart** plays the video again from the start, and keeps the screen's other settings, such as its volume and loop.
 
   <img src="../../images/editor/admin/video-from-url.webp" alt="Scene name" width="300"/>
 
@@ -165,11 +167,24 @@ Click **View Ban List** to see the list of currently banned players. From this l
 To Trigger an action from any smart item in the scene:
 
 - Add a smart item to your scene
-- Open the settings for the **Admin Tools** Smart Item in the Creator Hub
-- In the **Smart item actions** section, add the smart item from the dropdown, give it a custom name and select a default action
+- Open the settings for the **Admin Tools** Smart Item in the Creator Hub and expand the **Smart Items Control** group
+- Under **Smart Items**, click **Add**, pick the item in the **Entity** field (it only lists items that have actions), give it a **Custom Name**, and choose its **Default Action** from the dropdown
 
 Once the above is configured, admins can trigger the action by opening the **Smart Items** tab of the admin panel and selecting an item from the dropdown list. They can then pick one of the item's actions from the **Actions** dropdown and click **Play Action** to trigger it. There's also a button to **Hide/Show** the selected item.
 
 <img src="../../images/editor/admin/smart-item-actions.webp" alt="Scene name" width="300"/>
 
 You can also show or hide any smart item in this list, even if it doesn't include an action to do that.
+
+## Customize the admin panel
+
+The Admin Tools smart item comes with two files, which the Creator Hub copies into your scene when you add the item:
+
+- `AdminTools.ts`: the script that reads the settings you make in the Creator Hub and starts the panel.
+- `AdminPanel.tsx`: the layout of the in-world admin panel, written with [React ECS](../../sdk7/2d-ui/onscreen-ui.md).
+
+Edit `AdminPanel.tsx` to make the panel your own: add a tab, rearrange the header, add link buttons, or change its branding. The contents of each tab (video, announcements, smart items, moderation) and the services behind them come from the `@dcl/asset-packs` library, so you only edit the frame around them.
+
+{% hint style="info" %}
+**📔 Note**: An Admin Tools item placed in a scene before it became a script keeps working as it was, with its original settings panel. To get the editable panel, delete it and add Admin Tools again, then set it up from scratch.
+{% endhint %}

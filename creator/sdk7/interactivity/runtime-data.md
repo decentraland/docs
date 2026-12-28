@@ -140,10 +140,26 @@ onPlayerLanguageChanged.add(({ language }) => {
 })
 ```
 
-`onPlayerLanguageChanged` fires whenever the player changes the client language while in your scene. Older clients never emit it.
+`onPlayerLanguageChanged` fires whenever the player changes the client language while in your scene. Clients that don't report a language never emit it.
 
 {% hint style="warning" %}
 **📔 Note**: `getPlayerLanguage()` returns `'en'` until the explorer has reported its language back to the scene, which happens shortly after the scene starts. It also returns `'en'` on clients that don't report a language. Both functions require `@dcl/sdk` version 7.30.0 or newer.
+{% endhint %}
+
+### Get the device language
+
+Use `getSystemLanguage()` to know the language of the player's device, as set in its operating system. This can differ from the client language that `getPlayerLanguage()` returns. For example, a player can run the client in English on a phone set to Spanish. The value is also a BCP 47 tag, like `'es-AR'`.
+
+```ts
+import { getSystemLanguage } from '@dcl/sdk/platform'
+
+console.log('DEVICE LANGUAGE: ', getSystemLanguage())
+```
+
+There is no event for changes to the device language.
+
+{% hint style="warning" %}
+**📔 Note**: `getSystemLanguage()` requires `@dcl/sdk` 7.36.0 or later. It returns `'en'` until the explorer has reported back to the scene, and always on clients that don't report the device language. The desktop client doesn't report it, so there it's always `'en'`. Use `getPlayerLanguage()` to pick your scene's translations, and treat the device language as an extra hint.
 {% endhint %}
 
 ## The EngineInfo Component
@@ -172,14 +188,14 @@ engine.addSystem((deltaTime) => {
 })
 ```
 
-You can use `sceneHidden` to pause resource-intensive work while the scene is not visible:
+You can use `sceneHidden` to hold back expensive visual work, like animations or particle effects, until the loading screen is down:
 
 ```ts
 engine.addSystem((deltaTime) => {
   const engineInfo = EngineInfo.getOrNull(engine.RootEntity)
   if (engineInfo?.sceneHidden) return
 
-  // Normal gameplay logic runs only when the scene is visible
+  // Expensive visual work runs only once the loading screen is down
 })
 ```
 
@@ -188,7 +204,7 @@ The `EngineInfo` component holds the following data:
 * `frameNumber`: Frame counter of the engine.
 * `totalRuntime`: Total runtime of this scene, in seconds.
 * `tickNumber`: Tick counter of the scene as per [ADR-148](https://adr.decentraland.org/adr/ADR-148).
-* `sceneHidden`: `true` when the scene is hidden behind the Explorer's fullscreen UI. That covers the loading screen, and also the map, the backpack, and the settings menu. Use this to mute audio and pause heavy work while the player can't see the scene.
+* `sceneHidden`: `true` while the Explorer's loading screen covers the scene. Opening the map, the backpack or the settings menu doesn't change it.
 
 {% hint style="warning" %}
 **📔 Note**: The `EngineInfo` component must be imported via
@@ -200,9 +216,9 @@ See [Imports](../getting-started/coding-scenes.md#imports) for how to handle the
 
 ### React to the loading screen fading out
 
-The `scene_hidden` field tells you if the player can actually see your scene, or if it's covered by the Explorer's fullscreen UI. While the loading screen is up, `sceneHidden` is `true`. The moment the loading screen fades out and the player gets their first look at the world, it turns `false`.
+The `scene_hidden` field tells you whether the loading screen still covers your scene. While the loading screen is up, `sceneHidden` is `true`. The moment the loading screen fades out and the player gets their first look at the world, it turns `false`.
 
-It turns `true` again later whenever a fullscreen Explorer UI covers the scene, such as the map, the backpack, or the settings menu. That makes it a good cue to mute [audio](../3d-essentials/sounds.md) and pause expensive systems, then resume when it returns to `false`.
+It turns `true` again whenever the loading screen comes back up. The map, the backpack and the settings menu don't affect it, so it can't tell you when the player has one of those open.
 
 This is the only way for a scene to know when that first reveal happens. Use it to hold back anything that would otherwise play out behind the loading screen, and be missed by the player: intro cinematics, welcome sounds, a tween that only reads well if it's watched, an opening UI, or an analytics event that should only count once the player is really there.
 
@@ -227,6 +243,6 @@ engine.addSystem(function waitForSceneRevealed() {
 {% hint style="warning" %}
 **📔 Note**: Your scene keeps running normally while `sceneHidden` is `true`, it's only not being displayed. Don't use this field to pause your scene's logic, use it to time what the player is meant to witness.
 
-`scene_hidden` requires an up-to-date `@dcl/sdk` and a recent version of the Decentraland Explorer. On older clients the field stays at its default value of `false`, so a scene that waits on it still runs — it just won't be in sync with the loading screen fade-out.
+`scene_hidden` requires an up-to-date `@dcl/sdk`. On a client that doesn't set the field, it stays at its default value of `false`, so a scene that waits on it still runs. It just won't be in sync with the loading screen fade-out.
 {% endhint %}
 

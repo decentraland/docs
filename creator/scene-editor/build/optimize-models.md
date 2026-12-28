@@ -6,6 +6,8 @@ description: Shrink the 3D models in your scene from the Creator Hub, with a one
 
 Heavy 3D models are the most common reason a scene is slow to load. The Creator Hub's **Optimize** tool rewrites the `.glb` files in your project to make them smaller: it cleans up the meshes and compresses, shares and shrinks the textures. Your originals are backed up first, so you can undo the whole thing at any time.
 
+The Creator Hub already resizes oversized PNG and JPEG textures when you [import a model](import-items.md#large-textures-in-models). Use **Optimize** for models that are already in your scene, and to compress them further.
+
 ## Run it
 
 1. Open your scene and click the **Optimize** button (the speedometer icon) in the title bar.
@@ -13,7 +15,7 @@ Heavy 3D models are the most common reason a scene is slow to load. The Creator 
 3. Review the options, then start the run.
 
 {% hint style="info" %}
-**💡 Tip**: You can also start it from the **Local Assets** panel at the bottom of the editor. Open the **File System** tab and click the broom icon, labeled **Optimize models**.
+**💡 Tip**: You can also start it from the **Local Assets** panel at the bottom of the editor. Open the **Local Assets** tab and click the **Optimize** button in the panel header.
 {% endhint %}
 
 The tools run entirely on your machine. They are downloaded from npm the first time you continue, pinned to fixed versions, and kept in the Creator Hub's data folder. About 20 MB is downloaded once. Your models are never uploaded anywhere.

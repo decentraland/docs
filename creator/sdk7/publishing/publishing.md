@@ -100,7 +100,7 @@ The **name** specified in the `scene.json` can be either a Decentraland NAME or 
 Keep the following in mind:
 
 - The wallet signing the deployment must own the NAME specified in the `scene.json` file
-- The scene has no parcel limitations (since January 2023)
+- You don't need to own the parcels, but the scene can be at most 100x100 parcels, like any scene
 - All Worlds are automatically listed on the Places page unless you opt out as detailed below
 
 ### World metadata

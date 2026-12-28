@@ -70,7 +70,7 @@ Click **Play again** next to the row to replay the animation. To play animations
 ## In code
 
 {% hint style="info" %}
-**💡 Tip**: Try the [NPC Toolkit library](https://github.com/decentraland-scenes/dcl-npc-toolkit) for an easier experience dealing with NPCs, especially if you need to interact via a conversation tree.
+**💡 Tip**: For an NPC that players can click to talk to, with a conversation tree, use the [NPC smart item](../../../scene-editor/interactivity/smart-items.md#npc).
 {% endhint %}
 
 ### Create an avatar

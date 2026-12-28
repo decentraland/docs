@@ -613,7 +613,8 @@ PointerEvents.create(myEntity, {
 			eventInfo: {
 				button: InputAction.IA_PRIMARY,
 				hoverText: 'Press E',
-				maxDistance: 5
+				maxDistance: 3,
+				maxPlayerDistance: 3,
 			},
 			interactionType: InteractionType.PROXIMITY,
 		},
@@ -646,7 +647,8 @@ With helpers like `pointerEventsSystem.onProximityDown`, an entity can hold one 
                 eventInfo: {
                     button: InputAction.IA_PRIMARY,
                     hoverText: 'Press E',
-                    maxDistance: 15,
+                    maxDistance: 3,
+                    maxPlayerDistance: 3,
                 },
                 interactionType: InteractionType.PROXIMITY,
             },
@@ -666,7 +668,7 @@ With helpers like `pointerEventsSystem.onProximityDown`, an entity can hold one 
 
 You can also use `inputSystem.isTriggered()` with the `PET_PROXIMITY_ENTER` and `PET_PROXIMITY_LEAVE` event types to react when a player enters or leaves the proximity range of an entity. This is useful to display extra feedback for proximity-activated entities, for example playing a sound or an animation.
 
-For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined.
+For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined, marked with `InteractionType.PROXIMITY`. The `button` must be `InputAction.IA_POINTER` or `InputAction.IA_ANY`: with any other button these events never fire. They also don't fire on the mobile app, see [Proximity enter and leave](proximity-events.md#proximity-enter-and-leave).
 
 ```ts
 PointerEvents.create(myEntity, {
@@ -675,16 +677,18 @@ PointerEvents.create(myEntity, {
 			eventType: PointerEventType.PET_PROXIMITY_ENTER,
 			eventInfo: {
 				button: InputAction.IA_POINTER,
-				maxDistance: 5,
+				maxDistance: 3,
 			},
+			interactionType: InteractionType.PROXIMITY,
 		},
 		{
 			eventType: PointerEventType.PET_PROXIMITY_LEAVE,
 			eventInfo: {
 				button: InputAction.IA_POINTER,
-				maxDistance: 5,
+				maxDistance: 3,
 				showFeedback: false,
 			},
+			interactionType: InteractionType.PROXIMITY,
 		},
 	],
 })

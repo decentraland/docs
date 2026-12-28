@@ -522,7 +522,7 @@ When you install skills into your agent, the following capabilities are availabl
 | `creator-hub-mcp` | Edit the scene open in the Creator Hub live |
 | `lighting-environment` | Dynamic lighting, shadows, skybox, fog, environment settings |
 | `particle-system` | Particle effects: fire, smoke, sparks, snow, fireworks |
-| `npcs` | Non-player characters: appearance, dialogue and simple behavior |
+| `npcs` | Non-player characters: NPC smart item, avatars and custom models |
 | `htn-npcs` | NPCs that plan and cooperate |
 | `npc-navigation` | NPCs that find their way around obstacles |
 | `player-avatar` | Player position, profile, avatar customization, attachments |

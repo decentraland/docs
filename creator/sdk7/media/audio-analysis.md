@@ -186,12 +186,19 @@ This is the same pattern used in the [audio-visualization example scene](https:/
 - `PBAudioAnalysisMode.MODE_LOGARITHMIC` (default): values are scaled with a logarithmic curve, which feels closer to how human hearing perceives volume changes. Best for visual reactivity.
 - `PBAudioAnalysisMode.MODE_RAW`: the unprocessed amplitude and FFT band values. Use this if you want to apply your own scaling.
 
+To use raw mode, set `mode` after you create the component:
+
 ```ts
 import { AudioAnalysis, PBAudioAnalysisMode } from "@dcl/sdk/ecs";
 
 // Use raw values
-AudioAnalysis.createAudioAnalysis(audioEntity, PBAudioAnalysisMode.MODE_RAW);
+AudioAnalysis.createAudioAnalysis(audioEntity);
+AudioAnalysis.getMutable(audioEntity).mode = PBAudioAnalysisMode.MODE_RAW;
 ```
+
+{% hint style="warning" %}
+**📔 Note**: Don't pass `MODE_RAW` to `createAudioAnalysis` or `createOrReplaceAudioAnalysis`. Both currently ignore it and use the logarithmic mode instead.
+{% endhint %}
 
 ### Tuning the logarithmic mode
 
@@ -218,13 +225,15 @@ AudioAnalysis.createAudioAnalysis(
 
 ## Replace an existing component
 
-`createAudioAnalysis` fails if the entity already has an `AudioAnalysis` component. To swap modes or gains at runtime, use `createOrReplaceAudioAnalysis`, which has the same signature.
+`createAudioAnalysis` fails if the entity already has an `AudioAnalysis` component. To change the gains at runtime, use `createOrReplaceAudioAnalysis`, which has the same signature.
 
 ```ts
-// Switch to raw mode mid-scene
+// Make the reaction stronger mid-scene
 AudioAnalysis.createOrReplaceAudioAnalysis(
   audioEntity,
-  PBAudioAnalysisMode.MODE_RAW
+  PBAudioAnalysisMode.MODE_LOGARITHMIC,
+  10, // amplitudeGain
+  0.1 // bandsGain
 );
 ```
 
@@ -235,7 +244,7 @@ AudioAnalysis.createOrReplaceAudioAnalysis(
 Attaches an `AudioAnalysis` component to `entity`. Fails if a component is already present.
 
 - `entity` (`Entity`): the entity that owns the `AudioSource`, `AudioStream`, or `VideoPlayer` you want to analyze.
-- `mode` (`PBAudioAnalysisMode`, optional): `MODE_LOGARITHMIC` (default) or `MODE_RAW`.
+- `mode` (`PBAudioAnalysisMode`, optional): `MODE_LOGARITHMIC` (default). For `MODE_RAW`, see [Modes](#modes).
 - `amplitudeGain` (`number`, optional): logarithmic-mode amplitude multiplier. Default `5`.
 - `bandsGain` (`number`, optional): logarithmic-mode bands multiplier. Default `0.05`.
 

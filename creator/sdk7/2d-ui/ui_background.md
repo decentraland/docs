@@ -95,7 +95,7 @@ export const uiMenu = () => (
 A few properties are used to set a border around a UI entity. These properties exist on the `uiTransform` component. They each allow you to set either a single value for all sides of the border, or different values for each side.
 
 * `borderColor`: The color to use on the entity, as a [Color4](../3d-essentials/color-types.md) value.
-* `borderWidth`: The width of the border, as a number in pixels. It also supports values in percentages, for example `borderWidth: '2%'` will set the border width to 2% of the entity's width.
+* `borderWidth`: The width of the border, as a number in pixels. Don't use a percentage such as `borderWidth: '2%'`: it's ignored, and no border is drawn.
 * `borderRadius`: Use this property to give the corners of the entity a rounded border. It sets the radius of the corners in pixels.
 
 ```ts

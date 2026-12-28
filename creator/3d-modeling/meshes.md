@@ -49,7 +49,7 @@ Because Decentraland is an open world full of different scenes and objects that 
 > n represents the number of parcels that a scene occupies.
 
 - **Triangles:** n x 10000 Total amount of triangles for all the models in the scene.
-- **Height:** 330 meters, regardless of the number of parcels.
+- **Height:** `log2(n+1) x 20` meters in Genesis City (20 meters for 1 parcel, 46 for 4). 330 meters in Worlds, regardless of the number of parcels.
 - **File size:** 15 MB per parcel - 300 MB max Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn’t include files that aren’t uploaded, such as node.js packages.
 - **Max file size 50 MB per file** No individual file of any type in the scene can exceed 50 MB, no matter how many parcels the scene has.
 

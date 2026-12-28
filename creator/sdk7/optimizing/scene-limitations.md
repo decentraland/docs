@@ -6,11 +6,12 @@ description: >-
 
 # Scene Limits
 
-There are three kinds of limits. They have different consequences if you go over them:
+There are four kinds of limits. They have different consequences if you go over them:
 
 | Limit | What it covers | If you go over it |
 | --- | --- | --- |
-| [Guidelines per parcel](#guidelines-per-parcel) | Triangles, entities, meshes, materials, textures, height | You see a warning. The scene still publishes and loads, but may run slower. |
+| [Guidelines per parcel](#guidelines-per-parcel) | Triangles, entities, meshes, materials, textures | You see a warning. The scene still publishes and loads, but may run slower. |
+| [Height](#height) | How tall the scene is | Anything above the limit is cut off, on published scenes. |
 | [Mobile limits](#mobile-limits) | The same kinds of content and more, with fixed numbers for the whole scene | Over a hard limit, the scene doesn't load in the mobile app. |
 | [File limits](#file-limits) | The size and number of files you upload | You can't publish until you're under the limit. |
 
@@ -29,11 +30,8 @@ Below is the recommended maximum of each kind of content that your scene renders
 * **Bodies:** `n x 300` Amount of meshes in the scene.
 * **Materials:** `log2(n+1) x 20` Amount of materials in the scene. It includes materials imported as part of models.
 * **Textures:** `log2(n+1) x 10` Amount of textures in the scene. It includes textures imported as part of models.
-*   **Height:** `330 meters` Maximum height of the scene, regardless of how many parcels it occupies.
 
-    > Warning: Entities placed higher than 200 meters may suffer multiplayer sync issues. Keep any content that players interact with or that is synced between players below that height.
-
-    > Important: Only entities that are currently being rendered in the scene are counted for these guidelines. If your scene switches between 3D models, what matters is the rendered models at any point in time, not the total sum. Player avatars and any items brought by a player from outside the scene don't count either.
+> Important: Only entities that are currently being rendered in the scene are counted for these guidelines. If your scene switches between 3D models, what matters is the rendered models at any point in time, not the total sum. Player avatars and any items brought by a player from outside the scene don't count either.
 
 ### See your scene's numbers
 
@@ -48,6 +46,19 @@ You can expand this menu to view details.
 {% hint style="info" %}
 **💡 Tip**: For all the specific numbers per parcel count, see this [reference table](https://docs.google.com/spreadsheets/d/1BTm0C20PqdQDAN7vOQ6FpnkVncPecJt-EwTSNHzrsmg/edit#gid=0)
 {% endhint %}
+
+## Height
+
+The maximum height depends on where you publish:
+
+* **Genesis City:** `log2(n+1) x 20` meters. For example, a scene can be 20 meters tall on 1 parcel, 31 on 2, 46 on 4, 66 on 9, and 81 on 16.
+* **Worlds:** `330 meters`, regardless of how many parcels the scene occupies.
+
+{% hint style="warning" %}
+**📔 Note**: The height limit doesn't stop you from publishing, but anything above it isn't visible. The local preview always uses 330 meters, so a tall scene can look complete in preview and lose its top once you publish it to Genesis City.
+{% endhint %}
+
+Entities placed higher than 200 meters may suffer multiplayer sync issues. Keep any content that players interact with or that is synced between players below that height.
 
 ## Mobile limits
 

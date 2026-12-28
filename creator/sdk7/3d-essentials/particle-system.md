@@ -6,9 +6,25 @@ description: Add particle effects like fire, rain, sparks, and magic auras to yo
 
 Particle systems let you create dynamic visual effects by emitting and animating large numbers of small sprites. Use them to build fire, smoke, rain, snow, sparks, magic auras, explosions, and many other effects that would be impractical to achieve with static meshes.
 
+## In the Scene Editor
+
+Add a **Particle System** component to an entity and set its fields in the properties panel. See [Add Components](../../scene-editor/build/components.md#add-components).
+
+The **Rotation** section controls how particles are oriented and how they spin:
+
+* **Billboard**: each particle always faces the camera. On by default. Turn it off for particles that should tumble freely in 3D.
+* **Face Travel Direction**: each particle starts out pointing the way it's moving, like an arrow.
+* **Initial Rotation (deg)**: how each particle is rotated when it's born, per axis.
+* **Rotation Over Time (deg/sec)**: how fast it spins, per axis. Values are capped at 180 per axis.
+
+When **Use Texture** is on, two more dropdowns appear:
+
+* **Wrap Mode**: how the texture behaves past its edges. **Clamp** (the default) stretches the edge pixels, **Repeat** tiles it, **Mirror** tiles it with alternating flips.
+* **Filter Mode**: how the texture is sampled. **Bilinear** (the default) is smooth, **Point** is pixelated and good for pixel art, **Trilinear** smooths across mipmap levels.
+
 ## Adding a particle system
 
-To add a particle system to your scene, create an entity and attach the `ParticleSystem` component to it.
+To add a particle system to your scene from code, create an entity and attach the `ParticleSystem` component to it.
 
 ```ts
 import { engine, Transform, ParticleSystem } from '@dcl/sdk/ecs'

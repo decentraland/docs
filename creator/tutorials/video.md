@@ -26,5 +26,5 @@ The video series includes tutorials on:
 ## Additional Resources
 
 * [SDK Quick Start](../sdk7/getting-started/sdk-101.md)
-* [Scene Editor Essentials](../scene-editor/get-started/scene-editor-essentials.md)
+* [Scene Editor Essentials](../scene-editor/get-started/about-editor.md)
 * [Code Examples](examples.md)

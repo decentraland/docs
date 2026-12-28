@@ -18,7 +18,7 @@ You'll be asked to name your scene, and to choose a location to save it. The def
 
 ![The Create Project dialog, with a Project Name field, a Project Path field with a folder picker, and Cancel and Create buttons.](../../images/editor/new-scene-dialog.webp)
 
-Once you confirm these steps, the scene project will be created. This may take a minute or two, as it downloads dependencies and sets up a folder on your local machine with everything it needs. When done, your scene will be opened in the [Scene Editor](scene-editor-essentials.md).
+Once you confirm these steps, the scene project will be created. This may take a minute or two, as it downloads dependencies and sets up a folder on your local machine with everything it needs. When done, your scene will be opened in the [Scene Editor](about-editor.md).
 
 ### Start from a template
 

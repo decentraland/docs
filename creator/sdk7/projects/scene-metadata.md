@@ -4,7 +4,7 @@ description: Learn how to set up a scene and configure its metadata.
 
 # Scene Metadata
 
-A scene is a Decentraland project that is spatially delimited, and is mapped to one or several parcels. If a scene is deployed to the Decentraland Genesis City map, players can experience it by visiting the scene's coordinates. If a scene is deployed to a [World](../publishing/publishing-options.md#decentraland-worlds), players can visit it via URL.
+A scene is a Decentraland project that is spatially delimited, and is mapped to one or several parcels. If a scene is deployed to the Decentraland Genesis City map, players can experience it by visiting the scene's coordinates. If a scene is deployed to a [World](kinds-of-project.md#decentraland-worlds), players can visit it via URL.
 
 See [Files in a scene](../projects/scene-files.md) for a list of what files are used in a scene project.
 
@@ -373,7 +373,7 @@ When a smart wearable declares any of these permissions, the Explorer asks the p
 
 ## Scene parcels
 
-When [deploying](../publishing/publishing.md) a scene, the content is uploaded to the coordinates assigned in the scene configuration. A scene can include a single parcel, or a list of up to dozens of them.
+When [deploying](../../scene-editor/publish/publish-scene.md) a scene, the content is uploaded to the coordinates assigned in the scene configuration. A scene can include a single parcel, or a list of up to dozens of them.
 
 Edit this on the second tab of the scene menu in the Scene Editor.
 
@@ -491,7 +491,7 @@ Here are some more examples of valid values:
 
 ## Landscape terrain
 
-Scenes published to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds) are surrounded by an auto-generated landscape of grassland, trees, and sea. If this landscape doesn't match the aesthetics of your scene, for example a scene that floats in open water or in space, you can disable it. To do this, add the following field to your `scene.json` at root level:
+Scenes published to a [Decentraland World](kinds-of-project.md#decentraland-worlds) are surrounded by an auto-generated landscape of grassland, trees, and sea. If this landscape doesn't match the aesthetics of your scene, for example a scene that floats in open water or in space, you can disable it. To do this, add the following field to your `scene.json` at root level:
 
 ```json
 {
@@ -509,7 +509,7 @@ If the field is not set, it defaults to `true` and the landscape is displayed as
 
 ## World configuration
 
-When publishing to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds), you can configure several World-specific settings in your `scene.json` file using the `worldConfiguration` object.
+When publishing to a [Decentraland World](kinds-of-project.md#decentraland-worlds), you can configure several World-specific settings in your `scene.json` file using the `worldConfiguration` object.
 
 ### Basic World configuration
 

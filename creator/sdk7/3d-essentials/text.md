@@ -14,11 +14,16 @@ Text in Decentraland supports all _utf8_ characters, this includes oriental and 
 
 To add text as a label on an existing entity, a good practice is to create a second entity that has the `TextShape` component and set it as a child of the other entity.
 
-## Use the Scene Editor in Creator Hub
+## In the Scene Editor
 
 The easiest way to place text in-world is add a **Text** [Smart item](../../scene-editor/interactivity/smart-items.md) visually on the Scene Editor. You can then set all the available fields on the Scene Editor's UI.
 
-![](../../images/editor/text-smart-item.webp)
+![](../../images/editor/text-smart-item.webp)
+
+Two of the fields are easy to miss:
+
+* **Size**: the width (**W**) and height (**H**) of the text box, in meters. Alignment and padding are measured against this box.
+* **Text Wrapping**: breaks the text into new lines when it reaches the width set in **Size**. With it off, the text stays on one line.
 
 ## Create a text component
 

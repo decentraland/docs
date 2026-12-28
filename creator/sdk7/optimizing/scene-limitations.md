@@ -1,28 +1,26 @@
 ---
-description: How many things can I put on my scene?
+description: >-
+  How much content fits in a scene: the guidelines for each parcel, the hard
+  limits of the mobile app, and the file limits for publishing.
 ---
 
-# Scene Limitations
+# Scene Limits
 
-In order to improve performance in the metaverse, we have established a set of limits that every scene must follow. These limits are per-parcel. So the larger the scene, the higher these limits are set.
+There are three kinds of limits. They have different consequences if you go over them:
 
-When working with the [Creator Hub](../../scene-editor/get-started/editor-installation.md), you can see stats about the resources used by 3D models in your scene, together with the limits for your scene.
+| Limit | What it covers | If you go over it |
+| --- | --- | --- |
+| [Guidelines per parcel](#guidelines-per-parcel) | Triangles, entities, meshes, materials, textures, height | You see a warning. The scene still publishes and loads, but may run slower. |
+| [Mobile limits](#mobile-limits) | The same kinds of content and more, with fixed numbers for the whole scene | Over a hard limit, the scene doesn't load in the mobile app. |
+| [File limits](#file-limits) | The size and number of files you upload | You can't publish until you're under the limit. |
 
-![](../../images/editor/triangle-limit1.webp)
+Once your scene is published, only the mobile app acts on how much content it has. On a computer, the numbers are recommendations: what counts is that your scene runs smoothly. See [Performance Optimization](performance-optimization.md) for how to get there.
 
-You can expand this menu to view details.
+## Guidelines per parcel
 
-![](../../images/editor/triangle-limit2.webp)
+These guidelines help your scene run well for everyone, also next to other scenes. They grow with the number of parcels: the larger the scene, the more it can hold.
 
-{% hint style="info" %}
-**💡 Tip**: For a reference table of all specific numbers per parcel count, see:
-
-[Reference table](https://docs.google.com/spreadsheets/d/1BTm0C20PqdQDAN7vOQ6FpnkVncPecJt-EwTSNHzrsmg/edit#gid=0)
-{% endhint %}
-
-## Scene limitation rules
-
-Below are the maximum number of elements that a scene is allowed to render at the same time:
+Below is the recommended maximum of each kind of content that your scene renders at the same time:
 
 > _n_ represents the number of parcels that a scene occupies.
 
@@ -35,14 +33,69 @@ Below are the maximum number of elements that a scene is allowed to render at th
 
     > Warning: Entities placed higher than 200 meters may suffer multiplayer sync issues. Keep any content that players interact with or that is synced between players below that height.
 
-    > Important: Only entities that are currently being rendered in the scene are counted for these limits. If your scene switches between 3D models, what matters is the rendered models at any point in time, not the total sum. Player avatars and any items brought by a player from outside the scene don't count for calculating these limits either.
-* **Total file size:** In Genesis City -`15 MB per parcel - 300 MB max`. For Worlds, see [World size](scene-limitations.md#world-size). Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages. You can see the full list of files being published and their sizes before you confirm a deployment.
-* **File count:** `200 files per parcel` Total count of the files uploaded. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages.
-* **Max file size** `50 MB per file` No individual file of any type in the scene can exceed 50 MB. Small scenes are restricted further because the file mustn't exceed their Total File Size limit (For example, a single-parcel scene is limited to 15 MB total).
+    > Important: Only entities that are currently being rendered in the scene are counted for these guidelines. If your scene switches between 3D models, what matters is the rendered models at any point in time, not the total sum. Player avatars and any items brought by a player from outside the scene don't count either.
+
+### See your scene's numbers
+
+When working with the [Creator Hub](../../scene-editor/get-started/editor-installation.md), you can see stats about the resources used by 3D models in your scene, together with the guidelines for your scene.
+
+![](../../images/editor/triangle-limit1.webp)
+
+You can expand this menu to view details.
+
+![](../../images/editor/triangle-limit2.webp)
+
+{% hint style="info" %}
+**💡 Tip**: For all the specific numbers per parcel count, see this [reference table](https://docs.google.com/spreadsheets/d/1BTm0C20PqdQDAN7vOQ6FpnkVncPecJt-EwTSNHzrsmg/edit#gid=0)
+{% endhint %}
+
+## Mobile limits
+
+Phones have less memory and graphics power than computers, so the mobile app enforces limits of its own. They're fixed numbers for the whole scene: they don't grow with the number of parcels.
+
+- Over a **soft limit**, the mobile app shows a warning in its performance panel.
+- Over a **hard limit**, the mobile app doesn't load the scene.
+
+| Metric | Soft Limit | Hard Limit |
+| --- | --- | --- |
+| Triangles | 1,000,000 | 1,200,000 |
+| Entities | 4,800 | 6,000 |
+| Meshes (bodies) | 2,400 | 3,000 |
+| Geometries | 1,000 | 2,000 |
+| Materials | 400 | 500 |
+| Textures | 400 | 500 |
+| Colliders | 1,200 | 1,500 |
+| VFX emitters | 8 | 10 |
+| Live particles | 25,000 | 50,000 |
+| Light sources | 8 | 16 |
+| Shadow lights | 2 | 4 |
+| Content size | 120 MB | 150 MB |
+| External content | 40 MB | 50 MB |
+| Memory (process RSS) | 1,638 MB | 2,048 MB |
+| Draw calls | 1,000 | 2,000 |
+| Performance (higher is better) | 90% | 85% |
+
+A large scene can be within its guidelines per parcel and still be over a mobile limit. For example, 10,000 triangles per parcel add up to the 1,200,000 hard limit at 120 parcels. To see your scene's numbers on a phone, see [Measure performance on a phone](performance-optimization.md#measure-performance-on-a-phone).
+
+### Lights and particles
+
+The light rows count **authored** scene content, not what the engine ends up running. Each graphic profile activates only a budget of the nearest light sources (0 on Very Low up to 8 on High) and may disable shadows entirely — so a scene that authors 20 lights still pays their scene cost even though at most 8 emit light at once. Author to the limit, don't rely on the runtime budget.
+
+Particles are additionally capped at runtime: 5,000 particles per emitter and 50,000 per scene. Anything authored above those caps is silently clamped, so exceeding them only wastes scene budget.
+
+### Mesh compression
 
 {% hint style="warning" %}
-**📔 Note**: The file size and file count limits are enforced when deploying, exceeding them blocks the deployment. The other limits (triangles, entities, bodies, materials, textures, height) are soft limits: they're reported as warnings by the Creator Hub, but exceeding them mostly results in degraded performance rather than a hard failure. Treat them as strong recommendations.
+**📱 Draco-compressed meshes on the [mobile client](../../build-for-mobile/mobile-client/overview.md) require asset optimization.** glTF/GLB models that use [Draco](https://google.github.io/draco/) mesh compression load on the Decentraland mobile app only after they've been processed through the asset optimization pipeline. If your Draco-compressed models fail to load on mobile, verify they've been optimized — or export your models **without** Draco compression to avoid the step entirely. Other forms of glTF optimization (quantization, texture compression, mesh decimation) are unaffected.
 {% endhint %}
+
+## File limits
+
+These limits apply everywhere. The servers check them when you publish, and going over any of them blocks the publish:
+
+* **Total file size:** In Genesis City -`15 MB per parcel - 300 MB max`. For Worlds, see [World size](#world-size). Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages. You can see the full list of files being published and their sizes before you confirm a deployment.
+* **File count:** `200 files per parcel` Total count of the files uploaded. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages.
+* **Max file size** `50 MB per file` No individual file of any type in the scene can exceed 50 MB. Small scenes are restricted further because the file mustn't exceed their Total File Size limit (For example, a single-parcel scene is limited to 15 MB total).
 
 {% hint style="info" %}
 **💡 Tip**: Not all files in your scene project folder count for the file size limit, only those that are uploaded to servers. All of the contents of the _node\_modules_ folder, which are very large, are dependencies that are not uploaded and therefore don't count. The same applies to any files in the `/src` folder, since the source code is not uploaded.
@@ -50,13 +103,11 @@ Below are the maximum number of elements that a scene is allowed to render at th
 You can list any other files or folders you want to exclude from being uploaded in the `.dclignore` file in your project. Note that `.dclignore` also applies to the local preview, so don't list anything your scene actually loads. See [The dclignore file](../projects/scene-files.md#the-dclignore-file).
 {% endhint %}
 
-## Optimizing
+### World size
 
-See [Performance Optimization](../optimizing/performance-optimization.md) for tips about how you can keep your scene below these limits and make it run smoother for players.
+For scenes in Worlds, the total file size depends on your [World storage budget](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget) instead of on the number of parcels.
 
-{% hint style="info" %}
-**📱 Mobile**: The hard limits on this page apply to all clients, but mobile devices have less headroom than desktop. Aim to stay comfortably below these limits when targeting the [mobile app](../../build-for-mobile/mobile-client/overview.md), and prefer fewer triangles, fewer materials, and smaller textures.
-{% endhint %}
+All other guidelines in Worlds are per parcel, including triangles, materials, etc. Since adding more parcels to a world is free, you can add up to 100x100 parcels (10,000 total) to your scene, and have the corresponding guidelines for that parcel count.
 
 ## Scene boundaries
 
@@ -67,20 +118,6 @@ If the tip of a large object leaves the boundaries, this tip will be sliced off 
 A single parcel scene measures 16 meters x 16 meters. If the scene has multiple parcels, the dimensions vary depending on the arrangement of the parcels.
 
 It's possible to position entities underground, to either hide them or to have only a portion of them emerge. A scene can't have tunnels that go below the default ground height, players can't travel below the `y = 0` height.
-
-## Shader limitations
-
-3D models used in decentraland must use supported shaders and materials. See [3D model materials](../../3d-modeling/materials.md) for a list of supported shaders.
-
-## Mesh compression
-
-{% hint style="warning" %}
-**📱 Draco-compressed meshes on the [mobile client](../../build-for-mobile/mobile-client/overview.md) require asset optimization.** glTF/GLB models that use [Draco](https://google.github.io/draco/) mesh compression load on the Decentraland mobile app only after they've been processed through the asset optimization pipeline. If your Draco-compressed models fail to load on mobile, verify they've been optimized — or export your models **without** Draco compression to avoid the step entirely. Other forms of glTF optimization (quantization, texture compression, mesh decimation) are unaffected.
-{% endhint %}
-
-## Lighting
-
-The scene's lighting conditions can't be changed for all players from the default setting, although each individual player is free to change their own skybox settings from the Explorer UI.
 
 ## Texture size constraints
 
@@ -110,17 +147,10 @@ Examples of other valid sizes:
 **📔 Note**: Although textures of arbitrary sizes sometimes work, they are also often rendered with bugs and are more unstable. We strongly advise that all your textures match these sizes.
 {% endhint %}
 
-## World Size
+## Shader limitations
 
-Decentraland [Worlds](../publishing/publishing-options.md#decentraland-worlds) have different limitations, since they are loaded as single scenes.
+3D models used in decentraland must use supported shaders and materials. See [3D model materials](../../3d-modeling/materials.md) for a list of supported shaders.
 
-* Worlds published to Decentraland NAMEs draw from a storage budget that is shared across all the Worlds owned by the same wallet. Each NAME you own grants `100 MB`, each LAND parcel grants an additional `100 MB`, and every 2,000 MANA held grants another `100 MB`. You can distribute this budget between your Worlds however you like.
-* Worlds published to ENS domains have a limit of `36 MB` that cannot be expanded.
+## Lighting
 
-You can check how much of your budget is used and how much remains in the **Manage** section of the Creator Hub, or in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds). If you exceed your budget (for example after selling or transferring assets), you have 48 hours to free up space before your Worlds become inaccessible.
-
-See [Worlds Size Limit](../projects/kinds-of-project.md#size-limits) for more details.
-
-Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages. You can see the full list of files being published and their sizes before you confirm a deployment.
-
-All other limits in worlds are per parcel, including triangles, materials, etc. Since adding more parcels to a world is free, you can add up to 100x100 parcels (10,000 total) to your scene, and have the corresponding limits to that parcel count.
+Each player can change the time of day in their own settings. To set the sky, sun and fog that players see in your scene, see [Sky, sun and fog](../interactivity/skybox-control.md).

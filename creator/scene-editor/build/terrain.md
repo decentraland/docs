@@ -171,7 +171,7 @@ The highest point the ground can reach grows with your scene: 20 meters for one 
 
 ## What is saved in your scene
 
-The terrain is saved in the `assets/terrain` folder of your project: one ground model per parcel, with its collisions, plus models for the grass, water and scattered copies, and their textures. In the [entity tree](../get-started/scene-editor-essentials.md#the-entity-tree), a locked **Terrain** entity holds them.
+The terrain is saved in the `assets/terrain` folder of your project: one ground model per parcel, with its collisions, plus models for the grass, water and scattered copies, and their textures. In the [entity tree](../get-started/about-editor.md#the-entity-tree), a locked **Terrain** entity holds them.
 
 These are ordinary models. Published scenes show them without the Terrain tool, and so does anyone who opens your project with the tool turned off.
 
@@ -181,7 +181,7 @@ These are ordinary models. Published scenes show them without the Terrain tool, 
 
 ## Related pages
 
-- [Set the Ground](../get-started/scene-editor-essentials.md#set-the-ground): cover the scene with flat ground tiles instead.
+- [Set the Ground](../get-started/about-editor.md#set-the-ground): cover the scene with flat ground tiles instead.
 - [Import custom assets](import-items.md): use a terrain you modeled in another program.
 - [Water](../interactivity/smart-items.md#water): water surfaces that splash when players walk into them.
 - [Spawn Areas](spawn-areas.md): choose where players appear on your terrain.

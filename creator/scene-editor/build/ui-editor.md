@@ -117,7 +117,7 @@ Content placed outside the safe area is not hidden, it is drawn past the outline
 **Interactable Safe Area** clears the mobile client's left-hand column of controls, but it shares its right edge with the device area, so the action buttons in the bottom-right corner are drawn over it by design. Keep those corners free. See [Where the client controls live](../../build-for-mobile/develop/safe-area.md#where-the-client-controls-live).
 
 {% hint style="warning" %}
-**📔 Note**: These guides are an approximation for the editor only. The real areas are reported by the client at runtime and vary by device, so always confirm on a real phone. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md).
+**📔 Note**: These guides are an approximation for the editor only. The real areas are reported by the client at runtime and vary by device, so always confirm on a real phone. See [Preview on mobile](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone).
 {% endhint %}
 
 ## Customize the mobile controls
@@ -203,7 +203,7 @@ If your scene has a single `src/ui.tsx` file, the editor removes it every time i
 
 To keep UI that you write in code in a scene that also has editor UIs, put it in its own module outside `src/ui/`, and never in `src/ui.tsx`. The generated `src/ui/index.tsx` already uses the scene's main UI renderer, so register your coded UI as an extra one with `ReactEcsRenderer.addUiRenderer()`. See [Multiple UI modules](../../sdk7/2d-ui/onscreen-ui.md#multiple-ui-modules).
 
-Because these are ordinary files, you can open them in your [code editor](../code/overview.md) at any time. See [UI](../../sdk7/2d-ui/) for what the underlying code does.
+Because these are ordinary files, you can open them in your [code editor](../code/overview.md) at any time. See [UI](../../create-a-scene/ui.md) for what the underlying code does.
 
 ## Code the editor can't edit
 
@@ -213,6 +213,6 @@ The rest of the GUI around it keeps working normally.
 
 ## Related pages
 
-* [UI](../../sdk7/2d-ui/): writing scene UI in code.
+* [UI](../../create-a-scene/ui.md): writing scene UI in code.
 * [Combine with code](../code/overview.md): open your scene in a code editor.
 * [Entities and Components](components.md): the 3D side of the editor.

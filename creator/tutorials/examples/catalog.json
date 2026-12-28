@@ -723,6 +723,27 @@
 			"fileName": "published-games/my-dear-pet.md"
 		},
 		{
+			"id": "raft-game",
+			"name": "Raft Game",
+			"description": "Single-player survival on a raft, with fishing, scavenging, crafting, and building.",
+			"category": "published-games",
+			"tags": [
+				"game",
+				"progression"
+			],
+			"developer": "dcl-regenesislabs",
+			"maintainer": "dcl-regenesislabs",
+			"maintenance": "decentraland",
+			"source": "https://github.com/dcl-regenesislabs/raft-game",
+			"realm": "raft.dcl.eth",
+			"license": {
+				"status": "unknown"
+			},
+			"highlights": [],
+			"page": "./published-games/raft-game.md",
+			"fileName": "published-games/raft-game.md"
+		},
+		{
 			"id": "tower-of-madness",
 			"name": "Tower of Madness",
 			"description": "Timed platforming through changing tower sections, with asset preloading and a skippable camera tour of the level.",
@@ -782,6 +803,30 @@
 			],
 			"page": "./published-games/tower-of-madness.md",
 			"fileName": "published-games/tower-of-madness.md"
+		},
+		{
+			"id": "venetian-hunt",
+			"name": "Venetian Hunt",
+			"description": "Multiplayer prop hunt in timed rounds, with server-assigned roles and server-validated shots.",
+			"category": "published-games",
+			"tags": [
+				"game",
+				"multiplayer",
+				"multiplayer-server",
+				"timed-rounds",
+				"combat"
+			],
+			"developer": "dcl-regenesislabs",
+			"maintainer": "dcl-regenesislabs",
+			"maintenance": "decentraland",
+			"source": "https://github.com/dcl-regenesislabs/venetian-hunt",
+			"realm": "venetianhunt.dcl.eth",
+			"license": {
+				"status": "unknown"
+			},
+			"highlights": [],
+			"page": "./published-games/venetian-hunt.md",
+			"fileName": "published-games/venetian-hunt.md"
 		},
 		{
 			"id": "asset-loading",

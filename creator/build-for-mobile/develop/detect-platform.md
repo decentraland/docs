@@ -56,7 +56,7 @@ You can also use the same pattern to:
 
 * Show or hide on-screen instructions tailored to each input method.
 * Replace small clickable elements with larger touch targets on mobile.
-* Disable input bindings that are not easily available on mobile (see [Input on mobile](input-on-mobile.md)).
+* Disable input bindings that are not easily available on mobile (see [Clicks, taps and buttons](../../sdk7/interactivity/button-events/click-events.md#on-phones)).
 
 ## Checking the raw platform value
 
@@ -83,8 +83,11 @@ switch (platform) {
 }
 ```
 
+## Know which client the player uses
+
+`getExplorerInformation()` returns the platform together with an `agent`, the name of the client, for example `unity-explorer`. See [Get player platform](../../sdk7/interactivity/runtime-data.md#get-player-platform).
+
 ## Related
 
-* [Mobile safe area](safe-area.md)
-* [UI best practices for mobile](ui-best-practices.md)
+* [Fit every screen](safe-area.md)
 * [On-screen UI](../../sdk7/2d-ui/onscreen-ui.md)

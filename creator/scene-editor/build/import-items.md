@@ -141,7 +141,7 @@ The toolbar above the files helps you find what you need:
 - **Search**: type part of a file name.
 - **Type filters**: labelled pills that show only models, images, audio, video, and so on.
 - **Breadcrumb**: shows where you are when you're inside a subfolder.
-- **Game plan and promo page**: two icons in the header of the folder tree. They open your scene's `design/gdd.md` file in your code editor and its `promote/index.html` page in your browser. If your scene doesn't have them yet, they start the matching [quick action of the AI Assistant](../code/ai-assistant.md#plan-or-promote-your-game).
+- **Game plan and promo page**: two icons in the header of the folder tree. They open your scene's `design/gdd.md` file in your code editor and its `promote/index.html` page in your browser. If your scene doesn't have them yet, they start the matching [quick action of the AI Assistant](../../sdk7/getting-started/vibe-coding.md#plan-or-promote-your-game).
 
 While you search or filter, every folder stays in the tree. Folders with matches show how many they contain, and folders without matches are dimmed. The number of results appears above the files, with a **Clear** link to reset the search.
 
@@ -190,7 +190,7 @@ When you rename or move a file, the items in your scene that use it are updated 
 All of these changes go into the undo history, so press Ctrl+Z (Cmd+Z on Mac) to take one back.
 
 {% hint style="info" %}
-**💡 Tip**: Double-click a file while the [AI Assistant](../code/ai-assistant.md#point-at-an-asset-in-your-prompt) is open to mention it in your next message.
+**💡 Tip**: Double-click a file while the [AI Assistant](../../sdk7/getting-started/vibe-coding.md#point-at-an-asset-in-your-prompt) is open to mention it in your next message.
 {% endhint %}
 
 {% hint style="warning" %}

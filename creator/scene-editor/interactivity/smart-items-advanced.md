@@ -141,8 +141,8 @@ The **Triggers** component defines trigger events, these activate actions when a
 - **On Global Click**: When the player clicks the pointer anywhere, without needing to point at the item.
 - **On Global Primary**: When the player presses the Primary (E) button anywhere.
 - **On Global Secondary**: When the player presses the Secondary (F) button anywhere.
-- **Player Enters Area**: When the player enters an area. See [Trigger Area](trigger-area.md)
-- **Player Leaves Area**: When the player leaves an area. See [Trigger Area](trigger-area.md)
+- **Player Enters Area**: When the player enters an area. See [Trigger Area](../../sdk7/3d-essentials/trigger-areas.md)
+- **Player Leaves Area**: When the player leaves an area. See [Trigger Area](../../sdk7/3d-essentials/trigger-areas.md)
 - **On Spawn**: When the scene starts, or the item is spawned in the scene. See [Trigger on spawn](smart-items-advanced.md#trigger-on-spawn)
 - **On Delay**: When a **Start Delay** action on the item finishes its countdown.
 - **On Loop**: On every iteration of a **Start Loop** action on the item.

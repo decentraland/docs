@@ -32,7 +32,7 @@ To move a player to another set of coordinates inside the current scene, use the
 
 ## Teleport to a WORLD
 
-To send a player to a scene that is not published on the open Genesis City map, but instead to an isolated [Decentraland WORLD](../publishing/publishing-options.md#decentraland-worlds), pass a `realm` to `teleportTo()`.
+To send a player to a scene that is not published on the open Genesis City map, but instead to an isolated [Decentraland WORLD](../projects/kinds-of-project.md#decentraland-worlds), pass a `realm` to `teleportTo()`.
 
 ```ts
 import { teleportTo } from "~system/RestrictedActions"

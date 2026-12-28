@@ -27,7 +27,7 @@ Let's build Decentraland together!
 
 All creators are welcome! In Decentraland you have a wide range of Creative possibilities, for people of different talents and skill levels!
 
-Decentraland is available on desktop (Windows and macOS) and on mobile devices (iOS and Android). Players move seamlessly between clients with the same account, avatar, and inventory — which means your scenes need to work well for everyone, regardless of the device they're playing on. Throughout this guide you'll find recommendations on how to design, build, and test your scenes so they work great on every supported platform. For mobile-specific guidance, see [Building for Mobile](build-for-mobile/mobile-client/overview.md).
+Decentraland is available on desktop (Windows and macOS) and on mobile devices (iOS and Android). Players move seamlessly between clients with the same account, avatar, and inventory — which means your scenes need to work well for everyone, regardless of the device they're playing on. Throughout this guide you'll find recommendations on how to design, build, and test your scenes so they work great on every supported platform. To see how your scene plays on a phone, start with [Decentraland on mobile](build-for-mobile/mobile-client/overview.md).
 
 ## The Creator Hub
 
@@ -43,7 +43,7 @@ Wearables are items of clothing that player avatars can wear. These are sold as 
 
 Learn everything about [Creating wearables](wearables-and-emotes/wearables/creating-wearables.md).
 
-You can also combine a wearable with code from the SDK to create a [smart wearable](sdk7/projects/smart-wearables.md). This turns on a global scene whenever the player puts on the wearable. See [Kinds of project](sdk7/projects/kinds-of-project.md) to better understand the different options.
+You can also combine a wearable with code from the SDK to create a [smart wearable](sdk7/projects/smart-wearables.md). This turns on a global scene whenever the player puts on the wearable. See [LAND or World](sdk7/projects/kinds-of-project.md) to better understand the different options.
 
 ## Emotes
 
@@ -109,11 +109,11 @@ To make your scene interactive:
 You don't need to own any tokens to start building your scene with the Scene Editor. To publish your scene, you can chose from the following options:
 
 - **LAND in Genesis City**: This is the main open world in Decentraland, which is split up in 16x16 meter parcels. Buy one or several adjacent parcels in the [Marketplace](https://decentraland.org/marketplace/lands), and deploy your scene there.
-- **Decentraland Worlds**: [Worlds](sdk7/publishing/publishing-options.md#decentraland-worlds) are your own spaces in the metaverse. All you need is to own a [Decentraland name](https://decentraland.org/marketplace/names/claim), and you can publish a scene as big as you want!
+- **Decentraland Worlds**: [Worlds](sdk7/projects/kinds-of-project.md#decentraland-worlds) are your own spaces in the metaverse. All you need is to own a [Decentraland name](https://decentraland.org/marketplace/names/claim), and you can publish a scene as big as you want!
 
-See [Kinds of project](sdk7/projects/kinds-of-project.md) to better understand the different options.
+See [LAND or World](sdk7/projects/kinds-of-project.md) to better understand the different options.
 
-See [publishing](sdk7/publishing/publishing.md) for details and special options when publishing a scene, to either Genesis City or Worlds.
+See [Publish your scene](scene-editor/publish/publish-scene.md) for details and special options when publishing a scene, to either Genesis City or Worlds.
 
 ## Earn in Decentraland
 

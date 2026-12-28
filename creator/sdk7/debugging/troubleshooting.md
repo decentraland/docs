@@ -108,7 +108,7 @@ The Worlds server counts everything you have deployed in all your Worlds, minus 
 - Free space: unpublish another World, or other scenes of this World, from the [Manage page](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget) of the Creator Hub.
 - Or grow your budget: get more NAMEs, LAND or MANA.
 
-Being over budget also starts the 48-hour grace period for your other Worlds. See [Worlds size limits](../projects/kinds-of-project.md#size-limits).
+Being over budget also starts the 48-hour grace period for your other Worlds. See [Worlds size limits](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget).
 
 This only applies to Worlds on Decentraland NAMEs. Worlds on ENS domains have a fixed limit per World.
 
@@ -160,8 +160,8 @@ The low Level of Detail (LOD) versions of your assets, used to render the scene 
 
 #### Issue: My scene vanished entirely
 
-- If the scene is in a World: your Worlds storage budget may be exceeded, for example after selling or transferring NAMEs, LAND, or MANA. You have 48 hours to free up space or increase your budget before your Worlds become inaccessible. Check your budget in the **Manage** tab of the Creator Hub or in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds), then republish. See [Worlds size limits](../projects/kinds-of-project.md#size-limits).
-- If the scene is on LAND: someone with deploy permissions may have published a new scene over your parcels, which erases the previous content. See [scene overwriting](../publishing/publishing.md#scene-overwriting).
+- If the scene is in a World: your Worlds storage budget may be exceeded, for example after selling or transferring NAMEs, LAND, or MANA. You have 48 hours to free up space or increase your budget before your Worlds become inaccessible. Check your budget in the **Manage** tab of the Creator Hub or in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds), then republish. See [Worlds size limits](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget).
+- If the scene is on LAND: someone with deploy permissions may have published a new scene over your parcels, which erases the previous content. See [scene overwriting](../../scene-editor/publish/publish-scene.md#scene-overwriting).
 - In rare cases, content that violates Decentraland's content policy can be denylisted from the content servers. If you believe this happened by mistake, reach out through the [Decentraland Discord](https://decentraland.org/discord).
 
 #### Issue: My scene has poor FPS in production, even though it runs smoothly in preview.

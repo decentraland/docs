@@ -187,7 +187,7 @@ The number of active lights in a scene is capped at one per parcel, with a maxim
 
 - Low quality: no scene lights at all
 - Medium and High quality: the per-scene cap above applies. These presets also set a separate rendering limit (6 on Medium, 10 on High), but it doesn't raise the per-scene cap.
-- Mobile: the app has its own presets, from no scene lights on Very Low up to 8 lights on High. See [Lights and particles on mobile](../../build-for-mobile/develop/optimize-performance.md#lights-and-particles).
+- Mobile: the app has its own presets, from no scene lights on Very Low up to 8 lights on High. See [Lights and particles on mobile](../optimizing/scene-limitations.md#lights-and-particles).
 
 The quality settings slider can lower a preset's rendering limit further.
 

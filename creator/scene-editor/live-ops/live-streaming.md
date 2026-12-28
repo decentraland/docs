@@ -39,7 +39,7 @@ Once your scene is published, you can enter as a user with admin permissions and
 {% endhint %}
 
 {% hint style="info" %}
-**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens) for more details.
+**💡 Tip**: If you add multiple Video Screens to show the same video, configure all but one's source to point to the same screen, see [Multiple Video Screens](../../sdk7/media/video-playing.md#show-the-same-video-on-several-screens) for more details.
 {% endhint %}
 
 ## DCL Cast (easy)
@@ -198,7 +198,7 @@ You should be able to paste a URL pointing to a video from most popular video st
 
 To stream from a video file you have on your local machine, the easiest path is to upload this video to a public Google Drive and paste the link.
 
-- The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#about-external-streaming).
+- The URL must be `https`. See [About External Streaming](../../sdk7/media/video-playing.md#stream-from-a-url).
 - Recommended providers include [Vimeo](https://vimeo.com/), [Bunny](https://bunny.net), [Livepeer Studio](https://livepeer.studio/) and [Serraform](https://serraform.gitbook.io/streaming-docs/guides/decentraland-playback).
 - Tips for encoder setup: [Setting up OBS for successful streaming](../../sdk7/media/video-playing.md#setting-up-obs-for-successful-streaming).
 

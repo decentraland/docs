@@ -17,9 +17,16 @@ There are different types of supported materials:
 - PBR (Physically Based Rendering): The most common kind of material in Decentraland. It supports plain colors or textures, and different properties like metallic, emissive, transparency, etc. Read more about [PBR](https://en.wikipedia.org/wiki/Physically_based_rendering).
 - Basic materials: They don't respond to lights and shadows, which makes them ideal for displaying billboard images.
 
-## Use the Scene Editor in Creator Hub
+## In the Scene Editor
 
 The easiest way to give an entity a Material is to use the Scene Editor. You can add a **Material** component to your entity and then configure all of the available fields on the Scene Editor UI. See [Add Components](../../scene-editor/build/components.md#add-components).
+
+Some of the settings behave in a way that isn't obvious from the field name:
+
+* **Color Alpha**: the opacity of the main **Color**, from 0 to 1. It has no effect while **Transparency Mode** is **Opaque**.
+* **Alpha test**: the cutoff where a pixel becomes invisible. It only appears when **Transparency Mode** is **Alpha test** or **Alpha test & blend**, since those are the only modes that use it.
+* **None**: color dropdowns offer a **None** entry that clears the color, and the texture **Type** dropdown offers **None** to remove a texture.
+* **UI textures**: a material that your code gives a UI texture shows the texture **Type** **UiTexture** and its **UI canvas entity**, read only. Saving keeps the texture as it is. Likewise, a **Mesh Renderer** that uses a mesh from a glTF model shows the **Gltf** shape, with its **Path** and **Mesh name** read only.
 
 ## Add a material
 
@@ -190,7 +197,7 @@ Material.setPbrMaterial(myEntity, {
 
 Use this feature to cover a large surface with a tiled pattern. For example, repeat the following image:
 
-![](../../images/editor/tiles.webp)
+![](../../images/editor/tiles.webp)
 
 ```ts
 Material.setPbrMaterial(myEntity, {
@@ -202,7 +209,7 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-![](../../images/editor/tiles-in-scene.webp)
+![](../../images/editor/tiles-in-scene.webp)
 
 In the example below, the texture uses a _mirror_ wrap mode, and each repetition of the texture takes only 1/4 of the surface. This means that we'll see 4 copies of the image, mirrored against each other on both axis.
 
@@ -368,7 +375,7 @@ Use a separate image file for the normal map, even if it looks identical to the 
 **📔 Note**: Normal maps set via `bumpTexture` are not rendered on the mobile app.
 {% endhint %}
 
-![](../../images/editor/wood-bump.webp)
+![](../../images/editor/wood-bump.webp)
 
 The `emissiveTexture` can accentuate glow on certain parts of a material, to achieve very interesting effects.
 
@@ -496,7 +503,7 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-![](../../images/avatarTexture.webp)
+![](../../images/avatarTexture.webp)
 
 You can fetch the portrait of any Decentraland player, even if they're not currently connected, and even if they don't have a claimed Decentraland name.
 
@@ -520,7 +527,7 @@ Material.setPbrMaterial(meshEntity, {
 
 If a material uses a .png texture that includes transparency, it will be opaque by default, but you can activate its transparency by setting the `transparencyMode` to `MaterialTransparencyMode.MTM_ALPHA_BLEND`.
 
-![](../../images/editor/transparent-image.webp)
+![](../../images/editor/transparent-image.webp)
 
 ```typescript
 Material.setPbrMaterial(floor, {
@@ -564,7 +571,7 @@ When using an [unlit material](materials.md#unlit-materials), you can add an `al
 **📔 Note**: Paint the mask white where the material should show and black where it should disappear. The client reads the brightness of the mask's color channels, not its alpha channel, so any channel at full value counts as opaque: a pure red mask is opaque too. Don't reuse your color texture as its own mask, or every dark pixel in it turns transparent and eats your outlines and shading.
 {% endhint %}
 
-![](../../images/circular-video-screen.webp)
+![](../../images/circular-video-screen.webp)
 
 ```ts
 // Cut a screen down to a circle with a mask image

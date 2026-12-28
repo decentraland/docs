@@ -168,7 +168,7 @@ Images in a published scene are resized before they reach the player. How large 
 
 | Where the scene is published | Largest sky image |
 | --- | --- |
-| A [World](../publishing/publishing-options.md#decentraland-worlds) | 4096x2048 pixels |
+| A [World](../projects/kinds-of-project.md#decentraland-worlds) | 4096x2048 pixels |
 | Genesis City | 1024x512 pixels |
 
 To get the larger size in a World:

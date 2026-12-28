@@ -179,7 +179,7 @@ Your test scene should include at least **one game interaction**, preferably fro
 
 Keep the scope small. **We are not asking you to build the vertical slice before you are funded.**
 
-Publish the test scene to your own Decentraland World. See [Publishing Options](../sdk7/publishing/publishing-options.md) for how to do this.
+Publish the test scene to your own Decentraland World. See [LAND or World](../sdk7/projects/kinds-of-project.md) for how to do this.
 
 Before you apply, make sure your repository contains:
 

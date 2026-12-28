@@ -52,7 +52,7 @@ If you have a preview window open running your scene, whenever you change the co
 
 ## Using AI
 
-The Creator Hub has a built-in [AI Assistant](ai-assistant.md) that sees your open scene and edits it for you, without leaving the app. It is an experimental feature, turned off by default.
+The Creator Hub has a built-in [AI Assistant](../../sdk7/getting-started/vibe-coding.md#ai-assistant) that sees your open scene and edits it for you, without leaving the app. It runs a coding CLI that you install and sign into, see [Connect a coding CLI](../../sdk7/getting-started/vibe-coding.md#connect-a-coding-cli).
 
 You can also leverage AI assistants like Cursor or Claude Code to help you write scene code. For example to use Cursor, do this:
 

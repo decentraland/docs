@@ -9,9 +9,24 @@ redirects:
   3d-modeling/materials: 3d-modeling/materials.md
   3d-modeling/meshes: 3d-modeling/meshes.md
   3d-modeling/textures: 3d-modeling/textures.md
+  build-for-mobile: build-for-mobile/mobile-client/overview.md
+  build-for-mobile/develop: create-a-scene/ui.md
+  build-for-mobile/develop/detect-platform: build-for-mobile/develop/detect-platform.md
+  build-for-mobile/develop/input-on-mobile: sdk7/interactivity/button-events/click-events.md
+  build-for-mobile/develop/optimize-performance: sdk7/optimizing/scene-limitations.md
+  build-for-mobile/develop/preview-on-mobile: sdk7/getting-started/preview-scene.md
+  build-for-mobile/develop/safe-area: build-for-mobile/develop/safe-area.md
+  build-for-mobile/develop/ui-best-practices: build-for-mobile/develop/safe-area.md
+  build-for-mobile/mobile-client: create-a-scene/plan.md
+  build-for-mobile/mobile-client/hardware-requirements: build-for-mobile/mobile-client/overview.md
+  build-for-mobile/mobile-client/missing-features: build-for-mobile/mobile-client/missing-features.md
+  build-for-mobile/mobile-client/overview: build-for-mobile/mobile-client/overview.md
+  build-for-mobile/mobile-client/sample-scenes: build-for-mobile/mobile-client/overview.md
+  build-for-mobile/publish: create-a-scene/publish.md
+  build-for-mobile/publish/get-featured: sdk7/publishing/make-discoverable.md
+  build-for-mobile/publish/ios-curation: build-for-mobile/publish/ios-curation.md
   builder/scene-limitations: sdk7/optimizing/scene-limitations.md
   creator-fund/program-rules: earn/program-rules.md
-  studio-onboarding: earn/studio-onboarding.md
   design-experience/design-games: sdk7/design-experience/design-games.md
   design-experience/mvp-guidelines: sdk7/design-experience/mvp-guidelines.md
   design-experience/ux-ui-guide: sdk7/design-experience/ux-ui-guide.md
@@ -48,7 +63,7 @@ redirects:
   development-guide/performance-optimization: sdk7/optimizing/performance-optimization.md
   development-guide/preview-scene: sdk7/getting-started/preview-scene.md
   development-guide/publishing: sdk7/publishing/publishing.md
-  development-guide/publishing-permissions: sdk7/publishing/publishing-options.md
+  development-guide/publishing-permissions: sdk7/projects/kinds-of-project.md
   development-guide/raycasting: sdk7/interactivity/raycasting.md
   development-guide/remote-scene-considerations: sdk7/networking/serverless-multiplayer.md
   development-guide/scene-analytics: sdk7/other/scene-analytics.md
@@ -57,14 +72,14 @@ redirects:
   development-guide/scene-limitations: sdk7/optimizing/scene-limitations.md
   development-guide/scene-metadata: sdk7/projects/scene-metadata.md
   development-guide/scene/libraries/manage-dependencies: sdk7/libraries/manage-dependencies.md
-  development-guide/sdk-101: sdk7/getting-started/SDK-101.md
+  development-guide/sdk-101: sdk7/getting-started/sdk-101.md
   development-guide/sdk7/3d-model-animations: sdk7/3d-essentials/3d-model-animations.md
   development-guide/sdk7/advanced-button-events: sdk7/interactivity/button-events/advanced-button-events.md
-  development-guide/sdk7/alpha-testing-guidelines: sdk7/releases/alpha-testing-guidelines.md
+  development-guide/sdk7/alpha-testing-guidelines: create-a-scene/get-started.md
   development-guide/sdk7/async-functions: sdk7/programming-patterns/async-functions.md
   development-guide/sdk7/audio-streaming: sdk7/media/audio-streaming.md
   development-guide/sdk7/authoritative-server: sdk7/networking/authoritative-servers.md
-  development-guide/sdk7/beta-testing-guidelines: sdk7/releases/alpha-testing-guidelines.md
+  development-guide/sdk7/beta-testing-guidelines: create-a-scene/get-started.md
   development-guide/sdk7/camera: sdk7/3d-essentials/camera.md
   development-guide/sdk7/cli: sdk7/getting-started/using-the-cli.md
   development-guide/sdk7/click-events: sdk7/interactivity/button-events/click-events.md
@@ -99,11 +114,11 @@ redirects:
   development-guide/sdk7/npc-avatars: sdk7/interactivity/avatars/npc-avatars.md
   development-guide/sdk7/onscreen-ui: sdk7/2d-ui/onscreen-ui.md
   development-guide/sdk7/performance-optimization: sdk7/optimizing/performance-optimization.md
-  development-guide/sdk7/player-avatar: sdk7/interactivity/avatars/README.md
+  development-guide/sdk7/player-avatar: create-a-scene/players-and-npcs.md
   development-guide/sdk7/portable-experiences: sdk7/projects/portable-experiences.md
   development-guide/sdk7/preview-scene: sdk7/getting-started/preview-scene.md
   development-guide/sdk7/publishing: sdk7/publishing/publishing.md
-  development-guide/sdk7/publishing-permissions: sdk7/publishing/publishing-options.md
+  development-guide/sdk7/publishing-permissions: sdk7/projects/kinds-of-project.md
   development-guide/sdk7/querying-components: sdk7/architecture/querying-components.md
   development-guide/sdk7/raycasting: sdk7/interactivity/raycasting.md
   development-guide/sdk7/register-callback: sdk7/interactivity/button-events/register-callback.md
@@ -115,7 +130,7 @@ redirects:
   development-guide/sdk7/scene-files: sdk7/projects/scene-files.md
   development-guide/sdk7/scene-limitations: sdk7/optimizing/scene-limitations.md
   development-guide/sdk7/scene-metadata: sdk7/projects/scene-metadata.md
-  development-guide/sdk7/sdk-101: sdk7/getting-started/SDK-101.md
+  development-guide/sdk7/sdk-101: sdk7/getting-started/sdk-101.md
   development-guide/sdk7/second-layer: sdk7/blockchain/second-layer.md
   development-guide/sdk7/serverless-multiplayer: sdk7/networking/serverless-multiplayer.md
   development-guide/sdk7/shape-components: sdk7/3d-essentials/shape-components.md
@@ -126,7 +141,7 @@ redirects:
   development-guide/sdk7/subscribe-to-changes: sdk7/architecture/subscribe-to-changes.md
   development-guide/sdk7/system-based-events: sdk7/interactivity/button-events/system-based-events.md
   development-guide/sdk7/systems: sdk7/architecture/systems.md
-  development-guide/sdk7/testing-guidelines: sdk7/releases/alpha-testing-guidelines.md
+  development-guide/sdk7/testing-guidelines: create-a-scene/get-started.md
   development-guide/sdk7/text: sdk7/3d-essentials/text.md
   development-guide/sdk7/trigger-areas: sdk7/3d-essentials/trigger-areas.md
   development-guide/sdk7/troubleshooting: sdk7/debugging/troubleshooting.md
@@ -158,7 +173,7 @@ redirects:
   editor/make-any-item-smart: scene-editor/interactivity/make-any-item-smart.md
   editor/manage-dependencies: sdk7/libraries/manage-dependencies.md
   editor/manage-scenes: scene-editor/get-started/manage-scenes.md
-  editor/nfts: scene-editor/build/nfts.md
+  editor/nfts: sdk7/media/display-a-certified-nft.md
   editor/preview-scene: sdk7/getting-started/preview-scene.md
   editor/publishing: sdk7/publishing/publishing.md
   editor/smart-items: scene-editor/interactivity/smart-items.md
@@ -176,36 +191,324 @@ redirects:
   rewards/overview: rewards/overview.md
   rewards/tx: rewards/transactions.md
   rewards/users: rewards/users-and-roles.md
+  scene-editor: create-a-scene/get-started.md
+  scene-editor/build: create-a-scene/build-the-space.md
+  scene-editor/build/avatars-and-npcs: sdk7/interactivity/avatars/npc-avatars.md
   scene-editor/build/components: scene-editor/build/components.md
   scene-editor/build/import-assets: scene-editor/build/import-items.md
-  scene-editor/build/nfts: scene-editor/build/nfts.md
+  scene-editor/build/import-items: scene-editor/build/import-items.md
+  scene-editor/build/nfts: sdk7/media/display-a-certified-nft.md
+  scene-editor/build/optimize-models: scene-editor/build/optimize-models.md
+  scene-editor/build/spawn-areas: scene-editor/build/spawn-areas.md
+  scene-editor/build/terrain: scene-editor/build/terrain.md
+  scene-editor/build/ui-editor: scene-editor/build/ui-editor.md
+  scene-editor/code: create-a-scene/scene-code.md
+  scene-editor/code/ai-assistant: sdk7/getting-started/vibe-coding.md
   scene-editor/code/overview: scene-editor/code/overview.md
   scene-editor/code/reference-items: scene-editor/code/reference-items.md
+  scene-editor/code/script-component: scene-editor/code/script-component.md
+  scene-editor/configure: create-a-scene/publish.md
+  scene-editor/configure/scene-settings: scene-editor/configure/scene-settings.md
   scene-editor/configure/settings: scene-editor/configure/scene-settings.md
+  scene-editor/editor-faqs: scene-editor/faq/README.md
+  scene-editor/extend-with-code: create-a-scene/scene-code.md
+  scene-editor/extend-with-code/ai-assistant: sdk7/getting-started/vibe-coding.md
+  scene-editor/extend-with-code/overview: scene-editor/code/overview.md
+  scene-editor/extend-with-code/reference-items: scene-editor/code/reference-items.md
+  scene-editor/extend-with-code/script-component: scene-editor/code/script-component.md
   scene-editor/faq: scene-editor/faq/README.md
-  scene-editor/get-started/essentials: scene-editor/get-started/scene-editor-essentials.md
+  scene-editor/get-started: create-a-scene/get-started.md
+  scene-editor/get-started/about-editor: scene-editor/get-started/about-editor.md
+  scene-editor/get-started/editor-installation: scene-editor/get-started/editor-installation.md
+  scene-editor/get-started/essentials: scene-editor/get-started/about-editor.md
   scene-editor/get-started/install: scene-editor/get-started/editor-installation.md
+  scene-editor/get-started/manage-scenes: scene-editor/get-started/manage-scenes.md
+  scene-editor/get-started/migrate-from-web: scene-editor/get-started/migrate-from-web.md
   scene-editor/get-started/migrate-into-creator-hub: scene-editor/get-started/migrate-from-web.md
   scene-editor/get-started/overview: scene-editor/get-started/about-editor.md
+  scene-editor/get-started/scene-editor-essentials: scene-editor/get-started/about-editor.md
+  scene-editor/interactivity: create-a-scene/interactivity.md
   scene-editor/interactivity/advanced: scene-editor/interactivity/smart-items-advanced.md
   scene-editor/interactivity/custom-items: scene-editor/interactivity/custom-items.md
   scene-editor/interactivity/make-any-item-smart: scene-editor/interactivity/make-any-item-smart.md
+  scene-editor/interactivity/modifier-areas: sdk7/interactivity/avatars/modifier-areas.md
   scene-editor/interactivity/smart-items: scene-editor/interactivity/smart-items.md
+  scene-editor/interactivity/smart-items-advanced: scene-editor/interactivity/smart-items-advanced.md
   scene-editor/interactivity/states-and-conditions: scene-editor/interactivity/states-and-conditions.md
-  scene-editor/interactivity/trigger-area: scene-editor/interactivity/trigger-area.md
-  scene-editor/interactivity/video: scene-editor/interactivity/video-screen.md
+  scene-editor/interactivity/trigger-area: sdk7/3d-essentials/trigger-areas.md
+  scene-editor/interactivity/video: sdk7/media/video-playing.md
+  scene-editor/interactivity/video-screen: sdk7/media/video-playing.md
+  scene-editor/live-ops: create-a-scene/operate-live.md
   scene-editor/live-ops/live-streaming: scene-editor/live-ops/live-streaming.md
   scene-editor/live-ops/scene-admin: scene-editor/live-ops/scene-admin.md
+  scene-editor/live-ops/server-data: scene-editor/live-ops/server-data.md
+  scene-editor/operate-live: create-a-scene/operate-live.md
+  scene-editor/operate-live/live-streaming: scene-editor/live-ops/live-streaming.md
+  scene-editor/operate-live/scene-admin: scene-editor/live-ops/scene-admin.md
+  scene-editor/operate-live/server-data: scene-editor/live-ops/server-data.md
+  scene-editor/publish: create-a-scene/publish.md
+  scene-editor/publish/manage-lands-and-worlds: scene-editor/publish/manage-lands-and-worlds.md
   scene-editor/publish/publish-scene: scene-editor/publish/publish-scene.md
+  scenes-sdk7: create-a-scene/get-started.md
+  scenes-sdk7/2d-ui: create-a-scene/ui.md
+  scenes-sdk7/2d-ui/dynamic-ui: sdk7/2d-ui/dynamic-ui.md
+  scenes-sdk7/2d-ui/onscreen-ui: sdk7/2d-ui/onscreen-ui.md
+  scenes-sdk7/2d-ui/ui-positioning: sdk7/2d-ui/ui-positioning.md
+  scenes-sdk7/2d-ui/ui_background: sdk7/2d-ui/ui_background.md
+  scenes-sdk7/2d-ui/ui_button_events: sdk7/2d-ui/ui_button_events.md
+  scenes-sdk7/2d-ui/ui_input_binding: sdk7/2d-ui/ui_input_binding.md
+  scenes-sdk7/2d-ui/ui_special_types: sdk7/2d-ui/ui_special_types.md
+  scenes-sdk7/2d-ui/ui_text: sdk7/2d-ui/ui_text.md
+  scenes-sdk7/3d-content-essentials: create-a-scene/build-the-space.md
+  scenes-sdk7/3d-content-essentials/3d-model-animations: sdk7/3d-essentials/3d-model-animations.md
+  scenes-sdk7/3d-content-essentials/camera: sdk7/3d-essentials/camera.md
+  scenes-sdk7/3d-content-essentials/colliders: sdk7/3d-essentials/colliders.md
+  scenes-sdk7/3d-content-essentials/color-types: sdk7/3d-essentials/color-types.md
+  scenes-sdk7/3d-content-essentials/entity-positioning: sdk7/3d-essentials/entity-positioning.md
+  scenes-sdk7/3d-content-essentials/lights: sdk7/3d-essentials/lights.md
+  scenes-sdk7/3d-content-essentials/materials: sdk7/3d-essentials/materials.md
+  scenes-sdk7/3d-content-essentials/move-entities: sdk7/3d-essentials/move-entities.md
+  scenes-sdk7/3d-content-essentials/particle-system: sdk7/3d-essentials/particle-system.md
+  scenes-sdk7/3d-content-essentials/shape-components: sdk7/3d-essentials/shape-components.md
+  scenes-sdk7/3d-content-essentials/sounds: sdk7/3d-essentials/sounds.md
+  scenes-sdk7/3d-content-essentials/special-types: sdk7/3d-essentials/special-types.md
+  scenes-sdk7/3d-content-essentials/text: sdk7/3d-essentials/text.md
+  scenes-sdk7/3d-content-essentials/trigger-areas: sdk7/3d-essentials/trigger-areas.md
+  scenes-sdk7/api-reference: create-a-scene/scene-code.md
+  scenes-sdk7/api-reference/alpha-testing-guidelines: create-a-scene/get-started.md
+  scenes-sdk7/api-reference/releases: sdk7/releases/releases.md
+  scenes-sdk7/api-reference/v7-alpha: sdk7/releases/v7-alpha.md
+  scenes-sdk7/api-reference/version-support-agreement: sdk7/releases/version-support-agreement.md
+  scenes-sdk7/architecture: create-a-scene/scene-code.md
+  scenes-sdk7/architecture/composites: sdk7/architecture/composites.md
+  scenes-sdk7/architecture/custom-components: sdk7/architecture/custom-components.md
+  scenes-sdk7/architecture/data-oriented-programming: sdk7/architecture/data-oriented-programming.md
+  scenes-sdk7/architecture/entities-components: sdk7/architecture/entities-components.md
+  scenes-sdk7/architecture/querying-components: sdk7/architecture/querying-components.md
+  scenes-sdk7/architecture/subscribe-to-changes: sdk7/architecture/subscribe-to-changes.md
+  scenes-sdk7/architecture/systems: sdk7/architecture/systems.md
+  scenes-sdk7/blockchain: create-a-scene/blockchain.md
+  scenes-sdk7/blockchain/create-a-dapp: sdk7/blockchain/create-a-dapp.md
+  scenes-sdk7/blockchain/deploying-your-own-transactions-server: sdk7/blockchain/deploying-your-own-transactions-server.md
+  scenes-sdk7/blockchain/scene-blockchain-operations: sdk7/blockchain/scene-blockchain-operations.md
+  scenes-sdk7/blockchain/second-layer: sdk7/blockchain/second-layer.md
+  scenes-sdk7/blockchain/sell-items: sdk7/blockchain/sell-items.md
+  scenes-sdk7/debugging: create-a-scene/debug.md
+  scenes-sdk7/debugging/debug-in-preview: sdk7/debugging/debug-in-preview.md
+  scenes-sdk7/debugging/debug-in-prod: sdk7/debugging/debug-in-prod.md
+  scenes-sdk7/debugging/report-bug: sdk7/debugging/report-bug.md
+  scenes-sdk7/debugging/scene-insights: sdk7/debugging/scene-insights.md
+  scenes-sdk7/debugging/troubleshooting: sdk7/debugging/troubleshooting.md
+  scenes-sdk7/designing-the-experience: create-a-scene/plan.md
+  scenes-sdk7/designing-the-experience/design-games: sdk7/design-experience/design-games.md
+  scenes-sdk7/designing-the-experience/mvp-guidelines: sdk7/design-experience/mvp-guidelines.md
+  scenes-sdk7/designing-the-experience/playtests: sdk7/design-experience/playtests.md
+  scenes-sdk7/designing-the-experience/ux-ui-guide: sdk7/design-experience/ux-ui-guide.md
+  scenes-sdk7/getting-started: create-a-scene/get-started.md
+  scenes-sdk7/getting-started/coding-scenes: sdk7/getting-started/coding-scenes.md
+  scenes-sdk7/getting-started/dev-workflow: sdk7/getting-started/dev-workflow.md
+  scenes-sdk7/getting-started/preview-scene: sdk7/getting-started/preview-scene.md
+  scenes-sdk7/getting-started/sdk-101: sdk7/getting-started/sdk-101.md
+  scenes-sdk7/getting-started/useful-resources: sdk7/getting-started/useful-resources.md
+  scenes-sdk7/getting-started/using-the-cli: sdk7/getting-started/using-the-cli.md
+  scenes-sdk7/getting-started/vibe-coding: sdk7/getting-started/vibe-coding.md
+  scenes-sdk7/interactivity: create-a-scene/interactivity.md
+  scenes-sdk7/interactivity/avatars: create-a-scene/players-and-npcs.md
+  scenes-sdk7/interactivity/avatars/avatar-animations: sdk7/interactivity/avatars/avatar-animations.md
+  scenes-sdk7/interactivity/avatars/avatar-nametags: sdk7/interactivity/avatars/avatar-nametags.md
+  scenes-sdk7/interactivity/avatars/locomotion: sdk7/interactivity/avatars/locomotion.md
+  scenes-sdk7/interactivity/avatars/modifier-areas: sdk7/interactivity/avatars/modifier-areas.md
+  scenes-sdk7/interactivity/avatars/move-player: sdk7/interactivity/avatars/move-player.md
+  scenes-sdk7/interactivity/avatars/npc-avatars: sdk7/interactivity/avatars/npc-avatars.md
+  scenes-sdk7/interactivity/avatars/scene-wearables: sdk7/interactivity/avatars/scene-wearables.md
+  scenes-sdk7/interactivity/button-events: create-a-scene/interactivity.md
+  scenes-sdk7/interactivity/button-events/advanced-button-events: sdk7/interactivity/button-events/advanced-button-events.md
+  scenes-sdk7/interactivity/button-events/click-events: sdk7/interactivity/button-events/click-events.md
+  scenes-sdk7/interactivity/button-events/proximity-events: sdk7/interactivity/button-events/proximity-events.md
+  scenes-sdk7/interactivity/button-events/register-callback: sdk7/interactivity/button-events/register-callback.md
+  scenes-sdk7/interactivity/button-events/system-based-events: sdk7/interactivity/button-events/system-based-events.md
+  scenes-sdk7/interactivity/deprecated-functions: sdk7/interactivity/deprecated-functions.md
+  scenes-sdk7/interactivity/event-listeners: sdk7/interactivity/event-listeners.md
+  scenes-sdk7/interactivity/external-links: sdk7/interactivity/external-links.md
+  scenes-sdk7/interactivity/mouse-movement: sdk7/interactivity/mouse-movement.md
+  scenes-sdk7/interactivity/player-physics: sdk7/interactivity/player-physics.md
+  scenes-sdk7/interactivity/raycasting: sdk7/interactivity/raycasting.md
+  scenes-sdk7/interactivity/runtime-data: sdk7/interactivity/runtime-data.md
+  scenes-sdk7/interactivity/skybox-control: sdk7/interactivity/skybox-control.md
+  scenes-sdk7/interactivity/touch-screen-controls: sdk7/interactivity/touch-screen-controls.md
+  scenes-sdk7/interactivity/user-data: sdk7/interactivity/user-data.md
+  scenes-sdk7/kinds-of-projects: create-a-scene/plan.md
+  scenes-sdk7/kinds-of-projects/kinds-of-project: sdk7/projects/kinds-of-project.md
+  scenes-sdk7/kinds-of-projects/portable-experiences: sdk7/projects/portable-experiences.md
+  scenes-sdk7/kinds-of-projects/scene-files: sdk7/projects/scene-files.md
+  scenes-sdk7/kinds-of-projects/scene-metadata: sdk7/projects/scene-metadata.md
+  scenes-sdk7/kinds-of-projects/smart-wearables: sdk7/projects/smart-wearables.md
+  scenes-sdk7/kinds-of-projects/workspaces: sdk7/projects/workspaces.md
+  scenes-sdk7/libraries: create-a-scene/scene-code.md
+  scenes-sdk7/libraries/create-libraries: sdk7/libraries/create-libraries.md
+  scenes-sdk7/libraries/libraries: sdk7/libraries/libraries.md
+  scenes-sdk7/libraries/manage-dependencies: sdk7/libraries/manage-dependencies.md
+  scenes-sdk7/media: create-a-scene/media.md
+  scenes-sdk7/media/audio-analysis: sdk7/media/audio-analysis.md
+  scenes-sdk7/media/audio-streaming: sdk7/media/audio-streaming.md
+  scenes-sdk7/media/display-a-certified-nft: sdk7/media/display-a-certified-nft.md
+  scenes-sdk7/media/stream-and-cast: sdk7/media/stream-and-cast.md
+  scenes-sdk7/media/video-playing: sdk7/media/video-playing.md
+  scenes-sdk7/networking: create-a-scene/multiplayer.md
+  scenes-sdk7/networking/authoritative-servers: sdk7/networking/authoritative-servers.md
+  scenes-sdk7/networking/network-connections: sdk7/networking/network-connections.md
+  scenes-sdk7/networking/serverless-multiplayer: sdk7/networking/serverless-multiplayer.md
+  scenes-sdk7/networking/third-party-servers: sdk7/networking/third-party-servers.md
+  scenes-sdk7/optimizing: create-a-scene/optimize.md
+  scenes-sdk7/optimizing/performance-optimization: sdk7/optimizing/performance-optimization.md
+  scenes-sdk7/optimizing/pre-load-resources: sdk7/optimizing/pre-load-resources.md
+  scenes-sdk7/optimizing/scene-limitations: sdk7/optimizing/scene-limitations.md
+  scenes-sdk7/other: create-a-scene/get-started.md
+  scenes-sdk7/other/migrate-legacy-sdk6-scenes: scene-editor/get-started/migrate-from-web.md
+  scenes-sdk7/other/scene-analytics: sdk7/other/scene-analytics.md
+  scenes-sdk7/programming-patterns: create-a-scene/scene-code.md
+  scenes-sdk7/programming-patterns/async-functions: sdk7/programming-patterns/async-functions.md
+  scenes-sdk7/programming-patterns/game-objects: sdk7/programming-patterns/game-objects.md
+  scenes-sdk7/programming-patterns/mutable-data: sdk7/programming-patterns/mutable-data.md
+  scenes-sdk7/publishing: create-a-scene/publish.md
+  scenes-sdk7/publishing/make-discoverable: sdk7/publishing/make-discoverable.md
+  scenes-sdk7/publishing/publishing: sdk7/publishing/publishing.md
+  scenes-sdk7/publishing/publishing-options: sdk7/projects/kinds-of-project.md
   scenes/sample-scenes: tutorials/examples.md
+  sdk7: create-a-scene/get-started.md
+  sdk7/2d-ui: create-a-scene/ui.md
+  sdk7/2d-ui/dynamic-ui: sdk7/2d-ui/dynamic-ui.md
+  sdk7/2d-ui/onscreen-ui: sdk7/2d-ui/onscreen-ui.md
+  sdk7/2d-ui/ui-positioning: sdk7/2d-ui/ui-positioning.md
+  sdk7/2d-ui/ui_background: sdk7/2d-ui/ui_background.md
+  sdk7/2d-ui/ui_button_events: sdk7/2d-ui/ui_button_events.md
+  sdk7/2d-ui/ui_input_binding: sdk7/2d-ui/ui_input_binding.md
+  sdk7/2d-ui/ui_special_types: sdk7/2d-ui/ui_special_types.md
+  sdk7/2d-ui/ui_text: sdk7/2d-ui/ui_text.md
+  sdk7/3d-essentials: create-a-scene/build-the-space.md
+  sdk7/3d-essentials/3d-model-animations: sdk7/3d-essentials/3d-model-animations.md
+  sdk7/3d-essentials/camera: sdk7/3d-essentials/camera.md
+  sdk7/3d-essentials/colliders: sdk7/3d-essentials/colliders.md
+  sdk7/3d-essentials/color-types: sdk7/3d-essentials/color-types.md
+  sdk7/3d-essentials/entity-positioning: sdk7/3d-essentials/entity-positioning.md
+  sdk7/3d-essentials/lights: sdk7/3d-essentials/lights.md
+  sdk7/3d-essentials/materials: sdk7/3d-essentials/materials.md
+  sdk7/3d-essentials/move-entities: sdk7/3d-essentials/move-entities.md
+  sdk7/3d-essentials/particle-system: sdk7/3d-essentials/particle-system.md
+  sdk7/3d-essentials/shape-components: sdk7/3d-essentials/shape-components.md
+  sdk7/3d-essentials/sounds: sdk7/3d-essentials/sounds.md
+  sdk7/3d-essentials/special-types: sdk7/3d-essentials/special-types.md
+  sdk7/3d-essentials/text: sdk7/3d-essentials/text.md
+  sdk7/3d-essentials/trigger-areas: sdk7/3d-essentials/trigger-areas.md
+  sdk7/architecture: create-a-scene/scene-code.md
+  sdk7/architecture/composites: sdk7/architecture/composites.md
+  sdk7/architecture/custom-components: sdk7/architecture/custom-components.md
+  sdk7/architecture/data-oriented-programming: sdk7/architecture/data-oriented-programming.md
+  sdk7/architecture/entities-components: sdk7/architecture/entities-components.md
+  sdk7/architecture/querying-components: sdk7/architecture/querying-components.md
+  sdk7/architecture/subscribe-to-changes: sdk7/architecture/subscribe-to-changes.md
+  sdk7/architecture/systems: sdk7/architecture/systems.md
+  sdk7/blockchain: create-a-scene/blockchain.md
+  sdk7/blockchain/create-a-dapp: sdk7/blockchain/create-a-dapp.md
+  sdk7/blockchain/deploying-your-own-transactions-server: sdk7/blockchain/deploying-your-own-transactions-server.md
+  sdk7/blockchain/scene-blockchain-operations: sdk7/blockchain/scene-blockchain-operations.md
+  sdk7/blockchain/second-layer: sdk7/blockchain/second-layer.md
+  sdk7/blockchain/sell-items: sdk7/blockchain/sell-items.md
+  sdk7/debugging: create-a-scene/debug.md
+  sdk7/debugging/debug-in-preview: sdk7/debugging/debug-in-preview.md
+  sdk7/debugging/debug-in-prod: sdk7/debugging/debug-in-prod.md
+  sdk7/debugging/report-bug: sdk7/debugging/report-bug.md
+  sdk7/debugging/scene-insights: sdk7/debugging/scene-insights.md
+  sdk7/debugging/troubleshooting: sdk7/debugging/troubleshooting.md
+  sdk7/design-experience: create-a-scene/plan.md
+  sdk7/design-experience/design-games: sdk7/design-experience/design-games.md
+  sdk7/design-experience/mvp-guidelines: sdk7/design-experience/mvp-guidelines.md
+  sdk7/design-experience/playtests: sdk7/design-experience/playtests.md
+  sdk7/design-experience/ux-ui-guide: sdk7/design-experience/ux-ui-guide.md
   sdk7/examples/7: tutorials/examples.md
+  sdk7/getting-started: create-a-scene/get-started.md
+  sdk7/getting-started/coding-scenes: sdk7/getting-started/coding-scenes.md
+  sdk7/getting-started/dev-workflow: sdk7/getting-started/dev-workflow.md
+  sdk7/getting-started/preview-scene: sdk7/getting-started/preview-scene.md
+  sdk7/getting-started/sdk-101: sdk7/getting-started/sdk-101.md
+  sdk7/getting-started/useful-resources: sdk7/getting-started/useful-resources.md
+  sdk7/getting-started/using-the-cli: sdk7/getting-started/using-the-cli.md
+  sdk7/getting-started/vibe-coding: sdk7/getting-started/vibe-coding.md
+  sdk7/interactivity: create-a-scene/interactivity.md
   sdk7/interactivity/avatar-nametags: sdk7/interactivity/avatars/avatar-nametags.md
+  sdk7/interactivity/avatars: create-a-scene/players-and-npcs.md
+  sdk7/interactivity/avatars/avatar-animations: sdk7/interactivity/avatars/avatar-animations.md
+  sdk7/interactivity/avatars/avatar-nametags: sdk7/interactivity/avatars/avatar-nametags.md
+  sdk7/interactivity/avatars/locomotion: sdk7/interactivity/avatars/locomotion.md
+  sdk7/interactivity/avatars/modifier-areas: sdk7/interactivity/avatars/modifier-areas.md
+  sdk7/interactivity/avatars/move-player: sdk7/interactivity/avatars/move-player.md
+  sdk7/interactivity/avatars/npc-avatars: sdk7/interactivity/avatars/npc-avatars.md
+  sdk7/interactivity/avatars/scene-wearables: sdk7/interactivity/avatars/scene-wearables.md
+  sdk7/interactivity/button-events: create-a-scene/interactivity.md
+  sdk7/interactivity/button-events/advanced-button-events: sdk7/interactivity/button-events/advanced-button-events.md
+  sdk7/interactivity/button-events/click-events: sdk7/interactivity/button-events/click-events.md
+  sdk7/interactivity/button-events/proximity-events: sdk7/interactivity/button-events/proximity-events.md
+  sdk7/interactivity/button-events/register-callback: sdk7/interactivity/button-events/register-callback.md
+  sdk7/interactivity/button-events/system-based-events: sdk7/interactivity/button-events/system-based-events.md
+  sdk7/interactivity/deprecated-functions: sdk7/interactivity/deprecated-functions.md
+  sdk7/interactivity/event-listeners: sdk7/interactivity/event-listeners.md
+  sdk7/interactivity/external-links: sdk7/interactivity/external-links.md
+  sdk7/interactivity/mouse-movement: sdk7/interactivity/mouse-movement.md
   sdk7/interactivity/npc-avatars: sdk7/interactivity/avatars/npc-avatars.md
-  sdk7/interactivity/player-avatar: sdk7/interactivity/avatars/README.md
+  sdk7/interactivity/player-avatar: create-a-scene/players-and-npcs.md
+  sdk7/interactivity/player-physics: sdk7/interactivity/player-physics.md
+  sdk7/interactivity/raycasting: sdk7/interactivity/raycasting.md
+  sdk7/interactivity/runtime-data: sdk7/interactivity/runtime-data.md
+  sdk7/interactivity/skybox-control: sdk7/interactivity/skybox-control.md
+  sdk7/interactivity/touch-screen-controls: sdk7/interactivity/touch-screen-controls.md
+  sdk7/interactivity/user-data: sdk7/interactivity/user-data.md
+  sdk7/libraries: create-a-scene/scene-code.md
   sdk7/libraries/7: sdk7/libraries/libraries.md
+  sdk7/libraries/create-libraries: sdk7/libraries/create-libraries.md
+  sdk7/libraries/libraries: sdk7/libraries/libraries.md
+  sdk7/libraries/manage-dependencies: sdk7/libraries/manage-dependencies.md
+  sdk7/media: create-a-scene/media.md
+  sdk7/media/audio-analysis: sdk7/media/audio-analysis.md
+  sdk7/media/audio-streaming: sdk7/media/audio-streaming.md
+  sdk7/media/display-a-certified-nft: sdk7/media/display-a-certified-nft.md
+  sdk7/media/stream-and-cast: sdk7/media/stream-and-cast.md
+  sdk7/media/video-playing: sdk7/media/video-playing.md
+  sdk7/networking: create-a-scene/multiplayer.md
+  sdk7/networking/authoritative-servers: sdk7/networking/authoritative-servers.md
+  sdk7/networking/network-connections: sdk7/networking/network-connections.md
+  sdk7/networking/serverless-multiplayer: sdk7/networking/serverless-multiplayer.md
+  sdk7/networking/third-party-servers: sdk7/networking/third-party-servers.md
+  sdk7/optimizing: create-a-scene/optimize.md
+  sdk7/optimizing/performance-optimization: sdk7/optimizing/performance-optimization.md
+  sdk7/optimizing/pre-load-resources: sdk7/optimizing/pre-load-resources.md
+  sdk7/optimizing/scene-limitations: sdk7/optimizing/scene-limitations.md
+  sdk7/other: create-a-scene/get-started.md
+  sdk7/other/migrate-legacy-sdk6-scenes: scene-editor/get-started/migrate-from-web.md
+  sdk7/other/scene-analytics: sdk7/other/scene-analytics.md
+  sdk7/programming-patterns: create-a-scene/scene-code.md
+  sdk7/programming-patterns/async-functions: sdk7/programming-patterns/async-functions.md
+  sdk7/programming-patterns/game-objects: sdk7/programming-patterns/game-objects.md
+  sdk7/programming-patterns/mutable-data: sdk7/programming-patterns/mutable-data.md
+  sdk7/projects: create-a-scene/plan.md
+  sdk7/projects/kinds-of-project: sdk7/projects/kinds-of-project.md
+  sdk7/projects/portable-experiences: sdk7/projects/portable-experiences.md
+  sdk7/projects/scene-files: sdk7/projects/scene-files.md
+  sdk7/projects/scene-metadata: sdk7/projects/scene-metadata.md
+  sdk7/projects/smart-wearables: sdk7/projects/smart-wearables.md
+  sdk7/projects/workspaces: sdk7/projects/workspaces.md
+  sdk7/publishing: create-a-scene/publish.md
+  sdk7/publishing/make-discoverable: sdk7/publishing/make-discoverable.md
+  sdk7/publishing/publishing: sdk7/publishing/publishing.md
+  sdk7/publishing/publishing-options: sdk7/projects/kinds-of-project.md
+  sdk7/releases: create-a-scene/scene-code.md
   sdk7/releases/7: sdk7/releases/v7-alpha.md
+  sdk7/releases/alpha-testing-guidelines: create-a-scene/get-started.md
+  sdk7/releases/releases: sdk7/releases/releases.md
+  sdk7/releases/v7-alpha: sdk7/releases/v7-alpha.md
+  sdk7/releases/version-support-agreement: sdk7/releases/version-support-agreement.md
   smart-items: scene-editor/interactivity/smart-items.md
   smart-items-advanced: scene-editor/interactivity/smart-items-advanced.md
+  studio-onboarding: earn/studio-onboarding.md
   tutorials/video: tutorials/video.md
   tutorials/video-emotes: tutorials/video-emotes.md
   wearables-and-emotes/emotes/emotes-overview: wearables-and-emotes/emotes/README.md
@@ -219,5 +522,5 @@ redirects:
   wearables/linked-wearables: wearables-and-emotes/wearables/linked-wearables.md
   wearables/publishing-collections: wearables-and-emotes/publishing/publishing-collections.md
   web-editor: scene-editor/get-started/about-editor.md
-  worlds/about: sdk7/publishing/publishing-options.md
-  worlds/cast: sdk7/publishing/publishing-options.md
+  worlds/about: sdk7/projects/kinds-of-project.md
+  worlds/cast: sdk7/projects/kinds-of-project.md

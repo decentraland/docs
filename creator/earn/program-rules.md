@@ -148,4 +148,4 @@ We may update this page, for example to publish new Cycle Allocations or adjust 
 - [How to make money in Decentraland](README.md)
 - [Download Creator Hub](https://decentraland.org/download/creator-hub)
 - [Publish a Scene](../scene-editor/publish/publish-scene.md)
-- [Publishing Options](../sdk7/publishing/publishing-options.md)
+- [LAND or World](../sdk7/projects/kinds-of-project.md)

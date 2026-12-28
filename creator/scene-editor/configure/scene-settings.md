@@ -31,7 +31,7 @@ The following fields are available:
 See [scene metadata](../../sdk7/projects/scene-metadata.md) for more details on these fields.
 
 {% hint style="info" %}
-**📔 Note**: If you publish your scene to a [World](../../sdk7/publishing/publishing-options.md#decentraland-worlds), the World has its own name, description, and thumbnail, separate from the scene's. If the World contains a single scene, the World's metadata is updated to match the scene's details on every publish, so this panel is all you need to edit. If the World contains multiple scenes, the World's metadata can only be edited on the World's **Details** tab, in the **Manage** page of the Creator Hub. See [World metadata vs scene metadata](../publish/publish-scene.md#world-metadata-vs-scene-metadata).
+**📔 Note**: If you publish your scene to a [World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds), the World has its own name, description, and thumbnail, separate from the scene's. If the World contains a single scene, the World's metadata is updated to match the scene's details on every publish, so this panel is all you need to edit. If the World contains multiple scenes, the World's metadata can only be edited on the World's **Details** tab, in the **Manage** page of the Creator Hub. See [World metadata vs scene metadata](../publish/publish-scene.md#world-metadata-vs-scene-metadata).
 {% endhint %}
 
 {% hint style="warning" %}
@@ -109,11 +109,11 @@ To build something to deploy to LAND parcels you own, make sure the shape of the
 <img src="../../images/editor/non-rectangular.webp" alt="" data-size="original">
 {% endhint %}
 
-If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/publishing/publishing-options.md#decentraland-worlds). In that case, you can use any layout without needing to own the parcels, but you will have a size limit in MB.
+If you own a Decentraland NAME, you can also deploy your scene to a [Decentraland World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds). In that case, you can use any layout without needing to own the parcels, but you will have a size limit in MB.
 
 A scene can be at most 100x100 parcels, in Genesis City or in a World: no more than 100 parcels from its westmost to its eastmost parcel, and the same from south to north.
 
-See [Kinds of project](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
+See [LAND or World](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
 
 ### Advanced view
 

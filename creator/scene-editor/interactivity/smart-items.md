@@ -28,8 +28,8 @@ Here are some common items and their default behaviors:
 - **Chests**: They behave like doors, by default are opened or closed when clicking. You can place smaller items inside them.
 - **Platforms**: They move between two positions. Use their tween actions to control where they move to, their speed, etc.
 - **Trigger area**: An invisible item that can trigger other smart items when the player walks into its area. See [About trigger areas](smart-items.md#trigger-areas).
-- **Avatar Modifier Area**: An invisible area that changes how avatars behave or appear inside it, for example hiding avatars or disabling passport popups. See [Modifier Areas](modifier-areas.md).
-- **Camera Modifier Area**: An invisible area that forces the player's camera into first or third person while inside. See [Modifier Areas](modifier-areas.md).
+- **Avatar Modifier Area**: An invisible area that changes how avatars behave or appear inside it, for example hiding avatars or disabling passport popups. See [Modifier Areas](../../sdk7/interactivity/avatars/modifier-areas.md).
+- **Camera Modifier Area**: An invisible area that forces the player's camera into first or third person while inside. See [Modifier Areas](../../sdk7/interactivity/avatars/modifier-areas.md).
 - **Video Screen**: A screen for showing videos or live streams. See [Playing Videos](smart-items.md#playing-videos).
 - **Audio Stream**: Play audio from a live stream. See [Playing Audio Streams](smart-items.md#playing-audio-streams)
 - **NFT**: Display an NFT image as a portrait. See [Displaying NFTs](smart-items.md#displaying-nfts)
@@ -124,11 +124,11 @@ Use the Trigger Area smart item to trigger an action when the player walks into 
 
 ![ ](../../images/editor/trigger.webp)
 
-Drag it in, resize the box or sphere to cover the area you want, then use the **When a player enters…** and **When a player leaves…** buttons in its **Reactions** section to describe what should happen. The [AI Assistant](../code/ai-assistant.md) writes the script for you. See [Trigger area](trigger-area.md) for the full walkthrough.
+Drag it in, resize the box or sphere to cover the area you want, then use the **When a player enters…** and **When a player leaves…** buttons in its **Reactions** section to describe what should happen. The [AI Assistant](../../sdk7/getting-started/vibe-coding.md#ai-assistant) writes the script for you. See [Trigger area](../../sdk7/3d-essentials/trigger-areas.md) for the full walkthrough.
 
 ![ ](../../images/editor/on_player_enters.webp)
 
-See [Trigger area](trigger-area.md) for more info.
+See [Trigger area](../../sdk7/3d-essentials/trigger-areas.md) for more info.
 
 ### Invisible walls
 
@@ -178,7 +178,7 @@ They also expose **enter** and **exit** events, and a **Splash** action that mak
 
 The **Teleport** item sends the player somewhere else when they interact with it.
 
-Set the **x** and **y** parameters to send them to a parcel in Genesis City. To send them to a [World](../../sdk7/publishing/publishing-options.md#decentraland-worlds) instead, fill in the **world** parameter with the world's name, such as `myname.dcl.eth`, and leave the coordinates empty.
+Set the **x** and **y** parameters to send them to a parcel in Genesis City. To send them to a [World](../../sdk7/projects/kinds-of-project.md#decentraland-worlds) instead, fill in the **world** parameter with the world's name, such as `myname.dcl.eth`, and leave the coordinates empty.
 
 {% hint style="warning" %}
 **📔 Note**: There used to be a separate **World Teleport** item. It has been removed. Use the **Teleport** item with its **world** parameter instead.
@@ -248,10 +248,10 @@ Play videos from either:
 - **Stream live from [RTMP Software](../live-ops/live-streaming.md#stream-advanced) (OBS, XSplit, StreamYard, etc.)**
 
 {% hint style="warning" %}
-**📔 Note**: Playing videos is demanding on performance, so keep the number of videos playing at the same time low. The engine limits how many videos can play simultaneously based on each player's quality settings (1 on low, 5 on medium, 10 on high), and pauses any videos beyond that limit. See [Play Videos](video-screen.md#play-videos).
+**📔 Note**: Playing videos is demanding on performance, so keep the number of videos playing at the same time low. The engine limits how many videos can play simultaneously based on each player's quality settings (1 on low, 5 on medium, 10 on high), and pauses any videos beyond that limit. See [Play Videos](../../sdk7/media/video-playing.md#play-videos).
 {% endhint %}
 
-See [Play Videos](video-screen.md) for more info.
+See [Play Videos](../../sdk7/media/video-playing.md) for more info.
 
 ### Playing audio streams
 
@@ -306,7 +306,7 @@ You can also configure a background color, this is particularly useful for NFTs 
 
 You can also chose a **Frame style**, to frame the NFT in a variety of different styles, classic and modern.
 
-See [NFTs](../build/nfts.md) for more details.
+See [NFTs](../../sdk7/media/display-a-certified-nft.md) for more details.
 
 ### Health bars
 
@@ -326,7 +326,7 @@ Other smart items change the player's health:
 
   ![ ](../../images/editor/restore-health.webp)
 
-To decide what happens when the health runs out, use the Health Bar's **Reactions** section. It has a button for each of its events: **When damaged…**, **When healed…** and **When death…**. For example, respawn the player at a **Respawn Pad**, reset a score counter, or show a message. Reactions work like those of the Trigger Area, see [Trigger Area](trigger-area.md). The Health Bar also has **Damage**, **Heal**, **Reset** and **Remove** actions that other items can call. **Remove** takes the Health Bar out of the scene.
+To decide what happens when the health runs out, use the Health Bar's **Reactions** section. It has a button for each of its events: **When damaged…**, **When healed…** and **When death…**. For example, respawn the player at a **Respawn Pad**, reset a score counter, or show a message. Reactions work like those of the Trigger Area, see [Trigger Area](../../sdk7/3d-essentials/trigger-areas.md). The Health Bar also has **Damage**, **Heal**, **Reset** and **Remove** actions that other items can call. **Remove** takes the Health Bar out of the scene.
 
 Some items have health of their own instead of a Health Bar: the **Exploding Barrel**, the **Wooden Fence** and the **Robot Enemy**. Set their **Health** in their properties. When it runs out, the barrel explodes, the fence falls, and the robot is destroyed.
 
@@ -386,7 +386,7 @@ Its fields are:
 
 Its **Reactions** section has **When clicked…** and **When approaching…**, to make other items react when a player clicks the NPC or comes within its talk distance. Other items can use its **Talk** action to start the conversation, and **End conversation** to close it.
 
-To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../build/avatars-and-npcs.md).
+To change how the NPC looks, edit its **Avatar Shape** component. See [NPCs and Player Avatars](../../sdk7/interactivity/avatars/npc-avatars.md).
 
 ## Multiplayer
 

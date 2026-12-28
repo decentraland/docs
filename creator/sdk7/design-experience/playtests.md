@@ -167,7 +167,7 @@ For example, if players cannot find where to start your game, make the Start but
 A few habits make RITE practical for a Decentraland scene:
 
 - **Fix small, fix fast.** Between rounds, only change what the last round clearly showed to be a problem. If a fix needs a new mechanic or a redesign, note it for later and keep the round-to-round changes small enough to ship in a day.
-- **Use a World for testing.** Publish your test builds to a [World](../publishing/publishing-options.md) rather than to your live LAND or your main World. Players always land on a known build, and you can republish between rounds without touching a published game.
+- **Use a World for testing.** Publish your test builds to a [World](../projects/kinds-of-project.md) rather than to your live LAND or your main World. Players always land on a known build, and you can republish between rounds without touching a published game.
 - **Keep your Scene Feedback questions the same across rounds.** If you change the wording of a question, you can't compare the ratings from one round to the next. Add questions if you need to, but don't rewrite the ones you're tracking.
 - **Decide what counts as "clear".** A problem is clear when you saw it happen, you can say what the player expected instead, and you know what to change. If only one player hit it and you're not sure why, leave it for the next round and see whether it happens again.
 - **Log every round.** Keep a short note per round: which build, who played, what you saw, what you changed. By the third round this log tells you whether a change actually worked.

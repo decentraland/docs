@@ -210,14 +210,30 @@ To publish into a World as a collaborator, see [Deploying to a Multi-Scene World
 
 ## World storage budget
 
-Scenes published to Worlds count against a storage budget shared by all the Worlds your wallet owns. Each Decentraland NAME or LAND parcel you own grants 100 MB, and every 2,000 MANA in your wallet grants another 100 MB. Worlds on ENS domains have a fixed limit of 36 MB each instead.
+Scenes published to Worlds count against a storage budget shared by all the Worlds your wallet owns. The budget grows with your Decentraland holdings:
 
-The **Worlds** tab of the **Manage** page shows a **Space Used** bar with how much of the budget you use. Click **View Details** to see how your MANA, LAND and NAME holdings add up. You can also check it in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds).
+- Each Decentraland NAME you own grants 100 MB (as well as a World).
+- Each LAND parcel you own grants an additional 100 MB.
+- Every 2,000 MANA held in your wallet grants an additional 100 MB.
 
-To free space, unpublish scenes you no longer need from the World's **Scenes** tab. See [Worlds size limits](../../sdk7/projects/kinds-of-project.md#size-limits) for the full rules, including what happens when you go over the budget.
+You're free to distribute this budget between your Worlds however you like. For example, with a 500 MB budget you could publish one 300 MB scene and one 200 MB scene, or five 100 MB scenes.
+
+Worlds on ENS domains don't draw from this budget. They have a fixed limit of 36 MB each instead, which you can't increase by buying MANA or LAND.
+
+### Check how much you have left
+
+The **Worlds** tab of the **Manage** page shows a **Space Used** bar with how much of the budget you use. Click **View Details** to see how your MANA, LAND and NAME holdings add up. You can also check it in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds), which shows how much space each of your Worlds is using.
+
+To free space, unpublish scenes you no longer need from the World's **Scenes** tab.
+
+### If you go over the budget
+
+Each upload may use what's left of your budget after everything you have deployed in all your Worlds, not counting the scenes the upload replaces. If your Worlds already use the whole budget, every upload is refused, see [Publishing to a World fails with 0 bytes](../../sdk7/debugging/troubleshooting.md#issue-publishing-to-a-world-fails-with-a-size-limit-of-0-bytes).
+
+If you exceed your budget (for example after selling or transferring assets), you have 48 hours to free up space or increase your budget before your Worlds become inaccessible.
 
 ## Related pages
 
 - [Publish a Scene](publish-scene.md): publish to LAND or to a World.
 - [Server Data](../live-ops/server-data.md): view and edit the data your scene's Multiplayer Server stores.
-- [Kinds of project](../../sdk7/projects/kinds-of-project.md): how LAND and Worlds differ.
+- [LAND or World](../../sdk7/projects/kinds-of-project.md): how LAND and Worlds differ.

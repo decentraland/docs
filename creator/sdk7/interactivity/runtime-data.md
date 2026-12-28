@@ -101,9 +101,11 @@ export function main() {
 
 ## Get player platform
 
+To adapt your scene to phones, computers or the web, use `isMobile()`, `isDesktop()` and `isWeb()`. See [Detect the platform from code](../../build-for-mobile/develop/detect-platform.md).
+
 Players can access Decentraland via various platforms, including the official desktop app, and deprecated web and desktop versions, as well as [alternative experimental clients](https://github.com/decentraland/protocol-squad) built for other engines.
 
-Use `getExplorerInformation()` to know what platform the current player is running Decentraland on.
+To also know which client the player is using, call `getExplorerInformation()`.
 
 ```ts
 import { getExplorerInformation } from '~system/Runtime';

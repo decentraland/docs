@@ -215,6 +215,7 @@
   * [Connect to APIs](sdk7/networking/network-connections.md)
   * [Third-party servers](sdk7/networking/third-party-servers.md)
 * [Blockchain](create-a-scene/blockchain.md)
+  * [Blockchain basics](sdk7/blockchain/blockchain-basics.md)
   * [Show an NFT](sdk7/media/display-a-certified-nft.md)
   * [Sell items](sdk7/blockchain/sell-items.md)
   * [Blockchain operations](sdk7/blockchain/scene-blockchain-operations.md)

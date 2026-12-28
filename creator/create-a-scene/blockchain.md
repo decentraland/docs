@@ -8,6 +8,8 @@ description: >-
 
 Show, sell and check what players own.
 
+New to this? [Blockchain basics](../sdk7/blockchain/blockchain-basics.md) explains wallets, transactions, fees and smart contracts.
+
 | I want to | Scene Editor | Code |
 | --- | --- | --- |
 | Show an NFT as a framed picture | [NFT smart item](../sdk7/media/display-a-certified-nft.md#in-the-scene-editor) | [Show an NFT](../sdk7/media/display-a-certified-nft.md#in-code) |

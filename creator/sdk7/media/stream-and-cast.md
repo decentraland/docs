@@ -10,6 +10,8 @@ It needs `@dcl/sdk` 7.35.1 or later.
 
 {% hint style="info" %}
 **Tip:** For a no-code setup, use the **Video Screen** and **Admin Tools** smart items instead. See [Live Streaming](../../scene-editor/live-ops/live-streaming.md).
+
+![The Video Screen and Admin Tools smart items in the asset catalog.](../../images/editor/admin/streaming-items.webp)
 {% endhint %}
 
 ## Show the stream on a screen

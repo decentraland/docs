@@ -16,12 +16,17 @@ The Terrain tool gives your scene hills, valleys, ponds, paths, grass and trees,
 2. Go to the **EXPERIMENTAL** tab.
 3. Turn on **Terrain tool**. If a scene is open, it reloads.
 
+![The Terrain tool switch on the EXPERIMENTAL tab, turned on.](../../images/editor/terrain-switch.webp)
+
 The editor's toolbar now has a **Terrain** button, with a mountain icon.
 
 ## Make your first terrain
 
 1. Click **Terrain** in the toolbar.
 2. Under **Pick a place to start**, choose a landscape: **Flat**, **Rolling hills**, **Valley with pond** or **Island**. The terrain covers all of your scene's parcels.
+
+   ![The Pick a place to start screen, with cards for Flat, Rolling hills, Valley with pond and Island.](../../images/editor/terrain-start.webp)
+
 3. Drag over the ground with the **Sculpt** brush to raise it. Hold **Shift** while you drag to lower it.
 4. Press **Esc** when you're done.
 
@@ -29,7 +34,7 @@ If your scene already has ground tiles, the **Replace the current ground tiles**
 
 To keep editing later, click **Terrain** again. You can also close the tool with its **X** button, or by selecting another item. While the scene runs in the editor the tool is hidden, and it comes back when you stop the scene.
 
-<!-- [Screenshot: the Scene Editor with the Terrain tool open on a scene with rolling hills, showing the vertical tool bar and the Sculpt card] -->
+![The Terrain tool open on a scene with a hill and a pond, with its vertical toolbar and the Sculpt card at the top left, and the brush outlined on the hill.](../../images/editor/terrain-tool.webp)
 
 ## The tools
 

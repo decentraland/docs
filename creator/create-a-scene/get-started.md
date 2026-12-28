@@ -11,7 +11,7 @@ Install the tools, make a first scene, and find your way around. You don't need 
 ## Start here
 
 1. [Install the Creator Hub](../scene-editor/get-started/editor-installation.md), the desktop app where you create, preview and publish scenes.
-2. [Make your first scene](../sdk7/getting-started/sdk-101.md): add items, run a preview, and add some interactivity.
+2. [Make your first scene](../sdk7/getting-started/sdk-101.md): add items, run the scene in the editor, and add some interactivity.
 3. [Tour the Scene Editor](../scene-editor/get-started/about-editor.md): what each part of the editor does.
 
 ## Choose how you work

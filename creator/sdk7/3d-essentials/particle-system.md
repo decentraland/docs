@@ -8,7 +8,9 @@ Particle systems let you create dynamic visual effects by emitting and animating
 
 ## In the Scene Editor
 
-Add a **Particle System** component to an entity and set its fields in the properties panel. See [Add Components](../../scene-editor/build/components.md#add-components).
+Add a **Particle System** component to an entity and set its fields in the properties panel. See [Add Components](../../scene-editor/build/components.md#add-components). You can also start from the **Particle System** item in the asset catalog:
+
+![The Particle System smart item in the asset catalog.](../../images/editor/particle-system-item.webp)
 
 The **Rotation** section controls how particles are oriented and how they spin:
 
@@ -16,6 +18,8 @@ The **Rotation** section controls how particles are oriented and how they spin:
 * **Face Travel Direction**: each particle starts out pointing the way it's moving, like an arrow.
 * **Initial Rotation (deg)**: how each particle is rotated when it's born, per axis.
 * **Rotation Over Time (deg/sec)**: how fast it spins, per axis. Values are capped at 180 per axis.
+
+<img src="../../images/editor/particle-system-component.webp" alt="The Particle System component with its Rotation section open, showing Billboard, Face Travel Direction, Initial Rotation and Rotation Over Time." width="400">
 
 When **Use Texture** is on, two more dropdowns appear:
 

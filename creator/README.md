@@ -33,7 +33,7 @@ Decentraland is available on desktop (Windows and macOS) and on mobile devices (
 
 The Creator Hub is the recommended tool for creators of all knowledge levels. It's a desktop application that lets you create [Scenes](./#scenes).
 
-![](images/editor/scene-editor.webp)
+![The Scene Editor running a scene in its canvas, with an avatar on a grass field in front of a tree house and three doors.](images/editor/scene-editor.webp)
 
 Download the Creator Hub [here](https://decentraland.org/download/creator-hub).
 
@@ -89,7 +89,7 @@ To make your scene interactive:
 
 - **No Code**: Use the UI of the Scene Editor to drop [Smart Items](scene-editor/interactivity/smart-items.md) into your scene. These are models that come pre-built with their own behavior, and are highly customizable. You can also assign the same behaviors to your own custom models (no code required).
 
-  ![](images/intro/smart-items.webp)
+  ![Five smart items in an asset pack, each with a purple background and a lightning icon.](images/intro/smart-items.webp)
 
 - **Code**: For developers that want to incorporate custom logic, use the SDK to write code and do anything you can imagine. Learn to use the SDK:
 

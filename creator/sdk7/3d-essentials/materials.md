@@ -21,6 +21,8 @@ There are different types of supported materials:
 
 The easiest way to give an entity a Material is to use the Scene Editor. You can add a **Material** component to your entity and then configure all of the available fields on the Scene Editor UI. See [Add Components](../../scene-editor/build/components.md#add-components).
 
+<img src="../../images/editor/material-component.webp" alt="The Material component of type Pbr, with Metallic, Roughness, Color and Color Alpha fields, and collapsed groups for Texture, Intensity, Transparency, Emissive and Bump Texture." width="400">
+
 Some of the settings behave in a way that isn't obvious from the field name:
 
 * **Color Alpha**: the opacity of the main **Color**, from 0 to 1. It has no effect while **Transparency Mode** is **Opaque**.

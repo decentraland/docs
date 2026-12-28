@@ -12,7 +12,7 @@ Trigger areas allow you to react to the event of a player entering or leaving an
 
 To make something happen when the player walks into or out of an area without writing code, use the **Trigger Area** [smart item](../../scene-editor/interactivity/smart-items.md).
 
-![](../../images/editor/trigger.webp)
+![The Trigger Area smart item, an orange cube with a lightning icon.](../../images/editor/trigger.webp)
 
 The orange cube you see while editing your scene is only visible in the Scene Editor, it becomes invisible when running a preview of the scene. In the editor, it also hides when you [run the scene](../../scene-editor/get-started/about-editor.md#run-the-scene-in-the-editor), stays hidden while the scene is paused, and shows again when you stop it.
 
@@ -23,7 +23,7 @@ If any part of the player's avatar overlaps with this orange cube, the assigned 
 {% hint style="info" %}
 **💡 Tip**: If the trigger areas in your scene start getting in the way of editing other content, remember you can always lock and/or hide them from the [Entity Tree](../../scene-editor/get-started/about-editor.md#the-entity-tree).
 
-<img src="../../images/editor/hide-trigger.webp" alt="" data-size="original">
+<img src="../../images/editor/hide-trigger.webp" alt="The Trigger Area row of the entity tree, with a lock icon and an eye icon on its right." data-size="original">
 {% endhint %}
 
 Multiple trigger areas can overlap, and don't affect each other.

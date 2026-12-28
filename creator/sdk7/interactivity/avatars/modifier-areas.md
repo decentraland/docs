@@ -21,9 +21,11 @@ You can add a modifier area in two ways:
 
 **From the asset catalog:** Open the asset catalog and search for **Avatar Modifier Area** or **Camera Modifier Area** under the **Utils** category. Drag it into the scene. The item appears as a translucent placeholder cube that is only visible in the editor, not in the running scene.
 
-**From the components menu:** Select any existing entity, click the **+** button at the top of the properties panel, and choose **Avatar Modifier Area** or **Camera Modifier Area** from the list. See [Add components](../../../scene-editor/build/components.md#add-components) for more details.
+![The Avatar Modifier Area and Camera Modifier Area smart items in the asset catalog.](../../../images/editor/modifier-area-items.webp)
 
-![The add component menu open on an entity named Stage area, listing components under the 3D Content and Interaction groups, including Avatar Modifier Area and Camera Modifier Area.](../../../images/editor/add-component.webp)
+**From the components menu:** Select any existing entity, click **+ Add Component** at the top of the properties panel, and choose **Avatar Modifier Area** or **Camera Modifier Area** from the list. See [Add components](../../../scene-editor/build/components.md#add-components) for more details.
+
+![The Add Component button at the top of the properties panel, with its menu open and components listed under 3D Content and Interaction.](../../../images/editor/add-component.webp)
 
 ### Sizing the area
 
@@ -37,7 +39,7 @@ The size of a modifier area is controlled by the entity's **Transform scale**. I
 
 The Avatar Modifier Area panel has two settings:
 
-![The Avatar Modifier Area component panel, with a Modifiers dropdown showing Hide Avatars selected, an Exclude Player IDs section, and an Add Player ID button.](../../../images/editor/avatar-modifier-area-component.webp)
+![The Avatar Modifier Area component, with Hide Avatars selected under Modifiers and an Add Player ID button under Exclude Player IDs.](../../../images/editor/avatar-modifier-area-component.webp)
 
 #### Modifiers
 
@@ -70,7 +72,7 @@ This is useful for events where you want to hide audience avatars on a stage but
 
 The Camera Modifier Area panel has one setting:
 
-![The Camera Modifier Area component panel, with a Camera Mode dropdown set to First Person.](../../../images/editor/camera-modifier-area-component.webp)
+![The Camera Modifier Area component, with Camera Mode set to First Person.](../../../images/editor/camera-modifier-area-component.webp)
 
 #### Camera Mode
 

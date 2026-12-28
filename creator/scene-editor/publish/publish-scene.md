@@ -47,7 +47,7 @@ To publish your scene:
 1. Open your scene in the Scene Editor and click **Publish**. This opens a window showing details about the publication.
 2. Select if you want to publish to LAND or to a WORLD. See [LAND or World](../../sdk7/projects/kinds-of-project.md) to better understand the different options.
 
-![](../../images/editor/publish-options.webp)
+![The Publish dialog, asking where to deploy the scene, with the options Worlds and My Land, and a Publish to a different server link below.](../../images/editor/publish-options.webp)
 
 3. If publishing to LAND, select the location on the map. You'll see your eligible parcels marked in red. If publishing to a WORLD, you'll see your eligible NAMEs in a dropdown. The scene is published to the parcels or the World you pick here, whatever coordinates its `scene.json` had before.
 

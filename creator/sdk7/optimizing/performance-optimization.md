@@ -80,11 +80,11 @@ There are several ways in which your 3D models can be optimized to be lighter.
 
 When working with the [Creator Hub](../../scene-editor/get-started/editor-installation.md), you can see stats about the resources used by 3D models in your scene, and if they pass any of the [scene limitations](../optimizing/scene-limitations.md).
 
-![](../../images/editor/triangle-limit1.webp)
+![The scene metrics icon in orange, with a dot that marks a warning.](../../images/editor/triangle-limit1.webp)
 
-You can expand this menu to view details.
+Click the icon to view the details. The icon only works with the [Babylon renderer](../../scene-editor/get-started/about-editor.md#the-babylon-renderer).
 
-![](../../images/editor/triangle-limit2.webp)
+![The Scene Optimization panel, with the triangles, entities, bodies, materials and textures of the scene next to the suggested numbers, the textures in orange, and a list of warnings.](../../images/editor/triangle-limit2.webp)
 
 Here are some tips for improving on these metrics:
 

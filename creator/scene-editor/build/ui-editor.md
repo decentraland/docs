@@ -10,7 +10,7 @@ The UI Editor lets you build your scene's on-screen interface by dragging widget
 
 Use the **2D** / **3D** switch at the top of the editor's left panel. **3D** is the scene canvas you already know. **2D** is the UI Editor.
 
-![The 2D and 3D tab switch, with 3D selected.](../../images/editor/ui-editor-mode-switch.webp)
+![The 2D and 3D tab switch, with 2D selected](../../images/editor/ui-editor-mode-switch.webp)
 
 {% hint style="warning" %}
 **📔 Note**: The UI Editor needs `@dcl/sdk` version 7.26.0 or newer in your scene. On an older scene the **2D** tab shows a **UI Editor Unavailable** notice instead of the canvas, with an **Update SDK** button that upgrades the scene for you and a **Maybe later** button to dismiss it.
@@ -29,7 +29,11 @@ With the Bevy scene renderer, the default, switching to **2D** pauses the runnin
 
 There is no save button. The editor writes your changes to disk as you go, and the badge at the left of the toolbar reads **All changes saved**.
 
-![The UI Editor in 2D mode: the GUIs and Nodes panels on the left list a GUI named MainUI with a Container holding a Label and a Button, the canvas in the middle shows the container with the Button selected and resize handles around it, the Properties tab on the right shows the Button's position and layout, and the widget palette runs along the bottom.](../../images/editor/ui-editor-overview.webp)
+![The UI Editor in 2D mode: the GUIs and Nodes panels on the left, the canvas with a welcome panel and its Start button selected in the middle, the Properties tab with the button's position and layout on the right, and the widget palette along the bottom.](../../images/editor/ui-editor-overview.webp)
+
+To see the UI as players do, switch to **3D** and [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor):
+
+![The scene running in the canvas, with the welcome panel and its Start button on screen above the avatar.](../../images/editor/ui-running.webp)
 
 ## The panels
 
@@ -43,7 +47,7 @@ Two floating groups of controls sit in the bottom-right corner of the canvas:
 * The **preview** group toggles the mobile HUD guides and the safe-area guides, and switches between **Desktop preview** and **Mobile preview**.
 * The **zoom** group has a minus and a plus button, and a percentage field. Click the percentage to type an exact zoom level between 10 and 200, then press Enter or click away to apply it, or Escape to cancel. The plus button turns off once you reach 200%.
 
-<div align="left"><img src="../../images/editor/ui-editor-left-panel.webp" alt="The left panel of the UI Editor, with the 2D and 3D tabs, a search box, the GUIs list containing MainUI, and the Nodes tree showing a Container with a Label and a Button, the Button row showing lock, hide and delete icons." width="220"> <img src="../../images/editor/ui-editor-properties.webp" alt="The Properties tab of the UI Editor for a selected Button, with Visibility, Interaction States, a Position section with Constraints, Position and Z-Index, and a Layout section with Size, Min Size, Max Size, Padding and Margin." width="360"></div>
+<div align="left"><img src="../../images/editor/ui-editor-left-panel.webp" alt="The left panel of the UI Editor, with the 2D and 3D tabs, a search box, the GUIs list containing MobileHUD and MainUI, and the Nodes tree showing a Container with a panel that holds a title, a hint and a Start button." width="220"> <img src="../../images/editor/ui-editor-properties.webp" alt="The Properties tab of the UI Editor for the Start button, with its constraints, position, size, padding and margin." width="360"></div>
 
 ## Widgets
 
@@ -106,6 +110,8 @@ If you give a GUI's root a width and a height in fixed pixels, the canvas frames
 ## Check your UI on a phone
 
 The controls in the bottom-right corner of the canvas switch the preview between a desktop screen and a phone. In mobile preview the canvas is drawn inside a phone frame, complete with a notch, so you can see where the screen edges actually fall.
+
+![A GUI in mobile preview, inside a phone frame. The guides show the joystick and the action buttons, and the welcome panel overlaps the buttons on the right.](../../images/editor/ui-mobile.webp)
 
 Two sets of guides help you place things where players can see and reach them:
 

@@ -4,16 +4,18 @@ description: Using smart items in your scene to add interactivity.
 
 # Smart Items - Advanced
 
-Most smart items have a basic module where you can configure only the most common settings in a simple way, but you can scroll down past the **Advanced** marker to customize almost anything about how the item behaves.
+Most smart items show their settings in a [Script panel](smart-items.md#configure-an-item). To customize them further, or to give behavior to any other item, click **+ Add Component** at the top of the properties panel and add the **Actions**, **Triggers** and **States** components.
+
+Some items, like lights, the Video Screen or the NFT, have a settings panel with the most common options, and an **Advanced** divider with all of their components below it.
 
 {% embed url="https://www.youtube.com/watch?v=m_xWCSDDxpQ" %}
 
-The following item has a Transform component and a basic module that exposes only the basic fields for configuring a button. But if you scroll down past the **Advanced** marker, you'll find all the available settings.
+For example, this Point Light has its basic fields under **Light Settings**. Scroll down past the **Advanced** divider to find all the available settings.
 
-![](../../images/editor/advanced-settings-smart-item.webp)
+![The properties of a Point Light: Transform and Light Settings at the top, an Advanced divider, and the Placeholder, Script, Actions and Light Source components below it.](../../images/editor/advanced-settings-smart-item.webp)
 
 {% hint style="info" %}
-**📔 Note**: Most of the settings in the basic module are also available in the components lower down. The changes done in the basic module are reflected in the components lower down and vice versa, except for some cases where the basic settings are an abstraction of multiple settings lower down. In those cases, changing the advanced settings to values that are not supported by the basic module will result in the field in the basic module being marked as undefined.
+**📔 Note**: On the items that have this divider, most of the basic settings are also available in the components lower down. The changes done in the basic settings are reflected in the components lower down and vice versa, except for some cases where the basic settings are an abstraction of multiple settings lower down. In those cases, changing the advanced settings to values that are not supported by the basic module will result in the basic field being marked as undefined.
 {% endhint %}
 
 ## Advanced configuration
@@ -25,32 +27,32 @@ The behavior of most items is controlled by:
 - [**Actions**](smart-items-advanced.md#actions): The Actions component defines things that the item can do. For example play a sound, play an animation, move up, or become invisible.
 - [**Triggers**](smart-items-advanced.md#triggers): The Triggers component assigns what events make those actions happen. For example when the player clicks on the item, when the player walks into an area, or when the scene first loads.
 
-For example, in a door smart item, the **Actions** component includes "Open" and "Close" actions. The **Triggers** component in that item includes an **On Click** trigger that activates the "Open" action when the door is clicked by the player.
+For example, you could give a door an **Actions** component with "Open" and "Close" actions, and a **Triggers** component with an **On Click** trigger that activates the "Open" action when the player clicks the door.
 
 The triggers of a smart item can activate actions on any smart item in the scene, not just on that same smart item. For example, a button smart item can have a **Triggers** component that activates the "move up" action defined on the **Actions** component of a floating platform.
 
-Triggers can also happen conditionally. For example, door smart items include two **On Click** triggers in its Triggers component: one opens the door if that door was closed, the other closes the door if it was open. For more details see [States and conditional logic](states-and-conditions.md).
+Triggers can also happen conditionally. For example, a door can have two **On Click** triggers in its Triggers component: one opens the door if it was closed, the other closes it if it was open. For more details see [States and conditional logic](states-and-conditions.md).
 
 ## Interactions between items
 
 To make items interact with each other:
 
-- One item needs to have at least one action defined in an [Actions](smart-items-advanced.md#actions) component.
-- The other item needs a trigger in the [Triggers](smart-items-advanced.md#triggers) component that points to that action.
+- One item needs to have at least one action. Many smart items come with their own, and you can define more in an [Actions](smart-items-advanced.md#actions) component.
+- The other item needs to call that action, from a field in its **Script** panel or from a [Triggers](smart-items-advanced.md#triggers) component.
 
 For example, to make a button open a door:
 
-1. Add any button smart item, open its **Triggers** component. It has a default trigger event that plays a sound and an animation for the button itself.
-2. Click the **+** sign next to **Assigned Actions**, to add a third action on that same trigger event.
-3. Select the smart item for the door on the first dropdown.
-4. On the second dropdown, select the "Open" action.
+1. Add a button and a door smart item to your scene, then select the button.
+2. In its **Script** panel, find the **On Click** field.
+3. Select the door on the first dropdown.
+4. On the second dropdown, select the **Open or Close** action.
 
-![](../../images/editor/button-to-door.webp)
+![A red button and a door on the canvas, and the button's Script panel, where On Click is set to Wooden Door and Open or Close.](../../images/editor/button-to-door.webp)
 
 {% hint style="info" %}
-**💡 Tip**: You can instead create a new Trigger event that only handles the door's action. Both trigger events are called every time the button is clicked.
+**💡 Tip**: On an item with a **Triggers** component, click the **+** sign next to **Assigned Actions** to add an action to a trigger event. You can also create a separate trigger event for the door's action. Both trigger events are called every time the item is clicked.
 
-<img src="../../images/editor/button-to-door2.webp" alt="" data-size="original">
+<img src="../../images/editor/button-to-door2.webp" alt="A Triggers component with two On Click trigger events: one plays the button's animation and sound, the other opens the door." data-size="original">
 {% endhint %}
 
 Any item can trigger any action from any other item, as long as the action is defined. See [Triggers](smart-items-advanced.md#triggers) for more ways in which an action can be triggered.
@@ -130,7 +132,7 @@ The **Actions** component defines possible actions, but these don't do anything 
 
 To add a new action to an item, click the **Add New Action** button at the bottom of the Action component. Then give the action a name, select a type, and complete any additional fields specific to the type of action.
 
-![](../../images/editor/new-action.webp)
+![The Add New Action button](../../images/editor/new-action.webp)
 
 ### Triggers
 
@@ -156,7 +158,7 @@ See [states and conditional logic](states-and-conditions.md) to learn about othe
 
 To add a new trigger, click the **Add New Trigger Event** at the bottom of the Trigger component. Then select the type of trigger, the entity you want to activate and an action from that entity.
 
-![](../../images/editor/new-trigger.webp)
+![The Add New Trigger Event button](../../images/editor/new-trigger.webp)
 
 {% hint style="info" %}
 **📔 Note**: An action needs to be defined in the [Actions](smart-items-advanced.md#actions) component of the entity before you can trigger it. Triggers can only affect entities that have an Actions component.
@@ -168,7 +170,7 @@ Use an action of type **Play Animation** to run an animation on the 3D model of 
 
 The **Play Mode** field lets you select if an animation should play just once, or if it should keep looping.
 
-![](../../images/editor/play-animation.webp)
+![A Play Animation action, with the animation Open selected and Play Mode set to Play Once.](../../images/editor/play-animation.webp)
 
 Once the action is created, you can activate it via the [Triggers](smart-items-advanced.md#triggers) component of that same item or of any other item.
 
@@ -190,7 +192,7 @@ Use an action of type **Play Sound** to play a sound file. You can play any soun
 
 Use the **Play Mode** field to chose if playing the sound once, or looping it continuously.
 
-![](../../images/editor/play-sound.webp)
+![A Play Sound action, with the path of a sound file, the play mode, the volume and a Global checkbox.](../../images/editor/play-sound.webp)
 
 Once the action is created, you can activate it via the [Triggers](smart-items-advanced.md#triggers) component of that same item or of any other item.
 
@@ -198,7 +200,7 @@ Use the **Stop Sound** action to stop all sounds by the item, both looping and n
 
 To make an item play a looping sound always, for example for ambience or music, it's easier to use the **AudioSource** component, instead of using Actions and Triggers. This component only requires that you provide a path to a file, and check the boxes **Start Playing** and **Loop**.
 
-![](../../images/editor/audiosource.webp)
+![The AudioSource component, with the path set to sound.mp3 and the Start Playing and Loop boxes checked.](../../images/editor/audiosource.webp)
 
 {% hint style="info" %}
 **📔 Note**: A smart item can only play one sound at a time. Calling a second sound will interrupt any other sounds currently sounding. This also applies to sounds of the **AudioSource** component. If you need two sounds to sound together, consider adding an invisible entity in the same location to hold a **Play Sound** action.
@@ -216,7 +218,7 @@ Tweens in rotation can also be relative or absolute. A relative rotation is adde
 
 Use the **Duration** field to set how long the whole movement should take, in seconds. Note that the slider goes up to 100 seconds, but you can also write a larger number manually if you need to.
 
-![](../../images/editor/tweens.webp)
+![A Start Tween action that moves the item 3 meters up, relative to its position, with a linear curve in 2 seconds.](../../images/editor/tweens.webp)
 
 Once the action is created, you can activate it via the [Triggers](smart-items-advanced.md#triggers) component of that same item or of any other item.
 
@@ -266,7 +268,7 @@ If the item you spawn is itself a smart item, each spawned copy keeps its own ac
 
 To trigger an action by clicking on an item, create an **On Click** trigger. The action will be activated every time that the player clicks on the entity.
 
-![](../../images/editor/on_click.webp)
+![An On Click trigger event that opens Old Wooden Door.](../../images/editor/on_click.webp)
 
 See [Make any item smart](make-any-item-smart.md#interactivity) for more details.
 
@@ -276,6 +278,8 @@ See [Make any item smart](make-any-item-smart.md#interactivity) for more details
 As an alternative, you can configure the **GLTF** component of the item, so that its **Visible Layer** of collision is set to **Pointer**.
 
 Another alternative is to add a **Click Area** smart item, to draw a cube that overlaps the item you want to click. The Click Area smart item is an [invisible item](smart-items-advanced.md#invisible-items).
+
+![The Click Area smart item, a turquoise cube with a lightning icon.](../../images/editor/click-area.webp)
 {% endhint %}
 
 ## Trigger on spawn
@@ -284,7 +288,7 @@ Triggers of type **On Spawn** activate an action when the scene is loaded. Inste
 
 For example, use this to make a platform move continually. Use an **On Spawn** trigger to activate a tween action. Then use **On State Change** triggers to keep it moving between two or more positions.
 
-![](../../images/editor/on_spawn.webp)
+![An On Spawn trigger event that opens Old Wooden Door.](../../images/editor/on_spawn.webp)
 
 ## Multiplayer
 
@@ -300,7 +304,7 @@ For example, a door shares its `Animator` so all see the opening animations, its
 
 Some items are not meant to be seen by the player, but are visible while editing your scene to make them easier to manage. This is the case for items like **Ambience**, **Trigger Area**, **Click Area**, etc.
 
-In the advanced mode, these items have a **Visibility** component set to invisible. This component doesn't affect the visibility of the items on the Scene Editor, but any item set to invisible isn't seen by players when running a preview.
+These items have a **Visibility** component set to invisible. This component doesn't affect the visibility of the items on the Scene Editor, but any item set to invisible isn't seen by players when running a preview.
 
 ## See also
 

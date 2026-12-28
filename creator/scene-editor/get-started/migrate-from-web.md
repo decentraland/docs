@@ -32,7 +32,7 @@ To edit the code in a scene created with the Web Editor, you must export the sce
 3. Open the **Creator Hub**, go into the **Scenes** section.
 4. Click the **Import Scene** button and select the path to your exported project folder.
 
-![](../../images/editor/import-scene.webp)
+![The Import Scene button](../../images/editor/import-scene.webp)
 
 Once you're done, you can keep working on your project inside the Creator Hub, with a visual interface that looks a lot like the Web Editor, but much more polished.
 
@@ -45,13 +45,13 @@ You can import any code-only project into the Creator Hub. To do this,
 1. Open the Creator Hub, go into the **Scenes** section.
 2. Click the **Import Scene** button and select the path to your exported project folder.
 
-![](../../images/editor/import-scene.webp)
+![The Import Scene button](../../images/editor/import-scene.webp)
 
 Once done, you can start working on your project inside the Creator Hub, this doesn't prevent you from still using your favorite code editor to edit the code of your scene, or use the command line to run or deploy your scene.
 
 After importing your project, any content that is created via code will not be visible or editable on the Creator Hub canvas, which can make it challenging to place and align new items. You will initially see your scene as an empty grid.
 
-![](../../images/editor/empty-project.webp)
+![The Scene Editor open on a scene without any items, with the scene settings on the right.](../../images/editor/empty-project.webp)
 
 Instead of manually adding your content to the canvas from scratch, you can run a command to automatically add it for you. To do this, make sure you have the latest version of the SDK installed and run the following command in your terminal:
 

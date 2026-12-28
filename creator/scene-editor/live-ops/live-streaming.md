@@ -22,15 +22,15 @@ The following steps are common to both DCL Cast and Stream methods:
 
 1.  Add a **Video Screen** smart item to your scene.
 
-    ![ ](../../images/editor/admin/video-player-item.webp)
+    ![The Video Screen smart item, a white screen with a lightning icon.](../../images/editor/admin/video-player-item.webp)
 
-2.  Add an **Admin Tools** smart item and enable the **Video Screens** section. Select each screen from the dropdown and give it a friendly name for the admin UI.
+2.  Add an **Admin Tools** smart item and expand its **Video Control** group. Under **Video Players**, click **Add**, pick the screen in the **Entity** field and give it a friendly **Custom Name** for the admin UI. Repeat for each screen.
 
-    ![ ](../../images/editor/admin/multi-video-setup.webp)
+    ![The Admin Tools settings with the Video Control group open: Is Enabled is checked, and two video players are listed with an entity and a custom name each.](../../images/editor/admin/multi-video-setup.webp)
 
 3.  Publish your scene (World or Genesis City) and enter as a user with admin permissions.
 
-    ![ ](../../images/editor/publish-button.webp)
+    ![The Publish button](../../images/editor/publish-button.webp)
 
 Once your scene is published, you can enter as a user with admin permissions and configure the streaming settings.
 

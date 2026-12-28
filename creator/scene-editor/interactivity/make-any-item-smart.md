@@ -8,9 +8,9 @@ description: Configure any item to behave like a smart item.
 
 Smart items are just regular items with an **Action** and/or **Trigger** component. You can add these components to any item in your scene. You can also import your own custom 3D models and add the same to those.
 
-To add components to an item click the **Plus Icon** next to the item name, and select what component to add from the dropdown list.
+To add components to an item click **+ Add Component** at the top of its properties panel, and select what component to add from the dropdown list.
 
-![The add component menu open on an entity, listing components grouped under 3D Content and Interaction, including Actions and Triggers.](../../images/editor/add-component.webp)
+![The Add Component button at the top of the properties panel, with its menu open and components listed under 3D Content and Interaction.](../../images/editor/add-component.webp)
 
 This allows for a huge amount of creative possibilities. Turn a candle into a lever that opens up a secret passage behind a book shelf, play mysterious sounds from inside a well, make diamonds into collectable items that shrink to 0 when clicked. There are tons of imaginative ways to combine these mechanics!
 
@@ -43,7 +43,7 @@ Add a **Trigger** component with **On Click** or **On Input Action** Trigger eve
 * **On Click** reacts to every time the player clicks the left-mouse button while pointing at the item.
 * **On Input Action** reacts to every time the player presses the Primary Button (E) while pointing at the item.
 
-![](../../images/editor/on_click.webp)
+![An On Click trigger event that opens Old Wooden Door.](../../images/editor/on_click.webp)
 
 **Colliders**
 

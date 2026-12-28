@@ -21,6 +21,10 @@ There are two supported types of lights:
 
 {% hint style="info" %}
 **💡 Tip**: The Creator Hub asset catalog has ready-made **Spotlight** and **Point Light** smart items, in the **lights** category. Each bundles a model, a configured `LightSource`, and Turn On, Turn Off, and Toggle actions, so you don't need to write any code. There is also a decorative **Spotlight** under **decorations**, which is a model only and casts no light. Pick from the **lights** category when you want real illumination.
+
+![The Point light and Spotlight smart items in the asset catalog.](../../images/editor/light-items.webp)
+
+<img src="../../images/editor/light-settings.webp" alt="The Light Settings panel of a Point light, with its Color and Intensity." width="400">
 {% endhint %}
 
 ## Adding a light

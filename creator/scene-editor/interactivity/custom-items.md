@@ -12,15 +12,15 @@ Define a Custom Item to reuse it easily on any of your scenes, or share it with 
 
 Right-click on an entity on the [Entity Tree](../get-started/about-editor.md#the-entity-tree), or select several entities and then right-click on them. Select **Create Custom Item**.
 
-![](../../images/editor/create-custom-item.webp)
+![The right-click menu of an item in the entity tree, with the option Create Custom Item.](../../images/editor/create-custom-item.webp)
 
 On the lower section of the screen you are then asked to give your new Custom Item a name.
 
-![](../../images/editor/name-custom-item.webp)
+![The Item Name field with the name Rustic Bench, a thumbnail of the item, and the Create and Cancel buttons.](../../images/editor/name-custom-item.webp)
 
 The item is now listed on the **Custom Items** tab, at the bottom of your screen. This tab is only displayed if at least one Custom Item exists in your workspace.
 
-![](../../images/editor/custom-items.webp)
+![The Custom Items tab filtered by the word garden, showing three custom items.](../../images/editor/custom-items.webp)
 
 When defining a custom item, you can select several entities at a same hierarchical level, but not entities from separate parents if they don't share a common ancestor. Any nested entities are automatically included as part of the custom item, they don't need to be selected.
 
@@ -71,7 +71,7 @@ Copies of the old item that are already in your scenes keep the broken link. Cho
 
 You can share your custom items with other creators, so they can use them on their own scenes.
 
-Custom Items are stored each on a separate folder on your local machine. Open that folder by clicking the folder icon <img src="../../images/editor/folder-icon.png" alt="Code" data-size="line"> in the top right of the Custom Items tab.
+Custom Items are stored each on a separate folder on your local machine. Open that folder by clicking the folder icon <img src="../../images/editor/folder-icon.webp" alt="Folder" data-size="line"> in the top right of the Custom Items tab.
 
 You can also manually find this folder on your machine:
 

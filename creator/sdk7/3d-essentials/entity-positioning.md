@@ -11,9 +11,11 @@ You can set the _position_, _rotation_ and _scale_ of any entity by using the `T
 
 When adding an item to your scene via the Scene Editor, it implicitly includes a **Transform** component. You then change the values in the entity's Transform component implicitly by changing the position, rotation or scale of an entity. You can also use the Scene Editor's UI to provide values numerically for more precision.
 
+<img src="../../images/editor/transform-component.webp" alt="The Transform component in the properties panel, with X, Y and Z fields for Position, Rotation and Scale." width="400">
+
 ## Code essentials
 
-![](../../images/media/ecs-simple-components-new.webp)
+![An entity called MyEntity with id 1023 and two components: a Transform with position 5, 1, 5, scale 1, 1, 1 and no rotation, and a MeshRenderer with a sphere shape.](../../images/media/ecs-simple-components-new.webp)
 
 ```ts
 // Create a new entity

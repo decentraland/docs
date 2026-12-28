@@ -14,11 +14,11 @@ To import a 3D model, an image, a sound file, or a video into your scene from yo
 
 1. Drag files from your computer anywhere onto the editor, including the [UI Designer](ui-editor.md). You can also click the **+ Import Assets** button on the top-left of the bottom panel and select from your local drive.
 
-![](../../images/editor/import-assets.webp)
+![The Import Assets button and the refresh icon beside it.](../../images/editor/import-assets.webp)
 
 2. Check the model thumbnail and click **Import**. When importing multiple assets, use the arrow buttons to cycle over each asset.
 
-![](../../images/editor/import-confirmation.webp)
+![The Import Assets dialog, with a preview of a cactus model, a field for its name, its size, and the Cancel and Import buttons.](../../images/editor/import-confirmation.webp)
 
 If your scene already has a file with the same name, the Creator Hub asks before it replaces it. See [Import a file that already exists](#import-a-file-that-already-exists).
 
@@ -39,7 +39,7 @@ Items from the built-in free asset packs are stored under _assets/asset-packs/_,
 {% hint style="info" %}
 **💡 Tip**: You can also paste files directly into the project's `assets` folder, from Finder, Explorer or anywhere else. They appear in the **Local Assets** tab on their own, shortly after the copy finishes. If they don't show up, press the **Refresh** button next to the **Import Assets** button.
 
-<img src="../../images/editor/refresh-assets.webp" alt="" data-size="original">
+<img src="../../images/editor/refresh-assets.webp" alt="The refresh icon" data-size="original">
 {% endhint %}
 
 ### Import a file that already exists
@@ -116,6 +116,8 @@ You might find that when running a preview the player can walk through your impo
 
 {% hint style="info" %}
 **💡 Tip**: Instead of editing the model to add a _collider mesh_, a simpler alternative is to add an _Invisible wall_ smart item with approximately the same shape to stand in its place.
+
+![The Invisible Wall smart item in the asset catalog.](../../images/editor/invisible-wall-item.webp)
 {% endhint %}
 
 ### Animations
@@ -132,7 +134,7 @@ To change this behavior, you can include an **Animator** component. See [Make an
 
 The **Local Assets** tab of the bottom panel shows the files of your whole scene folder. It opens on the `assets` folder, where your models, images and sounds are. Files you don't need to manage by hand, like `node_modules`, are hidden.
 
-![The Local Assets tab, with the folder tree on the left, the toolbar with the search field and type filter pills, a breadcrumb reading Assets > Images, two image cards, and the preview pane on the right showing the selected image with its type, size and dimensions](../../images/editor/local-assets-preview-pane.webp)
+![The Local Assets tab, with the folder tree on the left, the search field and type filters above, a breadcrumb reading Scene, assets, Models, avocado, one model card, and the preview pane on the right showing the selected model with its type and size.](../../images/editor/local-assets-preview-pane.webp)
 ### Find a file
 
 The toolbar above the files helps you find what you need:

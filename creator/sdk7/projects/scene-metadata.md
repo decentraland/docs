@@ -12,11 +12,11 @@ See [Files in a scene](../projects/scene-files.md) for a list of what files are 
 
 To edit a scene's metadata in the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md), open a scene and click the **pencil icon**.
 
-![](../../images/editor/pencil-icon.webp)
+![The pencil icon](../../images/editor/pencil-icon.webp)
 
 This opens up the scene menu, where you can configure multiple properties.
 
-![](../../images/editor/metadata-ui.webp)
+![The Details tab of the scene settings, with the scene's name, description, thumbnail, categories and creator name.](../../images/editor/metadata-ui.webp)
 
 Alternatively, you can directly edit the `scene.json` file, where all of these values are stored.
 
@@ -115,11 +115,11 @@ After that, the scene is listed on the Places dApp under the `game` and `casino`
 
 ## Age Rating
 
-The **Age Rating** field is used to classify the content of your scene. Decentraland is an 18+ platform. The following option is available:
+The age rating classifies the content of your scene. Set it in the `scene.json` file, in the `rating` field. The scene settings of the Creator Hub don't include it. Decentraland is an 18+ platform. The following option is available:
 
 * **🟡 `A` for Adults (18+)**: This is the minimum age requirement as specified in Decentraland's [Terms of Use](https://decentraland.org/terms). Choose this category if your scene features content appropriate for adults, such as moderate or intense language, violence, explicit content, gambling, or substances like alcohol, tobacco, and drugs.
 
-When editing the Age Rating via the `scene.json`, rating is a **single-letter code**, write **A** for adults. The `rating` field goes at the root level of the json tree.
+The rating is a **single-letter code**, write **A** for adults. The `rating` field goes at the root level of the json tree.
 
 ![](../../images/media/content-moderation-flag-icon.webp)
 
@@ -145,7 +145,7 @@ Scenes with this rating won't load and no one will be able to interact with them
 
 There are certain features that can be disabled in specific scenes so that players can't use these abusively. Configure these on the **Settings** tab of the scene settings.
 
-![](../../images/editor/scene-restrictions.webp)
+![The Scene Restrictions checkboxes: Silence Voice Chat, Disable Smart Wearables & Portable Experiences and Disable Nearby Voice Chat.](../../images/editor/scene-restrictions.webp)
 
 Currently, only the following feature is handled like this:
 
@@ -167,7 +167,7 @@ If a `featureToggles` property doesn't exist in your `scene.json` file, create i
 
 You can receive tips from players who visit your scene. To enable tipping, got to the **Details** tab on the scene settings and provide an Ethereum address under **Creator wallet address**.
 
-![](../../.gitbook/assets/creator-wallet-address.webp)
+![The Creator Wallet Address field, optional, for the address that receives the tips.](../../.gitbook/assets/creator-wallet-address.webp)
 
 
 You can also provide your scene's tipping address on the `scene.json` file, under the `creator` field.
@@ -189,9 +189,9 @@ You will receive a notification on the Decentraland notifications tab whenever a
 
 ## Spawn location
 
-The **Spawn Settings** in the **Settings** tab define where players spawn when they access your scene directly, either by directly typing in the coordinates into the browser or teleporting.
+Spawn areas define where players appear when they access your scene directly, either by typing the coordinates into the browser or by teleporting. To edit them, select the **Player** entity in the entity tree and open **Spawn Areas** in the properties panel. See [Spawn areas](../../scene-editor/build/spawn-areas.md) for how to place them on the canvas.
 
-![](../../images/editor/spawn-point-ui.webp)
+![The Player entity's Spawn Areas panel, with SpawnArea1 open: its Position, Spawn Camera Target and Randomized Area fields, the Main Spawn checkbox and the Add New Spawn Area button.](../../images/editor/spawn-point-ui.webp)
 
 Your scene might have objects that can block players from moving if they spawn on top of them, like trees or stairs. Your scene might also have elevated terrain. To prevent players from spawning in locations where they can't move, you can set multiple spawn positions in specific locations.
 
@@ -201,11 +201,11 @@ The position consists of coordinates inside the scene. These numbers refer to a 
 **📔 Note**: All spawn points must be within the parcels that make up the scene. You can't spawn a player outside the space of these parcels.
 {% endhint %}
 
-Check the **Random Offset** box to randomly offset spawning players around the spawn point. This prevents all players from appearing overlapping each other when they spawn, which looks especially bad in crowded scenes. The **Max Offset** value is the maximum possible distance from the original spawn point, in both the X and Z axes.
+Set a **Randomized Area** to randomly offset spawning players around the spawn point. This prevents all players from appearing overlapping each other when they spawn, which looks especially bad in crowded scenes. The value is the maximum possible distance from the original spawn point, in both the X and Z axes. To always spawn players at the exact position, check **Don't Randomize**.
 
-Set the **Camera Target** to control the direction players face when they enter your scene. This gives you better control over their first impression and can help steer them towards a specific direction. By default this points at `{x: 8, y:1, z:8}`, which is the center of the scene for single-parcel scenes, or the center of the bottom-left parcel for larger scenes.
+Set the **Spawn Camera Target** to control the direction players face when they enter your scene. This gives you better control over their first impression and can help steer them towards a specific direction. By default this points at `{x: 8, y:1, z:8}`, which is the center of the scene for single-parcel scenes, or the center of the bottom-left parcel for larger scenes.
 
-Click **Add Spawn Point** to list as many spawn points as you want. Players will randomly appear in one of those.
+Click **Add New Spawn Area** to list as many spawn areas as you want. Players randomly appear in one of those that have **Main Spawn** checked.
 
 ### Spawn points in JSON
 
@@ -377,11 +377,11 @@ When [deploying](../../scene-editor/publish/publish-scene.md) a scene, the conte
 
 Edit this on the second tab of the scene menu in the Scene Editor.
 
-![](../../images/editor/scene-parcels-3x3.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, all 9 parcels on.](../../images/editor/scene-parcels-3x3.webp)
 
 Use the dropdowns and click **Apply Layout** to change the dimensions of your scene. You can also click each individual parcel to toggle it off from your layout.
 
-![](../../images/editor/scene-parcels-toggled.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, where three tiles are toggled off, leaving 6 parcels.](../../images/editor/scene-parcels-toggled.webp)
 
 The default scene has its coordinates set to _0,0_. You don't need to change this while developing a scene offline, unless you need to occupy multiple parcels. You will need to change this before deploying to coordinates where you have deploy permissions.
 

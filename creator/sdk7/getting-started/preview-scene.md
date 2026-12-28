@@ -15,7 +15,7 @@ Make sure you've [installed the Creator Hub](../../scene-editor/get-started/edit
 1. Open your scene project.
 2. Click the **Play** button on the top-right corner. This will open a new window with the Decentraland Desktop Explorer, running just your scene. There you can move around the scene and interact with interactive items.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 ### Choose where to preview
 
@@ -152,11 +152,11 @@ The scene size shown in the preview is based on the scene's configuration.
 
 Edit this on the second tab of the scene menu in the Scene Editor.
 
-![](../../images/editor/scene-parcels-3x3.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, all 9 parcels on.](../../images/editor/scene-parcels-3x3.webp)
 
 Use the dropdowns and click **Apply Layout** to change the dimensions of your scene. You can also click each individual parcel to toggle it off from your layout.
 
-![](../../images/editor/scene-parcels-toggled.webp)
+![The Layout tab with a grid of 3 rows and 3 columns, where three tiles are toggled off, leaving 6 parcels.](../../images/editor/scene-parcels-toggled.webp)
 
 You can also edit the _scene.json_ file to list multiple parcels in the "parcels" field. See [set parcels via the command line](../projects/scene-metadata.md#scene-parcels) for more details.
 
@@ -173,6 +173,8 @@ You can also open it by pressing the **\`** key on your keyboard. You can also p
 ## The Creator Hub console
 
 The Creator Hub shows the same output without leaving the editor, and it does so by default. Run a preview and a **CONSOLE** tab appears next to **LOCAL ASSETS**, **CUSTOM ITEMS** and **ASSET PACKS** in the panel at the bottom of the editor.
+
+![The CONSOLE tab at the bottom of the editor, with the output of a preview that compiled with no errors.](../../images/editor/debug-console.webp)
 
 To stop the console from opening, uncheck **Open Debug Console** under **Play Options** on the **EDITOR** tab of the Creator Hub settings. The same section has **Enable Landscape Terrains** and [Load Raw GLTFs](#preview-the-raw-models-instead).
 
@@ -192,7 +194,7 @@ Interact with the scene on one window, then switch to the other to see that the 
 
 Using the Creator Hub, turn on **Multi-Instance Preview** in the **Desktop Client** submenu of **Play Options**, then click the **Play** button a second time to open a second Decentraland explorer window. You must connect on both windows with different addresses. The same sessions will remain open as the scene reloads.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 As an alternative, you can open a second Decentraland explorer window by writing the following into a browser URL:
 

@@ -18,13 +18,13 @@ You can set up all three without code in the Scene Editor, or write them in code
 
 To play pre-recorded or streamed videos on a screen in your scene, use the **Video Screen** [Smart Item](../../scene-editor/interactivity/smart-items.md).
 
-![](../../images/editor/admin/video-player-item.webp)
+![The Video Screen smart item, a white screen with a lightning icon.](../../images/editor/admin/video-player-item.webp)
 
 ### General settings
 
 These settings are relevant for all scenarios, either if you're playing videos or streaming.
 
-![](../../images/editor/admin/video-automatic.webp)
+![The Video Screen settings, with the volume, the default media source set to Video URL, the video's path, and the Auto Play and Loop checkboxes.](../../images/editor/admin/video-automatic.webp)
 
 You can configure the volume of the video's audio. By default the audio isn't positional: it's heard at an even volume through all your scene. To make it fade with distance, turn on [Spatial Audio](#video-player-settings).
 
@@ -48,12 +48,12 @@ The timing of when the Video Screen smart item plays a video can depend on diffe
 
 - **Automatic**: The video starts playing as soon as the scene loads. For this, set the default media source dropdown to **Video URL** and paste a URL directly into the **Video Path or .m3u8 URL** field.
 
-  ![](../../images/editor/admin/video-automatic.webp)
+  ![The Video Screen settings, with the volume, the default media source set to Video URL, the video's path, and the Auto Play and Loop checkboxes.](../../images/editor/admin/video-automatic.webp)
 
 - **Triggered by an admin**: A [Scene admin](../../scene-editor/live-ops/scene-admin.md) who's currently in the scene can use the Admin UI to paste a video URL and play it for all players who are currently in the scene.
 - **Based on player actions**: Define an Action of type **Play Video**. This lets you trigger the playing of the video as the result of interacting with some other smart item, like walking into a room, or pushing a button. See [Smart Items - Advanced](../../scene-editor/interactivity/smart-items-advanced.md).
 
-  ![](../../images/editor/video-from-action.webp)
+  ![A Play Video action, with the URL of a video, the play mode and the volume.](../../images/editor/video-from-action.webp)
 
 In all cases you configure the video to either loop or play once.
 
@@ -71,22 +71,22 @@ If you simply paste the same URL on two video screens, the engine won't know the
 2. Configure the first one normally, as described in the [Play Videos](#play-videos) section.
 3. On the second screen, remove the **Video Player** component.
 
-![](../../images/editor/delete-video-player.webp)
+![The three dots menu of the VideoPlayer component, open, with the option Delete Component at the bottom.](../../images/editor/delete-video-player.webp)
 
 {% hint style="warning" %}
 **📔 Note**: This step is important, otherwise the engine plays a second video, even if nobody sees it.
 {% endhint %}
 
-4. Still on the second screen, open the **Material** component, expand the **Texture** section, and select the **Video Source Entity** dropdown to point to the first screen.
+4. Still on the second screen, open the **Swap Materials** component. Expand **Swap 1**, **Material** and **Texture**, and use the **Video Source Entity** dropdown to point to the first screen.
 
-![](../../images/editor/point-to-video.webp)
+![The Swap Materials component, with the Texture section open, its type set to VideoTexture and Video Source Entity set to Video Screen.](../../images/editor/point-to-video.webp)
 
 You can do the same for any number of screens, as long as you configure each one to point to the first screen.
 
 When doing [live streaming](../../scene-editor/live-ops/live-streaming.md), both screens will also display the same stream.
 
 {% hint style="info" %}
-**💡 Tip**: The steps above can also be repeated with an item that has a **Swap Material** component, to turn any 3D model into a video screen. Configure the **Texture** section inside the **Swap Material** component to point to the entity of the first screen.
+**💡 Tip**: You can turn any 3D model into a video screen. Add a **Swap Material** component to it and set its **Texture** section in the same way, to point to the entity of the first screen.
 {% endhint %}
 
 ### Video Player settings

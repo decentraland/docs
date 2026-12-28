@@ -8,17 +8,21 @@ You can change how the player's avatar moves while inside your scene. Use the `A
 
 ## In the Scene Editor
 
-Select the **Player** entity in the entity tree, click the **+** at the top of the properties panel, and choose **Locomotion Settings** or **Input Modifier**. They apply to every visitor while they are inside your scene.
+Select the **Player** entity in the entity tree, click **+ Add Component** at the top of the properties panel, and choose **Locomotion Settings** or **Input Modifier**. They apply to every visitor while they are inside your scene.
 
 **Locomotion Settings** has fields for walking, jogging and running speed, jump heights, gliding, and the wait after a hard landing. An empty field shows Decentraland's default in grey and keeps it. A negative value counts as 0. See [Locomotion Settings](#locomotion-settings) for what each setting does.
 
 **Input Modifier** has a **Freeze the player** checkbox: no key moves the avatar, but the player can still turn the camera. To block only some movements, tick them under **Block**: **Walk**, **Jog**, **Run**, **Jump**, **Double jump**, **Glide** and **Emotes**.
+
+<img src="../../../images/editor/player-locomotion.webp" alt="The properties of the Player entity, with the Locomotion Settings and Input Modifier components." width="400">
 
 {% hint style="warning" %}
 **📔 Note**: If your scene also has a **Locomotion Settings** or **Restrict Actions** smart item, the panel warns you. The smart item sets the same component when the scene starts, and its values replace the ones in the panel.
 {% endhint %}
 
 You can also drag the **Locomotion Settings** smart item into your scene and move its sliders. See [Locomotion settings](../../../scene-editor/interactivity/smart-items.md#locomotion-settings).
+
+![The Locomotion Settings and Restrict Actions smart items in the asset catalog.](../../../images/editor/locomotion-items.webp)
 
 ## Locomotion Settings
 

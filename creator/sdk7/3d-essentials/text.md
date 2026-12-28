@@ -18,7 +18,7 @@ To add text as a label on an existing entity, a good practice is to create a sec
 
 The easiest way to place text in-world is add a **Text** [Smart item](../../scene-editor/interactivity/smart-items.md) visually on the Scene Editor. You can then set all the available fields on the Scene Editor's UI.
 
-![](../../images/editor/text-smart-item.webp)
+![The Text smart item, a white letter T with a lightning icon.](../../images/editor/text-smart-item.webp)
 
 Two of the fields are easy to miss:
 

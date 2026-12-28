@@ -26,7 +26,7 @@ The picture frame is displayed adjusting to the dimensions of the NFT image. If 
 
 Use the **NFT** [smart item](../../scene-editor/interactivity/smart-items.md), that you can find in the **Smart Items** asset pack, or by simply searching _NFT_ in the search bar above. Once you drag a copy of the NFT item to your scene and select it, there are a few fields that you can configure.
 
-![](../../images/editor/nft-item.webp)
+![The NFT smart item, a picture frame with a lightning icon.](../../images/editor/nft-item.webp)
 
 The main fields to configure determine what NFT to display:
 

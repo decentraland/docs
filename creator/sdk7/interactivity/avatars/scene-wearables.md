@@ -15,8 +15,10 @@ The wearables can be any catalog item, whether or not the player owns it, or `.g
 ## In the Scene Editor
 
 1. Select the **Player** entity in the entity tree.
-2. Click the **+** at the top of the properties panel and choose **Avatar Shape**.
+2. Click **+ Add Component** at the top of the properties panel and choose **Avatar Shape**.
 3. Pick the wearables, colors and body shape you want.
+
+<img src="../../../images/editor/player-avatar-shape.webp" alt="The properties of the Player entity, with the Avatar Shape component: body shape, skin colour and wearables." width="400">
 
 This changes how each visitor's avatar looks while they are inside your scene. Only they see the change. To change how other players look too, use [code](#dress-other-players).
 

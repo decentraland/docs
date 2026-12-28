@@ -27,13 +27,13 @@ The AI Assistant is a chat panel inside the Creator Hub. It sees your open scene
 
 1. Open a scene in the Creator Hub and click the **AI Assistant** button (the sparkles icon) in the top bar.
 
-![The editor top bar, with the scene name on the left and the sparkles AI Assistant icon, Code, Preview and Publish buttons on the right.](../../images/editor/editor-top-bar.webp)
+![The editor top bar, with the scene name on the left and the AI Assistant, Optimize, Code, Play and Publish buttons on the right.](../../images/editor/editor-top-bar.webp)
 
 2. The first time, [connect a coding CLI](#connect-a-coding-cli), such as Claude or Codex. The assistant runs on your subscription to that tool.
 3. Type what you want, for example: "Add a wooden door here that opens when a player clicks it", and send it.
 4. Watch the changes appear on the canvas. If you don't like them, click **Undo AI changes** on the reply.
 
-![The AI Assistant panel when first opened: a New chat dropdown and a CLI dropdown reading Claude at the top, a welcome message, an About AI usage card, a Selection chip naming the selected entity, and the Ask Assistant input at the bottom.](../../images/editor/ai-assistant-panel.webp)
+![The AI Assistant panel when first opened: a New Chat dropdown and a CLI dropdown reading Claude at the top, a welcome message, an About AI usage card, the Ask Assistant input, and the Plan Game and Promote Game quick actions.](../../images/editor/ai-assistant-panel.webp)
 
 {% hint style="warning" %}
 **📔 Note**: The assistant runs a coding CLI that you install and sign into, with full access to your machine, the same reach it has in your terminal. Only enable it if you trust what you ask it to do.
@@ -51,11 +51,11 @@ The assistant works on the scene you have open. It can:
 
 Changes are saved as they happen and go into the normal undo history. To take back a whole exchange at once, use **Undo AI changes** on the assistant's reply. For chat history, settings and more, see [More about the AI Assistant](#more-about-the-ai-assistant).
 
-![The AI Assistant panel docked at the right of the editor after a request to rename an entity and add a Mesh Renderer: the reply lists the tools it ran, describes the result, and shows an Undo AI changes button beneath it.](../../images/editor/ai-assistant-reply.webp)
+![The AI Assistant panel after a request to rename an entity: the reply lists the tools it ran, describes the result, and shows an Undo AI Changes button beneath it.](../../images/editor/ai-assistant-reply.webp)
 
 While the assistant works, its changes show up live in the entity tree and the canvas.
 
-![The full Scene Editor with the AI Assistant panel docked on the right, the renamed Stage entity visible in the entity tree, and the assistant's reply ending with Undo AI changes.](../../images/editor/ai-assistant-docked.webp)
+![The full Scene Editor with the AI Assistant panel docked on the right, next to the properties panel, after it renamed an entity.](../../images/editor/ai-assistant-docked.webp)
 
 ### Connect a coding CLI
 
@@ -283,7 +283,7 @@ This is off by default. To turn it on:
 1. Open the main menu from the Creator Hub logo, select **Settings**, and go to the **AI** tab.
 2. Switch on **Allow other AI apps to edit your scenes**.
 
-![The AI tab of App Preferences with Allow other AI apps to edit your scenes switched on, showing the configuration box with the server URL and a hidden token, and the Copy configuration button](../../images/editor/ai-settings-external-access.webp)
+![The AI tab of the Settings dialog with Allow other AI apps to edit your scenes switched on, showing the configuration box with the server URL and a hidden token, and a copy button.](../../images/editor/ai-settings-external-access.webp)
 
 This switch is separate from **Enable AI Assistant**: the built-in assistant doesn't need it, and turning it off doesn't affect the assistant.
 
@@ -579,6 +579,8 @@ Send your message again once you are signed in. The agent stays enabled the whol
 ### Assistant settings
 
 The assistant is on by default. To change its settings, click the Creator Hub logo in the top-left corner, select **Settings**, and go to the **AI** tab. There you find:
+
+![The AI tab of the Settings dialog, with the Enable AI Assistant switch, the Bill this to an API key instead checkbox, and the Connect section listing Claude, Codex, Cursor and Gemini.](../../images/editor/settings-ai.webp)
 
 * **Enable AI Assistant**: shows or hides the assistant.
 * **Bill this to an API key instead**: see [Bill to an API key instead](#bill-to-an-api-key-instead).

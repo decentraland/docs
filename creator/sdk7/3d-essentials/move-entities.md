@@ -12,6 +12,8 @@ To move, rotate or resize an entity in your scene over a period of time, use the
 
 Add a **Tween** component to an entity to move it without code. See [Add Components](../../scene-editor/build/components.md#add-components). You can also move entities via **Actions**, see [Make any item smart](../../scene-editor/interactivity/make-any-item-smart.md).
 
+<img src="../../images/editor/tween-component.webp" alt="The Tween component set to Move Item, with a start and an end position, a duration of 3, a linear easing function and Playing checked." width="400">
+
 **Tween Type** offers five modes:
 
 | Mode | What it does |

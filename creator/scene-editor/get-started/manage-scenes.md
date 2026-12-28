@@ -6,7 +6,7 @@ description: Managing your scene projects
 
 The **Scenes** tab lists each of your available scenes as a card. Open the card to edit that scene, from there you can preview it or publish it too.
 
-![The Scenes tab of the Creator Hub, showing a grid of scene cards with a New Scene card first, the Import Scene and Templates buttons above the grid, and a Tutorials column on the right.](../../images/editor/scenes-tab.webp)
+![The Scenes tab of the Creator Hub, showing a New Scene card and two scene cards, the Import Scene and Templates buttons above them, and a Tutorials column on the right.](../../images/editor/scenes-tab.webp)
 
 ## Create a scene
 
@@ -24,7 +24,7 @@ Once you confirm these steps, the scene project will be created. This may take a
 
 To start from a ready-made scene instead of an empty one, click **Templates** on the **Scenes** tab, or scroll to the **Templates** row on the **Home** tab. Templates range from an **Empty Scene** to full scenes like an art gallery or a nightclub. You can filter them by difficulty: only the levels that at least one template uses appear as filters. Templates are bundled with the Creator Hub, so the list shows even when you're offline. Click a template card to create a new scene based on it, then name it and choose a location as you would for an empty scene.
 
-![The Choose a Template screen, with Easy, Medium and Hard difficulty filters and a grid of template cards, including Empty Scene, Art Gallery Template and Cozy House Template.](../../images/editor/templates-page.webp)
+![The Choose a Template screen, with a grid of template cards, including Empty Scene, Art Gallery Template and Cozy House Template.](../../images/editor/templates-page.webp)
 
 ### Scene card options
 
@@ -73,7 +73,7 @@ To go back to the default folder, click **Reset** next to **Scenes Folder**.
 **📔 Note**: If you used the Creator Hub before the default changed, your scenes may still be in the old `Scenes` folder inside the Creator Hub's application data folder. If that folder holds scenes, the Creator Hub keeps using it and moves nothing. Click **Reset** to save new scenes in `Decentraland/Scenes` instead. Your existing scenes stay where they are.
 {% endhint %}
 
-![The App Preferences dialog on the SCENES tab, showing the Scenes Folder path with a folder picker, and the Scene Dependencies options: Auto-update all my scenes, Notify me of new version updates, and Do nothing.](../../images/editor/settings-scenes.webp)
+![The SCENES tab of the Settings dialog, showing the Scenes Folder path with a folder picker, and the Scene Dependencies options: Auto-update all my scenes, Notify me of new version updates, and Do nothing.](../../images/editor/settings-scenes.webp)
 
 The same tab also controls what happens when a new version of the scene dependencies is available: update all your scenes automatically, get notified, or do nothing.
 

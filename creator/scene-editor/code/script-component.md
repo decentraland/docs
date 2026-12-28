@@ -11,9 +11,9 @@ Script Components allow the execution of an Entity's custom behaviour without th
 
 ## Setting up the Script Component
 
-1. Add the Script Component to an Entity by clicking on the `+` button and select it. Create a new Script by clicking on **+ Add New Script Module** and choose a name, or using the File Path (browse or drag and drop an existing file).
+1. Add the Script Component to an Entity by clicking **+ Add Component** at the top of the properties panel and selecting **Script**. Create a new Script by clicking **+ Create New Script** and choosing a name, or using the File Path (browse or drag and drop an existing file).
 
-![](../../.gitbook/assets/new-script-component.webp)
+![A Script component with BuildingScript.tsx in the Path field and a Code button.](../../.gitbook/assets/new-script-component.webp)
 
 2. Click on the CODE button in the component to open the default code editor. Let's check its structure. For more details on how to select and manage your default editor, please go to [Combine with code](overview.md).
 
@@ -97,7 +97,7 @@ Once the file is saved, the **Refresh** button in the Script Component updates a
 
 Once refreshed, the Script Component now shows the `numericVariable` added in the code.
 
-![](../../.gitbook/assets/parameter-script-component.webp)
+![A Script component with a Numeric Variable field under Script Parameters.](../../.gitbook/assets/parameter-script-component.webp)
 
 ## Parameters
 
@@ -374,11 +374,11 @@ It is possible to define an `Action` inside a Script Component script and have i
 
 `creatorHubParameter` will be exposed as an `Action` parameter to give it a custom value. After refreshing the Script Component, the new action will be available as an option for the Actions dropdown.
 
-![](../../.gitbook/assets/script-component-action.webp)
+![An Actions component with an action named Custom Name of type exposedAction, and its parameter set to 3.](../../.gitbook/assets/script-component-action.webp)
 
 After adding the Action, any Entity in the Creator Hub can trigger it using `Triggers`
 
-![](../../.gitbook/assets/script-component-action-trigger.webp)
+![A Triggers component with an On Input Action event that calls the action Custom Name of the building entity.](../../.gitbook/assets/script-component-action-trigger.webp)
 
 {% hint style="info" %}
 **📔 Note**: You can add as many Actions as needed inside the Script. All of them will be accessible independently from the `Action` dropdown.
@@ -471,9 +471,9 @@ export class BuildingScript {
 }
 ```
 
-A selectable `Entity` and `Action` are now available when the Script Component is refreshed in the Creator Hub UI. `Sphere` is an already existing Entity in the scene that has an action called `Scale`.
+A selectable `Entity` and `Action` are now available when the Script Component is refreshed in the Creator Hub UI. `Wooden Door` is an already existing Entity in the scene that has an action called `Open`.
 
-![](../../.gitbook/assets/script-component-action-callback.webp)
+![A script parameter named Another Entity Action, with the entity Wooden Door and the action Open selected.](../../.gitbook/assets/script-component-action-callback.webp)
 
 The action from the other Entity is now accessible on the Script class. It could be used in many different ways. In the following example, pressing E will trigger `this.anotherEntityAction` by defining a `pointerEventsSystem` in the `start` method.
 

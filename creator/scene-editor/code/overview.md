@@ -30,13 +30,13 @@ Once installed, you may need to select your Code Editor in the settings of the C
 2. Open the **EDITOR** tab.
 3. Under **Code editor of choice**, select your Code Editor. You may find your editor listed in the dropdown, or you may need to select **Choose from your device...** to find it.
 
-![The App Preferences dialog on the EDITOR tab, showing the Code editor of choice dropdown set to Visual Studio Code.](../../images/editor/settings-editor.webp)
+![The EDITOR tab of the Settings dialog, with Visual Studio Code as the code editor of choice, the Play Options and App Warnings checkboxes, and the Use the Bevy renderer switch.](../../images/editor/settings-editor.webp)
 
 ## Open a scene's code
 
 Once you installed a code editor on your machine, and selected it in the settings of the Creator Hub, you can click the **< > CODE** button to open it on your scene project.
 
-![](../../images/editor/code-button.webp)
+![The Code button, with a code brackets icon](../../images/editor/code-button.webp)
 
 This opens a separate window with the code editor. On the left margin you can navigate the files and folder structure of your project.
 

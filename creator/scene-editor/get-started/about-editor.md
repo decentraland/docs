@@ -28,9 +28,9 @@ See [Manage scenes](manage-scenes.md) for more details.
 
 Once the scene opens, you'll see the entity tree on the left, the canvas in the middle, the properties of the selected item on the right, and the asset packs at the bottom.
 
-![The Scene Editor with a small scene open: the entity tree on the left lists Player, Camera, Scene and a few items, the canvas shows a grass ground with a barbecue and a bird fountain, and the properties panel on the right shows the Transform and GLTF components of the selected Bird Fountain.](../../images/editor/editor-overview.webp)
+![The Scene Editor with a small scene open: the entity tree on the left, the canvas with a door, a fountain, trees and a table on a grass ground, the properties of the selected Wooden Door on the right, and ground items from an asset pack at the bottom.](../../images/editor/editor-overview.webp)
 
-![](../../images/editor/editor-layout.webp)
+![The Scene Editor with its four parts marked: Entity tree on the left, Canvas in the middle, Properties on the right and Resources at the bottom.](../../images/editor/editor-layout.webp)
 
 - **Canvas**: Manipulate items directly and see what your scene looks like.
 - **Entity tree**: Contains a list of all items in the scene and their hierarchy.
@@ -68,11 +68,11 @@ As with the Babylon renderer, hold **Shift** while you drag a gizmo to turn snap
 
 Navigate the themed asset pack categories on the menu on the bottom to find different items that you can place on your scene.
 
-![](../../images/editor/asset-packs.webp)
+![The Asset Packs tab at the bottom of the editor, with a card for each pack, such as Cyberpunk, Fantasy, Genesis City, Pirates and Smart Items.](../../images/editor/asset-packs.webp)
 
 To place an item, click and drag it in from the asset pack menu into a location on your scene in the canvas.
 
-![](../../images/editor/drop-item.webp)
+![A fountain being dragged from the Asset Packs tab and dropped onto the ground of a scene.](../../images/editor/drop-item.webp)
 
 Click an item to select it, then drag the handles of its gizmo to move it. See [Position items](#position-items).
 
@@ -80,7 +80,7 @@ Click an item to select it, then drag the handles of its gizmo to move it. See [
 **💡 Tip**: Some items are **Smart items**, these come with built-in interactive behaviors. See [Smart items](../interactivity/smart-items.md) for more details.
 {% endhint %}
 
-![](../../images/editor/smart-items.webp)
+![Five smart items in an asset pack, each with a purple background and a lightning icon.](../../images/editor/smart-items.webp)
 
 Each tab of the asset panel has a search field. In **Asset Packs**, each item shows its name under its thumbnail, and items are grouped under category headers that show how many items they hold, like **GROUND (10)**. Click a header to collapse or expand its category. Pick a category in the filter beside the search field to see only that category, in the open pack or, with no pack open, across every pack. Search results are grouped by category too. A breadcrumb and a back button under the search field show which pack you're in. Select an item to see it in the preview pane on the right, with its description and tags. See [Browse and organize your assets](../build/import-items.md#browse-and-organize-your-assets) for everything the panel can do.
 
@@ -120,11 +120,11 @@ The scene's ground can use various different textures. You can find these in the
 
 Items of type **Ground** have a paint bucket icon on them. If you drag one of these into your scene, it covers all of your scene's ground with copies of this item.
 
-![](../../images/editor/ground.webp)
+![Ground items in an asset pack, each with a paint bucket icon.](../../images/editor/ground.webp)
 
 You can also add a single copy of the item by holding **Shift** while you drag the ground onto the scene.
 
-![](../../images/editor/ground-entities.webp)
+![A Ground folder in the entity tree with four tiles inside, each with a lock icon.](../../images/editor/ground-entities.webp)
 
 The collection of ground items appear in the [entity tree](#the-entity-tree) inside a folder. Each one of them is locked, to prevent accidentally selecting. [Untoggle](#lock-or-hide-items) the items to move or edit them.
 
@@ -136,13 +136,13 @@ To make hills, valleys and ponds instead of flat ground, use the experimental [T
 
 Click an item to select it, then move it with one of the tools on the top menu:
 
-![](../../images/editor/gizmos.webp)
+![The four gizmo tools of the toolbar: free movement, translation, rotation and scaling.](../../images/editor/gizmos.webp)
 
 - **Move tool**: Click and drag each arrow to move the item in a single axis at a time. With this tool you can also position things above the ground level.
 - **Rotate tool**: Click and drag each of the hoops around the item to rotate the item on one axis at a time.
 - **Scale tool**: Click on the center of the gizmo and drag in or out to enlarge. This tool also lets you stretch an item in a single axis to change its proportions, to do this click on one of the axis of the gizmo and drag.
 
-![](../../images/editor/move-items.webp)
+![A fountain being moved along one axis by dragging an arrow of the gizmo, while its position changes in the properties panel.](../../images/editor/move-items.webp)
 
 To have greater precision while moving, rotating or scaling an item, press and hold the _Shift_ key while making adjustments. This will avoid snapping to the grid.
 
@@ -151,6 +151,8 @@ While you drag a gizmo, the item's **Transform** values in the properties panel 
 Click the **Snap to grid** button (the grid icon) to turn snapping on or off. When it's off, the behavior of **Shift** is inverted: you don't follow the grid by default, you do if you hold **Shift**.
 
 To change the movement granularity and other settings, click the arrow beside the **Snap to grid** button. With the Babylon renderer, click the downward arrow on the right of the tools instead: there, the **Snap** checkbox at the top of the panel turns snapping on or off. The following settings are available:
+
+![The Snap to grid settings, open in the toolbar, with Position at 0.25, Rotation at 15, Scale at 0.1 and Align to world checked.](../../images/editor/snap-settings.webp)
 
 - **Position**: The size of movement increments in meters when snapping is on.
 - **Rotation**: The size of rotation increments in degree when snapping is on.
@@ -211,7 +213,7 @@ On the left margin, you'll see a tree structure with all of the entities in the 
 
 Instead of selecting an item by clicking on it from the 3D view of the scene, you can select it from the tree view. Click the right-mouse button on an entity to reveal more options: you can rename, delete, or duplicate, also create a child entity, turn it into a custom item, or add a component to the entity.
 
-![The entity tree with the right-click menu open on the Bird Fountain entity, listing Rename, Add child, Duplicate, Delete, Create Custom Item and Add component.](../../images/editor/entity-tree-context-menu.webp)
+![The entity tree with the right-click menu open on the Wooden Door entity, listing Rename, Add child, Duplicate, Delete, Create Custom Item and Add component.](../../images/editor/entity-tree-context-menu.webp)
 
 ### Searching the entity tree
 
@@ -219,13 +221,13 @@ A search box at the top of the entity tree lets you find entities by name. Type 
 
 Press **Escape** or click the clear icon to remove the filter and return to the full tree. If an entity is selected, clearing the search scrolls back to the selected entity so you don't lose your place.
 
-![The entity tree filtered by the search term fount: only the Camera, Scene and Bird Fountain entities remain visible, with the Scene parent expanded to show the match.](../../images/editor/entity-tree-search.webp)
+![The entity tree filtered by the word door: only Scene and Wooden Door remain visible.](../../images/editor/entity-tree-search.webp)
 
 ### Entity hierarchy
 
 Entities follow a hierarchy that can have as many levels as you want. Establish a parent-child relationship between two entities by dragging one item onto another on the tree. A child entity inherits the position of the parent, so when the parent moves, it carries any children with it. This can be practical while building a scene, for example you can set glasses and plates as children of a table, and then move the table without needing to readjust anything else. It can also be important when interacting with the scene, for items to move together.
 
-![](../../images/editor/item-hierarchy.webp)
+![A Table 2 entity in the entity tree, with cups, a plate and a bottle nested under it, and a knife nested under the plate.](../../images/editor/item-hierarchy.webp)
 
 You can also minimize or expand the children of an entity to keep the view simple, this action has no effect on the scene.
 
@@ -243,13 +245,13 @@ You might find it handy to sometimes lock an item, to prevent accidentally selec
 
 You might also want to hide an item that could obstruct your view while placing others. This is especially useful to hide the roof or a building, while working on the interiors. Hidden items are only hidden in the Scene Editor's canvas window, not to players entering the scene. To hide an item, look for it on the entity tree on the left, hover over it, and select the eye icon. You can toggle this behavior on and off via that same icon.
 
-![](../../images/editor/hide-lock-item.webp)
+![The Fountain row of the entity tree, with a lock icon and an eye icon on its right.](../../images/editor/hide-lock-item.webp)
 
 ## Properties panel
 
 Select an item by clicking on it on the canvas or the entity tree. You'll then see its components displayed on the properties panel, on the right of the screen. Different items have different components that each display specific settings.
 
-![](../../images/editor/components-in-editor.webp)
+![The properties panel of a Fountain item, with the Add Component button, tags, a Transform component and a GLTF component.](../../images/editor/components-in-editor.webp)
 
 Most non-interactive items have the following components:
 
@@ -266,6 +268,8 @@ See [Components](../build/components.md) to learn more.
 
 The toolbar above the canvas holds, from left to right:
 
+![The toolbar above the canvas, with undo, redo, the gizmo tools, snap to grid and sound on the left, the run buttons in the middle, and the scene settings and More options buttons on the right.](../../images/editor/editor-toolbar.webp)
+
 * **Undo** and **Redo**.
 * The gizmo tools: **Free movement tool**, **Translation tool**, **Rotation tool** and **Scaling tool**. You can pick a tool with nothing selected, and the next item you select gets it.
 * **Snap to grid**: click the grid icon to turn snapping on or off, and the arrow beside it to set the increments. See [Position items](#position-items).
@@ -279,12 +283,16 @@ Rest the pointer on any button to see its name.
 
 ## Run the scene in the editor
 
-Click **Run scene** to test your scene right in the canvas, without opening a separate preview window:
+Click **Run scene** (the play icon in the toolbar) to test your scene right in the canvas, without opening a separate preview window:
+
+![The Run scene and Reload scene buttons of the toolbar.](../../images/editor/run-scene-buttons.webp)
 
 * The camera follows the avatar, and **W**, **A**, **S** and **D** walk it around straight away.
 * Your clicks and keys reach the scene, as they would for a player, so you can test interactive items.
 * Editing is off: the gizmo tools are disabled until you pause or stop.
 * The canvas gets a green outline.
+
+![The Scene Editor running a scene: the avatar stands on the scene's ground, and the canvas has a green outline.](../../images/editor/scene-editor.webp)
 
 While the scene runs, the buttons change to **Pause scene** and **Stop scene**:
 
@@ -325,9 +333,13 @@ To test your scene and experience it like a player, click the **Play** button on
 **📔 Note**: If you don't have it installed on your machine, download the **Decentraland Launcher** from [Decentraland.org](https://decentraland.org).
 {% endhint %}
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
-Click the arrow next to the **Play** button to open the **Play Options** menu, where you choose whether to preview on the desktop client, in a browser, or on a phone. See [Preview your scene](../../sdk7/getting-started/preview-scene.md) for a full list of all available options.
+Click the arrow next to the **Play** button to open the **Play Options** menu, where you choose whether to preview on the desktop client, in a browser, or on a phone:
+
+![The Play Options menu, with Desktop Client, Web (Bevy) and Show QR Code for Mobile, and the submenu of Desktop Client open.](../../images/editor/play-options.webp)
+
+See [Preview your scene](../../sdk7/getting-started/preview-scene.md) for a full list of all available options.
 
 To open your scene on a phone, choose **Show QR Code for Mobile** in the same menu and scan the code with a phone on the same Wi-Fi network. See [Preview on a phone](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone).
 
@@ -366,37 +378,37 @@ With **Use the Bevy renderer** turned off, the editor works differently:
 
 Decentraland scenes run one next to another, so each scene has a suggested number of materials, textures, triangles, etc, proportional to the number of parcels in the scene. See [scene limitations](../../sdk7/optimizing/scene-limitations.md) for more details.
 
-If the content in your scene goes over any of these numbers, the Scene Editor shows a warning on the bottom-left corner. These numbers are performance guidelines, not hard limits: the scene still publishes and nothing is removed from it, but it may run slower for visitors. The mobile app has [its own limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits), which do stop a scene from loading.
+If the content in your scene goes over any of these numbers, the scene metrics icon on the bottom-left corner of the canvas turns orange. The icon and its panel only work with the [Babylon renderer](#the-babylon-renderer). These numbers are performance guidelines, not hard limits: the scene still publishes and nothing is removed from it, but it may run slower for visitors. The mobile app has [its own limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits), which do stop a scene from loading.
 
-![](../../images/editor/triangle-limit1.webp)
+![The scene metrics icon in orange, with a dot that marks a warning.](../../images/editor/triangle-limit1.webp)
 
-You can expand this menu to view details.
+Click the icon to view the details.
 
-![](../../images/editor/triangle-limit2.webp)
+![The Scene Optimization panel, with the triangles, entities, bodies, materials and textures of the scene next to the suggested numbers, the textures in orange, and a list of warnings.](../../images/editor/triangle-limit2.webp)
 
 {% hint style="info" %}
 **💡 Tip**: If you're building a Decentraland World, you can always increase the [scene size](../configure/scene-settings.md#layout) to increase your limits.
 {% endhint %}
 
-The content in a Decentraland scene must also avoid spilling onto neighbor parcels. If any part of the models in your scene extend beyond the limits, when you open the scene preview you will see these parts cut off. The Scene Editor will mark the entire model in red, but you should only really worry about the parts of the model that extend beyond the scene limits.
+The content in a Decentraland scene must also avoid spilling onto neighbor parcels. If any part of the models in your scene extend beyond the limits, when you open the scene preview you will see these parts cut off. With the Babylon renderer, the Scene Editor adds a warning icon to the item in the entity tree, and draws a yellow box around the model. The box surrounds the entire model, but you should only really worry about the parts of the model that extend beyond the scene limits.
 
-![](../../images/editor/out-of-bounds.webp)
+![A tree surrounded by a yellow box in the canvas, because it extends beyond the edge of the scene.](../../images/editor/out-of-bounds.webp)
 
 {% hint style="info" %}
 **💡 Tip**: If the models you want to display don't fit, you may want to increase the size of your scene. See [scene size](../configure/scene-settings.md#layout) to enlarge your scene.
 {% endhint %}
 
-Even if the whole geometry of the 3D model fits in your scene, a model might be marked in red if the model's Bounding Box extends beyond the area. If this is the case, you can ignore the warnings, as the entire model will be displayed correctly. Learn more about [Bounding Boxes](../../3d-modeling/meshes.md#bounding-boxes).
+Even if the whole geometry of the 3D model fits in your scene, a model might be marked if the model's Bounding Box extends beyond the area. If this is the case, you can ignore the warnings, as the entire model will be displayed correctly. Learn more about [Bounding Boxes](../../3d-modeling/meshes.md#bounding-boxes).
 
 ## Clean up assets
 
 Keep your project tidy by removing assets that are no longer used. Open the **Local Assets** tab at the bottom of the screen and click the brush icon.
 
-![](../../images/editor/brush-icon.webp)
+![The brush icon](../../images/editor/brush-icon.webp)
 
 A dialog opens listing all assets in your scene and highlights those that nothing in your scene uses.
 
-![](../../images/editor/clean-up-assets.webp)
+![The Remove Unused Assets dialog, with a list of files and their sizes, two warnings, and the Scan Again and Remove Selected buttons.](../../images/editor/clean-up-assets.webp)
 
 Select the assets you want to delete using the checkboxes, then click **Remove Selected** to remove them.
 
@@ -416,9 +428,11 @@ If you tick a file that is in use, a warning icon shows next to it. Hover over t
 
 Click the **Pencil icon** on the top-right of the screen. This opens a series of scene-level properties to edit.
 
-![](../../images/editor/pencil-icon.webp)
+![The pencil icon](../../images/editor/pencil-icon.webp)
 
-Here you can configure multiple properties including title and thumbnail, scene size, scene category and age rating, player spawn locations, and feature toggles.
+Here you can configure multiple properties including title and thumbnail, scene category, scene size, feature toggles and the time of day.
+
+To set where players appear, select the **Player** entity instead. See [Spawn areas](../build/spawn-areas.md).
 
 See [Scene Settings](../configure/scene-settings.md).
 
@@ -426,7 +440,7 @@ See [Scene Settings](../configure/scene-settings.md).
 
 Once you're happy with your scene, press the **Publish** button.
 
-![](../../images/editor/publish-options.webp)
+![The Publish dialog, asking where to deploy the scene, with the options Worlds and My Land, and a Publish to a different server link below.](../../images/editor/publish-options.webp)
 
 See [Publish scene](../publish/publish-scene.md) for more details.
 

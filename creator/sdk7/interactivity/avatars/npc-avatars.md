@@ -16,17 +16,21 @@ To change how the player's own avatar looks, see [Scene Wearables](scene-wearabl
 
 The quickest way to add a character is the **NPC** smart item:
 
+![The NPC smart item in the asset catalog.](../../../images/editor/npc-item.webp)
+
 1. In the **Asset Packs** tab, find **NPC** in the **Social** category, or search for `npc`.
 2. Drag it into your scene.
 3. Run the scene and click the NPC. A conversation opens at the bottom of the screen.
 
 The NPC comes dressed in a base outfit and with a sample conversation. Change what it says in its `dialogs.json` file, see [NPC](../../../scene-editor/interactivity/smart-items.md#npc). Change how it looks in its **Avatar Shape** component, see [Dress an avatar](#dress-an-avatar).
 
-To show an avatar without the conversation, for example a crowd or a shopkeeper that only waves, add the component on its own instead: select an entity, click the **+** at the top of the properties panel, and choose **Avatar Shape (NPC)**. The new NPC starts in the base outfit for its body.
+To show an avatar without the conversation, for example a crowd or a shopkeeper that only waves, add the component on its own instead: select an entity, click **+ Add Component** at the top of the properties panel, and choose **Avatar Shape (NPC)**. The new NPC starts in the base outfit for its body.
 
 ### Dress an avatar
 
 The **Avatar Shape** panel shows a live preview of the avatar at the top, and the fields under it:
+
+![The Avatar Shape component of an NPC, with a preview of the avatar, its name tag, body shape and skin colour.](../../../images/editor/npc-avatar-shape.webp)
 
 * **Name Tag**: the name shown over the avatar. Explorers add `#` and the last four characters of the avatar's ID after it, shown in grey beside the field. Leave it empty for no name tag.
 * **Body Shape**: **A** or **B**. Changing it swaps the base outfit for the one of the new body.

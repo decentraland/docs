@@ -152,7 +152,7 @@ For key actions, prefer:
 * `IA_POINTER` for the main tap or interaction.
 * `IA_PRIMARY` for a second action.
 * `IA_JUMP` when an action maps naturally to jumping. It's the largest and most reachable button.
-* [Proximity events](proximity-events.md) when an action should fire automatically as the player approaches an entity.
+* [Trigger areas](../../3d-essentials/trigger-areas.md) when an action should fire automatically as the player approaches an entity.
 
 If you need F or a numbered button, show it with [On-screen Controls](../touch-screen-controls.md).
 
@@ -176,8 +176,8 @@ Each input can produce the following types of pointer events. Each of the follow
 * `PET_UP`: Player releases a specific button while having the cursor pointing at the entity's collider.
 * `PET_HOVER_ENTER`: Player's cursor starts pointing at the entity's collider.
 * `PET_HOVER_LEAVE`: Player's cursor stops pointing at the entity's collider.
-* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range while roughly facing it, regardless of where the cursor points.
-* `PET_PROXIMITY_LEAVE`: Player moves out of the entity's proximity range.
+* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range while roughly facing it, regardless of where the cursor points. Desktop only.
+* `PET_PROXIMITY_LEAVE`: Player moves out of the entity's proximity range. Desktop only.
 
 See [**Proximity Events**](proximity-events.md) for how to use proximity-based interactions.
 

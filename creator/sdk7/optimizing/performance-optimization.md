@@ -13,7 +13,7 @@ Keep in mind that many players may be visiting Decentraland using hardware that 
 Check out [Useful Resources](../getting-started/useful-resources.md) for tools that can help, like the Decentraland Scene Optimizer, which extracts, deduplicates, and compresses textures from your scene's 3D models.
 
 {% hint style="info" %}
-**📱 Mobile**: Phones are usually the most resource-constrained device, and the mobile app doesn't load scenes that go over its [hard limits](scene-limitations.md#mobile-limits). See [Measure performance on a phone](#measure-performance-on-a-phone).
+**📱 Mobile**: Phones are usually the most resource-constrained device. A scene that goes over the [mobile limits](scene-limitations.md#mobile-limits) still loads, but it may run poorly or run out of memory. See [Measure performance on a phone](#measure-performance-on-a-phone).
 {% endhint %}
 
 The Decentraland explorer enforces many optimizations at engine level. These optimizations make a big difference, but the challenge of rendering multiple user-generated experiences simultaneously in a browser is a big one. We need your help to make things run smoothly.
@@ -225,7 +225,7 @@ When running a scene in preview on the desktop client, you can open a panel that
 
 The panel counts the scene's triangles, entities, bodies, and textures against their limits, showing what percentage of each budget is in use. A value turns orange once it reaches 80% of its limit. It also shows plain counts of materials, geometries, colliders, and external videos or audios. Hover over the info icon next to each metric for an explanation of what it counts and why it matters.
 
-The numbers update in real time as content loads and unloads, which makes the panel handy for checking how strategies like [lazy loading](performance-optimization.md#lazy-loading) affect what the engine is actually handling at any given moment. See [scene limitations](scene-limitations.md) for details on each limit. Keep in mind these are guidelines: exceeding one won't block your scene, but it can degrade performance for players. Only the mobile app has hard limits.
+The numbers update in real time as content loads and unloads, which makes the panel handy for checking how strategies like [lazy loading](performance-optimization.md#lazy-loading) affect what the engine is actually handling at any given moment. See [scene limitations](scene-limitations.md) for details on each limit. Keep in mind these are guidelines: exceeding one won't block your scene, but it can degrade performance for players. Phones have [budgets of their own](scene-limitations.md#mobile-limits).
 
 ### Measure performance on a phone
 

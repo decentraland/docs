@@ -112,7 +112,7 @@ Yes. For items with a 3D model, add a **Swap Material** component to replace the
 
 The model's files get added to your project's folder on your local machine as soon as you drag an item into your scene. You'll find all your scene's models under the sub folder `./assets/asset-packs/<item name>` inside the project folder.
 
-You can also find all of these models in the [creator-hub repo](https://github.com/decentraland/creator-hub/tree/main/creator-hub/packages/asset-packs/packs).
+You can also find all of these models in the [Creator Hub's source code](https://github.com/decentraland/dcl-one/tree/main/apps/creator-hub/packages/asset-packs/packs).
 
 Before editing the models, see the [3D Modeling section of our docs](/creator/3d-modeling/3d-models.md).
 

@@ -35,7 +35,7 @@ Players who already had loaded the scene in the current session before your upda
 Once published, your scene is available in the Decentraland mobile app the same way as on a computer. Before you publish, make sure that:
 
 * [ ] You have tried the scene on a real device. See [Preview on a phone](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone).
-* [ ] The scene is under the hard [mobile limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits). The mobile app doesn't load scenes that go over them.
+* [ ] The scene is under the hard [mobile limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits). Over them, it may run poorly or run out of memory.
 * [ ] All critical UI elements stay clear of the notch and the touch controls, and are large enough to tap. See [Fit every screen](../../build-for-mobile/develop/safe-area.md).
 * [ ] Key actions are not bound to `IA_SECONDARY` or `IA_ACTION_3` to `IA_ACTION_6` (the `F` and `1`/`2`/`3`/`4` keys), whose buttons are hidden by default on mobile, unless your scene shows them. See [Clicks, taps and buttons](../../sdk7/interactivity/button-events/click-events.md#on-phones).
 * [ ] Performance is above 90% on the High graphics profile on a mid-range phone. See [Measure performance on a phone](../../sdk7/optimizing/performance-optimization.md#measure-performance-on-a-phone).

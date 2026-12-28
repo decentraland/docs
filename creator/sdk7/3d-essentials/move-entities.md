@@ -365,7 +365,7 @@ To make an entity play a series of tweens in sequence, use the `TweenSequence` c
 * `sequence`: An array with multiple tween definitions, that will be carried out sequentially. The array can be empty, in which case it only plays the current tween.
 * `loop` _(optional)_: If not provided, the sequence is only played once. If the field is present, the value must be a value of the `TweenLoop` enum. Accepted values are:
   * `TL_RESTART`: When the sequence ends, it restarts. If the last state doesn't match the first state, the entity instantly jumps from one to the other.
-  * `TL_YOYO`: When the sequence ends, the it goes backwards, doing all tweens in reverse until it reaches the start again. Then it begins once more.
+  * `TL_YOYO`: When the sequence ends, it goes backwards, doing all tweens in reverse until it reaches the start again. Then it begins once more.
 
 ### Move back and forth
 
@@ -460,6 +460,10 @@ engine.addSystem(() => {
 	}
 })
 ```
+
+{% hint style="warning" %}
+**📔 Note**: Don't use `tweenCompleted` to detect the end of each step in a [tween sequence](#tween-sequences). On desktop it only reports the end of the whole sequence, and a sequence that loops never ends. On the mobile app it reports the end of each step. If you need to run code after each step, don't add a `TweenSequence`: start the next tween yourself each time `tweenCompleted` returns `true`.
+{% endhint %}
 
 ## Simultaneous tweens
 

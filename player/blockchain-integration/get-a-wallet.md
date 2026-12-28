@@ -40,6 +40,10 @@ On desktop and on the mobile app, choose **Play as guest** to jump in without an
 
 A guest account has a wallet like any other account, but it's tied to the device you created it on. You come back as the same guest each time you open the app, but you can't sign in to it from another device until you add an email address.
 
+{% hint style="warning" %}
+**📔 Note**: If you lose the device, or delete the app's data, before you add an email address, you may lose the guest account and everything in it for good.
+{% endhint %}
+
 Guests can explore, customize their avatar and chat with people nearby. A guest wallet can't sign in to the Marketplace or the Account page, so add an email address to use the Marketplace or to get MANA. Some features need a full account, and trying to use them will offer you an upgrade:
 
 * Earning, buying and spending Marketplace Credits
@@ -110,6 +114,7 @@ Accounts that use your own crypto wallet, like MetaMask, can't be deleted this w
 
 * Never share your private key or your wallet's recovery phrase (also called a seed phrase) with anyone.
 * Decentraland will never offer you free MANA or ask you to "verify" your wallet. Messages that do are scams.
-* Read every confirmation before you approve it. Decentraland always asks you to confirm before anything leaves your wallet.
+* Read every confirmation before you approve it.
+* When you send MANA from the Account page, check the address, the network and the amount before you click **Send**. With a social or email account, the transfer may go out right away, with no other confirmation.
 
 See [Security](../faqs/security.md) for more tips on spotting scams.

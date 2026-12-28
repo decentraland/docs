@@ -46,7 +46,7 @@ See [Screen inset area](../../sdk7/2d-ui/onscreen-ui.md#screen-inset-area) for t
 
 So even with `'interactable'`, treat these as crowded:
 
-* **Bottom right** — the action buttons and the interaction button are drawn on top. Anything you place here is still reachable, but it competes for taps.
+* **Bottom right** — the action buttons and the interaction button are drawn on top. Taps there go to those buttons, not to your UI.
 * **Top right** — profile and camera controls sit just outside the area, so UI hugging that corner reads as part of the client's HUD.
 
 What the area covers is each explorer's call and can change between versions. Read it at runtime, never hardcode it, and check it on the platforms you target.

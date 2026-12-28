@@ -1,7 +1,7 @@
 ---
 description: >-
-  How much content fits in a scene: the guidelines for each parcel, the hard
-  limits of the mobile app, and the file limits for publishing.
+  How much content fits in a scene: the guidelines for each parcel, the
+  recommended budgets for phones, and the file limits for publishing.
 ---
 
 # Scene Limits
@@ -12,10 +12,10 @@ There are four kinds of limits. They have different consequences if you go over 
 | --- | --- | --- |
 | [Guidelines per parcel](#guidelines-per-parcel) | Triangles, entities, meshes, materials, textures | You see a warning. The scene still publishes and loads, but may run slower. |
 | [Height](#height) | How tall the scene is | Anything above the limit is cut off, on published scenes. |
-| [Mobile limits](#mobile-limits) | The same kinds of content and more, with fixed numbers for the whole scene | Over a hard limit, the scene doesn't load in the mobile app. |
+| [Mobile limits](#mobile-limits) | The same kinds of content and more, with fixed numbers for the whole scene | You see a warning in the mobile preview. The scene still loads, but on a phone it may run poorly or run out of memory. |
 | [File limits](#file-limits) | The size and number of files you upload | You can't publish until you're under the limit. |
 
-Once your scene is published, only the mobile app acts on how much content it has. On a computer, the numbers are recommendations: what counts is that your scene runs smoothly. See [Performance Optimization](performance-optimization.md) for how to get there.
+The numbers for content are recommendations, on computers and on phones: nothing blocks a scene that goes over them. What counts is that your scene runs smoothly. See [Performance Optimization](performance-optimization.md) for how to get there.
 
 ## Guidelines per parcel
 
@@ -62,10 +62,14 @@ Entities placed higher than 200 meters may suffer multiplayer sync issues. Keep 
 
 ## Mobile limits
 
-Phones have less memory and graphics power than computers, so the mobile app enforces limits of its own. They're fixed numbers for the whole scene: they don't grow with the number of parcels.
+Phones have less memory and graphics power than computers, so they have recommended budgets of their own. They're fixed numbers for the whole scene: they don't grow with the number of parcels.
 
-- Over a **soft limit**, the mobile app shows a warning in its performance panel.
-- Over a **hard limit**, the mobile app doesn't load the scene.
+When you preview your scene on a phone, a panel compares it with these numbers:
+
+- Over a **soft limit**, the value turns orange.
+- Over a **hard limit**, the value turns red.
+
+The scene still loads in both cases, but over a hard limit it may run poorly, or run out of memory and close the app. Players don't see this panel.
 
 | Metric | Soft Limit | Hard Limit |
 | --- | --- | --- |
@@ -92,7 +96,7 @@ A large scene can be within its guidelines per parcel and still be over a mobile
 
 The light rows count **authored** scene content, not what the engine ends up running. Each graphic profile activates only a budget of the nearest light sources (0 on Very Low up to 8 on High) and may disable shadows entirely — so a scene that authors 20 lights still pays their scene cost even though at most 8 emit light at once. Author to the limit, don't rely on the runtime budget.
 
-Particles are additionally capped at runtime: 5,000 particles per emitter and 50,000 per scene. Anything authored above those caps is silently clamped, so exceeding them only wastes scene budget.
+Particles are capped at runtime too: at most 5,000 particles per emitter and 50,000 per scene, and fewer on the lower graphic profiles. Anything authored above those caps is silently clamped, so exceeding them only wastes scene budget.
 
 ### Mesh compression
 
@@ -102,10 +106,10 @@ Particles are additionally capped at runtime: 5,000 particles per emitter and 50
 
 ## File limits
 
-These limits apply everywhere. The servers check them when you publish, and going over any of them blocks the publish:
+These limits are checked when you publish, and going over any of them blocks the publish. The total size and the number of files depend on where you publish:
 
 * **Total file size:** In Genesis City -`15 MB per parcel - 300 MB max`. For Worlds, see [World size](#world-size). Total size of the files uploaded to the content server. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages. You can see the full list of files being published and their sizes before you confirm a deployment.
-* **File count:** `200 files per parcel` Total count of the files uploaded. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages.
+* **File count:** In Genesis City, `200 files per parcel`. In Worlds, `10,000 files` for the whole scene, regardless of its parcels. Total count of the files uploaded. Includes 3D models and audio. Doesn't include files that aren't uploaded, such as node.js packages.
 * **Max file size** `50 MB per file` No individual file of any type in the scene can exceed 50 MB. Small scenes are restricted further because the file mustn't exceed their Total File Size limit (For example, a single-parcel scene is limited to 15 MB total).
 
 {% hint style="info" %}

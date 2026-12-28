@@ -46,7 +46,7 @@ Most scenes work on a phone without changes. These are the things to look at whi
 
 * **Your UI**: keep it clear of the touch controls and big enough to tap. See [Fit every screen](../develop/safe-area.md).
 * **Your controls**: only three buttons show on a phone by default. See [Clicks, taps and buttons](../../sdk7/interactivity/button-events/click-events.md#on-phones).
-* **Your content**: the mobile app doesn't load a scene that goes over its hard limits. See [Mobile limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits).
+* **Your content**: phones have less memory, so a heavy scene may run poorly or run out of memory. See [Mobile limits](../../sdk7/optimizing/scene-limitations.md#mobile-limits).
 * **Features**: a few aren't available yet in the mobile app. See [Feature support](missing-features.md).
 
 To do something different on each device, [detect it from code](../develop/detect-platform.md). To test on your own phone, see [Preview on a phone](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone). Before you publish, go through the [phone checklist](../../scene-editor/publish/publish-scene.md#check-your-scene-on-a-phone).

@@ -90,7 +90,7 @@ MANA you earn can be spent right away in the Marketplace. To use it outside Dece
 1. On the [Account page](https://decentraland.org/account/), open **Wallets**.
 2. On the card for the MANA you want to send (Ethereum or Polygon), open the **More actions** menu and click **Send**.
 3. Paste the recipient's address. This can be your account on an exchange, or another wallet you own.
-4. Enter the amount and confirm.
+4. Enter the amount. Check the address, the network and the amount, then click **Send**. With a social or email account, the transfer may go out right away.
 
 Sending MANA is a blockchain transaction, so you may need a small amount of ETH (on Ethereum) or POL (on Polygon) to pay the network fee.
 
@@ -106,6 +106,8 @@ If Decentraland created your wallet when you signed in with Google, Discord, App
 
 ## Confirming transactions
 
-Anything that moves MANA or items out of your wallet needs your confirmation. This includes buying, selling, tipping, gifting and transactions that a scene asks you to make. Depending on how you signed in, a window or browser tab opens for you to review and approve it.
+When you buy, sell, tip, gift, or accept a transaction that a scene asks you to make, you confirm it first. Depending on how you signed in, a window or browser tab opens for you to review and approve it.
 
-Nobody can reverse a blockchain transaction for you once it has gone through, so check the amount and the recipient before you approve.
+Sending MANA from the Account page is different. If you signed in with a social or email account, the transfer may go out as soon as you click **Send**, with no other confirmation.
+
+Nobody can reverse a blockchain transaction for you once it has gone through, so always check the amount, the network and the recipient first.

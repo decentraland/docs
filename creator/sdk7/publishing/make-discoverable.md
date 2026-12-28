@@ -52,7 +52,7 @@ Provide the following with your application:
 ### Tips for a strong submission
 
 * Get the basics right first. Check your UI against [Fit every screen](../../build-for-mobile/develop/safe-area.md) before submitting — UI that clashes with controls is the most common reason a scene is held back.
-* Show the mobile-specific moment. If your scene has a mechanic that is especially fun on touch (drawing, swiping, drag-to-aim, tap rhythms), make sure your video highlights it.
+* Show the mobile-specific moment. If your scene has a mechanic that is especially fun on touch (quick taps, tap rhythms, steering with the joystick), make sure your video highlights it.
 * Keep the video short and focused — 30–60 seconds is plenty.
 
 To appear in Discover on iOS, your scene also needs a review. See [Get listed on iOS](../../build-for-mobile/publish/ios-curation.md).

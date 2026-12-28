@@ -208,24 +208,29 @@ As an alternative, you can open a second Decentraland explorer window by writing
 
 For heavy scenes with many 3D models, you can speed up scene loading and reloading by reusing the [asset bundles](../optimizing/performance-optimization.md#asset-bundle-conversion) that are already published on Decentraland's servers, instead of loading the raw unoptimized 3D models. This is especially useful when iterating on code-only changes.
 
-To enable this mode, launch the Decentraland Desktop client with the following arguments:
+To enable this mode:
 
-```bash
-npm run start -- --realm http://127.0.0.1:8000/ --position 0,0 --local-scene true --debug --skip-version-check true --lsd-use-remote-ab <ab-source>
-```
+1. Close the Decentraland app if it's open.
+2. Start the preview server from your scene's folder, without opening the app:
 
-The `<ab-source>` argument changes depending on where the scene is already published:
+   ```bash
+   npm run start -- --no-client
+   ```
 
-- **In Genesis City**: `--lsd-remote-ab-server Genesis`
-- **In a World**: `--lsd-remote-ab-world <world-name>.dcl.eth`
+3. Write the following into a browser URL, to open the app with your local scene:
+
+   > `decentraland://realm=http://127.0.0.1:8000&position=0,0&local-scene=true&debug=true&lsd-use-remote-ab=true&<ab-source>`
+
+Replace `<ab-source>` depending on where the scene is already published:
+
+- **In Genesis City**: `lsd-remote-ab-server=Genesis`
+- **In a World**: `lsd-remote-ab-world=<world-name>.dcl.eth`
 
 For example, to preview a local copy of a scene that's already deployed to a World:
 
-```bash
-npm run start -- --realm http://127.0.0.1:8000/ --position 0,0 --local-scene true --debug --skip-version-check true --lsd-use-remote-ab --lsd-remote-ab-world myworld.dcl.eth
-```
+> `decentraland://realm=http://127.0.0.1:8000&position=0,0&local-scene=true&debug=true&lsd-use-remote-ab=true&lsd-remote-ab-world=myworld.dcl.eth`
 
-In both cases, `--realm http://127.0.0.1:8000/` points the client at your local preview server (run `npm run start` first to start it), and `--local-scene true` tells the client to load the scene's code from there.
+In both cases, `realm` points the app at your local preview server, and `local-scene=true` tells it to load the scene's code from there. If the server starts on a port other than 8000, change the number in the URL.
 
 {% hint style="warning" %}
 **📔 Important**: When using this mode, it's recommended that **all** of its art are already published, with their asset bundles fully processed by the content servers. If you've added any new assets, you'll miss out on the optimized loading as they will be loaded as raw gltf files, as happens when you normally run a preview. But if you locally modified an asset that was already published, maintaining the same file name, then you'll be seeing the old published version of that asset.

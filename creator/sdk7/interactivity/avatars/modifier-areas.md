@@ -371,7 +371,7 @@ To activate the effects of the modifier area, the player's head or torso must en
 
 ## Combining modifier areas
 
-You can place both types of modifier area on the same entity, or overlap separate modifier areas in the same space. Each area applies its effects independently.
+You can place both types of modifier area on the same entity, and an avatar modifier area and a camera modifier area that overlap don't affect each other. If two avatar modifier areas overlap, the last one to act on an avatar wins. See [Overlapping areas and runtime changes](#overlapping-areas-and-runtime-changes).
 
 {% hint style="warning" %}
 **Note:** Limit the number of modifier areas in your scene to just a couple. Using too many can have a significant impact on performance.

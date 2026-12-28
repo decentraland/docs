@@ -142,7 +142,7 @@ executeTask(async () => {
   const factory = new ContractFactory(requestManager, abi);
   // Use the factory object to instance a `contract` object, referencing a specific contract
   const contract = (await factory.at(
-    "0x2a8fd99c19271f4f04b1b7b9c4f7cf264b626edb"
+    "0x0f5d2fb29fb7d3cfee444a200298f468908cc942"
   )) as any;
 });
 ```
@@ -168,7 +168,7 @@ executeTask(async () => {
     const requestManager = new RequestManager(provider);
     const factory = new ContractFactory(requestManager, abi);
     const contract = (await factory.at(
-      "0x2a8fd99c19271f4f04b1b7b9c4f7cf264b626edb"
+      "0x0f5d2fb29fb7d3cfee444a200298f468908cc942"
     )) as any;
     let userData = getPlayer();
     if (!userData || userData.isGuest) {
@@ -176,22 +176,16 @@ executeTask(async () => {
     }
 
     // Perform a function from the contract
-    const res = await contract.setBalance(
-      "0xaFA48Fad27C7cAB28dC6E970E4BFda7F7c8D60Fb",
-      100,
-      {
-        from: userData.userId,
-      }
-    );
+    const balance = await contract.balanceOf(userData.userId);
     // Log response
-    console.log(res);
+    console.log(balance.toString());
   } catch (error: any) {
     console.log(error.toString());
   }
 });
 ```
 
-The example above uses the abi of a _fake MANA_ test contract, and calls its `setBalance` method to grant 100 _fake MANA_ to an account. When adapting this example, replace the address and abi with those of the contract you want to call, and call the methods that its abi defines.
+The example above uses the abi of the MANA contract on the Ethereum mainnet, and calls its `balanceOf` method to read how much MANA the player has. The value is in the token's smallest unit: divide it by 10^18 to get the amount of MANA. Reading data is free and doesn't ask the player to approve anything. When adapting this example, replace the address and abi with those of the contract you want to call, and call the methods that its abi defines.
 
 ### Other functions
 

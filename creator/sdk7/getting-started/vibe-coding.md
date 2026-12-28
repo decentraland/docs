@@ -83,7 +83,7 @@ The vendor guides:
 
 * [Claude Code install guide](https://code.claude.com/docs/en/terminal-guide)
 * [Codex CLI install guide](https://developers.openai.com/codex/cli)
-* [Cursor CLI install guide](https://cursor.com/docs/cli/installation)
+* [Cursor CLI](https://cursor.com/cli)
 * [Gemini CLI install guide](https://www.geminicli.com/docs/get-started/installation)
 
 After installing, click **Recheck** on the chat panel's setup card so the Creator Hub picks up the new CLI, with no need to restart the app. The **AI** tab checks again on its own each time you open it.

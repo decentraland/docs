@@ -236,8 +236,13 @@ MeshCollider.setBox(mapButton)
 
 pointerEventsSystem.onPointerDown(
 	{ entity: mapButton, opts: { button: InputAction.IA_POINTER, hoverText: 'Open map' } },
-	() => {
-		void openExplorerUi({ ui: ExplorerUi.EU_MAP })
+	async () => {
+		try {
+			await openExplorerUi({ ui: ExplorerUi.EU_MAP })
+		} catch (error) {
+			// The mobile app can't open panels from a scene: tell the player what to do instead
+			console.log('Could not open the map:', error)
+		}
 	}
 )
 ```
@@ -345,10 +350,14 @@ import { openExplorerUiAndWait, ExplorerUi } from '@dcl/sdk/explorer-ui'
 
 // Stop waiting after 30 seconds, whether or not the map is still open
 async function openMap() {
-	const outcome = await openExplorerUiAndWait({ ui: ExplorerUi.EU_MAP }, { timeoutMs: 30000 })
+	try {
+		const outcome = await openExplorerUiAndWait({ ui: ExplorerUi.EU_MAP }, { timeoutMs: 30000 })
 
-	if (outcome.$case === 'timedOut') {
-		console.log('The player is still looking at the map')
+		if (outcome.$case === 'timedOut') {
+			console.log('The player is still looking at the map')
+		}
+	} catch (error) {
+		console.log('The wait failed:', error)
 	}
 }
 ```
@@ -364,13 +373,17 @@ import { ExplorerUi, ExplorerUiEvents, openExplorerUiAndWait, variant } from '@d
 
 // Carry on as soon as the backpack is on screen, without waiting for the player to close it
 async function openBackpack() {
-	const outcome = await openExplorerUiAndWait(
-		{ ui: ExplorerUi.EU_BACKPACK },
-		{ until: variant(ExplorerUiEvents, 'opened'), collect: [ExplorerUiEvents] }
-	)
+	try {
+		const outcome = await openExplorerUiAndWait(
+			{ ui: ExplorerUi.EU_BACKPACK },
+			{ until: variant(ExplorerUiEvents, 'opened'), collect: [ExplorerUiEvents] }
+		)
 
-	if (outcome.$case === 'matched') {
-		console.log('The backpack is open, collected', outcome.events.length, 'events')
+		if (outcome.$case === 'matched') {
+			console.log('The backpack is open, collected', outcome.events.length, 'events')
+		}
+	} catch (error) {
+		console.log('The wait failed:', error)
 	}
 }
 ```
@@ -436,8 +449,15 @@ Each event contains:
 `EU_SHOP` opens the in-game shop on its overview, and `EU_SHOP_NAMES` opens it on its Names section, where the player can claim a NAME. Open them like any other panel, from a click handler:
 
 ```ts
-// Inside a click handler: send the player to the Names section of the shop
-void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
+// Call it from a click handler: sends the player to the Names section of the shop
+async function openNamesShop() {
+	try {
+		await openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
+	} catch (error) {
+		// On the mobile app: link to the Marketplace instead
+		void openExternalUrl({ url: 'https://decentraland.org/marketplace' })
+	}
+}
 ```
 
 The player browses and buys inside the shop itself, and your scene isn't told what they bought. Where the shop is turned off, the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene. On the mobile app the call throws an error instead, so catch it and link to the [Marketplace](https://decentraland.org/marketplace) there.

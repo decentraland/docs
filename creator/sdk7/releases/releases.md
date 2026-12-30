@@ -32,6 +32,10 @@ Creator Hub releases bundle the changes from the `@dcl/inspector` (the scene edi
 * **Safer main composite builds**: if the scene's main composite can't be read, building or publishing the scene stops with an error instead of writing a `main.crdt` without the editor's entities, and the preview keeps the previous `main.crdt` and shows a warning. See [When the main composite has an error](../architecture/composites.md#when-the-main-composite-has-an-error). [#3532](https://github.com/decentraland/dcl-one/pull/3532), [#3247](https://github.com/decentraland/dcl-one/pull/3247)
 * **Fixes**: deleting a `.glb` or `.gltf` file while the preview runs no longer makes the model come back [#3329](https://github.com/decentraland/dcl-one/pull/3329); the preview no longer rebuilds the scene for changes in `.git`, `.claude`, `.agents` or `.editor` folders [#3247](https://github.com/decentraland/dcl-one/pull/3247); `get-context-files` downloads the AI context files from the maintained `decentraland/docs` repository [#4208](https://github.com/decentraland/dcl-one/pull/4208); the wearable preview passes the `useVertexColor` flag of `wearable.json` to the previewed wearable [#4814](https://github.com/decentraland/dcl-one/pull/4814).
 
+### 7.35.2 (Dec 2, 2026)
+
+* **Open the in-game shop from your scene**: `openExplorerUi()` accepts `EU_SHOP`, which opens the shop on its overview, and `EU_SHOP_NAMES`, which opens it where players claim a NAME. See [Open the in-game shop](../interactivity/event-listeners.md#open-the-in-game-shop). [#3008](https://github.com/decentraland/dcl-one/pull/3008)
+
 ### 7.35.1 (Dec 1, 2026)
 
 * **Live stream and Cast from code**: the new `@dcl/sdk/cast` module follows the scene's live stream and DCL Cast presentation with `openCast(role)`, shows the stream on a screen that keeps the picture's shape, and lets admins and owners control presenters, slides and the stream key. See [Live Stream and Cast in Code](../media/stream-and-cast.md). [#2001](https://github.com/decentraland/dcl-one/pull/2001)

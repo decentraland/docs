@@ -93,13 +93,13 @@ Transform.create(myAvatar, {
 When passing data to generate an `AvatarShape`, the following fields are required:
 
 * `id`: (required) Internal identifier for the Avatar. The last 4 characters of the `id` show after the NPC's name, in faded text, like a player's wallet suffix. An `id` shorter than 4 characters shows `0000`. Give each NPC an `id` whose ending reads well next to its name, for example `'guide-0001'`.
+* `wearables`: (required) Array with the wearables that the avatar currently has on. Each item is a wearable URN, or the path to a `.glb` file in your scene, see [Scene Wearables](scene-wearables.md#wearables-from-your-scene-files). If wearables conflict (like two of them are hats), the last one in the list replaces the other. Set it to `[]` for none.
+* `emotes`: (required) Array with list of URNs for NFT emotes that the avatar is capable of playing. Set it to `[]` for none.
 
 The following optional fields are also available:
 
 * `name`: Name to display over the Avatar's head. Default: "NPC". Set it to an empty string to show no name at all, which is useful when you only want an [Avatar Nametag](avatar-nametags.md) plate above the NPC.
 * `bodyShape`: String to define which body shape to use. Valid options are 'urn:decentraland:off-chain:base-avatars:BaseMale' and 'urn:decentraland:off-chain:base-avatars:BaseFemale'.
-* `wearables`: Array with the wearables that the avatar currently has on. Each item is a wearable URN, or the path to a `.glb` file in your scene, see [Scene Wearables](scene-wearables.md#wearables-from-your-scene-files). If wearables conflict (like two of them are hats), the last one in the list replaces the other.
-* `emotes`: Array with list of URNs for NFT emotes that the avatar is capable of playing
 * `eyeColor`: _Color3_ for the eye color (any color is valid)
 * `skinColor`: _Color3_ for the skin color (any color is valid)
 * `hairColor`: _Color3_ for the hair color (any color is valid)

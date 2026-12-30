@@ -36,6 +36,10 @@ Here are some more examples of valid values:
 * 64800 seconds => _18:00_
 * 86400 seconds => _24:00_
 
+{% hint style="warning" %}
+**📔 Note**: The mobile app ignores the fixed time in `scene.json`, and shows the regular day/night cycle. To fix the time for mobile players too, also [set `SkyboxTime` in your code](#changing-the-time-of-day-dynamically) when the scene starts.
+{% endhint %}
+
 ## Reading the time of day
 
 You can read the time of day from your scene code using the `getWorldTime()` function.
@@ -121,7 +125,7 @@ Like `SkyboxTime`, all three can only be added to the root entity of the scene, 
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: The `Skybox`, `Sun` and `EnvironmentFog` components are not supported yet on the mobile app. Players on mobile see the regular sky, sun and fog, so make sure your scene still works without these overrides.
+**📔 Note**: The mobile app supports `Skybox`, `Sun` and `EnvironmentFog` from v1.16.3, released at the end of November 2026. Mobile players on an earlier version see the regular sky, sun and fog, so make sure your scene still works without these overrides. The result can also look different than on desktop, so check it on a phone.
 {% endhint %}
 
 ```ts

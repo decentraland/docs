@@ -523,7 +523,7 @@ Rays are defined using the following data:
 * `queryType`: _RaycastQueryType_ enum value, to define if the ray will return all hit entities or just the first. The following options are available:
   * `RaycastQueryType.RQT_HIT_FIRST`: only returns the first hit entity, starting from the origin point.
   * `RaycastQueryType.RQT_QUERY_ALL`: returns all hit entities, from the origin through to the max distance of the ray.
-* `collisionMask`: Only detect collisions with certain collision layers. Use this together with a custom collision layer, or to only detect the physics or pointer events layer. See [collision layers](../3d-essentials/colliders.md#collision-layers). By default, the value is `ColliderLayer.CL_POINTER | ColliderLayer.CL_PHYSICS`.
+* `collisionMask`: Only detect collisions with certain collision layers. Use this together with a custom collision layer, or to only detect the physics or pointer events layer. See [collision layers](../3d-essentials/colliders.md#collision-layers). Always set it: the default is `ColliderLayer.CL_PHYSICS` on desktop, but also includes `ColliderLayer.CL_POINTER` on the mobile app.
 * `originOffset`: Instead of starting the raycast from the entity's origin position, add an offset to start the query from a relative position. You can for example use a small offset to prevent the ray colliding against the entity's own 3D model.
 * `continuous`: If true, will keep running a raycast query on every frame. If false, the ray will only be used on the current frame. By default this value is false.
 
@@ -546,7 +546,8 @@ Raycast.createOrReplace(entity1, {
     globalDirection: Vector3.create(0, 0, 1)
   },
   maxDistance: 16,
-  queryType: RaycastQueryType.RQT_HIT_FIRST
+  queryType: RaycastQueryType.RQT_HIT_FIRST,
+  collisionMask: ColliderLayer.CL_PHYSICS
 })
 ```
 
@@ -566,6 +567,7 @@ Raycast.createOrReplace(entity1, {
   },
   maxDistance: 16,
   queryType: RaycastQueryType.RQT_HIT_FIRST,
+  collisionMask: ColliderLayer.CL_PHYSICS,
   originOffset: Vector3.create(0.5, 0, 0),
   continuous: true
 })
@@ -592,7 +594,8 @@ Raycast.createOrReplace(entity1, {
     targetEntity: entity2
   },
   maxDistance: 16,
-  queryType: RaycastQueryType.RQT_QUERY_ALL
+  queryType: RaycastQueryType.RQT_QUERY_ALL,
+  collisionMask: ColliderLayer.CL_PHYSICS
 })
 ```
 
@@ -637,11 +640,15 @@ Raycast.createOrReplace(rayEntity, {
     globalDirection: Vector3.create(0, 0, 1)
   },
   maxDistance: 16,
-  queryType: RaycastQueryType.RQT_QUERY_ALL
+  queryType: RaycastQueryType.RQT_QUERY_ALL,
+  collisionMask: ColliderLayer.CL_PHYSICS
 })
 
 engine.addSystem(() => {
-  const rayResult = RaycastResult.get(rayEntity)
+  // There's no result yet on the first ticks
+  const rayResult = RaycastResult.getOrNull(rayEntity)
+  if (!rayResult) return
+
   console.log(rayResult.hits)
 })
 ```

@@ -96,7 +96,7 @@ A few properties are used to set a border around a UI entity. These properties e
 
 * `borderColor`: The color to use on the entity, as a [Color4](../3d-essentials/color-types.md) value.
 * `borderWidth`: The width of the border, as a number in pixels. Don't use a percentage such as `borderWidth: '2%'`: it's ignored, and no border is drawn.
-* `borderRadius`: Use this property to give the corners of the entity a rounded border. It sets the radius of the corners in pixels.
+* `borderRadius`: Use this property to give the corners of the entity a rounded border. It sets the radius of the corners in pixels. To round all corners equally, write a plain number: a text value such as `'50%'` or `'8px'` is ignored, and the corners stay square.
 
 ```ts
 import { UiEntity, ReactEcs } from '@dcl/sdk/react-ecs'

@@ -285,7 +285,7 @@ If clicking stops working anywhere in your scene, this is the first thing to che
 
 ## Drag interactions
 
-UI pointer handlers (`onMouseDown`, `onMouseUp`, `onMouseEnter`, `onMouseLeave`) take no parameters. They fire as simple `() => void` callbacks with no position or coordinate data. There is no `onMouseDrag` or `onMouseMove` handler in the UI system.
+UI pointer handlers (`onMouseDown`, `onMouseUp`, `onMouseEnter`, `onMouseLeave`) take no parameters. They fire as simple `() => void` callbacks with no position or coordinate data. There is no drag or move handler that works for all players.
 
 To build drag-based UI (sliders, scrub bars, drag handles), use `PrimaryPointerInfo.screenDelta` from `@dcl/sdk/ecs`. This gives the mouse movement in pixels since the last frame, updated every frame regardless of what the cursor is over.
 

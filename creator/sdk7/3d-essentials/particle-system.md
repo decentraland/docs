@@ -71,7 +71,7 @@ ParticleSystem.create(emitter, {
 
 ### Cone
 
-Particles spawn from the base of a cone and travel outward in the cone's direction. `angle` is the half-angle in degrees; `radius` is the base radius in meters. To orient the direction of the cone, set the rotation of the entity's `Transform`.
+Particles spawn from the base of a cone and travel outward in the cone's direction. `angle` is the half-angle in degrees; `radius` is the base radius in meters.
 
 ```ts
 ParticleSystem.create(emitter, {
@@ -79,9 +79,23 @@ ParticleSystem.create(emitter, {
 })
 ```
 
+The cone points along the entity's forward direction (its local Z axis). With no rotation, particles shoot out sideways, not up. To point the cone somewhere else, rotate the entity:
+
+```ts
+import { Quaternion, Vector3 } from '@dcl/sdk/math'
+
+// Point the cone straight up, for example for a fountain or a campfire
+Transform.createOrReplace(emitter, {
+	position: Vector3.create(8, 0, 8),
+	rotation: Quaternion.fromEulerDegrees(-90, 0, 0),
+})
+```
+
+Use `Quaternion.fromEulerDegrees(90, 0, 0)` to point it straight down.
+
 ### Box
 
-Particles spawn from anywhere inside a box volume.
+Particles spawn from anywhere inside a box volume. Like the cone, they travel along the entity's forward direction, so rotate the entity to send them up or down.
 
 ```ts
 ParticleSystem.create(emitter, {
@@ -157,7 +171,7 @@ ParticleSystem.create(emitter, {
 
 ### Color
 
-`initialColor` sets the particle's color at birth, picked randomly within the given range. `colorOverTime` makes the particle's color transition gradually from the `start` to the `end` value over the particle's lifetime. Both accept a `ColorRange` with a `start` and `end` value.
+`initialColor` sets the particle's color at birth, picked randomly within the given range. `colorOverTime` makes the particle's color transition gradually from the `start` to the `end` value over the particle's lifetime. It's multiplied by the particle's initial color, so use white to keep that color unchanged. Both accept a `ColorRange` with a `start` and `end` value.
 
 ```ts
 import { Color4 } from '@dcl/sdk/math'
@@ -178,7 +192,7 @@ Note that the 4th value in a `Color4` is the _alpha_. If you set the final color
 
 ### Size
 
-`initialSize` and `sizeOverTime` are `FloatRange` values. `initialSize` controls the particle's scale at birth, picked randomly within the given range. `sizeOverTime` makes the particle's scale transition gradually from the `start` to the `end` value over the particle's lifetime. A value of `1` equals the original texture size.
+`initialSize` and `sizeOverTime` are `FloatRange` values. `initialSize` sets the particle's size at birth in meters, picked randomly within the given range. `sizeOverTime` multiplies that size, changing gradually from the `start` to the `end` value over the particle's lifetime. For example, a particle with an initial size of `0.2` and a `sizeOverTime` that ends at `2` grows to 0.4 meters.
 
 ```ts
 ParticleSystem.create(emitter, {

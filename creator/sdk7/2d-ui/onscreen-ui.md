@@ -419,9 +419,6 @@ export function main() {
       UIModule1(),
       UIModule2(),
       // ...
-      // The line below is to use the DCL UI Toolkit library
-      // https://github.com/decentraland-scenes/dcl-ui-toolkit
-      ui.render(),
     ], { virtualWidth: 1920, virtualHeight: 1080 })
 }
 ```

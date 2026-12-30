@@ -53,7 +53,7 @@ Here are a few sources for 3D models you can use in a Decentraland scene:
 
 You can also use Generative AI tools to generate your own 3D models. Check out:
 
-- [Blender MCP](https://github.com/ahujasid/blender-mcp) + [Claude Desktop](https://claude.ai/download): connect an AI assistant directly to [Blender](https://www.blender.org/), so you can create and edit 3D models by describing what you want. All free tools.
+- [Blender MCP](https://github.com/ahujasid/blender-mcp) + [Claude Desktop](https://claude.ai/download): connect an AI assistant directly to [Blender](https://www.blender.org/), so you can create and edit 3D models by describing what you want. All free tools. To use Blender's official MCP server instead, follow our [Blender MCP setup guide](blender-mcp.md).
 - [Meshy](https://www.meshy.ai/)
 - [Luma AI](https://lumalabs.ai/genie)
 - [Tripo3D](https://www.tripo3d.ai/app)
@@ -69,9 +69,29 @@ Use Blender MCP to connect an AI agent, such as Claude Code, to Blender. It can 
 
 🔗 [blender.org/lab/mcp-server](https://www.blender.org/lab/mcp-server/)
 
+For step-by-step setup with Claude or Codex, see [Blender MCP](blender-mcp.md). To connect other creative tools, such as Affinity and REAPER, see [Configuring MCPs](configuring-mcps.md).
+
 {% hint style="warning" %}
 **📔 Note**: Blender recommends using MCP in a safe environment without sensitive files.
 {% endhint %}
+
+## Sound Effects
+
+You don't need to make every sound from scratch. These libraries are useful starting points for sound effects and audio for your scenes:
+
+- [Kenney audio assets](https://kenney.nl/assets/category:Audio): The easiest place to start. Free game audio packs, including interface, impact and sci-fi sounds. They're CC0, so you don't need to credit anyone.
+- [OpenGameArt CC0 sound effects](https://opengameart.org/content/cc0-sound-effects): A collection of packs with creatures, footsteps, spells, sci-fi and more. Check the licence on each pack's page.
+- [Sonniss GameAudioGDC bundles](https://sonniss.com/gameaudiogdc/): Large collections of professional sound effects, free for commercial use without credit. Each bundle is between 9 and 48 GB, so start by downloading one part.
+- [Freesound](https://freesound.org/): A community library of sound effects and field recordings, good for finding a specific sound. Licences vary by sound: many need credit, and some don't allow commercial use.
+- [Pixabay sound effects](https://pixabay.com/sound-effects/): Free sound effects for different situations and environments. You don't need to credit anyone, but you can't redistribute the sounds unmodified.
+
+{% hint style="warning" %}
+**📔 Note**: Check the licence for each sound or collection before you use it, and keep the licence and source details with your downloads. Don't upload your sound library to a public repository, as several of these licences don't allow sharing the sounds as files.
+
+The [Sonniss licence](https://sonniss.com/gdc-bundle-license/) also prohibits using its sounds to train or develop AI. Read its "No AI training or usage" section before using them with an AI assistant.
+{% endhint %}
+
+If you're using an AI assistant with Reaper, see [Build a sound library](reaper-mcp.md#build-a-sound-library).
 
 ## Open Source 3D Assets
 

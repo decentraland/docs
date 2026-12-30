@@ -5,44 +5,37 @@ description: Set up Blender and its MCP server for creating 3D assets.
 
 # Blender MCP
 
-## What?
-
-Blender is a free, open-source tool for creating 3D models, materials, and animations.
-
-## Why?
-
-Giving your agent access to Blender lets it help create and edit models for your scene, adjust materials, or help optimise existing assets.
-
-## How?
+Blender is a free, open-source tool for creating 3D models, materials, and animations. Giving your agent access to Blender lets it help create and edit models for your scene, adjust materials, or help optimise existing assets.
 
 This guide uses the official Blender Lab MCP server. It is separate from the community Blender MCP linked in [Useful Resources](useful-resources.md).
 
-### 1. Install Blender
+## Install Blender
 
 Download and install [Blender](https://www.blender.org/download/). The Blender Lab MCP add-on requires Blender 5.1 or newer.
 
-It's currently recommend to use the **Blender 5.2 LTS** build for long-term pipeline stability.
+We recommend using the **Blender 5.2 LTS** build for long-term pipeline stability.
 
-### 2. Install the Blender MCP add-on
+## Install the Blender MCP add-on
 
 - Open Blender 
 - Visit the [Blender MCP Server page](https://www.blender.org/lab/mcp-server/)
 - Under the "Add-on" section, drag the "Drag and Drop into Blender" buttons into Blender
 
-### 3. Install uv
+## Install uv
 
 This is a package manager for python. It is required to run the Blender MCP server. Follow the installation instructions for your operating system here:
 
 - https://docs.astral.sh/uv/getting-started/installation/
 
-### 4. Configure your agent
+## Connect Blender to your agent
 
-#### Claude
+### Claude
+
 - Go to *Settings* -> *Plugins* and scroll down to *Find and add more plugins*
 - Search for "Blender"
 - Choose "Install", and then "Enable"
 
-#### ChatGPT/Codex
+### ChatGPT/Codex
 
 Codex can connect to the Blender MCP server using a local command. These steps use the official Blender Lab server and the `uv` installation above.
 
@@ -61,7 +54,7 @@ Codex can connect to the Blender MCP server using a local command. These steps u
 
    For example, on Windows the path might be `C:\Users\your-name\blender_mcp\mcp`. Keep the downloaded folder in place, as Codex uses it to start the server.
 
-4. Run `codex mcp list` to check that the server is registered. Restart Codex or start a new session, then continue to **5. Test Blender**.
+4. Run `codex mcp list` to check that the server is registered. Restart Codex or start a new session, then continue to [Test the connection](#test-the-connection).
 
 The Codex app and CLI share MCP settings on the same machine. This configures Codex, including Codex in the ChatGPT desktop app; it does not automatically add the server to ordinary ChatGPT chats. See [Codex MCP setup](https://learn.chatgpt.com/docs/extend/mcp?surface=app) and [Blender's setup instructions](https://projects.blender.org/lab/blender_mcp/wiki/Setup).
 
@@ -69,7 +62,7 @@ The `.mcpb` download is a bundle for clients that support installing MCP bundles
 
 For other clients, follow the [Blender MCP setup instructions](https://projects.blender.org/lab/blender_mcp/wiki/Setup) for your operating system and client. Keep Blender open with the add-on installed while you connect.
 
-### 5. Test Blender
+## Test the connection
 
 Open Blender and ask your agent:
 

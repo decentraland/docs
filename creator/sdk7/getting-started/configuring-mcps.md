@@ -15,7 +15,7 @@ See [Affinity MCP](affinity-mcp.md) for the setup guide.
 
 ## Blender MCP
 
-Free and open-source DCC Blender is  3D models, materials, and animations. See [Useful Resources](useful-resources.md#blender-mcp-server) for existing Blender MCP links.
+A free, open-source tool for creating 3D models, materials, and animations. See [Useful Resources](useful-resources.md) for other ways to use AI with Blender.
 
 See [Blender MCP](blender-mcp.md) for the setup guide.
 

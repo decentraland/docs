@@ -3,29 +3,28 @@ title: REAPER MCP
 description: Set up REAPER and an MCP server for local audio production.
 ---
 # Reaper MCP
-## What?
 
 Reaper is a software DAW (Digital Audio Workstation) which can be used to edit and create sound effects.
 
 It can create sounds from scratch, combine existing sounds to create new ones, or edit them with various effects.
 
-## Why?
+Giving your agent access to Reaper allows it to edit existing sound effects to better fit your game, remove excessive lead-ins, change their style, repair audio artefacts, or even create entirely new sound effects and music tracks from scratch!
 
-Giving your agent access to a DAW allows it to edit existing sound effects to better fit your game, remove excessive lead-ins, change their style, repair audio artefacts, or even create entirely new sound effects and music tracks from scratch!
+This means you no longer have to settle for freely available sound effects as they come.
 
-Having a local DAW means you no longer have to settle for freely available sound effects.  
+## Install Reaper
 
-## How?
-
-### 1. Install Reaper
-
-Download reaper from here:
+Download Reaper from here:
 
 - [Reaper - Download](https://www.reaper.fm/download.php)
 
 You do not need a license to install the evaluation version of Reaper.
 
-### 2. Install the Reaper Bridge (automatic)
+## Connect Reaper to your agent
+
+Reaper MCP has two parts: a server that your agent runs, and a bridge script that runs inside Reaper.
+
+### Automatic setup
 
 Source: [https://twelvetake.com/tools/reaper-mcp/#get-started](https://twelvetake.com/tools/reaper-mcp/#get-started)
 
@@ -42,24 +41,25 @@ Set up the TwelveTake Studios REAPER MCP server for me.
    tracks are in my project.
 ```
 
-If this works, then move on to **3) Test Reaper**. Otherwise, try the manual steps below.
+If this works, then move on to [Test the connection](#test-the-connection). Otherwise, try the manual steps below.
 
-### 2. Install the Reaper Bridge (manual)
-#### 1. Install the Reaper Bridge with ReaPack
+### Manual setup
+
+#### Install the bridge with ReaPack
 
 Follow the [Reaper MCP manual installation instructions](https://github.com/TwelveTake-Studios/reaper-mcp#installing-the-bridge-with-reapack) to install the bridge using ReaPack, then follow the instructions there to run it in Reaper.
 
-#### 2. Configure your agent
-
-##### Automatic
+#### Configure your agent
 
 Most agents (such as Claude) can configure themselves, so installation can be completed by asking it the following:
 
 > Add the REAPER MCP server to my config. It runs with `uvx twelvetake-reaper-mcp`. Make sure `uv` is installed first, back up the config before editing, and tell me if I need to restart the app.
-##### Manual
 
-###### Claude
-- Go to ***Settings -> Desktop app -> Extensions***, under ***Local MCP** servers* click the ***Edit config*** button.
+To configure it yourself instead, follow the steps for your agent.
+
+**Claude**
+
+- Go to ***Settings -> Desktop app -> Extensions***, under ***Local MCP servers*** click the ***Edit config*** button.
 - Find and edit the `mcpServers` property to have the following:
 
 ```json
@@ -73,18 +73,38 @@ Most agents (such as Claude) can configure themselves, so installation can be co
   },
 ```
 
-###### ChatGPT/Codex
-- Go to ***Settings -> Plugins -> MCPs -> Add -> Add MCP Server****
-  ![Adding an MCP server in Codex](images/codex-plugins-add-mcp.png)
+**ChatGPT/Codex**
+
+- Go to ***Settings -> Plugins -> MCPs -> Add -> Add MCP Server***
+  ![Adding an MCP server in Codex](images/codex-plugins-add-mcp.webp)
   
 - Use the following settings:
 	- Name: `Reaper`
 	- Command to launch: `uvx`
 	- Arguments: `twelvetake-reaper-mcp`
 
-### 3. Test Reaper
+## Test the connection
 
 - Start Reaper
 - Ask your agent to confirm the Bridge is working as expected:
 
 > Test the Reaper MCP Bridge and confirm you can connect to it
+
+## Build a sound library
+
+Your agent gets better results when it has real recordings to layer, trim and process. Keep a folder of sound effects on your computer, and give your agent access to it.
+
+- **Cover a range of sounds**: impacts, footsteps, doors, UI clicks, whooshes, ambiences and creatures.
+- **Use descriptive file and folder names**, such as `impacts/wood-heavy-01.wav`. Reaper MCP doesn't send audio to your agent, so it chooses sounds by name.
+- **Save each sound's source and licence** next to the file.
+
+See [Sound Effects](useful-resources.md#sound-effects) for free libraries.
+
+## Get better results
+
+- **Describe the sound and its use**: "Make a heavy wooden door slam, under 1 second, from three layered sounds."
+- **Ask for variations**: "Make five versions of this footstep with small pitch changes."
+- **Ask for cleanup**: trim silence, add short fades and match loudness across a set.
+- **Name a region for each sound**, so your agent can export them all as separate files.
+- **Listen to every result.** Your agent can measure loudness and tone, but it can't hear the sound.
+- **Use `.mp3` in your scene.** Region exports are `.wav`, so ask your agent to convert them. See [Sounds](../3d-essentials/sounds.md) for how to add them to your scene.

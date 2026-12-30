@@ -124,24 +124,6 @@ Keep in mind that all models, their shaders and their textures must be within th
 See [Imports](../getting-started/coding-scenes.md#imports) for how to handle these easily.
 {% endhint %}
 
-### Pre Loading a 3D Model
-
-In some cases, a custom 3D model is added to the scene but is not used immediately. For example, a custom chair model may only be loaded when the player interacts with another object. In this scenario, the first interaction might take some time until it finishes downloading and loading the model.
-
-To avoid this, use the `AssetLoad.create` method to ensure the asset is downloaded before it is needed.
-
-```ts
-import { AssetLoad } from "@dcl/sdk/ecs"
-
-AssetLoad.create(engine.RootEntity, {
-  assets: [
-    "assets/scene/bundle1/explosion.glb",
-  ],
-})
-```
-
-For more information, check the [Pre Load Resources](../optimizing/pre-load-resources.md) documentation.
-
 ### Free libraries for 3D models
 
 Instead of building your own 3D models, you can also download them from several free or paid libraries.
@@ -172,6 +154,24 @@ To ensure that 3D models in your scene load faster and take up less memory, foll
 * Save your models in _.glb_ format, which is a lighter version of _.gltf_.
 * If you have multiple models that share the same textures, export your models with textures in a separate file. That way multiple models can refer to a single texture file that only needs to be loaded once.
 * If your scene has entities that appear and disappear, it might be a good idea to pool these entities and keep them underground, or at a scale of 0. This will help them appear faster, the trade-off is that they will occupy memory when not in use.
+
+### Pre Loading a 3D Model
+
+In some cases, a custom 3D model is added to the scene but is not used immediately. For example, a custom chair model may only be loaded when the player interacts with another object. In this scenario, the first interaction might take some time until it finishes downloading and loading the model.
+
+To avoid this, use the `AssetLoad.create` method to ensure the asset is downloaded before it is needed.
+
+```ts
+import { AssetLoad } from "@dcl/sdk/ecs"
+
+AssetLoad.create(engine.RootEntity, {
+  assets: [
+    "assets/scene/bundle1/explosion.glb",
+  ],
+})
+```
+
+For more information, check the [Pre Load Resources](../optimizing/pre-load-resources.md) documentation.
 
 ## Stretching a shape
 
@@ -244,6 +244,8 @@ If an entity doesn't have its own `VisibilityComponent`, then its visibility is 
 ## Loading state
 
 If a 3D model is fairly large, it might take some noticeable time to be rendered, this time may vary depending on the player's hardware and many other factors. Sometimes you need to make sure that a model finished loading before you perform another action. For example, if you want to teleport the player to a platform up in the sky, you need to first make sure the platform is fully rendered before moving the player there, or else the player might fall right through the platform.
+
+If a model only appears later in your scene, you can start its download ahead of time, so that players wait less when it's needed. See [Pre Loading a 3D Model](#pre-loading-a-3d-model).
 
 To check if a 3D model is finished being rendered, check the entity's `GltfContainerLoadingState` component. This component is meant to be read only, and exists on any entity that also has a `GltfContainer`component.
 

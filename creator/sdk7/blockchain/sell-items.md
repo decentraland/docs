@@ -11,7 +11,11 @@ Your scene can open the Explorer's purchase confirmation for a Wearable or Emote
 Use it for a shop counter, a vending machine, or a reward stand that sells the items from your own collections.
 
 {% hint style="warning" %}
-**📔 Note**: Not every Decentraland client supports in-scene purchases yet. Where they aren't available, nothing opens and the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene. Always keep another way to get the item, such as a link to it in the [Marketplace](https://decentraland.org/marketplace).
+**📔 Note**: Not every Decentraland client supports in-scene purchases yet. Where they aren't available, nothing opens and the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene.
+
+The mobile app doesn't have this call at all: `openExplorerUi()` throws an error and `openExplorerUiAndWait()` rejects. Catch the error, or your "Buy" button does nothing for mobile players.
+
+Always keep another way to get the item, such as a link to it in the [Marketplace](https://decentraland.org/marketplace). The examples below open that link when the confirmation can't open.
 {% endhint %}
 
 ## Open the purchase confirmation
@@ -20,11 +24,13 @@ Call `openExplorerUi` with `EU_ITEM_PURCHASE` and the urn of the item, from insi
 
 ```ts
 // Open the purchase confirmation for one item when the player clicks a cube
-import { openExplorerUi } from '~system/RestrictedActions'
+import { openExplorerUi, openExternalUrl, OpenExplorerUiResult } from '~system/RestrictedActions'
 import { engine, ExplorerUi, InputAction, MeshCollider, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
 
 const ITEM_URN = 'urn:decentraland:matic:collections-v2:0x1234567890abcdef1234567890abcdef12345678:0'
+// The same item in the Marketplace, for players whose client can't open the confirmation
+const ITEM_LINK = 'https://decentraland.org/marketplace/contracts/0x1234567890abcdef1234567890abcdef12345678/items/0'
 
 const shop = engine.addEntity()
 Transform.create(shop, { position: Vector3.create(8, 1, 8) })
@@ -33,8 +39,19 @@ MeshCollider.setBox(shop)
 
 pointerEventsSystem.onPointerDown(
   { entity: shop, opts: { button: InputAction.IA_POINTER, hoverText: 'Buy' } },
-  () => {
-    void openExplorerUi({ ui: ExplorerUi.EU_ITEM_PURCHASE, itemPurchase: { urn: ITEM_URN } })
+  async () => {
+    try {
+      const { openResult } = await openExplorerUi({
+        ui: ExplorerUi.EU_ITEM_PURCHASE,
+        itemPurchase: { urn: ITEM_URN }
+      })
+      // Already open, for example after a double click: nothing else to do
+      if (openResult === OpenExplorerUiResult.OPENED || openResult === OpenExplorerUiResult.WAS_ALREADY_OPEN) return
+    } catch (error) {
+      // The mobile app doesn't have openExplorerUi, so the call throws
+      console.log('Purchase confirmation not available:', error)
+    }
+    void openExternalUrl({ url: ITEM_LINK })
   }
 )
 ```
@@ -57,9 +74,12 @@ To learn how the purchase ended, use `openExplorerUiAndWait()` and collect the `
 // Open the purchase confirmation and react to the result
 import { engine, InputAction, MeshCollider, MeshRenderer, pointerEventsSystem, Transform } from '@dcl/sdk/ecs'
 import { Vector3 } from '@dcl/sdk/math'
-import { ExplorerUi, ItemPurchase, openExplorerUiAndWait } from '@dcl/sdk/explorer-ui'
+import { ExplorerUi, ItemPurchase, openExplorerUiAndWait, OpenExplorerUiResult } from '@dcl/sdk/explorer-ui'
+import { openExternalUrl } from '~system/RestrictedActions'
 
 const ITEM_URN = 'urn:decentraland:matic:collections-v2:0x1234567890abcdef1234567890abcdef12345678:0'
+// The same item in the Marketplace, for players whose client can't open the confirmation
+const ITEM_LINK = 'https://decentraland.org/marketplace/contracts/0x1234567890abcdef1234567890abcdef12345678/items/0'
 
 const shop = engine.addEntity()
 Transform.create(shop, { position: Vector3.create(8, 1, 8) })
@@ -68,25 +88,34 @@ MeshCollider.setBox(shop)
 
 pointerEventsSystem.onPointerDown(
   { entity: shop, opts: { button: InputAction.IA_POINTER, hoverText: 'Buy' } },
-  () => {
-    // Call it first thing in the handler, never after an await
-    openExplorerUiAndWait(
-      { ui: ExplorerUi.EU_ITEM_PURCHASE, itemPurchase: { urn: ITEM_URN } },
-      { collect: [ItemPurchase], timeoutMs: 10 * 60 * 1000 }
-    )
-      .then((outcome) => {
-        if (outcome.$case === 'notOpened') {
-          console.log('Not opened:', outcome.openResult)
-          return
-        }
-        if (outcome.$case === 'timedOut') return
+  async () => {
+    let outcome
+    try {
+      // Call it first thing in the handler, never after another await
+      outcome = await openExplorerUiAndWait(
+        { ui: ExplorerUi.EU_ITEM_PURCHASE, itemPurchase: { urn: ITEM_URN } },
+        { collect: [ItemPurchase], timeoutMs: 10 * 60 * 1000 }
+      )
+    } catch (error) {
+      // Always happens on the mobile app, which can't open the confirmation
+      console.log('Purchase confirmation not available:', error)
+      void openExternalUrl({ url: ITEM_LINK })
+      return
+    }
 
-        const result = outcome.events.find((e) => e.channel === 'itemPurchase')
-        if (result?.event.status?.$case === 'purchased') {
-          console.log('Bought! Give the player their reward')
-        }
-      })
-      .catch((error) => console.log('The wait failed:', error))
+    if (outcome.$case === 'notOpened') {
+      // Already open, for example after a double click: leave that purchase alone
+      if (outcome.openResult !== OpenExplorerUiResult.WAS_ALREADY_OPEN) {
+        void openExternalUrl({ url: ITEM_LINK })
+      }
+      return
+    }
+    if (outcome.$case === 'timedOut') return
+
+    const result = outcome.events.find((e) => e.channel === 'itemPurchase')
+    if (result?.event.status?.$case === 'purchased') {
+      console.log('Bought! Give the player their reward')
+    }
   }
 )
 ```

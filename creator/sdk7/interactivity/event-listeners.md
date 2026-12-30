@@ -259,6 +259,10 @@ The `ExplorerUi` enum has the following values:
 **Note:** Like other restricted actions (`movePlayerTo`, `triggerEmote`), `openExplorerUi` only works while the player is standing inside the scene's parcels.
 {% endhint %}
 
+{% hint style="warning" %}
+**📔 Note**: The mobile app can't open any of these panels from a scene. It doesn't have the call, so `openExplorerUi()` throws an error and `openExplorerUiAndWait()` rejects, instead of answering with an `openResult`. If your scene is also meant for mobile, call them inside a `try`/`catch` and show players another way forward, such as a hint about which menu to open.
+{% endhint %}
+
 ### Only a player action can open a panel
 
 A panel opens only when the call is a direct response to something the player just did. A call that isn't, is refused.
@@ -326,7 +330,7 @@ The object you get back has a `$case` field that tells you how the wait ended:
 
 When the panel can't open, the promise resolves immediately with `notOpened`. Your scene never sits waiting for a panel that isn't there.
 
-Those four outcomes cover every ordinary ending, but the promise can still reject: the request to the Explorer can fail outright, two channels can be registered under the same name, or an event can arrive that the helper can't attribute to any of the calls in flight. That's why the example above is wrapped in a `try`/`catch`. A rejection inside an `async` function called from a pointer handler is reported nowhere at all, so without the `catch` the wait simply never comes back and nothing tells you why.
+Those four outcomes cover every ordinary ending, but the promise can still reject. It always does on the mobile app, which doesn't have this call. On other clients, the request to the Explorer can fail outright, two channels can be registered under the same name, or an event can arrive that the helper can't attribute to any of the calls in flight. That's why the example above is wrapped in a `try`/`catch`. A rejection inside an `async` function called from a pointer handler is reported nowhere at all, so without the `catch` the wait simply never comes back and nothing tells you why.
 
 {% hint style="warning" %}
 **📔 Note**: `openExplorerUiAndWait()` requires `@dcl/sdk` version 7.30.0 or newer. It comes from the `@dcl/sdk/explorer-ui` module, which also re-exports `ExplorerUi`.
@@ -436,7 +440,7 @@ Each event contains:
 void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
 ```
 
-The player browses and buys inside the shop itself, and your scene isn't told what they bought. In clients that don't have the shop, the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene.
+The player browses and buys inside the shop itself, and your scene isn't told what they bought. Where the shop is turned off, the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene. On the mobile app the call throws an error instead, so catch it and link to the [Marketplace](https://decentraland.org/marketplace) there.
 
 To sell one specific Wearable or Emote and learn whether the player bought it, open the purchase confirmation instead. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
 
@@ -450,4 +454,4 @@ Opening Explorer panels directly from your scene's content removes friction for 
 * **Photo opportunities**: Next to a scenic photo spot, add a sign that opens the camera reel panel so players can review the pictures they've taken.
 * **Events and places**: In a lobby or hub scene, add a billboard that opens the events or places panel so players can find what to do next.
 
-Not every panel exists in every client. The camera reel, places and events panels sit behind feature flags and can be switched off, and the communities panel may be unavailable to some players. In those cases the call answers `REJECTED_FEATURE_DISABLED` and nothing opens. Check `openResult` and keep a fallback inside your scene for anything a player genuinely needs.
+Not every panel exists in every client. The camera reel, places and events panels sit behind feature flags and can be switched off, and the communities panel may be unavailable to some players. In those cases the call answers `REJECTED_FEATURE_DISABLED` and nothing opens. The mobile app can't open any of them from a scene: there the call throws an error, so there's no `openResult` to check. Check `openResult`, catch the error, and keep a fallback inside your scene for anything a player genuinely needs.

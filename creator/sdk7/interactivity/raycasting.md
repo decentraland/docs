@@ -645,7 +645,10 @@ Raycast.createOrReplace(rayEntity, {
 })
 
 engine.addSystem(() => {
-  const rayResult = RaycastResult.get(rayEntity)
+  // There's no result yet on the first ticks
+  const rayResult = RaycastResult.getOrNull(rayEntity)
+  if (!rayResult) return
+
   console.log(rayResult.hits)
 })
 ```

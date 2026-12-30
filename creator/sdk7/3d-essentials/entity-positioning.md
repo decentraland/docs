@@ -155,169 +155,6 @@ const transform = Transform.get(cube)
 const eulerAngle = Quaternion.toEulerAngles(transform.rotation)
 ```
 
-## Getting Global Position and Rotation of an Entity
-
-The `getWorldPosition` and `getWorldRotation` functions return the global position and rotation of an entity. That means that it returns the percieved position or rotation that the player will see the item in, ignoring any parent hierarchies. 
-
-* `getWorldPosition(engine, entity: Entity): Vector3Type`: This function returns the World position of an entity, having in consdieration all the positions of the parent entities, if the entity itself has any, returning `{x: 0, y: 0, z: 0}` if the entity has no Transform.
-
-```ts
-const worldPos = getWorldPosition(engine, childEntity)
-console.log(`World position: ${worldPos.x}, ${worldPos.y}, ${worldPos.z}`)
-```
-
-* `getWorldRotation(engine, entity: Entity): QuaternionType`: This function returns the World rotation of an entity, having in consideration all the rotations of the parent entities, if the antity itself has any. It returns a `Quaternion` type, returning identity quaternion `{x: 0, y: 0, z: 0, w: 1}` if the entity has no Transform.
-
-```ts
-const worldRot = getWorldRotation(engine, childEntity)
-console.log(`World rotation: ${worldRot.x}, ${worldRot.y}, ${worldRot.z}, ${worldRot.w}`)
-```
-
-{% hint style="info" %}
-**Note:** Global position and global rotation are relative to the coordinates inside the scene and not to Genesis City. 
-{% endhint %}
-
-## Face the player
-
-Add a _Billboard_ component to an entity so that it always rotates to face the player's camera.
-
-Billboards were a common technique used in 3D games of the 90s, where most entities were 2D planes that always faced the player. The same idea can also be used to rotate a 3D model.
-
-{% hint style="warning" %}
-**📔 Note**: A billboard faces the **camera**, not the avatar. In 3rd person the camera sits behind and above the avatar, so the two are in different places, and a billboard aimed at the camera is noticeably turned away from the avatar. To face the avatar instead, set `targetEntity` to `engine.PlayerEntity`.
-{% endhint %}
-
-```ts
-// Create a new entity
-const cube = engine.addEntity()
-
-// Give the entity a visible shape
-MeshRenderer.setBox(cube)
-
-// Create transform with a predefined position
-Transform.create(cube, {
-	  position: Vector3.create(5, 1, 5)
-})
-
-// Give the entity a Billboard component
-Billboard.create(cube, {})
-```
-
-You can configure how the billboard behaves with the following parameters:
-
-* `billboardMode`: Uses a value of the `BillboardMode` to set which rotation axes automatically rotate to face the player:
-  * `BillboardMode.BM_ALL`: The entity rotates to face the player on all of its rotation axes. If the player is high above the entity, the entity will face up.
-  * `BillboardMode.BM_NONE`: The entity won't rotate at all.
-  * `BillboardMode.BM_X`: The entity only rotates on its _x_ rotation axis.
-  * `BillboardMode.BM_Y`: The entity only rotates on its _y_ rotation axis. It only rotates left and right, not up and down. It stays perpendicular to the ground if the player is above or below the entity.
-  * `BillboardMode.BM_Z`: The entity only rotates on its _z_ rotation axis.
-
-* `targetEntity`: (optional) An entity that the billboard rotates to face, instead of the player's camera. If the referenced entity doesn't exist (for example, it hasn't been created yet or it was removed), the billboard stops rotating and keeps its last orientation until the entity exists again. Setting this to `engine.CameraEntity` is equivalent to leaving it unset.
-
-```ts
-// flat billboard
-const perpendicularPlane = engine.addEntity()
-
-Transform.create(perpendicularPlane, {
-	position: Vector3.create(8, 1, 8),
-})
-
-MeshRenderer.setPlane(perpendicularPlane)
-
-Billboard.create(perpendicularPlane, {
-	billboardMode: BillboardMode.BM_Y,
-})
-
-// text label
-const textLabel = engine.addEntity()
-
-Transform.create(textLabel, {
-	position: Vector3.create(6, 1, 6),
-})
-
-TextShape.create(textLabel, {
-	text: 'This text is always readable',
-})
-
-Billboard.create(textLabel)
-
-// sign that faces another entity instead of the player
-const sphere = engine.addEntity()
-
-Transform.create(sphere, {
-	position: Vector3.create(4, 2, 4),
-})
-
-MeshRenderer.setSphere(sphere)
-
-const sign = engine.addEntity()
-
-Transform.create(sign, {
-	position: Vector3.create(8, 1, 8),
-})
-
-TextShape.create(sign, {
-	text: 'Watching the sphere',
-})
-
-Billboard.create(sign, {
-	targetEntity: sphere,
-})
-```
-
-{% hint style="info" %}
-**💡 Tip**: Billboards are very handy to add to _text_ entities, since it makes them always legible.
-{% endhint %}
-
-Set `targetEntity` to `engine.PlayerEntity` to follow the avatar rather than the camera. This is what you want for a nametag, a speech bubble, or anything else that belongs to the avatar rather than to the player's view:
-
-```ts
-// A label that turns to face the avatar, not the camera
-Billboard.create(label, {
-	targetEntity: engine.PlayerEntity,
-	billboardMode: BillboardMode.BM_Y,
-})
-```
-
-The avatar's position is at its feet, so a label above its head would tilt down toward them. `BM_Y` keeps the label upright and only turns it left and right.
-
-### Which way a billboard faces
-
-A billboard points its local **-Z** axis at whatever it is facing. That matters when you parent other entities to a billboard:
-
-* A child at a local **+Z** offset sits **behind** the billboard, hidden by it.
-* A child at a local **-Z** offset sits **in front**, closer to the viewer.
-
-So to put a frame or a backdrop behind a billboarded label, offset it on **+Z**. To put a highlight in front of it, offset it on **-Z**.
-
-The `rotation` value of the entity's `Transform` component doesn't change as the billboard follows players around.
-
-If an entity has both a `Billboard` component and `Transform` component with `rotation` values, players will see the entity rotating as a billboard. If the billboard doesn't affect all axis, the remaining axis will be rotated according to the `Transform` component.
-
-{% hint style="warning" %}
-**📔 Note**: If there are multiple players present at the same time, each will see the entities with billboard mode facing them. Billboard rotations are calculated locally for each player, and don't affect what others see. This doesn't apply to billboards with a `targetEntity`: since the target's position is part of the scene, all players see those billboards facing the same way.
-{% endhint %}
-
-## Face a set of coordinates
-
-For entity A to look at entity B:
-
-```
-1) Subtract the position of entity A from entity B to get a vector that describes the distance between them.
-2) Normalize that vector, so it has a length of 1, maintaining its direction.
-3) Use `Quaternion.lookRotation` to get a Quaternion rotation that describes rotating in that direction.
-4) Set that Quaternion as the rotation of entity A
-```
-
-```ts
-export function turn(entity: Entity, target: Vector3.ReadonlyVector3) {
-	const transform = Transform.getMutable(entity)
-	const difference = Vector3.subtract(target, transform.position)
-	const normalizedDifference = Vector3.normalize(difference)
-	transform.rotation = Quaternion.lookRotation(normalizedDifference)
-}
-```
-
 ## Scale
 
 `scale` is also a _3D vector_, stored as a `Vector3` object, including the scale factor on the _x_, _y_ and _z_ axis. The shape of the entity scaled accordingly, whether it's a primitive or a 3D model.
@@ -383,6 +220,186 @@ You can use an invisible entity with no shape component as a parent, to wrap a s
 
 {% hint style="warning" %}
 **📔 Note**: Avoid creating a loop in the hierarchy, where an entity ends up being its own ancestor. The SDK detects these loops and logs a warning naming the entities involved. The affected entities are not positioned correctly until you fix the parenting.
+{% endhint %}
+
+## Getting Global Position and Rotation of an Entity
+
+The `getWorldPosition` and `getWorldRotation` functions return the global position and rotation of an entity. That means that it returns the percieved position or rotation that the player will see the item in, ignoring any parent hierarchies. 
+
+* `getWorldPosition(engine, entity: Entity): Vector3Type`: This function returns the World position of an entity, having in consdieration all the positions of the parent entities, if the entity itself has any, returning `{x: 0, y: 0, z: 0}` if the entity has no Transform.
+
+```ts
+const worldPos = getWorldPosition(engine, childEntity)
+console.log(`World position: ${worldPos.x}, ${worldPos.y}, ${worldPos.z}`)
+```
+
+* `getWorldRotation(engine, entity: Entity): QuaternionType`: This function returns the World rotation of an entity, having in consideration all the rotations of the parent entities, if the antity itself has any. It returns a `Quaternion` type, returning identity quaternion `{x: 0, y: 0, z: 0, w: 1}` if the entity has no Transform.
+
+```ts
+const worldRot = getWorldRotation(engine, childEntity)
+console.log(`World rotation: ${worldRot.x}, ${worldRot.y}, ${worldRot.z}, ${worldRot.w}`)
+```
+
+{% hint style="info" %}
+**Note:** Global position and global rotation are relative to the coordinates inside the scene and not to Genesis City. 
+{% endhint %}
+
+## Face the player
+
+Add a _Billboard_ component to an entity so that it always rotates to face the player's camera.
+
+Billboards were a common technique used in 3D games of the 90s, where most entities were 2D planes that always faced the player. The same idea can also be used to rotate a 3D model.
+
+{% hint style="warning" %}
+**📔 Note**: A billboard faces the **camera**, not the avatar. In 3rd person the camera sits behind and above the avatar, so the two are in different places, and a billboard aimed at the camera is noticeably turned away from the avatar. To face the avatar instead, set `targetEntity` to `engine.PlayerEntity`.
+{% endhint %}
+
+```ts
+// Create a new entity
+const cube = engine.addEntity()
+
+// Give the entity a visible shape
+MeshRenderer.setBox(cube)
+
+// Create transform with a predefined position
+Transform.create(cube, {
+	  position: Vector3.create(5, 1, 5)
+})
+
+// Give the entity a Billboard component
+Billboard.create(cube, {})
+```
+
+You can configure how the billboard behaves with the following parameters:
+
+* `billboardMode`: Uses a value of the `BillboardMode` to set which rotation axes automatically rotate to face the player:
+  * `BillboardMode.BM_ALL`: The entity rotates to face the player on all of its rotation axes. If the player is high above the entity, the entity will face up.
+  * `BillboardMode.BM_NONE`: The entity won't rotate at all.
+  * `BillboardMode.BM_X`: The entity only rotates on its _x_ rotation axis.
+  * `BillboardMode.BM_Y`: The entity only rotates on its _y_ rotation axis. It only rotates left and right, not up and down. It stays perpendicular to the ground if the player is above or below the entity.
+  * `BillboardMode.BM_Z`: The entity only rotates on its _z_ rotation axis.
+
+* `targetEntity`: (optional) An entity that the billboard rotates to face, instead of the player's camera. It can be the player's avatar, or any other entity in the scene, see [Face another entity](#face-another-entity). Setting this to `engine.CameraEntity` is equivalent to leaving it unset.
+
+```ts
+// flat billboard
+const perpendicularPlane = engine.addEntity()
+
+Transform.create(perpendicularPlane, {
+	position: Vector3.create(8, 1, 8),
+})
+
+MeshRenderer.setPlane(perpendicularPlane)
+
+Billboard.create(perpendicularPlane, {
+	billboardMode: BillboardMode.BM_Y,
+})
+
+// text label
+const textLabel = engine.addEntity()
+
+Transform.create(textLabel, {
+	position: Vector3.create(6, 1, 6),
+})
+
+TextShape.create(textLabel, {
+	text: 'This text is always readable',
+})
+
+Billboard.create(textLabel)
+```
+
+{% hint style="info" %}
+**💡 Tip**: Billboards are very handy to add to _text_ entities, since it makes them always legible.
+{% endhint %}
+
+Set `targetEntity` to `engine.PlayerEntity` to follow the avatar rather than the camera. This is what you want for a nametag, a speech bubble, or anything else that belongs to the avatar rather than to the player's view:
+
+```ts
+// A label that turns to face the avatar, not the camera
+Billboard.create(label, {
+	targetEntity: engine.PlayerEntity,
+	billboardMode: BillboardMode.BM_Y,
+})
+```
+
+The avatar's position is at its feet, so a label above its head would tilt down toward them. `BM_Y` keeps the label upright and only turns it left and right.
+
+### Which way a billboard faces
+
+A billboard points its local **-Z** axis at whatever it is facing. That matters when you parent other entities to a billboard:
+
+* A child at a local **+Z** offset sits **behind** the billboard, hidden by it.
+* A child at a local **-Z** offset sits **in front**, closer to the viewer.
+
+So to put a frame or a backdrop behind a billboarded label, offset it on **+Z**. To put a highlight in front of it, offset it on **-Z**.
+
+The `rotation` value of the entity's `Transform` component doesn't change as the billboard follows players around.
+
+If an entity has both a `Billboard` component and `Transform` component with `rotation` values, players will see the entity rotating as a billboard. If the billboard doesn't affect all axis, the remaining axis will be rotated according to the `Transform` component.
+
+{% hint style="warning" %}
+**📔 Note**: If there are multiple players present at the same time, each will see the entities with billboard mode facing them. Billboard rotations are calculated locally for each player, and don't affect what others see. This doesn't apply to billboards that [face another entity in the scene](#face-another-entity): all players see those facing the same way, as long as the target is in the same place for all of them.
+{% endhint %}
+
+## Face a set of coordinates
+
+To make an entity face another entity, use a `Billboard` component with a `targetEntity`. To face a fixed point in space, calculate the rotation yourself.
+
+### Face another entity
+
+Set the `targetEntity` field of a `Billboard` component to any entity in your scene. The billboard keeps facing that entity as either of them moves, so you don't need a system to update the rotation.
+
+```ts
+// The entity to look at
+const sphere = engine.addEntity()
+
+Transform.create(sphere, {
+	position: Vector3.create(4, 2, 4),
+})
+
+MeshRenderer.setSphere(sphere)
+
+// A sign that always faces the sphere, instead of the player
+const sign = engine.addEntity()
+
+Transform.create(sign, {
+	position: Vector3.create(8, 1, 8),
+})
+
+TextShape.create(sign, {
+	text: 'Watching the sphere',
+})
+
+Billboard.create(sign, {
+	targetEntity: sphere,
+})
+```
+
+You can combine `targetEntity` with `billboardMode` to limit which axes rotate, for example `BillboardMode.BM_Y` to only turn left and right. See [Face the player](#face-the-player) for all the modes.
+
+If the target entity doesn't exist (for example, it hasn't been created yet or it was removed), the billboard stops rotating and keeps its last orientation until the entity exists again.
+
+### Face a fixed point
+
+To rotate an entity once, so that it looks at a point in the scene:
+
+1. Subtract the position of the entity from the target position, to get a vector that describes the distance between them.
+2. Normalize that vector, so it has a length of 1, maintaining its direction.
+3. Use `Quaternion.lookRotation` to get a Quaternion that describes rotating in that direction.
+4. Set that Quaternion as the rotation of the entity.
+
+```ts
+export function turn(entity: Entity, target: Vector3.ReadonlyVector3) {
+	const transform = Transform.getMutable(entity)
+	const difference = Vector3.subtract(target, transform.position)
+	const normalizedDifference = Vector3.normalize(difference)
+	transform.rotation = Quaternion.lookRotation(normalizedDifference)
+}
+```
+
+{% hint style="info" %}
+**💡 Tip**: `Quaternion.lookRotation` points the entity's local **+Z** axis at the target, while a billboard points its **-Z** axis. The same entity ends up facing opposite ways with each method.
 {% endhint %}
 
 ## Attach an entity to an avatar

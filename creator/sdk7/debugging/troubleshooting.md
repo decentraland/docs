@@ -158,6 +158,14 @@ The low Level of Detail (LOD) versions of your assets, used to render the scene 
 
   The Desktop Explorer runs the same conversion locally when you [preview your scene](../getting-started/preview-scene.md#preview-with-optimized-assets), so you can catch these issues without deploying. To compare, preview again with **Load Raw GLTFs** turned on: if the models look fine that way, the conversion is the problem.
 
+#### Issue: A 3D model or sound takes a while to appear the first time it's used
+
+The file is only downloaded when your scene first uses it, for example when you add the `GltfContainer` component to an entity. Later uses are usually faster, because the file is already downloaded.
+
+- Pre-load the file with the `AssetLoad` component, so it's ready before the player needs it. See [Pre-load resources](../optimizing/pre-load-resources.md).
+- If your code depends on a model being there, for example a platform that the player is moved to, check its [loading state](../3d-essentials/shape-components.md#loading-state) first.
+- If the file is large, make it lighter. See [Optimize 3D models](../optimizing/performance-optimization.md#optimize-3d-models).
+
 #### Issue: My scene vanished entirely
 
 - If the scene is in a World: your Worlds storage budget may be exceeded, for example after selling or transferring NAMEs, LAND, or MANA. You have 48 hours to free up space or increase your budget before your Worlds become inaccessible. Check your budget in the **Manage** tab of the Creator Hub or in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds), then republish. See [Worlds size limits](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget).

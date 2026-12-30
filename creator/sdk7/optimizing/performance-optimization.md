@@ -56,6 +56,12 @@ You can also toggle animations on or off for entities that are far or occluded. 
 **💡 Tip**: When an entity is far away and small enough, it's culled by the engine. This culling helps at a drawcall level, removing entities from the engine is always better. This culling also doesn't take occlusion by other entities into account, so entities that are not so small but hidden by a wall are still rendered.
 {% endhint %}
 
+### Pre-load assets
+
+If a model, sound or video only appears later in your scene, for example when a player opens a door, its download starts at that moment and the player has to wait for it. Use the [`AssetLoad` component](pre-load-resources.md) to download it ahead of time, while the player is busy with something else.
+
+Only pre-load what isn't needed right away. Anything that's in the scene from the start is already being downloaded, and pre-loading too much at startup slows down the rest. See [Pre-load resources](pre-load-resources.md).
+
 ### Async blocks
 
 Blocks of [async code](../programming-patterns/async-functions.md) don't block the progress of everything else while they wait: the scene keeps running, and the async block resumes when its awaited response arrives. Note that scenes run on a single thread, so this isn't parallel processing, it just avoids stalling the scene while waiting for external responses.

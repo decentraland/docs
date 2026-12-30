@@ -342,7 +342,7 @@ If an entity has both a `Billboard` component and `Transform` component with `ro
 **📔 Note**: If there are multiple players present at the same time, each will see the entities with billboard mode facing them. Billboard rotations are calculated locally for each player, and don't affect what others see. This doesn't apply to billboards that [face another entity in the scene](#face-another-entity): all players see those facing the same way, as long as the target is in the same place for all of them.
 {% endhint %}
 
-## Face a set of coordinates
+## Face an entity or a point
 
 To make an entity face another entity, use a `Billboard` component with a `targetEntity`. To face a fixed point in space, calculate the rotation yourself.
 
@@ -377,6 +377,10 @@ Billboard.create(sign, {
 ```
 
 You can combine `targetEntity` with `billboardMode` to limit which axes rotate, for example `BillboardMode.BM_Y` to only turn left and right. See [Face the player](#face-the-player) for all the modes.
+
+{% hint style="warning" %}
+**📔 Note**: On the mobile app, `BM_X` and `BM_Z` don't limit the rotation: the entity turns on all axes, as with `BM_ALL`. `BM_Y` works the same as on desktop.
+{% endhint %}
 
 If the target entity doesn't exist (for example, it hasn't been created yet or it was removed), the billboard stops rotating and keeps its last orientation until the entity exists again.
 

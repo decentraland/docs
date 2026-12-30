@@ -14,7 +14,7 @@ import { AssetLoad } from "@dcl/sdk/ecs"
 
 AssetLoad.create(engine.RootEntity, {
   assets: [
-    "assets/scene/bundle1/explosionSound.mp3",
+    "assets/scene/bundle1/explosionSound.ogg",
     "assets/scene/bundle1/explosion.glb",
   ],
 })
@@ -48,7 +48,7 @@ import {
 const preloader = engine.addEntity()
 AssetLoad.create(preloader, {
   assets: [
-    "assets/scene/bundle1/explosionSound.mp3",
+    "assets/scene/bundle1/explosionSound.ogg",
     "assets/scene/bundle1/explosion.glb",
   ],
 })

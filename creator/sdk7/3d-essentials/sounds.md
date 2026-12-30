@@ -10,9 +10,9 @@ Sound is a great way to provide feedback to player actions and events, backgroun
 **📔 Note**: Keep in mind that sounds are only heard by players who are standing within the parcels that make up the scene where the sound was generated, even if they would otherwise be in hearing range. Players can also chose to turn off all sounds on their settings.
 {% endhint %}
 
-You can use _.ogg_ or _.mp3_ files. We recommend _.ogg_, as it generally sounds better than _.mp3_ at the same file size, so you can often use smaller files.
+You can use _.ogg_ or _.mp3_ files. We recommend _.ogg_, as it generally sounds better than _.mp3_ at the same file size, so you can often use smaller files. Export with the Vorbis codec, not Opus.
 
-_.wav_ files are also supported but not generally recommended as they are significantly heavier.
+_.wav_ files are also supported but not generally recommended as they are significantly heavier. The exception is a short sound that must loop seamlessly: in some clients, _.ogg_ and _.mp3_ loops can have a tiny gap, and _.wav_ loops don't.
 
 ## In the Scene Editor
 
@@ -34,7 +34,7 @@ const sourceEntity = engine.addEntity()
 Transform.create(sourceEntity, { position: Vector3.create(8, 1, 8) })
 
 // Play sound
-AudioSource.playSound(sourceEntity, 'assets/sounds/sound-effect.mp3')
+AudioSource.playSound(sourceEntity, 'assets/sounds/sound-effect.ogg')
 ```
 
 {% hint style="warning" %}
@@ -73,7 +73,7 @@ Transform.create(sourceEntity, { position: Vector3.create(8, 1, 8) })
 
 // Create AudioSource component
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	loop: true,
 	playing: true,
 })
@@ -118,7 +118,7 @@ import { AssetLoad } from "@dcl/sdk/ecs"
 
 AssetLoad.create(engine.RootEntity, {
   assets: [
-    "assets/scene/bundle1/explosionSound.mp3",
+    "assets/scene/bundle1/explosionSound.ogg",
   ],
 })
 ```
@@ -142,7 +142,7 @@ const sourceEntity = engine.addEntity()
 
 // Create AudioSource component
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/explosion.mp3',
+	audioClipUrl: 'sounds/explosion.ogg',
 	playing: true,
 })
 
@@ -166,7 +166,7 @@ The explorer never writes the playback position back to the `AudioSource`, so `s
 ```ts
 import { engine, AudioSource, audioEventsSystem, MediaState } from '@dcl/sdk/ecs'
 
-const MUSIC = 'assets/sounds/music.mp3'
+const MUSIC = 'assets/sounds/music.ogg'
 let position = 0 // seconds played so far
 let paused = false
 
@@ -273,7 +273,7 @@ const sourceEntity = engine.addEntity()
 
 // Create AudioSource component
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	playing: true,
 	loop: true,
 })
@@ -293,7 +293,7 @@ const sourceEntity = engine.addEntity()
 
 // Create AudioSource component
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	playing: true,
 	volume: 0.5,
 })
@@ -315,7 +315,7 @@ To make a sound global, set the `global` property to _true_.
 
 ```ts
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/music.mp3',
+	audioClipUrl: 'sounds/music.ogg',
 	playing: true,
 	global: true,
 })

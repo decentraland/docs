@@ -151,12 +151,12 @@ Para la configuración de exportación, expande Include y en Limit to activa Vis
 
 ### Formato y Limitaciones para Clips de Audio {#format-and-limitations-for-audio-clips}
 
-* El formato correcto para exportar sonidos para tus emotes son `.mp3` y `.ogg`.
+* Exporta los sonidos para tus emotes como `.ogg` o `.mp3`. Recomendamos `.ogg` con el códec Vorbis, ya que generalmente suena mejor con el mismo tamaño de archivo.
 * El clip de audio debe tener la misma duración que el emote. Una diferencia de más de medio segundo recibe una advertencia.
 * El emote con sus props y sonidos no puede superar los 3 MB en total.
 
 {% hint style="info" %}
-**📔 Nota**: Si el emote tiene sonido (mp3 u ogg), debe ser comprimido con el .glb. Después de eso, simplemente arrastra y suelta el .zip al builder. Más detalles se pueden encontrar aquí: [Uploading emote with sound](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/uploading-emotes/#uploading-emotes-using-a-zip-file)
+**📔 Nota**: Si el emote tiene sonido (ogg o mp3), debe ser comprimido con el .glb. Después de eso, simplemente arrastra y suelta el .zip al builder. Más detalles se pueden encontrar aquí: [Uploading emote with sound](https://docs.decentraland.org/creator/wearables-and-emotes/manage-collections/uploading-emotes/#uploading-emotes-using-a-zip-file)
 {% endhint %}
 
 {% hint style="info" %}
@@ -181,7 +181,7 @@ Presiona el atajo `N` para ver más opciones para manejar tus sonidos como mostr
 Si quieres hacer fade in y out simplemente puedes hacerlo agregando keyframes de 0 a 1 y viceversa a la propiedad de volumen.
 {% endhint %}
 
-Una vez que termines de editar tus sonidos puedes exportarlo yendo a _Render> Render Audio_. En la opción de exportación necesitas seleccionar formato `.mp3` o `.ogg` en la sección _Container_ y luego _Mixdown_. **Solo se exportará el audio dentro del rango de frames.**
+Una vez que termines de editar tus sonidos puedes exportarlo yendo a _Render> Render Audio_. En la opción de exportación necesitas seleccionar formato `.ogg` (recomendado) o `.mp3` en la sección _Container_, con _Vorbis_ como códec de audio para `.ogg`, y luego _Mixdown_. **Solo se exportará el audio dentro del rango de frames.**
 
 2. **Renderiza la animación y agrega sonido con un software de edición de sonido**
 

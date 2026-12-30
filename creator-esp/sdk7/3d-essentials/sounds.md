@@ -14,9 +14,9 @@ El sonido es una excelente manera de proporcionar retroalimentación a las accio
 **📔 Nota**: Ten en cuenta que los sonidos solo son escuchados por jugadores que están parados dentro de las parcelas que componen la escena donde se generó el sonido, incluso si de otro modo estarían dentro del rango auditivo. Los jugadores también pueden optar por desactivar todos los sonidos en su configuración.
 {% endhint %}
 
-Los formatos de sonido compatibles varían según el navegador, pero se recomienda usar _.mp3_.
+Puedes usar archivos _.ogg_ o _.mp3_. Recomendamos _.ogg_, ya que generalmente suena mejor que _.mp3_ con el mismo tamaño de archivo, por lo que a menudo puedes usar archivos más pequeños. Exporta con el códec Vorbis, no Opus.
 
-Los archivos _.wav_ también son compatibles pero generalmente no se recomiendan ya que son significativamente más pesados.
+Los archivos _.wav_ también son compatibles pero generalmente no se recomiendan ya que son significativamente más pesados. La excepción es un sonido corto que debe repetirse en bucle sin cortes: en algunos clientes, los bucles _.ogg_ y _.mp3_ pueden tener una pausa mínima, y los _.wav_ no.
 
 ## Reproducir sonidos
 
@@ -33,7 +33,7 @@ Para reproducir un sonido mediante código, usa la función `AudioSource.playSou
 const sourceEntity = engine.addEntity()
 
 // Reproducir sonido
-AudioSource.playSound(sourceEntity, 'assets/sounds/sound-effect.mp3')
+AudioSource.playSound(sourceEntity, 'assets/sounds/sound-effect.ogg')
 ```
 
 El archivo de sonido debe estar dentro de la carpeta del proyecto. En el ejemplo anterior, el archivo de audio se encuentra en una carpeta `assets/sounds`, que está ubicada en el nivel raíz de la carpeta del proyecto de la escena.
@@ -65,7 +65,7 @@ const sourceEntity = engine.addEntity()
 
 // Crear componente AudioSource
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	loop: true,
 	playing: true,
 })
@@ -106,7 +106,7 @@ const sourceEntity = engine.addEntity()
 
 // Crear componente AudioSource
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/explosion.mp3',
+	audioClipUrl: 'sounds/explosion.ogg',
 	playing: true,
 })
 
@@ -133,7 +133,7 @@ const sourceEntity = engine.addEntity()
 
 // Crear componente AudioSource
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	playing: true,
 	loop: true,
 })
@@ -153,7 +153,7 @@ const sourceEntity = engine.addEntity()
 
 // Crear componente AudioSource
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/sound-effect.mp3',
+	audioClipUrl: 'sounds/sound-effect.ogg',
 	playing: true,
 	volume: 0.5,
 })
@@ -175,7 +175,7 @@ Para hacer un sonido global, establece la propiedad `global` en _true_.
 
 ```ts
 AudioSource.create(sourceEntity, {
-	audioClipUrl: 'sounds/music.mp3',
+	audioClipUrl: 'sounds/music.ogg',
 	playing: true,
 	global: true,
 })

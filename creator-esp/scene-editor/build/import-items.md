@@ -27,7 +27,7 @@ Para importar un modelo 3D, una imagen, un archivo de sonido o un video a tu esc
 Ahora puedes encontrar tu asset en la pestaña **Local Assets**, bajo la carpeta **scene**. Los modelos 3D aparecen bajo la carpeta _scene/3D Model_, las imágenes bajo _scene/Image_
 
 * Para modelos 3D, arrastra los archivos `.glb` o `.gltf` al canvas para agregarlos como ítems en tu escena.
-* Otros tipos de assets como imágenes y archivos de sonido se pueden arrastrar a los campos de un ítem. Por ejemplo, puedes arrastrar un archivo `.mp3` al campo _Path_ de un componente _Audio Source_.
+* Otros tipos de assets como imágenes y archivos de sonido se pueden arrastrar a los campos de un ítem. Por ejemplo, puedes arrastrar un archivo `.ogg` al campo _Path_ de un componente _Audio Source_.
 
 {% hint style="info" %}
 **💡 Tip**: También puedes pegar archivos directamente en la carpeta del proyecto. Después de hacer esto, presiona el botón **Refresh** junto al botón **Import Assets** para ver los nuevos archivos.
@@ -41,9 +41,9 @@ Ahora puedes encontrar tu asset en la pestaña **Local Assets**, bajo la carpeta
 
 Los siguientes formatos de Audio son soportados:
 
+* _.ogg_ (recomendado)
 * _.mp3_
 * _.wav_
-* _.ogg_
 
 #### Image
 

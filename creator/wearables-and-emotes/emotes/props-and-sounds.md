@@ -150,12 +150,12 @@ Hit Export and you are done!
 
 ### Format and Limitations for Audio Clips
 
-- The correct format to export sounds for your emotes are `.mp3` and `.ogg`.
+- Export sounds for your emotes as `.ogg` or `.mp3`. We recommend `.ogg` with the Vorbis codec, as it generally sounds better at the same file size.
 - The audio clip must have the same duration as the emote. A difference of more than half a second gets a warning.
 - The emote with its props and sounds can't be bigger than 3 MB in total.
 
 {% hint style="info" %}
-**📔 Note**: If the emote has sound (mp3 or ogg), it must be zipped with the .glb. After that, just drag and drop the .zip to the builder. More details can be found here: [Uploading emote with sound](../manage-collections/uploading-emotes.md#uploading-emotes-using-a-zip-file)
+**📔 Note**: If the emote has sound (ogg or mp3), it must be zipped with the .glb. After that, just drag and drop the .zip to the builder. More details can be found here: [Uploading emote with sound](../manage-collections/uploading-emotes.md#uploading-emotes-using-a-zip-file)
 {% endhint %}
 
 {% hint style="info" %}
@@ -180,7 +180,7 @@ Press the shortcut `N` to see more options to handle your sounds like displaying
 If you want to fade in and out you can simply do it by adding keyframes from 0 to 1 and viceversa to the volume property.
 {% endhint %}
 
-Once you finished to edit your sounds you can export it going to _Render> Render Audio_. In the exporting option you need to select `.mp3` or `.ogg` format in the _Container_ section and then _Mixdown_. **Only the audio within the frame range will be exported.**
+Once you finished to edit your sounds you can export it going to _Render> Render Audio_. In the exporting option you need to select `.ogg` (recommended) or `.mp3` format in the _Container_ section, with _Vorbis_ as the audio codec for `.ogg`, and then _Mixdown_. **Only the audio within the frame range will be exported.**
 
 2. **Render animation and add sound with a sound edit software**
 

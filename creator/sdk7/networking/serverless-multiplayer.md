@@ -282,10 +282,19 @@ type NewBoxPosition = {
   position: { x: number; y: number; z: number };
 };
 
+// Check that a value is a number between 0 and 16
+function isInScene(value: unknown): boolean {
+  return typeof value === "number" && value >= 0 && value <= 16;
+}
+
 sceneMessageBus.on("spawn", (info: NewBoxPosition) => {
+  // Ignore messages with missing or invalid data
+  const position = info?.position;
+  if (!isInScene(position?.x) || !isInScene(position?.y) || !isInScene(position?.z)) return;
+
   const myEntity = engine.addEntity();
   Transform.create(myEntity, {
-    position: { x: info.position.x, y: info.position.y, z: info.position.z },
+    position: { x: position.x, y: position.y, z: position.z },
   });
   MeshRenderer.setBox(myEntity);
   MeshCollider.setBox(myEntity);
@@ -309,7 +318,7 @@ sceneMessageBus.on("chat", (msg: { text: string }, sender: string) => {
 ```
 
 {% hint style="warning" %}
-**📔 Note**: Every field of the payload is written by the client that sent it, and a modified client can write anything. Never trust a player address inside the payload, for example to claim a seat or to release someone else's. Use the `sender` argument instead, and move anything that matters, like seats, scores or ownership, to a [Multiplayer Server](authoritative-servers.md).
+**📔 Note**: Every field of the payload is written by the client that sent it, and a modified client can write anything. The TypeScript type you give the payload isn't checked when a message arrives, so check each value before you use it. Never trust a player address inside the payload, for example to claim a seat or to release someone else's. Use the `sender` argument instead, and move anything that matters, like seats, scores or ownership, to a [Multiplayer Server](authoritative-servers.md).
 {% endhint %}
 
 **Full MessageBus example**
@@ -357,9 +366,18 @@ type NewBoxPosition = {
   position: { x: number; y: number; z: number };
 };
 
+// Check that a value is a number between 0 and 16
+function isInScene(value: unknown): boolean {
+  return typeof value === "number" && value >= 0 && value <= 16;
+}
+
 // on spawn message, create new cube
 sceneMessageBus.on("spawn", (info: NewBoxPosition) => {
-  createCube(info.position.x, info.position.y, info.position.z);
+  // Ignore messages with missing or invalid data
+  const position = info?.position;
+  if (!isInScene(position?.x) || !isInScene(position?.y) || !isInScene(position?.z)) return;
+
+  createCube(position.x, position.y, position.z);
 });
 ```
 

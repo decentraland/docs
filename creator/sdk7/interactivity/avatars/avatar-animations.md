@@ -209,6 +209,7 @@ Some things to keep in mind:
 * The `loop` property behaves the same as with full-body animations: with `loop: false` the masked animation plays once and the upper body then returns to normal locomotion, with `loop: true` it repeats until stopped.
 * To stop a looping masked animation from code, call `stopEmote({})`, also imported from `~system/RestrictedActions`. It resolves with `{ success: boolean }`.
 * To switch from one masked animation to another, for example to chain sword swings or to go from holding a crate to throwing it, call `triggerSceneEmote()` again with the new clip. It replaces the playing clip in place. Only call `stopEmote({})` when the mechanic ends: calling it before each new clip shows the idle pose for a moment between clips.
+* A masked animation doesn't combine with a full-body one. Starting it stops any full-body animation that's playing, such as a sitting pose. If a full-body animation starts later, a looping masked animation pauses and resumes afterwards, and a non-looping one ends.
 
 ### Detect when an emote finishes
 

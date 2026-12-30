@@ -193,10 +193,6 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-{% hint style="warning" %}
-**📔 Note**: The `offset` and `tiling` properties are only supported in the DCL 2.0 desktop client.
-{% endhint %}
-
 Use this feature to cover a large surface with a tiled pattern. For example, repeat the following image:
 
 ![](../../images/editor/tiles.webp)
@@ -230,7 +226,7 @@ Material.setPbrMaterial(myEntity, {
 Make a texture slide smoothly by using a `Tween` component, set up with the `TextureMove` mode. The tween gradually changes the value of the `offset` or the `tiling` properties of a texture over a period of time, in a smooth and optimized way.
 
 {% hint style="warning" %}
-**📔 Note**: Texture Tweens are a feature that's only supported in the DCL 2.0 desktop client.
+**📔 Note**: On the mobile app, a tween that moves the `offset` resets the material's `tiling` to 1 while it plays.
 {% endhint %}
 
 Use the `Tween` component with the `setTextureMove` function to move the texture between two positions.

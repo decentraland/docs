@@ -489,6 +489,10 @@ Here are some more examples of valid values:
 * 64800 seconds => _18:00_
 * 86400 seconds => _24:00_
 
+{% hint style="warning" %}
+**📔 Note**: The mobile app ignores this setting. To fix the time for mobile players too, also [set `SkyboxTime` in your code](../interactivity/skybox-control.md#changing-the-time-of-day-dynamically).
+{% endhint %}
+
 ## Landscape terrain
 
 Scenes published to a [Decentraland World](kinds-of-project.md#decentraland-worlds) are surrounded by an auto-generated landscape of grassland, trees, and sea. If this landscape doesn't match the aesthetics of your scene, for example a scene that floats in open water or in space, you can disable it. To do this, add the following field to your `scene.json` at root level:

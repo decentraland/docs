@@ -24,9 +24,10 @@ These gaps closed between **v1.15.0** and **v1.16.5**:
 - [In a Creator Hub mobile preview, the mobile player's avatar wasn't visible to desktop testers](https://github.com/decentraland/godot-explorer/issues/2773)
 - ["Session ended" notice when the same account signs in on another device](https://github.com/decentraland/godot-explorer/issues/2880)
 
-This is no longer a gap as of mobile app **v1.16.3**:
+These are no longer gaps as of mobile app **v1.16.3**:
 
 - [`fov` on `VirtualCamera`](../../sdk7/3d-essentials/camera.md#field-of-view). Earlier versions show every scene camera at about 60 degrees — v1.16.3
+- [`Skybox`, `Sun` and `EnvironmentFog`](../../sdk7/interactivity/skybox-control.md#custom-sky-sun-and-fog). Earlier versions show the regular sky, sun and fog — v1.16.3
 
 These are no longer gaps as of mobile app **v1.16.2**:
 
@@ -81,6 +82,8 @@ Version **v2.1.0** comes after v2.0.0 and has no date yet.
 
 ## Cross-Platform Inconsistencies
 
+- [A fixed time of day in `scene.json`](../../sdk7/interactivity/skybox-control.md#fixed-time-of-day) (`skyboxConfig.fixedTime`) has no effect on mobile. Set the `SkyboxTime` component in your code as well.
+- [Texture tweens](../../sdk7/3d-essentials/materials.md#texture-tweens) that move the `offset` reset the material's `tiling` to 1 on mobile while they play. If the texture has to repeat, build the repeats into the image or into the model's UVs.
 - [Tween sequences (`TweenSequence`)](../../sdk7/3d-essentials/move-entities.md#tween-sequences) play on mobile, including the empty-sequence back-and-forth loop. On mobile the SDK inside your scene starts each next leg once the app reports the previous one finished, so expect a short pause between legs and at the loop point. Test looping motion on a phone. Until v2.0.0, two kinds of `TL_YOYO` loop behave differently on mobile: in a sequence with several steps, only the last step plays backward, and a loop that ends in a `MoveRotateScale` tween throws an "Invalid tween" error in your scene. [`tweenSystem.tweenCompleted`](../../sdk7/3d-essentials/move-entities.md#on-tween-finished) also differs: on mobile it reports the end of each leg, and on desktop only the end of the whole sequence. App versions from before August 2026 also snapped a looping `Rotate` sequence backward at the loop point ([#2320](https://github.com/decentraland/godot-explorer/issues/2320)).
 - [Avatar teeth render dark/gray instead of white](https://github.com/decentraland/godot-explorer/issues/1994) — v2.1.0
 - [Models look flat around dawn and dusk](https://github.com/decentraland/godot-explorer/issues/3493), about 04:16 to 06:18 and 18:56 to 21:07 in-world time, because the app applies no sun or moon light then. Desktop keeps models shaded at every hour — No ETA

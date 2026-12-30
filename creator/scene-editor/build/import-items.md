@@ -29,11 +29,11 @@ Items from the built-in free asset packs are stored under _assets/asset-packs/_,
 - For 3D models, drag the `.glb` or `.gltf` files onto the canvas to add them as items on your scene.
 - You can also drag an image, a sound or a video file onto the canvas. The editor creates a ready-made item that already points at your file:
   - A `.png`, `.jpg` or `.jpeg` file becomes an **Image** item.
-  - An `.mp3`, `.ogg` or `.wav` file becomes an ambient sound item.
+  - An `.ogg`, `.mp3` or `.wav` file becomes an ambient sound item.
   - An `.mp4` file becomes a **Video Screen** item.
 
   The new item is named after the file and arrives with the same components and settings as the equivalent item from the asset packs, so you can tweak it from the inspector straight away.
-- Any asset can also be dragged onto the fields of an item that is already in the scene. For example you can drag an `.mp3` file onto the _Path_ field of an _Audio Source_ component.
+- Any asset can also be dragged onto the fields of an item that is already in the scene. For example you can drag an `.ogg` file onto the _Path_ field of an _Audio Source_ component.
 - To import a file and use it in one step, drop it from your computer onto a field that has a file picker, such as the source of a **GLTF** component or the image path of an **Image** fill in the UI Designer. The file is imported and the field is set to it. A file of the wrong type isn't imported, and the field tells you which types it accepts.
 
 {% hint style="info" %}
@@ -65,9 +65,9 @@ This works for PNG and JPEG textures, inside a `.glb` file or in image files nex
 
 The following Audio formats are supported:
 
+- _.ogg_ (recommended)
 - _.mp3_
 - _.wav_
-- _.ogg_
 
 #### Image
 

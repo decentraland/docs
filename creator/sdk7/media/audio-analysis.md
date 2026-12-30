@@ -39,7 +39,7 @@ export function main() {
   const audioEntity = engine.addEntity();
   Transform.create(audioEntity);
   AudioSource.create(audioEntity, {
-    audioClipUrl: "sounds/music.mp3",
+    audioClipUrl: "sounds/music.ogg",
     playing: true,
     loop: true,
   });
@@ -137,7 +137,7 @@ export function main() {
   const audioEntity = engine.addEntity();
   Transform.create(audioEntity);
   AudioSource.create(audioEntity, {
-    audioClipUrl: "sounds/music.mp3",
+    audioClipUrl: "sounds/music.ogg",
     playing: true,
     loop: true,
   });

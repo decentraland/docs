@@ -21,6 +21,8 @@ Whichever you pick:
 2. **[Install Blender](#create-3d-models-with-blender)**, so it can make 3D models.
 3. **Ask for one thing at a time**, and preview each change. See [prompts to copy](#prompts-to-copy).
 
+To connect your agent to creative tools such as Affinity, Blender and REAPER, see [Configuring MCPs](configuring-mcps.md).
+
 ## AI Assistant
 
 The AI Assistant is a chat panel inside the Creator Hub. It sees your open scene and edits it for you.

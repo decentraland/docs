@@ -281,6 +281,10 @@ You can configure how the billboard behaves with the following parameters:
 
 * `targetEntity`: (optional) An entity that the billboard rotates to face, instead of the player's camera. It can be the player's avatar, or any other entity in the scene, see [Face another entity](#face-another-entity). Setting this to `engine.CameraEntity` is equivalent to leaving it unset.
 
+{% hint style="warning" %}
+**📔 Note**: On the mobile app, `BM_X` and `BM_Z` don't limit the rotation: the entity turns on all axes, as with `BM_ALL`. `BM_Y` works the same as on desktop.
+{% endhint %}
+
 ```ts
 // flat billboard
 const perpendicularPlane = engine.addEntity()
@@ -377,10 +381,6 @@ Billboard.create(sign, {
 ```
 
 You can combine `targetEntity` with `billboardMode` to limit which axes rotate, for example `BillboardMode.BM_Y` to only turn left and right. See [Face the player](#face-the-player) for all the modes.
-
-{% hint style="warning" %}
-**📔 Note**: On the mobile app, `BM_X` and `BM_Z` don't limit the rotation: the entity turns on all axes, as with `BM_ALL`. `BM_Y` works the same as on desktop.
-{% endhint %}
 
 If the target entity doesn't exist (for example, it hasn't been created yet or it was removed), the billboard stops rotating and keeps its last orientation until the entity exists again.
 

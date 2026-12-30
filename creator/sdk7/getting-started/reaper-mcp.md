@@ -107,4 +107,4 @@ See [Sound Effects](useful-resources.md#sound-effects) for free libraries.
 - **Ask for cleanup**: trim silence, add short fades and match loudness across a set.
 - **Name a region for each sound**, so your agent can export them all as separate files.
 - **Listen to every result.** Your agent can measure loudness and tone, but it can't hear the sound.
-- **Use `.mp3` in your scene.** Region exports are `.wav`, so ask your agent to convert them. See [Sounds](../3d-essentials/sounds.md) for how to add them to your scene.
+- **Use `.ogg` in your scene.** It generally sounds better than `.mp3` at the same file size, although both work. Region exports are `.wav`, so ask your agent to convert them. See [Sounds](../3d-essentials/sounds.md) for how to add them to your scene.

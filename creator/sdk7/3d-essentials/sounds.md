@@ -10,7 +10,7 @@ Sound is a great way to provide feedback to player actions and events, backgroun
 **📔 Note**: Keep in mind that sounds are only heard by players who are standing within the parcels that make up the scene where the sound was generated, even if they would otherwise be in hearing range. Players can also chose to turn off all sounds on their settings.
 {% endhint %}
 
-Supported sound formats vary depending on the browser, but it's recommended to use _.mp3_.
+You can use _.ogg_ or _.mp3_ files. We recommend _.ogg_, as it generally sounds better than _.mp3_ at the same file size, so you can often use smaller files.
 
 _.wav_ files are also supported but not generally recommended as they are significantly heavier.
 

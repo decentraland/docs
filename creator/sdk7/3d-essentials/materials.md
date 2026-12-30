@@ -489,28 +489,6 @@ Material.setBasicMaterial(screen, {
 })
 ```
 
-## Avatar Portraits
-
-To display a thumbnail image of any player, use `Material.Texture.Avatar` when setting the texture of your material, passing the address of an existing player. This creates a texture from a 256x256 image of the player, showing head and shoulders. The player is displayed wearing the set of wearables that the current server last recorded.
-
-```ts
-Material.setPbrMaterial(myEntity, {
-	texture: Material.Texture.Avatar({
-		userId: '0x517....',
-	}),
-})
-```
-
-![](../../images/avatarTexture.webp)
-
-You can fetch the portrait of any Decentraland player, even if they're not currently connected, and even if they don't have a claimed Decentraland name.
-
-The following properties are supported within the object you pass as an argument:
-
-- `userId`: ID of the user who's profile you want to display
-- `filterMode`: Determines how pixels in the texture are stretched or compressed when rendered. This takes a value from the `TextureFilterMode` enum. See [Texture Scaling](materials.md#texture-scaling).
-- `wrapMode`: Determines how a texture is tiled onto an object. This takes a value from the `TextureWrapMode` enum. See [Texture Wrapping](materials.md#texture-wrapping).
-
 ## Transparent materials
 
 To make a material with a plain color transparent, simply define the color as a `Color4`, and set the 4th value to something between _0_ and _1_. The closer to _1_, the more opaque it will be.
@@ -597,58 +575,6 @@ To stream video from a URL into a material, or play a video from a file stored i
 
 The video is used as a texture on a material, you can set any of the other properties of materials to alter how the video screen looks.
 
-## Advanced syntax
-
-The complete syntax for creating a `Materials` component, without any helpers to simplify it, looks like this:
-
-```ts
-Material.create(myEntity, {
-	material: {
-		$case: 'pbr',
-		pbr: {
-			texture: {
-				tex: {
-					$case: 'texture',
-					texture: {
-						src: 'images/scene-thumbnail.png',
-					},
-				},
-			},
-		},
-	},
-})
-
-Material.create(myEntity, {
-	material: {
-		$case: 'pbr',
-		pbr: {
-			texture: {
-				tex: {
-					$case: 'avatarTexture',
-					avatarTexture: {
-						userId: '0x517....',
-					},
-				},
-			},
-		},
-	},
-})
-```
-
-This is how the base protocol interprets Materials components. The helper functions abstract away from this and expose a friendlier syntax, but behind the scenes they output this syntax.
-
-The `$case` fields allow you to specify one of the allowed types. Each type supports a different set of parameters. There are two levels of `$case` here:
-
-- The `material` field supports the values `pbr` and `unlit`, to define the kind of material.
-- The `tex` field inside a texture supports the following values, to define the kind of texture:
-  - `texture`
-  - `avatarTexture`
-  - `videoTexture`
-
-Depending on the value of `$case`, it's valid to define the object for the corresponding kind, passing any relevant properties.
-
-To add a `Material` component to an entity that potentially already has an instance of this component, use `Material.createOrReplace()`. The helper functions like `Material.setPbrMaterial()` handle overwriting existing instances of the component, but running `Material.create()` on an entity that already has this component returns an error.
-
 ## Modify glTF materials
 
 Use the `GltfNodeModifiers` component to modify the materials of a _glTF_ model. This component allows you to override the materials of a _glTF_ model with your own materials. You can use any of the properties of the `Material` component, including texture, video texture, unlit materials, etc.
@@ -657,6 +583,23 @@ There are two ways to use the `GltfNodeModifiers` component:
 
 - Modify the material of the entire model by leaving the `path` property as an empty string.
 - Modify the material of a specific node in the model (or several nodes) by setting the `path` property to the path to the node.
+
+### Remove shadows from a glTF model
+
+To remove shadows from a _glTF_ model, you can set the `castShadows` property to `false` in the `GltfNodeModifiers` object. This retains the original material of the model, but prevents it from casting shadows. This is useful for models that are not meant to cast shadows, such as light beams.
+
+```ts
+import { GltfNodeModifiers } from '@dcl/sdk/ecs'
+
+GltfNodeModifiers.create(myEntity, {
+	modifiers: [
+		{
+			path: '',
+			castShadows: false,
+		},
+	],
+})
+```
 
 ### Modify the material of the entire model
 
@@ -820,22 +763,79 @@ if (flatMaterial) {
 }
 ```
 
-### Remove shadows from a glTF model
+## Avatar Portraits
 
-To remove shadows from a _glTF_ model, you can set the `castShadows` property to `false` in the `GltfNodeModifiers` object. This retains the original material of the model, but prevents it from casting shadows. This is useful for models that are not meant to cast shadows, such as light beams.
+To display a thumbnail image of any player, use `Material.Texture.Avatar` when setting the texture of your material, passing the address of an existing player. This creates a texture from a 256x256 image of the player, showing head and shoulders. The player is displayed wearing the set of wearables that the current server last recorded.
 
 ```ts
-import { GltfNodeModifiers } from '@dcl/sdk/ecs'
-
-GltfNodeModifiers.create(myEntity, {
-	modifiers: [
-		{
-			path: '',
-			castShadows: false,
-		},
-	],
+Material.setPbrMaterial(myEntity, {
+	texture: Material.Texture.Avatar({
+		userId: '0x517....',
+	}),
 })
 ```
+
+![](../../images/avatarTexture.webp)
+
+You can fetch the portrait of any Decentraland player, even if they're not currently connected, and even if they don't have a claimed Decentraland name.
+
+The following properties are supported within the object you pass as an argument:
+
+- `userId`: ID of the user who's profile you want to display
+- `filterMode`: Determines how pixels in the texture are stretched or compressed when rendered. This takes a value from the `TextureFilterMode` enum. See [Texture Scaling](materials.md#texture-scaling).
+- `wrapMode`: Determines how a texture is tiled onto an object. This takes a value from the `TextureWrapMode` enum. See [Texture Wrapping](materials.md#texture-wrapping).
+
+## Advanced syntax
+
+The complete syntax for creating a `Materials` component, without any helpers to simplify it, looks like this:
+
+```ts
+Material.create(myEntity, {
+	material: {
+		$case: 'pbr',
+		pbr: {
+			texture: {
+				tex: {
+					$case: 'texture',
+					texture: {
+						src: 'images/scene-thumbnail.png',
+					},
+				},
+			},
+		},
+	},
+})
+
+Material.create(myEntity, {
+	material: {
+		$case: 'pbr',
+		pbr: {
+			texture: {
+				tex: {
+					$case: 'avatarTexture',
+					avatarTexture: {
+						userId: '0x517....',
+					},
+				},
+			},
+		},
+	},
+})
+```
+
+This is how the base protocol interprets Materials components. The helper functions abstract away from this and expose a friendlier syntax, but behind the scenes they output this syntax.
+
+The `$case` fields allow you to specify one of the allowed types. Each type supports a different set of parameters. There are two levels of `$case` here:
+
+- The `material` field supports the values `pbr` and `unlit`, to define the kind of material.
+- The `tex` field inside a texture supports the following values, to define the kind of texture:
+  - `texture`
+  - `avatarTexture`
+  - `videoTexture`
+
+Depending on the value of `$case`, it's valid to define the object for the corresponding kind, passing any relevant properties.
+
+To add a `Material` component to an entity that potentially already has an instance of this component, use `Material.createOrReplace()`. The helper functions like `Material.setPbrMaterial()` handle overwriting existing instances of the component, but running `Material.create()` on an entity that already has this component returns an error.
 
 {% hint style="info" %}
 **💡 Tip**: Textures used in materials can also be applied to particle effects. See [Particle System](particle-system.md) for details on using custom textures and sprite sheets with particles.

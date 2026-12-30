@@ -11,7 +11,7 @@ Your scene can open the Explorer's purchase confirmation for a Wearable or Emote
 Use it for a shop counter, a vending machine, or a reward stand that sells the items from your own collections.
 
 {% hint style="warning" %}
-**📔 Note**: Not every Decentraland client supports in-scene purchases yet. Where they aren't available, nothing opens and the call answers `REJECTED_FEATURE_DISABLED`. Always keep another way to get the item, such as a link to it in the [Marketplace](https://decentraland.org/marketplace).
+**📔 Note**: Not every Decentraland client supports in-scene purchases yet. Where they aren't available, nothing opens and the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene. Always keep another way to get the item, such as a link to it in the [Marketplace](https://decentraland.org/marketplace).
 {% endhint %}
 
 ## Open the purchase confirmation

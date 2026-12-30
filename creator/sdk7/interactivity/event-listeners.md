@@ -436,7 +436,7 @@ Each event contains:
 void openExplorerUi({ ui: ExplorerUi.EU_SHOP_NAMES })
 ```
 
-The player browses and buys inside the shop itself, and your scene isn't told what they bought. In clients that don't have the shop, the call answers `REJECTED_FEATURE_DISABLED`.
+The player browses and buys inside the shop itself, and your scene isn't told what they bought. In clients that don't have the shop, the call answers `REJECTED_FEATURE_DISABLED`. In a local preview of your scene, the desktop client also answers `REJECTED_FEATURE_DISABLED`, so test it in the published scene.
 
 To sell one specific Wearable or Emote and learn whether the player bought it, open the purchase confirmation instead. See [Sell Wearables and Emotes in Your Scene](../blockchain/sell-items.md).
 

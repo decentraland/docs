@@ -76,8 +76,9 @@ To configure it yourself instead, follow the steps for your agent.
 **ChatGPT/Codex**
 
 - Go to ***Settings -> Plugins -> MCPs -> Add -> Add MCP Server***
-  ![Adding an MCP server in Codex](images/codex-plugins-add-mcp.webp)
-  
+
+![Adding an MCP server in Codex](images/codex-plugins-add-mcp.webp)
+
 - Use the following settings:
 	- Name: `Reaper`
 	- Command to launch: `uvx`

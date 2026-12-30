@@ -19,7 +19,8 @@ Affinity has a built-in local MCP server. This is separate from the online Canva
 - Open **Edit -> Settings -> Model Context Protocol**
 - Activate **Enable Affinity MCP**, and choose the permissions you want to grant.
 - Quit and re-open Affinity.
-- ![Affinity MCP settings](images/affinity-settings.webp)
+
+![Affinity MCP settings](images/affinity-settings.webp)
 
 ## Connect Affinity to your agent
 
@@ -34,16 +35,18 @@ claude mcp add --scope user --transport sse affinity http://localhost:6767/sse
 ### Claude Desktop
 
 - Go to *Settings* -> *Plugins* and scroll down to *Find and add more plugins*
-  ![Claude plugins](images/claude-plugins.webp)
-  
+
+![Claude plugins](images/claude-plugins.webp)
+
 - Search for "Affinity"
 - Choose "Install", and then "Enable"
 
 ### ChatGPT/Codex
 
-- Go to *Settings - Plugins - MCPs - Add - Add MCP Server*  
-  ![Adding an MCP server in Codex](images/codex-plugins-add-mcp.webp)
-  
+- Go to *Settings - Plugins - MCPs - Add - Add MCP Server*
+
+![Adding an MCP server in Codex](images/codex-plugins-add-mcp.webp)
+
 - Use the following settings
 	- Name: *Affinity by Canva*
 	- Type: `Steamable HTTP`

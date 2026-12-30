@@ -640,7 +640,8 @@ Raycast.createOrReplace(rayEntity, {
     globalDirection: Vector3.create(0, 0, 1)
   },
   maxDistance: 16,
-  queryType: RaycastQueryType.RQT_QUERY_ALL
+  queryType: RaycastQueryType.RQT_QUERY_ALL,
+  collisionMask: ColliderLayer.CL_PHYSICS
 })
 
 engine.addSystem(() => {

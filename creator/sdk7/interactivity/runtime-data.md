@@ -193,12 +193,17 @@ engine.addSystem((deltaTime) => {
 You can use `sceneHidden` to hold back things that the player should see from the start, like an animation or a particle effect, until the loading screen is down:
 
 ```ts
-engine.addSystem((deltaTime) => {
+function startWhenVisible() {
   const engineInfo = EngineInfo.getOrNull(engine.RootEntity)
-  if (engineInfo?.sceneHidden) return
+  if (!engineInfo || engineInfo.sceneHidden) return
 
   // Start what the player should see here, not your game logic
-})
+
+  // Run only once
+  engine.removeSystem(startWhenVisible)
+}
+
+engine.addSystem(startWhenVisible)
 ```
 
 The `EngineInfo` component holds the following data:

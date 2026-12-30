@@ -85,7 +85,7 @@ The cone points along the entity's forward direction (its local Z axis). With no
 import { Quaternion, Vector3 } from '@dcl/sdk/math'
 
 // Point the cone straight up, for example for a fountain or a campfire
-Transform.create(emitter, {
+Transform.createOrReplace(emitter, {
 	position: Vector3.create(8, 0, 8),
 	rotation: Quaternion.fromEulerDegrees(-90, 0, 0),
 })

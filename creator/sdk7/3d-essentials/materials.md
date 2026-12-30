@@ -226,7 +226,7 @@ Material.setPbrMaterial(myEntity, {
 Make a texture slide smoothly by using a `Tween` component, set up with the `TextureMove` mode. The tween gradually changes the value of the `offset` or the `tiling` properties of a texture over a period of time, in a smooth and optimized way.
 
 {% hint style="warning" %}
-**📔 Note**: On the mobile app, a tween that moves the `offset` resets the material's `tiling` to 1 while it plays.
+**📔 Note**: On the mobile app, a tween that moves the `offset` resets the material's `tiling` to 1. It stays at 1 after the tween ends, until you set the material again.
 {% endhint %}
 
 Use the `Tween` component with the `setTextureMove` function to move the texture between two positions.

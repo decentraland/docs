@@ -6,7 +6,7 @@ description: React to the player's mouse movement in real time, to drive drag ge
 
 Your scene can read the player's raw mouse movement on every frame, and use it to drive real-time interactions: drag and swipe gestures, spinning or sliding objects as the player drags them, or steering a custom camera like in a first-person shooter.
 
-To do this, read the `screenDelta` property of the `PrimaryPointerInfo` component on `engine.RootEntity`. This property is a `Vector2` that reports how many pixels the mouse moved since the last frame. Positive `x` values mean the mouse moved right, positive `y` values mean it moved down, matching the screen's origin at the top-left corner — the same coordinate space as `UiTransform` and `UiCanvasInformation`. On frames where the mouse doesn't move, both values are 0.
+To do this, read the `screenDelta` property of the `PrimaryPointerInfo` component on `engine.RootEntity`. This property is a `Vector2` that reports how many pixels the mouse moved since the last frame. Positive `x` values mean the mouse moved right, positive `y` values mean it moved down, matching the screen's origin at the top-left corner. These are screen pixels, which have a different scale than the values in `UiTransform`. See [Place a UI element at the cursor](user-data.md#place-a-ui-element-at-the-cursor). On frames where the mouse doesn't move, both values are 0.
 
 ```ts
 import { engine, PrimaryPointerInfo } from '@dcl/sdk/ecs'
@@ -25,7 +25,7 @@ Since `screenDelta` only holds the movement of a single frame, always read it in
 {% endhint %}
 
 {% hint style="warning" %}
-**📔 Note**: What's described in this document is only relevant to players on desktop. On the [mobile app](../../build-for-mobile/mobile-client/overview.md), input is touch-based and there is no free-moving cursor, so `screenDelta` always reports 0. See [Input on mobile](../../build-for-mobile/develop/input-on-mobile.md) for how input works on touch devices, and [Detect platform](../../build-for-mobile/develop/detect-platform.md) to offer alternative controls to mobile players.
+**📔 Note**: What's described in this document is only relevant to players on desktop. On the [mobile app](../../build-for-mobile/mobile-client/overview.md), input is touch-based and there is no free-moving cursor, so `screenDelta` always reports 0. See [Clicks, taps and buttons](button-events/click-events.md#on-phones) for how input works on touch devices, and [Detect platform](../../build-for-mobile/develop/detect-platform.md) to offer alternative controls to mobile players.
 {% endhint %}
 
 ## Mouse movement while the cursor is locked
@@ -182,7 +182,7 @@ A few things to note about this example:
 
 ## Related topics
 
-To read the cursor's absolute position on the screen instead of its movement, use the `screenCoordinates` property of the same component. See [Check the player's cursor position](user-data.md#check-the-players-cursor-position).
+To read the cursor's absolute position on the screen instead of its movement, use the `screenCoordinates` property of the same component. See [Check the player's cursor position](user-data.md#check-the-players-cursor-position). To position UI elements with it, divide it by the UI scale first, see [Place a UI element at the cursor](user-data.md#place-a-ui-element-at-the-cursor).
 
 To find out which entity is under the cursor, combine the `worldRayDirection` property with a raycast. See [Raycasting](raycasting.md).
 

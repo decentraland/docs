@@ -33,6 +33,7 @@ The following helper functions are available in the `inputSystem` namespace, and
 * `inputSystem.isTriggered`: Returns true if an input action ocurred since the last tick.
 * `inputSystem.isPressed`: Returns true if an input is currently being pressed down. It will return true on every tick until the button goes up again.
 * `inputSystem.getInputCommand`: Returns an object with data about the input action.
+* `inputSystem.getInputCommands`: Goes through every input action since the last tick. See [Read every input event of the tick](#read-every-input-event-of-the-tick).
 
 See the sections below for more details on each.
 
@@ -135,9 +136,24 @@ engine.addSystem(() => {
 
 See [Data from input action](system-based-events.md#data-from-input-action) for more info. This method also grants you more detailed data about the hit of the pointer event.
 
+### Read every input event of the tick
+
+`inputSystem.getInputCommand()` returns one event. To go through every input event that reached your scene since the last tick, on any entity and for any button, loop over `inputSystem.getInputCommands()`. Events of the same entity come together, oldest first.
+
+```ts
+engine.addSystem(() => {
+	for (const command of inputSystem.getInputCommands()) {
+		// Which button, which kind of event, and which entity it hit
+		console.log(command.button, command.state, command.hit?.entityId)
+	}
+})
+```
+
+Each item has the same data as the result of `getInputCommand()`. `getInputCommands()` requires `@dcl/sdk` 7.36.0 or later.
+
 ### Input button up
 
-You can also check for pointer up events in much the same way, by using `PointerEventType.PET_UP`.
+You can also check for pointer up events in much the same way, by using `PointerEventType.PET_UP`. On the mobile app, an entity only receives these events if its `PointerEvents` component includes a `PET_UP` entry.
 
 ```ts
 engine.addSystem(() => {
@@ -597,7 +613,8 @@ PointerEvents.create(myEntity, {
 			eventInfo: {
 				button: InputAction.IA_PRIMARY,
 				hoverText: 'Press E',
-				maxDistance: 5
+				maxDistance: 3,
+				maxPlayerDistance: 3,
 			},
 			interactionType: InteractionType.PROXIMITY,
 		},
@@ -630,7 +647,8 @@ With helpers like `pointerEventsSystem.onProximityDown`, an entity can hold one 
                 eventInfo: {
                     button: InputAction.IA_PRIMARY,
                     hoverText: 'Press E',
-                    maxDistance: 15,
+                    maxDistance: 3,
+                    maxPlayerDistance: 3,
                 },
                 interactionType: InteractionType.PROXIMITY,
             },
@@ -650,7 +668,7 @@ With helpers like `pointerEventsSystem.onProximityDown`, an entity can hold one 
 
 You can also use `inputSystem.isTriggered()` with the `PET_PROXIMITY_ENTER` and `PET_PROXIMITY_LEAVE` event types to react when a player enters or leaves the proximity range of an entity. This is useful to display extra feedback for proximity-activated entities, for example playing a sound or an animation.
 
-For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined.
+For this to work, the entity must have a `PointerEvents` component with the corresponding proximity event type defined, marked with `InteractionType.PROXIMITY`. Use `InputAction.IA_POINTER` as the `button`, both in the component and when you call `inputSystem.isTriggered()`. These events don't fire on the mobile app, see [Proximity enter and leave](proximity-events.md#proximity-enter-and-leave).
 
 ```ts
 PointerEvents.create(myEntity, {
@@ -659,16 +677,18 @@ PointerEvents.create(myEntity, {
 			eventType: PointerEventType.PET_PROXIMITY_ENTER,
 			eventInfo: {
 				button: InputAction.IA_POINTER,
-				maxDistance: 5,
+				maxDistance: 3,
 			},
+			interactionType: InteractionType.PROXIMITY,
 		},
 		{
 			eventType: PointerEventType.PET_PROXIMITY_LEAVE,
 			eventInfo: {
 				button: InputAction.IA_POINTER,
-				maxDistance: 5,
+				maxDistance: 3,
 				showFeedback: false,
 			},
+			interactionType: InteractionType.PROXIMITY,
 		},
 	],
 })

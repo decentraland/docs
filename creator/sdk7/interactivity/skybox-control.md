@@ -16,7 +16,7 @@ You can set a fixed time of day for your scene. All players will see the scene w
 
 In the Creator Hub, open the scene settings and click on the **Settings** tab to find the **Skybox** section. Uncheck the **Auto** option and set the time of day you want.
 
-![](../../images/fixed-time-of-day.webp)
+![The Skybox settings, with Auto (decentraland time) unchecked, the time slider at 12:00 PM and Transition Mode set to Forward.](../../images/fixed-time-of-day.webp)
 
 You can also set the skybox time of day in your scene code. To do this, add the following section to your `scene.json` at root level:
 
@@ -115,7 +115,9 @@ Three components let your scene take over the environment while the player is st
 Like `SkyboxTime`, all three can only be added to the root entity of the scene, `engine.RootEntity`. On any other entity they have no effect. Every field is optional: anything you leave out keeps its default time-of-day behavior.
 
 {% hint style="info" %}
-**💡 Tip**: In the Creator Hub, the [Skybox smart item](../../scene-editor/interactivity/smart-items.md#skybox) sets these three components for you, with sliders, checkboxes and colour pickers, and adds actions to switch the sky from other smart items. The editor canvas shows them while the scene [runs or is paused](../../scene-editor/get-started/about-editor.md#stopped-running-and-paused), and goes back to the default sky, sun and fog when you stop it.
+**💡 Tip**: In the Creator Hub, the [Skybox smart item](../../scene-editor/interactivity/smart-items.md#skybox) sets these three components for you, with sliders, checkboxes and colour pickers. The editor canvas shows them while the scene [runs or is paused](../../scene-editor/get-started/about-editor.md#stopped-running-and-paused), and goes back to the default sky, sun and fog when you stop it.
+
+![The Skybox smart item in the asset catalog.](../../images/editor/skybox-item.webp)
 {% endhint %}
 
 {% hint style="warning" %}
@@ -168,7 +170,7 @@ Images in a published scene are resized before they reach the player. How large 
 
 | Where the scene is published | Largest sky image |
 | --- | --- |
-| A [World](../publishing/publishing-options.md#decentraland-worlds) | 4096x2048 pixels |
+| A [World](../projects/kinds-of-project.md#decentraland-worlds) | 4096x2048 pixels |
 | Genesis City | 1024x512 pixels |
 
 To get the larger size in a World:

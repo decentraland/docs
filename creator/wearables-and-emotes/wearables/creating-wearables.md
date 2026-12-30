@@ -68,6 +68,8 @@ _The lower body includes the pelvis and legs of an avatar._
 
 _The hands are the same for Shape A and B, and start on the wrists of an avatar._
 
+To make gloves, rings, watches or other hand accessories, see [Handwear](#handwear).
+
 ### **Feet**
 
 ![](../../images/wearables-and-emotes/creating-wearables/5_feet.webp)
@@ -84,26 +86,52 @@ Each part of the body has caps, making them "water tight". These caps exist to p
 
 ## Building 3D Models for Wearables
 
+{% hint style="info" %}
+**The Builder checks these limits for you.** Every item is measured when you upload it and again when you publish its collection. An **error** has to be fixed before the item can be published. A **warning** doesn't stop the item or its approval, but you should check it. For the full list of checks, see [Automatic review](../publishing/automatic-review.md).
+{% endhint %}
+
 #### **Tris, materials and texture limitations**
 
 To ensure that Decentraland runs smoothly for all players, it is important to create wearable models without using too many triangles, materials and textures. The goal is to keep the 3D models as simple as possible so they can be easily rendered, without sacrificing too much detail.
 
-There are limits for the number of triangles and textures that can be used for each wearable or accessory:
+**Triangles**
 
-* No more than 1.5K triangles per wearable slot: hat, helmet, upper body, lower body, feet and hair.
-* No more than 500 triangles per categories: mask, eyewear, earring, tiara, top\_head and facial hair.
-* For hand accessories, the budget is 1k tris. If the hand wear hides the base hand of the avatar, the budget is 1.5k tris.
-* No more than 2 textures (at a resolution of 1024x1024px or lower) per wearable. All textures must be square at 72 pixel/inch resolution.
-* No more than 2 materials (without counting the AvatarSkin\_MAT)
-* In the case of skin wearable, the amount of tris allowed are 5k and 5 textures.
+Each category has its own triangle budget:
+
+| Category                                               | Triangles |
+| ------------------------------------------------------ | --------- |
+| hat, helmet, hair, upper body, lower body, feet        | 1,500     |
+| mask, eyewear, earring, tiara, top\_head, facial hair   | 500       |
+| hand accessories (hands\_wear)                          | 1,000     |
+| skin                                                   | 5,000     |
+
+An item that goes up to 10% over its budget gets a warning. More than 10% over is an error.
 
 {% hint style="warning" %}
 **Wearable Tris Combiner:**
 
-_If the wearable hide other wearables the creator is allowed to combine the tris per slot. For example: if you want to do a jumpsuit you could create it using the upper body category hiding lower body; in that case you could have 1.5&#x4B;_&#x32;= 3K triangles.\*
+If a wearable hides other slots, it adds their budgets to its own. For example, a jumpsuit made as an upper body that hides the lower body has 1,500 + 1,500 = 3,000 triangles.
 
-In the case of the helmet, if you hide all the head wearables (head, earrings, eyewear, tiara, hat, facial\_hair, hair and top\_head you can reach the 4k tris, 2 materials and 2 textures)
+* Hiding the base hands adds 500 triangles. A hand accessory that replaces the hands has 1,000 + 500 = 1,500.
+* An item that hides the head adds the budgets of all head slots (mask, eyewear, earring, tiara, top\_head, facial\_hair, hat, helmet and hair). A helmet adds the budgets of the slots it hides. Both are capped at 4,000 triangles.
+* A skin always has 5,000 triangles, whatever it hides.
 {% endhint %}
+
+**Textures**
+
+* No more than 2 textures per wearable, or 5 for a skin. The texture of the skin material (AvatarSkin\_MAT) doesn't count.
+* Textures must be square and 1024x1024px or smaller. Use power-of-two sizes (256, 512, 1024): other sizes get a warning.
+* Textures must be PNG or JPEG images with 8 bits per channel.
+
+**Materials**
+
+* No more than 2 materials per wearable, not counting AvatarSkin\_MAT.
+* A third material is allowed when one of the materials is emissive or transparent, because base color, emission and alpha can't share one material.
+* A skin can use up to 5 materials.
+
+**File size**
+
+The whole item, including its thumbnail and rarity image, can't be larger than 3 MB, or 9 MB for a skin. Shrinking the textures is the fastest way to reduce it.
 
 #### Max Width, Height and Depth Dimension of the Wearables
 
@@ -125,12 +153,13 @@ Decentraland wearables currently supports 3 types of maps, which are:
 
 ![](../../images/wearables-and-emotes/creating-wearables/6_maps.webp)
 
-Because Decentraland reference client uses of a Toon Shader for the avatar materials, some maps are **not necessary** like:
+Because the Decentraland reference client uses a Toon Shader for the avatar materials, the other maps are **ignored**. They don't show in-world, but they still count toward the texture limit and the file size:
 
 * **Normal maps:** textures used to simulate high-resolution details on low-polygon models by encoding surface normals as RGB values.
-* **Roughness maps:** textures used to define the surface roughness of 3D objects.
+* **Roughness and metallic maps:** textures used to define the surface roughness and metalness of 3D objects.
+* **Occlusion maps:** textures used to darken the areas that receive less light.
 
-To use these maps in Decentraland the workaround is to bake them in one texture. You can find more info about baking textures here: [https://docs.blender.org/manual/en/latest/render/cycles/baking.html](https://docs.blender.org/manual/en/latest/render/cycles/baking.html)
+An item that includes any of these maps gets a warning. To keep that detail in Decentraland, bake it into the base color texture. You can find more info about baking textures here: [https://docs.blender.org/manual/en/latest/render/cycles/baking.html](https://docs.blender.org/manual/en/latest/render/cycles/baking.html)
 
 #### **Normals**
 
@@ -160,7 +189,7 @@ Be sure that the armature imported has no any _end_ or _neutral_ bones, otherwis
 
 #### **Eyebrows, Eyes and Mouth**
 
-These meshes work with a transparent shader so you don’t have to do anything aside from creating your own png texture for the new eyebrow, eye, or mouth style you want and placing it correctly into the UV map. These textures should be 256x256px and need to have an alpha channel for transparency.
+These meshes work with a transparent shader so you don’t have to do anything aside from creating your own png texture for the new eyebrow, eye, or mouth style you want and placing it correctly into the UV map. These textures must be square, 1024x1024px or smaller, and need to have an alpha channel for transparency. A small texture such as 256x256px is usually enough.
 
 Here are some example png textures:
 
@@ -203,7 +232,9 @@ If you want to create handwear that replaces both hands you would probably need 
 Also you can create hand accessories like watches, bracelets, rings, etc. In that sense, the hand doesn't need to be overridden and the limit is 1000 tris per item.
 
 {% hint style="warning" %}
-Note: The **handwear** category is for hand accessories, items held in the hand (such as tools or props) and items that replace the hands. All of them must follow the avatar armature with proper skinning. Submitting an item that doesn't follow these specifications may result in rejection by the curators committee.
+Note: The **handwear** category is for hand accessories and items that replace the hands. All of them must follow the avatar armature with proper skinning: at least half of the item's skin weight has to be on the hand bones (`Avatar_LeftHand`, `Avatar_RightHand` and the fingers). An item that isn't skinned to the hands, like a sword or another prop held in the hand, gets a warning.
+
+An item can only hide the base hands (in the Builder, **Overrides > Hidden base body parts > Hands**) when it models both hands. Otherwise the avatar's arms end at the wrist, and the item gets an error.
 {% endhint %}
 
 #### **Hair and Facial Hair**
@@ -241,8 +272,6 @@ The skin texture is made in grayscale so it allows the render engine to tint the
 {% hint style="warning" %}
 Important: always preserve the UV mapping for any body part that is exposed by a wearable, like the legs exposed by the shorts or skirts.
 {% endhint %}
-
-\src="../images/wearables-and-emotes/creating-wearables/19\_skin\_uv.png"width="600"/>
 
 You can create custom textures for your wearables! However, it’s always best to use a single, very small, texture file for each wearable. Using the default AvatarWearable\_MAT texture provided in the example files will guarantee that your wearables are performant!
 
@@ -301,9 +330,26 @@ The "key" bones to use when skin weighting are:
 
 * Remember, you can use any bone to influence any mesh’s vertices! For example, you could create a new foot mesh for a tall pair of boots, and skin weight the top of the boot to the "Leg Bones". Or, you could create some long hair and use the "Shoulder" or "Spine" bones to influence the hair when the avatar moves around.
 * It's always recommendable to keep a symmetry from both sides of the rig, left and right should have similar bone influences.
-* As a common advice, a vertex cannot be influenced by more than 4 bones or joints.
+* A vertex can't be influenced by more than 4 bones or joints, and its weights must add up to 1. In Blender's Weight Paint mode, use **Weights > Limit Total** (4) and then **Weights > Normalize All**.
+* Every vertex needs weights. A vertex without weights stays frozen in place while the avatar moves, and gets a warning.
 * Keep in mind to export the armature exactly as the one provided in the documentation. If it has any other bones like _"\_end\_bones"_ or similar is not going to work on the client.
 {% endhint %}
+
+#### **How the Builder checks the skinning**
+
+The Builder skins your mesh the same way the Decentraland client does and looks for parts that would break when the avatar moves. Most of these problems don't show in Blender:
+
+* **Unknown or leftover bones.** Every bone the mesh is weighted to must be one of the 62 bones of the avatar armature or a spring bone. Renamed bones and leftover _"\_end"_ or _"\_neutral"_ bones are an error.
+* **Changed armature.** The client matches bones by their position in the file, not by their name. An armature that was moved, scaled, re-oriented or reordered makes the mesh collapse or spike in-world. Use the armature from the reference files as it is, and don't apply its transforms (Ctrl+A): the avatar's bones keep their 0.01 scale.
+* **One side without weights.** When a mesh is the same on both sides, its left and right weights should match. The quickest fix is to attach the mesh to the armature again: **Alt+P > Clear and Keep Transformation**, then **Ctrl+P > With Automatic Weights**. **Weights > Mirror** doesn't work with the avatar's bone names.
+* **Parts that stretch.** The Builder moves the arms, head, torso and legs through standard poses and measures how much the edges of the mesh stretch. Small hanging parts should follow the bone of the piece they hang from.
+* **Head items.** Hats, hair and other head items should have at least half of their weight on `Avatar_Head`.
+
+Before exporting, pose the armature with the arms down, the arms up and the head turned, and look for spikes.
+
+#### **Male and female versions**
+
+When an upper body or lower body wearable has a different model for each body shape, both models should sit on their bodies in the same way. If one is much higher, lower or bigger than the other, the item gets a warning: it is usually a broken export. Check the item on both body shapes in the Builder preview.
 
 #### **Rigid Parts**
 
@@ -319,13 +365,26 @@ When exporting wearables, make sure there are no other bones outside of the give
 
 ![](../../images/wearables-and-emotes/creating-wearables/51_export_wearables.webp)
 
-To export the wearable, select the object and then the armature. Be sure to not export anything else, such as cameras, lights, or empty objects.
+To export the wearable, select the object and then the armature. Be sure to not export anything else, such as cameras, lights, or empty objects. A file that includes cameras or lights gets an error. In Blender's glTF export panel, untick **Cameras** and **Punctual Lights**.
 
 A valid wearable made of a single mesh has 64 nodes in its exported file: the `Armature`, its 62 bones and the skinned mesh. Spring bones add one node each.
 
-Next, export the wearable in _glTF2.0_ format. Make sure you only export the wearable with its skinning properties, and without any other unnecessary features like animation or shape keys.
+Next, export the wearable in _glTF2.0_ format, as a single **.glb** file. A **.gltf** file also works when its textures and buffers are embedded in it. Make sure you only export the wearable with its skinning properties, and without any other unnecessary features like animation or shape keys. The engine ignores them on wearables, so they only add to the file size, and the item gets a warning.
 
 ![](../../images/wearables-and-emotes/creating-wearables/52_export_wearables.webp)
+
+## What the Visual Review Looks For {#best-practices}
+
+After you publish a collection, the Builder renders each item on both body shapes, from the front, the side and the back, standing and running. It then looks at those images for the problems that curators send back most often:
+
+* **Clipping:** the avatar's skin pokes through the item. Adjust the mesh, or hide the body part that the item covers.
+* **Broken skinning:** parts that stretch, float or stay behind when the avatar moves. Re-weight those vertices to the right bones.
+* **Texture problems:** missing textures or faces that are inside out. Embed and assign every texture, and flip the inverted normals.
+* **Wrong scale:** the item is too big or too small for the body. Export it at avatar scale: the avatar is about 2 m tall.
+
+Each of these is a warning. An item that doesn't show at all on one of its body shapes gets an error.
+
+Check your item on both body shapes in the Builder preview before you publish.
 
 ## Good Practices For Modeling
 

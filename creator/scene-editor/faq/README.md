@@ -87,7 +87,7 @@ You can also nest items, so that any change to the parent's transform also affec
 <details>
 <summary><strong>Can I snap/attach items to other items?</strong></summary>
 
-Item-to-item snapping isn't available, but the Scene Editor has a **Snap to grid** feature, enabled by default, that makes items move, rotate and scale in fixed increments. You can configure the increments or toggle snapping off in the gizmos settings panel, and holding **Shift** temporarily inverts the snapping behavior for more precise placement. See [Scene editor essentials](../get-started/scene-editor-essentials.md#position-items).
+Item-to-item snapping isn't available, but the Scene Editor has a **Snap to grid** feature, enabled by default, that makes items move, rotate and scale in fixed increments. You can configure the increments or toggle snapping off in the gizmos settings panel, and holding **Shift** temporarily inverts the snapping behavior for more precise placement. See [Scene Editor tour](../get-started/about-editor.md#position-items).
 
 </details>
 
@@ -112,7 +112,7 @@ Yes. For items with a 3D model, add a **Swap Material** component to replace the
 
 The model's files get added to your project's folder on your local machine as soon as you drag an item into your scene. You'll find all your scene's models under the sub folder `./assets/asset-packs/<item name>` inside the project folder.
 
-You can also find all of these models in the [creator-hub repo](https://github.com/decentraland/creator-hub/tree/main/creator-hub/packages/asset-packs/packs).
+You can also find all of these models in the [Creator Hub's source code](https://github.com/decentraland/dcl-one/tree/main/apps/creator-hub/packages/asset-packs/packs).
 
 Before editing the models, see the [3D Modeling section of our docs](/creator/3d-modeling/3d-models.md).
 
@@ -128,7 +128,7 @@ Worlds are personal 3D spaces located beyond the boundaries of Genesis City, whi
 * **Parcel limitations**: Worlds can use any layout of up to 100x100 parcels without owning them, while LAND scenes are constrained to the adjacent parcels you own or have permissions on
 * **Cost**: A Decentraland NAME costs 100 MANA, which is typically much less than buying LAND parcels
 
-See [Publishing options](/creator/sdk7/publishing/publishing-options.md#decentraland-worlds) for more information.
+See [Publishing options](/creator/sdk7/projects/kinds-of-project.md#decentraland-worlds) for more information.
 
 </details>
 
@@ -162,20 +162,12 @@ See [Publishing to Worlds](/creator/sdk7/publishing/publishing.md#migrating-a-wo
 <details>
 <summary><strong>How do size limits work for Worlds?</strong></summary>
 
-The maximum file size you can upload to your World depends on whether you're using a Decentraland NAME or an ENS domain:
+It depends on whether you're using a Decentraland NAME or an ENS domain:
 
-**Decentraland NAMEs**: Dynamic storage capacity based on your wallet holdings:
-* Each Decentraland NAME you own grants 100 MB of storage capacity
-* Each Decentraland LAND parcel you own grants an additional 100 MB
-* For every 2,000 MANA held in your wallet, an additional 100 MB is granted
+* **Decentraland NAMEs**: your Worlds share a storage budget that grows with the NAMEs, LAND and MANA you hold.
+* **ENS domains**: each World has a fixed limit of 36 MB.
 
-**ENS Domains**: Fixed maximum scene file size of 36 MB per World, regardless of your other Decentraland holdings.
-
-The space can be distributed across multiple Worlds as you wish. If you exceed your allocated storage space, you'll have a 48-hour grace period to address the situation before your Worlds become inaccessible.
-
-You can check your used and remaining storage budget in the **Manage** section of the Creator Hub, or in the **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds).
-
-See [Worlds size limits](/creator/sdk7/projects/kinds-of-project.md#size-limits) for detailed information.
+See [World storage budget](/creator/scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget) for how the budget is calculated, how to check what you have left, and what happens if you go over it.
 
 </details>
 

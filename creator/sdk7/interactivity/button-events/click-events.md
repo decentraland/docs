@@ -1,8 +1,10 @@
 ---
-description: Learn how to handle user clicks in your scene.
+description: >-
+  Detect clicks, taps and button presses in your scene, on a computer and on a
+  phone.
 ---
 
-# About input actions
+# Clicks, Taps and Buttons
 
 A Decentraland scene can detect input actions from all of the buttons that are used to control the player's avatar. These include pointer clicks, several action buttons, and the keys that are used to move the avatar around. Button events can come from a mouse and keyboard on the desktop client, from the on-screen controls on the [mobile app](../../../build-for-mobile/mobile-client/overview.md), from a VR controller, or from other input devices — these are all interpreted the same by the SDK.
 
@@ -18,9 +20,13 @@ There are several different ways to handle input actions, depending on the use c
 * [**System-based**](system-based-events.md): Ideal for handling multiple entities with similar behavior. Use a system to iterate over similar entities and query for input actions on each, handling them all with the same logic. Hover feedback needs to be set up separately. This approach is also required for handling global input actions.
 * [**Advanced**](advanced-button-events.md): Read the raw response data on each entity, including time-stamps and an event history of input events. This can be useful for defining custom interaction patterns.
 
-## Use the Scene Editor in Creator Hub
+## In the Scene Editor
 
-The easiest way to handle click events on an entity is to use the Scene Editor. Use the no-code **On Click** or **On Input Action** Triggers on an item to call actions when clicking on it. Or use **On Global Click**, **On Global Primary** or **On Global Secondary** Triggers to react to global button events. See [Make any item smart](../../../scene-editor/interactivity/make-any-item-smart.md).
+The easiest way to handle click events is to select the item and tell the [AI Assistant](../../getting-started/vibe-coding.md#ai-assistant) what should happen, for example: "When a player clicks this, play a sound and open the door".
+
+You can also set it up by hand. Use the no-code **On Click** or **On Input Action** Triggers on an item to call actions when clicking on it. Or use **On Global Click**, **On Global Primary** or **On Global Secondary** Triggers to react to global button events. See [Make any item smart](../../../scene-editor/interactivity/make-any-item-smart.md).
+
+![An On Click trigger event that opens Old Wooden Door.](../../../images/editor/on_click.webp)
 
 ## Simple example
 
@@ -114,26 +120,53 @@ Transform.create(blocker, { position: Vector3.create(8, 1, 10) })
 
 The following inputs can be handled by any of the approaches to detect input events.
 
-* `InputAction.IA_POINTER`: **left-mouse button** on a computer, **interaction button** on mobile.
-* `InputAction.IA_PRIMARY`: **E** key on a computer, **E button** on mobile.
-* `InputAction.IA_SECONDARY`: **F** key on a computer, **F button** on mobile.
-* `InputAction.IA_ACTION_3`: **1** key on a computer, **1 button** on mobile. _Hidden by default on mobile (SDK 7.32.0+) — only use it if your scene shows it with `TouchScreenControls`._
-* `InputAction.IA_ACTION_4`: **2** key on a computer, **2 button** on mobile. _Hidden by default on mobile (SDK 7.32.0+) — only use it if your scene shows it with `TouchScreenControls`._
-* `InputAction.IA_ACTION_5`: **3** key on a computer, **3 button** on mobile. _Hidden by default on mobile (SDK 7.32.0+) — only use it if your scene shows it with `TouchScreenControls`._
-* `InputAction.IA_ACTION_6`: **4** key on a computer, **4 button** on mobile. _Hidden by default on mobile (SDK 7.32.0+) — only use it if your scene shows it with `TouchScreenControls`._
-* `InputAction.IA_JUMP`: **Space** key on a computer, **jump button** on mobile.
-* `InputAction.IA_FORWARD`: **W** key on a computer.
-* `InputAction.IA_LEFT`: **A** key on a computer.
-* `InputAction.IA_RIGHT`: **D** key on a computer.
-* `InputAction.IA_BACKWARD`: **S** key on a computer.
-* `InputAction.IA_WALK`: **Control** key on a computer.
-* `InputAction.IA_MODIFIER`: **Shift** key on a computer.
+| Input action | On a computer | On a phone | Shown on phones by default |
+| --- | --- | --- | --- |
+| `InputAction.IA_POINTER` | **Left mouse button** | Interaction button, bottom right | Yes |
+| `InputAction.IA_PRIMARY` | **E** key | **E** button | Yes |
+| `InputAction.IA_SECONDARY` | **F** key | **F** button | No |
+| `InputAction.IA_ACTION_3` | **1** key | **1** button | No |
+| `InputAction.IA_ACTION_4` | **2** key | **2** button | No |
+| `InputAction.IA_ACTION_5` | **3** key | **3** button | No |
+| `InputAction.IA_ACTION_6` | **4** key | **4** button | No |
+| `InputAction.IA_JUMP` | **Space** key | Jump button, the largest one | Yes |
+| `InputAction.IA_FORWARD` | **W** key | Joystick | Yes |
+| `InputAction.IA_LEFT` | **A** key | Joystick | Yes |
+| `InputAction.IA_BACKWARD` | **S** key | Joystick | Yes |
+| `InputAction.IA_RIGHT` | **D** key | Joystick | Yes |
+| `InputAction.IA_WALK` | **Control** key | | |
+| `InputAction.IA_MODIFIER` | **Shift** key | | |
 
 Each `InputAction` is abstracted away from the literal input in the keyboard so that it can be mapped to different inputs depending on the device. For this same reason, not all buttons on the keyboard can be tracked for button events, only the buttons that are used for movement and interaction. This intentional limitation ensures that content is compatible across desktop, the [mobile client](../../../build-for-mobile/mobile-client/overview.md), and future devices like VR controllers and other game controllers.
 
-{% hint style="warning" %}
-**📱 Mobile**: On the [mobile client](../../../build-for-mobile/mobile-client/overview.md), every input action can be routed to an on-screen button, but by default only three buttons are shown: `IA_POINTER` (interaction button), `IA_PRIMARY` (E button) and `IA_JUMP`. `IA_SECONDARY` (F) and `IA_ACTION_3`–`IA_ACTION_6` (the `1`/`2`/`3`/`4` buttons) start hidden (SDK 7.32.0 and later; older SDKs show all eight, with the lowest ones behind a "+" overflow). When designing for mobile, prefer `IA_POINTER`, `IA_PRIMARY` and `IA_JUMP` for your key actions. If you need F or a numbered button, show it with [On-screen Controls](../touch-screen-controls.md). See [Input on mobile](../../../build-for-mobile/develop/input-on-mobile.md).
-{% endhint %}
+## On phones
+
+The on-screen controls send the same input actions as a keyboard and mouse, so most scenes work on a phone without any changes. What differs is which buttons players can reach.
+
+<figure><img src="../../../images/touch-controls/full-input.webp" alt="The on-screen controls with the + menu expanded, showing every input button"><figcaption><p>The on-screen controls with the "+" menu expanded: every input action is visible</p></figcaption></figure>
+
+A scene built with SDK 7.32.0 or later starts with only three buttons visible: the interaction button, the E button and the jump button. `IA_SECONDARY` (F) and `IA_ACTION_3` to `IA_ACTION_6` (the `1`, `2`, `3` and `4` buttons) are **hidden by default**, so a key action bound to one of them has no button on a phone unless your scene shows it. On older SDKs all eight buttons show, with the lowest-priority ones behind a "+" overflow that is not easily reachable during gameplay.
+
+For key actions, prefer:
+
+* `IA_POINTER` for the main tap or interaction.
+* `IA_PRIMARY` for a second action.
+* `IA_JUMP` when an action maps naturally to jumping. It's the largest and most reachable button.
+* [Trigger areas](../../3d-essentials/trigger-areas.md) when an action should fire automatically as the player approaches an entity.
+
+If you need F or a numbered button, show it with [On-screen Controls](../touch-screen-controls.md).
+
+### Joystick and gestures
+
+* The **joystick** starts wherever the thumb lands inside its touch area, the lower-left part of the screen, not only on its resting spot.
+* **Dragging** on the screen rotates the camera. It isn't exposed as an `InputAction`.
+* **Pinching** switches between first and third person. It isn't exposed as an `InputAction` either. Players can also switch in **Settings** > **Gameplay**. Neither works while your scene forces the camera mode, for example with a [`CameraModeArea`](../../3d-essentials/camera.md).
+
+### Change the touch controls
+
+Scenes can reconfigure the on-screen controls: hide the joystick or crosshair, hide any button (including jump), change what the central button does, swap button icons, or replace the native controls entirely with custom UI. See [On-screen Controls](../touch-screen-controls.md) and [UI Input Binding](../../2d-ui/ui_input_binding.md).
+
+<figure><img src="../../../images/touch-controls/custom-main-action.webp" alt="Customized on-screen controls"><figcaption><p>A customized HUD: joystick hidden, F shown, and a custom icon on the central jump button</p></figcaption></figure>
 
 ## Types of pointer events
 
@@ -143,8 +176,8 @@ Each input can produce the following types of pointer events. Each of the follow
 * `PET_UP`: Player releases a specific button while having the cursor pointing at the entity's collider.
 * `PET_HOVER_ENTER`: Player's cursor starts pointing at the entity's collider.
 * `PET_HOVER_LEAVE`: Player's cursor stops pointing at the entity's collider.
-* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range, regardless of where they're looking.
-* `PET_PROXIMITY_LEAVE`: Player moves out of the entity's proximity range.
+* `PET_PROXIMITY_ENTER`: Player walks within the entity's proximity range while roughly facing it, regardless of where the cursor points. Desktop only.
+* `PET_PROXIMITY_LEAVE`: Player moves out of the entity's proximity range. Desktop only.
 
 See [**Proximity Events**](proximity-events.md) for how to use proximity-based interactions.
 
@@ -218,7 +251,7 @@ engine.addSystem(() => {
 ## Lock or unlock the cursor
 
 {% hint style="info" %}
-**💡 Note**: `PointerLock` is a desktop-client concept (locked vs. unlocked mouse cursor). It has no effect on the [mobile app](../../../build-for-mobile/mobile-client/overview.md), where input is touch-based.
+**💡 Note**: `PointerLock` is a desktop-client concept (locked vs. unlocked mouse cursor). It has no effect on the [mobile app](../../../build-for-mobile/mobile-client/overview.md), where input is touch-based, so it's safe to leave in your scene.
 {% endhint %}
 
 Players in Decentraland's desktop client can toggle between two distinct interaction modes with their cursor:

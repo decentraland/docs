@@ -13,6 +13,7 @@ Una vez que tu colección esté completa y revisada, estás listo para publicarl
 ## Lo que Aprenderás
 
 * Entender el proceso de publicación
+* Entender la [revisión automática](automatic-review.md) que el Builder ejecuta sobre cada ítem
 * Trabajar con el Curation Committee
 * Gestionar el ciclo de vida de publicación de tu colección
 

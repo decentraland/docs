@@ -90,8 +90,8 @@ export function main() {
 `getPlayer()` returns the following:
 
 * `name`: _(string)_ The player's user name, as others see in-world
-* `userId`: _(string)_ A string that identifies the player. For players connected with a wallet, this is the wallet's address, written in lowercase. For guest accounts, it's a locally-generated identifier.
-* `isGuest`: _(boolean)_ Indicates if the player has a public key. _True_ if the player is a guest account without a public key.
+* `userId`: _(string)_ The address of the player's wallet, written in lowercase. Every player has one, including guests, whose wallet is tied to their device.
+* `isGuest`: _(boolean)_ _True_ if the player is playing as a guest and hasn't upgraded their account with an email address. Guests have a wallet address, but can't use Marketplace Credits or claim a NAME.
 * `position`: _(Vector3)_ The position of the avatar in the scene.
 * `avatar`: A nested object with data about the player's base avatar and appearance.
 * `wearables`: An array of identifiers for each of the wearables that the player is currently wearing. For example `urn:decentraland:off-chain:base-avatars:green_hoodie`. All wearables have a similar identifier, even if they're NFTs. This is the player's profile outfit: wearables that a scene puts on the player with [Scene Wearables](avatars/scene-wearables.md) aren't listed.
@@ -169,14 +169,14 @@ This information is exposed in the following URL, appending the player's user id
 The following information is available from this API:
 
 * `displayName`: _(string)_ The player's user name, as others see in-world
-* `userId`: _(string)_ A UUID string that identifies the player. If the player has a public key, this field will have the same value as the public key.
-* `hasConnectedWeb3`: _(boolean)_ Indicates if the player has a public key. _True_ if the player has one.
-* `publicKey`: _(string)_ The public key of the player's Ethereum wallet. If the player logs in as a guest, with no linked wallet, this field will be `null`.
+* `userId`: _(string)_ The address of the player's wallet. Every player has one, including guests.
+* `hasConnectedWeb3`: _(boolean)_ _False_ if the player is playing as a guest and hasn't upgraded their account, _true_ otherwise.
+* `publicKey`: _(string)_ The address of the player's wallet, the same value as `userId`.
 * `avatar`: A nested object with data about the player's appearance.
 * `version`: _(number)_ A version number that increases by one every time the player changes any of their settings. Use this if you encounter conflicting data, to know what version is more recent.
 
 {% hint style="warning" %}
-**📔 Note**: For any Ethereum transactions with the player, always use the `publicKey` field, instead of the `userId`, to avoid dealing with non-existing wallets.
+**📔 Note**: Both `userId` and `publicKey` hold the player's wallet address. Use `publicKey` for Ethereum transactions, as that's what it's meant for.
 {% endhint %}
 
 The `avatar` object has the following nested information:
@@ -463,7 +463,7 @@ engine.addSystem(CursorSystem)
 
 The `PrimaryPointerInfo` component returns an object with the following properties:
 
-* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards — the same coordinate space as `UiTransform` and `UiCanvasInformation`. When the cursor is locked, this reports the center of the screen.
+* `screenCoordinates`: _(Vector2)_ The position of the cursor in the scene, expressed in pixels. The origin is the top left corner of the screen, with `y` growing downwards, like in `UiTransform`. The scale is different from `UiTransform`, see [Place a UI element at the cursor](#place-a-ui-element-at-the-cursor). When the cursor is locked, this reports the center of the screen.
 * `screenDelta`: _(Vector2)_ The change in the position of the cursor since the last frame, expressed in pixels. See [Mouse Movement](mouse-movement.md) for details and examples.
 * `worldRayDirection`: _(Vector3)_ A vector that represents the direction of the ray from the camera to the cursor. The origin is the camera position. Use this to calculate the position of the cursor in the world.
 * `pointerType`: 0 for `none`, 1 for `mouse`
@@ -527,3 +527,30 @@ engine.addSystem(CursorSystem)
 ```
 
 You can use the `worldRayDirection` to set the `direction` field of a raycast to know if an entity is in the cursor's line of sight. See [Raycasting](raycasting.md) for more details.
+
+### Place a UI element at the cursor
+
+`screenCoordinates` are in screen pixels, but the sizes and positions in `uiTransform` are scaled to fit the player's screen. To place a UI element at the cursor, divide the coordinates by the UI scale:
+
+```ts
+import { engine, PrimaryPointerInfo, UiCanvasInformation } from '@dcl/sdk/ecs'
+
+// The virtual size of your UI. These are the default values on desktop
+const virtualWidth = 1920
+const virtualHeight = 1080
+
+export function getCursorUiPosition() {
+  const pointer = PrimaryPointerInfo.getOrNull(engine.RootEntity)?.screenCoordinates
+  const canvas = UiCanvasInformation.getOrNull(engine.RootEntity)
+  if (!pointer || !canvas) return undefined
+
+  const scale = Math.min(canvas.width / virtualWidth, canvas.height / virtualHeight)
+  return { x: pointer.x / scale, y: pointer.y / scale }
+}
+```
+
+If you set your own `virtualWidth` and `virtualHeight` when you call `setUiRenderer()`, use those values here.
+
+{% hint style="warning" %}
+**📔 Note**: This example is for desktop. The mobile app uses a different [virtual size](../2d-ui/onscreen-ui.md#default-virtual-size) by default, and places the UI inside the device's [safe area](../2d-ui/onscreen-ui.md#screen-inset-area), so the position would be off there.
+{% endhint %}

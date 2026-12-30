@@ -63,7 +63,7 @@ You can:
 
 - Ask players questions at specific moments during gameplay.
 - Collect 1 to 5 ratings and written comments.
-- Download responses as a CSV file from your World's Scene Storage.
+- Download the responses from your World's Scene Storage.
 
 ### What you need first
 
@@ -75,7 +75,7 @@ Scene Feedback stores answers on a server, so your scene needs a [Multiplayer Se
 2. Follow the README to install the module in your scene. You can also give the installation prompt to your AI coding agent.
 3. Choose a small set of questions that match your playtest goals.
 4. Decide when each question should appear.
-5. Download player responses as a CSV file. In Creator Hub, open **Manage**, then your World's **⋮** menu, then **View Storage**. Responses may be spread across several files for a while (newer saves that aren't merged yet, plus an older single file from earlier versions of the module). Download every file whose name starts with the same `scene-feedback-<number>`, and drop rows with duplicate `id`s.
+5. Download player responses as a CSV file. In Creator Hub, open **Manage**, then your World's **⋮** menu, then **View Storage**. Pick your scene if the World has several, go to the **Scene** tab, and click **CSV** at the bottom of the page. This downloads all the stored data of the scene in one file. Your responses are in the values whose key starts with `scene-feedback-<number>`. They may be spread across several keys, so read all the ones with the same number and drop rows with duplicate `id`s.
 
 The repository includes ready-to-use questions, examples, and guidance for choosing questions.
 
@@ -167,7 +167,7 @@ For example, if players cannot find where to start your game, make the Start but
 A few habits make RITE practical for a Decentraland scene:
 
 - **Fix small, fix fast.** Between rounds, only change what the last round clearly showed to be a problem. If a fix needs a new mechanic or a redesign, note it for later and keep the round-to-round changes small enough to ship in a day.
-- **Use a World for testing.** Publish your test builds to a [World](../publishing/publishing-options.md) rather than to your live LAND or your main World. Players always land on a known build, and you can republish between rounds without touching a published game.
+- **Use a World for testing.** Publish your test builds to a [World](../projects/kinds-of-project.md) rather than to your live LAND or your main World. Players always land on a known build, and you can republish between rounds without touching a published game.
 - **Keep your Scene Feedback questions the same across rounds.** If you change the wording of a question, you can't compare the ratings from one round to the next. Add questions if you need to, but don't rewrite the ones you're tracking.
 - **Decide what counts as "clear".** A problem is clear when you saw it happen, you can say what the player expected instead, and you know what to change. If only one player hit it and you're not sure why, leave it for the next round and see whether it happens again.
 - **Log every round.** Keep a short note per round: which build, who played, what you saw, what you changed. By the third round this log tells you whether a change actually worked.

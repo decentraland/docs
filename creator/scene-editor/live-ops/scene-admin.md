@@ -20,15 +20,17 @@ When a scene admin visits your scene, they see a special admin panel on the top-
 
 To assign admins, you need to add the **Admin Tools** smart item to your scene.
 
-![ ](../../images/editor/admin/admin-smart-item.webp)
+![The Admin Tools smart item, a pink cube with the letter A and a lightning icon.](../../images/editor/admin/admin-smart-item.webp)
 
 {% hint style="warning" %}
-**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.33.0 or later in your scene. With an older SDK, the scene fails to build after you add it. Update your scene to use the latest dependencies.
+**📔 Note**: The Admin Tools smart item needs `@dcl/sdk` 7.35.1 or later in your scene. If your scene has an older SDK, the Creator Hub doesn't add the item and shows a **Dependency Update Required** message instead. Click **Update SDK**, then add Admin Tools again. You can also update ahead of time with **Update** on the "New dependencies version detected" notice.
 
 <img src="../../images/editor/admin/update-dependencies.webp" alt=" " data-size="original">
 {% endhint %}
 
 Admin Tools is a script: its settings appear as groups of fields in the item's Script component. You can also change how the admin panel looks, see [Customize the admin panel](#customize-the-admin-panel).
+
+![The Script panel of Admin Tools, with Admin Permissions set to PUBLIC and the groups Authorized Admin Users, Moderation Control, Text Announcement Control, Video Control and Smart Items Control.](../../images/editor/admin/admin-tools-panel.webp)
 
 While you're developing the scene and trying it locally, you are always an admin. Once the scene is published, anyone with publish permissions to the scene is also automatically an admin. This includes:
 
@@ -80,13 +82,13 @@ async function onPlayerSpawn() {
 
 One of the most common actions for admins to do is to play videos. The admin panel includes a video player section where they can control anything related to videos.
 
-To enable this, you need to add a **Video Player** smart item to your scene and link it to the Admin Tools smart item.
+To enable this, you need to add a **Video Screen** smart item to your scene and link it to the Admin Tools smart item.
 
-1.  Add a **Video Player** smart item to your scene
+1.  Add a **Video Screen** smart item to your scene
 
-    ![ ](../../images/editor/admin/video-player-item.webp)
+    ![The Video Screen smart item, a white screen with a lightning icon.](../../images/editor/admin/video-player-item.webp)
 
-    See [Video Screen](../interactivity/video-screen.md) for more details on how you can configure the default media source and other settings of the Video Player smart item. Most of these configurations can be overriden by the admin once the scene is running.
+    See [Video Screen](../../sdk7/media/video-playing.md) for more details on how you can configure the default media source and other settings of the Video Screen smart item. Most of these configurations can be overriden by the admin once the scene is running.
 
     {% hint style="warning" %}
     **📔 Note**: An admin can only manage videos that play on the Video Screen smart item, not on screens added via SDK code.
@@ -94,9 +96,9 @@ To enable this, you need to add a **Video Player** smart item to your scene and 
     You can include as many video screens as you want. In general, avoid having more than one different video playing at the same time, as that hurts performance a lot.
     {% endhint %}
 
-2.  Open the Admin Tools smart item and expand the **Video Control** group. Make sure **Is Enabled** is checked. Under **Video Players**, click **Add**, pick the screen in the **Entity** field (it only lists Video Player items) and give it a **Custom Name** to display on the admin panel. You can add as many screens as you want, each screen is controlled independently.
+2.  Open the Admin Tools smart item and expand the **Video Control** group. Make sure **Is Enabled** is checked. Under **Video Players**, click **Add**, pick the screen in the **Entity** field (it only lists Video Screen items) and give it a **Custom Name** to display on the admin panel. You can add as many screens as you want, each screen is controlled independently.
 
-    <img src="../../images/editor/admin/multi-video-setup.webp" alt="Scene name" width="300"/>
+    <img src="../../images/editor/admin/multi-video-setup.webp" alt="The Admin Tools settings with the Video Control group open: Is Enabled is checked, and two video players are listed with an entity and a custom name each." width="300"/>
 
 Once the above is configured, admin users in your scene can open the admin panel and select the video tab (via the icon tabs at the top) to control these video screens.
 
@@ -105,7 +107,7 @@ Once the above is configured, admin users in your scene can open the admin panel
 If your scene has multiple independent video screens, the **Screen** dropdown lets you pick which video screen to control. The list displays the names you gave to each video screen on the Admin Tools smart item configuration.
 
 {% hint style="info" %}
-**💡 Tip**: To show the same video on multiple screens that can be controlled as one, see [Multiple Video Screens](../interactivity/video-screen.md#multiple-video-screens).
+**💡 Tip**: To show the same video on multiple screens that can be controlled as one, see [Multiple Video Screens](../../sdk7/media/video-playing.md#show-the-same-video-on-several-screens).
 {% endhint %}
 
 ## Media Sources
@@ -117,7 +119,7 @@ A segmented control at the top of the video section lets you switch between thre
   <img src="../../images/editor/admin/video-from-url.webp" alt="Scene name" width="300"/>
 
   {% hint style="warning" %}
-  **📔 Note**: Not any video URL will work. Videos from some sites have strict policies about their content and will block access to them from Decentraland. See [Streaming from other sources](../interactivity/video-screen.md#streaming-from-other-sources) for more information on what you can and can't play in Decentraland.
+  **📔 Note**: Not any video URL will work. Videos from some sites have strict policies about their content and will block access to them from Decentraland. See [Streaming from other sources](../../sdk7/media/video-playing.md#stream-from-a-url) for more information on what you can and can't play in Decentraland.
   {% endhint %}
 
 - **DCL Cast**: Use Decentraland's free streaming web app to easily share your camera or screen with other players in the scene, no need to set up streaming software. Presentation controls (Previous, Next, Play video, Stop) are shown inline when a presentation is active.

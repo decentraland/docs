@@ -23,7 +23,7 @@ The default Decentraland explorer UI includes a chat widget, a map, and other el
 See [UX guidelines](../design-experience/ux-ui-guide.md) for tips on how to design the look and feel of your UI.
 
 {% hint style="info" %}
-**📱 Designing for mobile**: Devices reserve screen space for the notch, status bar, home indicator and rounded corners, and the client draws its own controls over part of the canvas. You don't measure either — pick the area your UI is placed in with [`screenInset`](#screen-inset-area) below. It defaults to the device safe area, so hardware margins are avoided with no work on your side. Before publishing, review the [Mobile safe area](../../build-for-mobile/develop/safe-area.md) and the [UI best practices for mobile](../../build-for-mobile/develop/ui-best-practices.md).
+**📱 Designing for mobile**: Devices reserve screen space for the notch, status bar, home indicator and rounded corners, and the client draws its own controls over part of the canvas. You don't measure either — pick the area your UI is placed in with [`screenInset`](#screen-inset-area) below. It defaults to the device safe area, so hardware margins are avoided with no work on your side. Before publishing, review [Fit every screen](../../build-for-mobile/develop/safe-area.md).
 {% endhint %}
 
 When the player clicks the _close UI_ button, on the bottom-right corner of the screen, all UI elements are hidden.
@@ -288,7 +288,7 @@ The captures below are the same scene on the same phone, rendered three times wi
 <figure><img src="../../.gitbook/assets/screeninset-interactable.webp" alt="Scene UI inset to the area the client reports as free of its own HUD"><figcaption><p><code>screenInset: 'interactable'</code> — the UI is placed inside the rectangle the client designates for scene UI. On mobile client <code>1.12.1</code>, captured here, that excludes the left-hand column (profile, chat, joystick); the action buttons on the bottom right are drawn over the area by design.</p></figcaption></figure>
 
 {% hint style="info" %}
-**💡 Tip**: `'interactable'` gives you the area each explorer designates for scene UI. That is deliberately not the same as "every client control is outside it" — as the third capture shows, the mobile action buttons are drawn over the area on purpose. Anything you place under them is still reachable to you but competes for the same taps, so keep the [crowded corners](../../build-for-mobile/develop/safe-area.md#where-the-client-controls-live) in mind, and check the platforms you target: what the area covers is each explorer's call and can change between versions.
+**💡 Tip**: `'interactable'` gives you the area each explorer designates for scene UI. That is deliberately not the same as "every client control is outside it": as the third capture shows, the mobile action buttons are drawn over the area on purpose. Taps there go to those buttons, not to your UI, so keep the [crowded corners](../../build-for-mobile/develop/safe-area.md#where-the-client-controls-live) in mind, and check the platforms you target: what the area covers is each explorer's call and can change between versions.
 {% endhint %}
 
 Each renderer honors its own `screenInset`, so the main UI and any UI added with `addUiRenderer()` can use different areas at the same time. Unlike the virtual size, this value is never shared between renderers.

@@ -17,9 +17,18 @@ There are different types of supported materials:
 - PBR (Physically Based Rendering): The most common kind of material in Decentraland. It supports plain colors or textures, and different properties like metallic, emissive, transparency, etc. Read more about [PBR](https://en.wikipedia.org/wiki/Physically_based_rendering).
 - Basic materials: They don't respond to lights and shadows, which makes them ideal for displaying billboard images.
 
-## Use the Scene Editor in Creator Hub
+## In the Scene Editor
 
 The easiest way to give an entity a Material is to use the Scene Editor. You can add a **Material** component to your entity and then configure all of the available fields on the Scene Editor UI. See [Add Components](../../scene-editor/build/components.md#add-components).
+
+<img src="../../images/editor/material-component.webp" alt="The Material component of type Pbr, with Metallic, Roughness, Color and Color Alpha fields, and collapsed groups for Texture, Intensity, Transparency, Emissive and Bump Texture." width="400">
+
+Some of the settings behave in a way that isn't obvious from the field name:
+
+* **Color Alpha**: the opacity of the main **Color**, from 0 to 1. It has no effect while **Transparency Mode** is **Opaque**.
+* **Alpha test**: the cutoff where a pixel becomes invisible. It only appears when **Transparency Mode** is **Alpha test** or **Alpha test & blend**, since those are the only modes that use it.
+* **None**: color dropdowns offer a **None** entry that clears the color, and the texture **Type** dropdown offers **None** to remove a texture.
+* **UI textures**: a material that your code gives a UI texture shows the texture **Type** **UiTexture** and its **UI canvas entity**, read only. Saving keeps the texture as it is. Likewise, a **Mesh Renderer** that uses a mesh from a glTF model shows the **Gltf** shape, with its **Path** and **Mesh name** read only.
 
 ## Add a material
 
@@ -190,7 +199,7 @@ Material.setPbrMaterial(myEntity, {
 
 Use this feature to cover a large surface with a tiled pattern. For example, repeat the following image:
 
-![](../../images/editor/tiles.webp)
+![](../../images/editor/tiles.webp)
 
 ```ts
 Material.setPbrMaterial(myEntity, {
@@ -202,7 +211,7 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-![](../../images/editor/tiles-in-scene.webp)
+![](../../images/editor/tiles-in-scene.webp)
 
 In the example below, the texture uses a _mirror_ wrap mode, and each repetition of the texture takes only 1/4 of the surface. This means that we'll see 4 copies of the image, mirrored against each other on both axis.
 
@@ -368,7 +377,7 @@ Use a separate image file for the normal map, even if it looks identical to the 
 **📔 Note**: Normal maps set via `bumpTexture` are not rendered on the mobile app.
 {% endhint %}
 
-![](../../images/editor/wood-bump.webp)
+![](../../images/editor/wood-bump.webp)
 
 The `emissiveTexture` can accentuate glow on certain parts of a material, to achieve very interesting effects.
 
@@ -376,7 +385,7 @@ The `emissiveTexture` can accentuate glow on certain parts of a material, to ach
 
 Another alternative for changing a texture's scale or alignment is to configure _uv_ properties on the [MeshRenderer component](../3d-essentials/shape-components.md).
 
-You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces.
+You set _u_ and _v_ coordinates on the 2D image of the texture to correspond to the vertices of the shape. The more vertices the entity has, the more _uv_ coordinates need to be defined on the texture, a plane for example needs to have 8 _uv_ points defined, 4 for each of its two faces. For each face, list the corners in this order, as seen by someone looking at that face: bottom-left, top-left, top-right, bottom-right.
 
 ```ts
 const meshEntity = engine.addEntity()
@@ -386,25 +395,21 @@ Transform.create(meshEntity, {
 MeshRenderer.setPlane(
 	meshEntity,
 	[
+		// Front face
+		0, 0.75, // bottom-left corner
+		0, 1, // top-left corner
+		0.25, 1, // top-right corner
+		0.25, 0.75, // bottom-right corner
+
+		// Back face
 		0, 0.75,
-
-		0.25, 0.75,
-
-		0.25, 1,
-
 		0, 1,
-
-		0, 0.75,
-
-		0.25, 0.75,
-
 		0.25, 1,
-
-		0, 1,
+		0.25, 0.75,
 	]
 )
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/wood.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -419,9 +424,9 @@ const meshEntity = engine.addEntity()
 Transform.create(meshEntity, {
 	position: Vector3.create(4, 1, 4),
 })
-MeshRenderer.setBox(meshEntity, setUVs(3, 3))
+MeshRenderer.setPlane(meshEntity, setUVs(3, 3))
 
-Material.setPbrMaterial(myEntity, {
+Material.setPbrMaterial(meshEntity, {
 	texture: Material.Texture.Common({
 		src: 'materials/atlas.png',
 		wrapMode: TextureWrapMode.TWM_REPEAT,
@@ -430,36 +435,22 @@ Material.setPbrMaterial(myEntity, {
 
 function setUVs(rows: number, cols: number) {
 	return [
-		// North side of unrortated plane
-		0, //lower-left corner
-		0,
+		// Front face
+		0, 0, // bottom-left corner
+		0, rows, // top-left corner
+		cols, rows, // top-right corner
+		cols, 0, // bottom-right corner
 
-		cols, //lower-right corner
-		0,
-
-		cols, //upper-right corner
-		rows,
-
-		0, //upper left-corner
-		rows,
-
-		// South side of unrortated plane
-		cols, // lower-right corner
-		0,
-
-		0, // lower-left corner
-		0,
-
-		0, // upper-left corner
-		rows,
-
-		cols, // upper-right corner
-		rows,
+		// Back face
+		0, 0,
+		0, rows,
+		cols, rows,
+		cols, 0,
 	]
 }
 ```
 
-For setting the UVs for a `box` mesh shape, the same structure applies. Each of the 6 faces of the cube takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array.
+A `box` mesh shape needs more values: each of its 6 faces takes 4 pairs of coordinates, one for each corner. All of these 48 values are listed as a single array, so you can't reuse the array of a plane. Don't assume that every face lists its corners in the same order as a plane: check each face in a preview.
 
 {% hint style="warning" %}
 **📔 Note**: Uv properties are currently only available on `plane` and on `box` shapes. Also, _uv_ values affect all the texture layers equally, since they are set on the _shape_.
@@ -514,7 +505,7 @@ Material.setPbrMaterial(myEntity, {
 })
 ```
 
-![](../../images/avatarTexture.webp)
+![](../../images/avatarTexture.webp)
 
 You can fetch the portrait of any Decentraland player, even if they're not currently connected, and even if they don't have a claimed Decentraland name.
 
@@ -538,7 +529,7 @@ Material.setPbrMaterial(meshEntity, {
 
 If a material uses a .png texture that includes transparency, it will be opaque by default, but you can activate its transparency by setting the `transparencyMode` to `MaterialTransparencyMode.MTM_ALPHA_BLEND`.
 
-![](../../images/editor/transparent-image.webp)
+![](../../images/editor/transparent-image.webp)
 
 ```typescript
 Material.setPbrMaterial(floor, {
@@ -582,7 +573,7 @@ When using an [unlit material](materials.md#unlit-materials), you can add an `al
 **📔 Note**: Paint the mask white where the material should show and black where it should disappear. The client reads the brightness of the mask's color channels, not its alpha channel, so any channel at full value counts as opaque: a pure red mask is opaque too. Don't reuse your color texture as its own mask, or every dark pixel in it turns transparent and eats your outlines and shading.
 {% endhint %}
 
-![](../../images/circular-video-screen.webp)
+![](../../images/circular-video-screen.webp)
 
 ```ts
 // Cut a screen down to a circle with a mask image

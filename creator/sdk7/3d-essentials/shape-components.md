@@ -10,11 +10,13 @@ Three dimensional scenes in Decentraland are based on the [Entity-Component](htt
 
 The rendered shape of an entity is determined by what component it uses.
 
-![](../../images/media/ecs-simple-components-new.webp)
+![An entity called MyEntity with id 1023 and two components: a Transform with position 5, 1, 5, scale 1, 1, 1 and no rotation, and a MeshRenderer with a sphere shape.](../../images/media/ecs-simple-components-new.webp)
 
 ## Use the Scene Editor in Creator Hub
 
 The easiest way to give an entity a shape is to use the Scene Editor. You can add a **Mesh Renderer** component to provide a primitive shape, or a **GLTF** component to reference a 3D model from a file. See [Add Components](../../scene-editor/build/components.md#add-components).
+
+<img src="../../images/editor/mesh-renderer-component.webp" alt="The Mesh Renderer component with its Shape list open: Box, Sphere, Cylinder and Plane." width="400">
 
 ## Primitive shapes
 
@@ -229,7 +231,11 @@ MeshRenderer.setBox(child)
 {% hint style="warning" %}
 **📔 Note**: If an entity has its own `VisibilityComponent`, this overrides any configuration from parents. 
 
-If an entity doesn't have its own `VisibilityComponent`, then its visibility is determned by its nearest parent with a `VisibilityComponent` and `propagateToChildren` set to _true_.
+If an entity doesn't have its own `VisibilityComponent`, then its visibility is determined by its nearest parent with a `VisibilityComponent` and `propagateToChildren` set to _true_.
+{% endhint %}
+
+{% hint style="warning" %}
+**📔 Note**: The mobile app ignores `propagateToChildren`. To hide a whole tree of entities for mobile players too, add a `VisibilityComponent` to each child.
 {% endhint %}
 
 

@@ -16,6 +16,8 @@ The Creator Hub has a built-in form to report a problem without leaving the app.
 4. Leave **Include app logs** ticked to attach the Creator Hub's recent log. The log includes your wallet address and scene names, so untick it if you'd rather not share them.
 5. Click **Send**.
 
+<img src="../../images/editor/report-issue.webp" alt="The Report an issue form, with a description field, an optional contact field and the Include app logs checkbox." width="400">
+
 If you're offline, the Creator Hub saves your report and sends it as soon as you're back online.
 
 ## Before you report a bug

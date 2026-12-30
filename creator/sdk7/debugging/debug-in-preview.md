@@ -13,7 +13,7 @@ If the scene can't be compiled, you'll just see the empty ground, with nothing r
 3. If you ran the scene using the Creator Hub, check the window with the console output of the scene. If you ran the scene using the CLI, check the output of the command line where you ran `npm run start`
 
 {% hint style="info" %}
-**💡 Tip**: Before you publish your scene to the production environment, you can publish it to a [Decentraland World](../publishing/publishing-options.md#decentraland-worlds) to try it in a context that is a lot closer to production.
+**💡 Tip**: Before you publish your scene to the production environment, you can publish it to a [Decentraland World](../projects/kinds-of-project.md#decentraland-worlds) to try it in a context that is a lot closer to production.
 {% endhint %}
 
 ## Use the console
@@ -39,7 +39,7 @@ This opens a panel on the lower-right corner with information about the renderer
 The **CURRENT SCENE** tab includes information about the scene you're currently standing on. This includes:
 
 - The number of parcels in the scene
-- The maximum height you're allowed to build at (330 meters for every scene)
+- The maximum height you're allowed to build at (the preview always uses 330 meters, the limit for Worlds. In Genesis City the limit is lower, see [scene limitations](../optimizing/scene-limitations.md#height))
 
 You can also check the **Show Scene Bounds** option to see red walls around the scene, which mark the boundaries of the scene.
 
@@ -132,7 +132,7 @@ Interact with the scene on one window, then switch to the other to see that the 
 
 Using the Creator Hub, turn on **Multi-Instance Preview** in the **Desktop Client** submenu of **Play Options**, then click the **Play** button a second time to open a second Decentraland explorer window. You must connect on both windows with different addresses. The same sessions will remain open as the scene reloads. You may need to log out and log in again to the second window to select a different account.
 
-![](../../images/editor/preview-button.webp)
+![The Play button, with an arrow beside it that opens the play options.](../../images/editor/preview-button.webp)
 
 Both players will see each other, and can interact with each other. If the scene has any multiplayer logic, it will work as expected and get synced between the two players.
 

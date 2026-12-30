@@ -16,6 +16,8 @@ You can view all of this data from a web UI, and you can also **change it direct
 
 You can open the storage UI directly at [decentraland.org/storage](https://decentraland.org/storage).
 
+Sign in with your wallet, then choose a location: pick it from the **Worlds**, **My scenes**, **LAND** or **Shared** tabs, or type a World name or LAND coordinates and click **Open**. If a World has several scenes, you then pick one of them, because each scene has its own data.
+
 For a World, you can also reach it from the Creator Hub:
 
 1. Open the **Manage** page of the Creator Hub, on the **Worlds** tab.
@@ -24,7 +26,7 @@ For a World, you can also reach it from the Creator Hub:
 
 <img src="../../images/editor/view-storage.webp" alt="View Storage option in the Creator Hub" width="400"/>
 
-The storage UI shows a list of all the Worlds and LAND locations where you have published scenes, or have operator permissions. Open a scene to see its data, organized into three tabs: **Scene**, **Player**, and **Environment**.
+A scene's data is organized into three tabs: **Scene**, **Players**, and **Environment**.
 
 {% hint style="info" %}
 **💡 Tip**: This data only exists for scenes that use a Multiplayer Server and that store data via the `Storage` API. See [Multiplayer Server](../../sdk7/networking/authoritative-servers.md) to learn how to set that up.
@@ -36,15 +38,25 @@ The **Scene** tab lists all the stored variables that are shared across all play
 
 <img src="../../images/scene-data.webp" alt="Scene data tab"/>
 
-Values on this list update live as players interact with your scene. You can also edit or remove any of these variables by clicking the pencil or trash icon. Changes are picked up by the running scene, so this is a handy way to tweak live values, like resetting a leaderboard, without republishing.
+From this tab you can:
+
+- **Edit a value**: click **Edit** next to it, change the JSON value, then click **Save** and confirm.
+- **Add a value**: click **Set key**.
+- **Delete values**: tick them, then click **Delete selected**. This can't be undone.
+
+The list shows the values from when you opened the page. Reload it to see what players changed since then. Your changes are picked up by the running scene, so this is a handy way to tweak live values, like resetting a leaderboard, without republishing.
 
 ## Player data
 
-The **Player** tab lists all the players that have any data stored on your server. You can search for a player by wallet address or name, and then see all of their associated data.
+The **Players** tab lists the wallet addresses of all the players that have any data stored on your server. Click an address to see that player's data, or paste one in **Player address** and click **Open player**. You can't search by player name.
 
-As with scene data, you can edit or remove any value by clicking the pencil or trash icon.
+You can edit, add and delete values the same way as with scene data.
 
 This is especially useful for support: if a particular player reports an issue in your scene, you can look them up and inspect their stored data to understand their situation. If they ended up wedged in a bad state, for example with contradicting data from an older version of your scene, you can edit or clear their records to restore them to a stable state, without redeploying anything.
+
+## Download the data
+
+At the bottom of the **Scene** and **Players** tabs, click **JSON** or **CSV** to download all the scene and player data in one file. Use it to make a backup, or to go through the data in a spreadsheet. Environment variables aren't included.
 
 ## Environment variables
 
@@ -52,7 +64,7 @@ The **Environment** tab lists all the environment variables defined for your sce
 
 <img src="../../images/environment-variables.webp" alt="Environment variables tab"/>
 
-From this tab you can add new variables, or overwrite and delete existing ones using the pencil or trash icon. Note that you can't _read_ the current value of a variable, this is intentional, to protect sensitive data. You can only replace or delete it.
+From this tab you can add a variable with **Set variable**, overwrite one with **Replace**, or tick variables and click **Delete selected**. Note that you can't _read_ the current value of a variable, this is intentional, to protect sensitive data. You can only replace or delete it.
 
 Environment variables are also great for feature flags or game parameters, like a match duration or a maximum player count, that you may want to adjust on the live scene without republishing.
 

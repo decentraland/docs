@@ -1,15 +1,101 @@
 ---
-description: Hide avatars, hide nametags, or disable passports for players inside a region of your scene
+description: >-
+  Hide avatars or nametags, disable passports, or force a camera mode for
+  players inside a region of your scene.
 ---
 
-# Avatar Modifier Areas
+# Modifier Areas
+
+Modifier areas are invisible regions that change how players experience part of your scene. There are two types:
+
+- **Avatar Modifier Area**: Changes how avatars behave or appear for players inside the region, for example hiding avatars or disabling passport popups.
+- **Camera Modifier Area**: Forces the player's camera into first person or third person while they are inside the region.
+
+Both types revert to normal behavior when the player walks out.
+
+## In the Scene Editor
+
+### Adding a modifier area
+
+You can add a modifier area in two ways:
+
+**From the asset catalog:** Open the asset catalog and search for **Avatar Modifier Area** or **Camera Modifier Area** under the **Utils** category. Drag it into the scene. The item appears as a translucent placeholder cube that is only visible in the editor, not in the running scene.
+
+![The Avatar Modifier Area and Camera Modifier Area smart items in the asset catalog.](../../../images/editor/modifier-area-items.webp)
+
+**From the components menu:** Select any existing entity, click **+ Add Component** at the top of the properties panel, and choose **Avatar Modifier Area** or **Camera Modifier Area** from the list. See [Add components](../../../scene-editor/build/components.md#add-components) for more details.
+
+![The Add Component button at the top of the properties panel, with its menu open and components listed under 3D Content and Interaction.](../../../images/editor/add-component.webp)
+
+### Sizing the area
+
+The size of a modifier area is controlled by the entity's **Transform scale**. If you scale the entity to 4 x 3 x 4, the modifier region becomes a 4 x 3 x 4 meter box centered on the entity's position. Use the scale gizmo or type exact values in the Transform component to set the size you need.
+
+{% hint style="warning" %}
+**Note:** There is no separate "Area" field in the editor panel. The editor keeps the internal area property in sync with the entity's scale automatically, so resizing the entity is all you need to do.
+{% endhint %}
+
+### Avatar Modifier Area
+
+The Avatar Modifier Area panel has two settings:
+
+![The Avatar Modifier Area component, with Hide Avatars selected under Modifiers and an Add Player ID button under Exclude Player IDs.](../../../images/editor/avatar-modifier-area-component.webp)
+
+#### Modifiers
+
+A multi-select dropdown with the following options:
+
+- **Hide Avatars**: Avatars inside the area become invisible. Players inside cannot see each other, but players outside the area still see them normally.
+- **Disable Passports**: Clicking on a player's avatar inside the area no longer opens their profile popup.
+
+You can select one or both modifiers on the same area. To hide only the nametags, use [code](#hide-nametags). When you add the component, **Hide Avatars** is selected by default. Click the **x** on a modifier to remove it.
+
+#### Exclude Player IDs
+
+A list of wallet addresses that are not affected by the modifiers. Players whose address is in this list behave normally even while inside the area.
+
+Click **Add Player ID** to add an entry, then paste the wallet address. To remove one, click the three-dot menu next to it and select **Remove Player ID**.
+
+This is useful for events where you want to hide audience avatars on a stage but keep the performers visible.
+
+{% hint style="warning" %}
+**Note:** Make sure wallet addresses are lowercase. The modifier area uses exact string matching.
+{% endhint %}
+
+#### Use cases
+
+- **Privacy zones**: Hide avatars in a backstage or changing area.
+- **Clean stages**: Hide audience avatars on a stage so only performers (listed in Exclude Player IDs) are visible.
+- **Game arenas**: Disable passports in a combat area so players don't accidentally open profiles during gameplay.
+
+### Camera Modifier Area
+
+The Camera Modifier Area panel has one setting:
+
+![The Camera Modifier Area component, with Camera Mode set to First Person.](../../../images/editor/camera-modifier-area-component.webp)
+
+#### Camera Mode
+
+A dropdown with two options:
+
+- **First Person**: Forces the player into first-person view while inside the area.
+- **Third Person**: Forces the player into third-person view while inside the area.
+
+The default is **First Person**. When a player leaves the area, their previous camera mode is restored.
+
+{% hint style="info" %}
+**Tip:** Cinematic camera mode is not available here. To control the camera beyond first/third person switching, use a [Virtual Camera](../../3d-essentials/camera.md#using-virtual-cameras) with code.
+{% endhint %}
+
+#### Use cases
+
+- **Narrow corridors or puzzle rooms**: Force first person for precise clicking on small objects.
+- **Scenic overlooks**: Force third person so players can see their avatar against the backdrop.
+- **Tutorial zones**: Ensure all players use the same camera mode during a guided experience.
+
+## In code
 
 Avatars behave and look consistently throughout Decentraland as they walk across scenes. However, you can add an `AvatarModifierArea` to a region of your scene to affect how player avatars behave when they enter that area.
-
-{% hint style="danger" %}
-**❗Warning**\
-Please limit the amount of `AvatarModifierAreas` you use in your scene to just a couple. If you use too many of them, it may have a significant impact on performance.
-{% endhint %}
 
 ### Placing Avatar Modifier Areas
 
@@ -49,7 +135,7 @@ The effects of an `AvatarModifierArea` are calculated locally for each player. Y
 If the area hides avatars, then the players that don't have the area in their local version of the scene will see all avatars normally, even those that experience themselves as hidden. Players that do have the area will experience themselves and all other avatars as affected by the area when they enter it.
 
 {% hint style="warning" %}
-**📔 Note**: Avatar modifier areas are affected by the _position_ and _rotation_ of the Transform component of their host entity, but they're not affected by the _scale_.
+**📔 Note**: Avatar modifier areas are affected by the _position_ and _rotation_ of the Transform component of their host entity, but they're not affected by the _scale_: set the size with the `area` property. The Scene Editor keeps both in sync for you.
 {% endhint %}
 
 {% hint style="warning" %}
@@ -206,6 +292,10 @@ AvatarModifierArea.create(entity, {
 ```
 {% endhint %}
 
+### Camera mode areas
+
+To force first or third person in a region from code, use the `CameraModeArea` component. See [1st and 3rd person camera modes](../../3d-essentials/camera.md#1st-and-3rd-person-camera-modes).
+
 ### Overlapping areas and runtime changes
 
 Each avatar carries one on/off flag per effect, not a count of the areas they're standing in. Every area writes that same flag, and the last write wins. Two consequences catch people out:
@@ -277,4 +367,12 @@ To activate the effects of the modifier area, the player's head or torso must en
 
 {% hint style="info" %}
 **💡 Tip**: For working examples, see the [`9,99-modifier-areas`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/9,99-modifier-areas) test scene, which combines `AvatarModifierArea` with runtime-mutated `excludeIds`, and [`10,99-avatar-modifier-hide-nametags`](https://github.com/decentraland/sdk7-test-scenes/tree/main/scenes/10,99-avatar-modifier-hide-nametags), which isolates the `AMT_HIDE_NAMETAGS` modifier.
+{% endhint %}
+
+## Combining modifier areas
+
+You can place both types of modifier area on the same entity, and an avatar modifier area and a camera modifier area that overlap don't affect each other. If two avatar modifier areas overlap, the last one to act on an avatar wins. See [Overlapping areas and runtime changes](#overlapping-areas-and-runtime-changes).
+
+{% hint style="warning" %}
+**Note:** Limit the number of modifier areas in your scene to just a couple. Using too many can have a significant impact on performance.
 {% endhint %}

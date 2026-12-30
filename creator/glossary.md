@@ -51,5 +51,5 @@ Do not use these. If a tutorial or an AI assistant recommends one of them, it is
 | --- | --- | --- |
 | **Web Editor** | A browser-based scene editor | The [Creator Hub](https://decentraland.org/download/creator-hub) |
 | **Decentraland Editor** | A Visual Studio Code extension for building scenes | The [Creator Hub](https://decentraland.org/download/creator-hub) |
-| **SDK6** | The previous version of the SDK. SDK6 code does not run on current Decentraland | [SDK7](sdk7/getting-started/sdk-101.md); to port an old scene, see [Migrate Legacy SDK6 Scenes](sdk7/other/migrate-legacy-sdk6-scenes.md) |
+| **SDK6** | The previous version of the SDK. SDK6 code does not run on current Decentraland | [SDK7](sdk7/getting-started/sdk-101.md); to port an old scene, see [Migrate Legacy SDK6 Scenes](scene-editor/get-started/migrate-from-web.md#migrate-from-sdk6) |
 | **dclcontext folder** | Downloaded AI context files inside scene projects | The [SDK Skills](sdk7/getting-started/vibe-coding.md) |

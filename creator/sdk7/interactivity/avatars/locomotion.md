@@ -6,13 +6,27 @@ description: Change the player's speed and jump height, or restrict how they can
 
 You can change how the player's avatar moves while inside your scene. Use the `AvatarLocomotionSettings` component to tune speeds and jump heights, and the `InputModifier` component to freeze the player or block specific kinds of movement. Both components go on `engine.PlayerEntity`, and both only take effect while the player is inside your scene's bounds.
 
+## In the Scene Editor
+
+Select the **Player** entity in the entity tree, click **+ Add Component** at the top of the properties panel, and choose **Locomotion Settings** or **Input Modifier**. They apply to every visitor while they are inside your scene.
+
+**Locomotion Settings** has fields for walking, jogging and running speed, jump heights, gliding, and the wait after a hard landing. An empty field shows Decentraland's default in grey and keeps it. A negative value counts as 0. See [Locomotion Settings](#locomotion-settings) for what each setting does.
+
+**Input Modifier** has a **Freeze the player** checkbox: no key moves the avatar, but the player can still turn the camera. To block only some movements, tick them under **Block**: **Walk**, **Jog**, **Run**, **Jump**, **Double jump**, **Glide** and **Emotes**.
+
+<img src="../../../images/editor/player-locomotion.webp" alt="The properties of the Player entity, with the Locomotion Settings and Input Modifier components." width="400">
+
+{% hint style="warning" %}
+**📔 Note**: If your scene also has a **Locomotion Settings** or **Restrict Actions** smart item, the panel warns you. The smart item sets the same component when the scene starts, and its values replace the ones in the panel.
+{% endhint %}
+
+You can also drag the **Locomotion Settings** smart item into your scene and move its sliders. See [Locomotion settings](../../../scene-editor/interactivity/smart-items.md#locomotion-settings).
+
+![The Locomotion Settings and Restrict Actions smart items in the asset catalog.](../../../images/editor/locomotion-items.webp)
+
 ## Locomotion Settings
 
 You can affect the player's locomotion, like their running speed, jump height, and more. This can be altered dynamically, for example to allow a player to collect a temporary speed boost by interacting with an item, or to disable the player's ability to jump for a short period of time.
-
-{% hint style="info" %}
-**💡 Tip**: You can set these values without writing code. Drag the **Locomotion Settings** smart item into your scene in the [Scene Editor in Creator Hub](../../../scene-editor/get-started/about-editor.md) and move its sliders. See [Locomotion settings](../../../scene-editor/interactivity/smart-items.md#locomotion-settings).
-{% endhint %}
 
 To do this, add an `AvatarLocomotionSettings` component to the `engine.PlayerEntity`.
 

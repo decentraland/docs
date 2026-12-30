@@ -16,7 +16,7 @@ There are separate collision layers for interacting with either the player's phy
 **📔 Note**: Colliders don't affect how other entities interact with each other, entities can always overlap. Collision settings only affect how the entity interacts with the player's avatar and button events. Decentraland doesn't have a native physics engine, so if you want entities to fall, crash or bounce, you must code this behavior into the scene, or import a library to handle that.
 {% endhint %}
 
-## Use the Scene Editor
+## In the Scene Editor
 
 The easiest way to manage an entity's colliders is to use the [Scene Editor](../../scene-editor/get-started/about-editor.md).
 
@@ -24,7 +24,16 @@ You can add a **Mesh Collider** component to your entity to assign a primitive s
 
 You can also configure the collision layers on a **GLTF** component to change the default [Collision layers](colliders.md#collision-layers) used on either the collider geometry or the visible geometry of the model. See [Add Components](../../scene-editor/build/components.md#add-components).
 
-![](../../images/editor/gltf-component.webp)
+![The GLTF component, with a path, the Visible Layer set to None and the Invisible Layer set to Physics and Pointer.](../../images/editor/gltf-component.webp)
+
+### Collisions of a 3D model
+
+The **GLTF** component has two collision layer fields. Hover the help icon next to each one for a reminder of what it costs.
+
+* **Invisible layer**: collisions for the model's invisible collider meshes, the ones with "collider" in their name. These are simple shapes made for collisions, so this is the cheap and recommended way to make a model solid or clickable.
+* **Visible layer**: collisions for the meshes you can see. Any value other than **None** copies the model's whole visible geometry to build the collider, which is expensive for performance. Keep it on **None** for detailed models, and give them a simpler collider instead.
+
+When the **Visible layer** is on and the model has more than 10,000 visible triangles, the component shows a warning with the model's triangle count. To fix it, set **Visible layer** to **None** and use a simpler collider mesh in the model, or add an [invisible wall](../../scene-editor/interactivity/smart-items.md#invisible-walls) as a child entity. See [Colliders on 3D models](#colliders-on-3d-models).
 
 ## Colliders on primitive shapes
 
@@ -189,11 +198,11 @@ To avoid the camera from going through walls, you must assign both the `Collider
 
 For example, on the Creator Hub, the following combination of settings will prevent the camera from going through walls:
 
-![](../../images/colliders-camera.webp)
+![A GLTF component with the Visible Layer set to None and the Invisible Layer set to Physics and Pointer.](../../images/colliders-camera.webp)
 
 Both the `ColliderLayer.CL_PHYSICS` and the `ColliderLayer.CL_POINTER` layers are assigned to the same invisible layer of the geometry of the entity. If they were both assigned to the visible layer, the result would be the same. This is the default behavior, both when adding an entity via the Creator Hub or via code.
 
-![](../../images/colliders-no-camera.webp)
+![A GLTF component with the Visible Layer set to Pointer and the Invisible Layer set to Physics.](../../images/colliders-no-camera.webp)
 
 In this second example, the camera can go through the wall, because the `ColliderLayer.CL_PHYSICS` layer is assigned to the invisible layer of the entity, and the `ColliderLayer.CL_POINTER` layer is assigned to the visible layer of the entity, even if both geometries have the same overall shape.
 

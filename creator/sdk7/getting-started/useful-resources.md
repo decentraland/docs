@@ -63,9 +63,11 @@ You can also use Generative AI tools to generate your own 3D models. Check out:
 **📔 Note**: Models must be in the supported `.gltf` or `.glb` formats, and must have a number of triangles, textures and materials that adhere to the [scene limitations](../optimizing/scene-limitations.md). If getting models from a third party site, pay attention to the license restrictions of the content you download.
 {% endhint %}
 
-## Blender MCP Server
+## AI Agents and Blender
 
-Use Blender MCP to connect an AI agent, such as Claude Code, to Blender. It can help create and edit GLTF/GLB models, materials, and textures from simple text prompts.
+An AI agent, such as Claude Code, can use Blender to create and edit GLTF/GLB models, materials, and textures from simple text prompts. You only need Blender installed: the agent can run it in the background. See [Create 3D models with Blender](vibe-coding.md#create-3d-models-with-blender).
+
+To have the agent work in your open Blender window instead, use the Blender MCP server.
 
 🔗 [blender.org/lab/mcp-server](https://www.blender.org/lab/mcp-server/)
 

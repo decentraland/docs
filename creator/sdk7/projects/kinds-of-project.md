@@ -1,22 +1,33 @@
 ---
-description: The available kinds of projects you can create in Decentraland.
+description: >-
+  Choose where your scene lives: on LAND in Genesis City, in your own World, or
+  with the player wherever they go. Learn how to get permission to publish.
 ---
 
-# Kinds of Project
+# LAND or World
 
-There are different types of content that you can make for Decentraland.
+You don't need to own anything to build a scene. To let others visit it, you need permission to publish to parcels of LAND or to a World.
 
-![](../../images/content-types.webp)
+![](../../images/content-types.webp)
 
-## Scenes
+| | LAND | World |
+| --- | --- | --- |
+| **Where it is** | At fixed coordinates in Genesis City, the shared map | Its own separate space, reached with a link |
+| **How players find it** | By link, by search, or by walking in from a neighboring scene | By link, or by search in Places |
+| **What you need** | LAND that you own, rent, or have permission to use | A Decentraland NAME or an ENS domain |
+| **Size** | The parcels you have, up to 100x100 | Up to 100x100 parcels, at no extra cost |
+| **Storage** | 15 MB per parcel, 300 MB at most | A budget that depends on what you own. See [World storage budget](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget) |
+| **Who can enter** | Anyone | Anyone, or only the players you allow |
 
-Decentraland scenes can either be hosted in Parcels in Genesis City or in WORLDs.
+If you only want to try things out, start with a World: it's the cheapest way to publish, and you can move the scene to LAND later.
 
-### Publish to LAND
+## LAND
+
+Genesis City is Decentraland's shared space: the large public map made up of LAND parcels.
 
 Scenes that are published to Parcels can be found at specific coordinates inside Decentraland's open world.
 
-These scenes are linked ot LAND ore Estate tokens. Each parcel takes up 16x16 meters. Multiple adjacent parcels can be used up by a single scene, these can be arranged into any shape, as long as the borders touch.
+These scenes are linked to LAND or Estate tokens. Each parcel takes up 16x16 meters. Multiple adjacent parcels can be used up by a single scene, these can be arranged into any shape, as long as the borders touch.
 
 LAND tokens can be bought in the [Marketplace](https://decentraland.org/marketplace/lands). There's a limited supply of them, covering the map of Genesis City.
 
@@ -24,46 +35,56 @@ Scenes published to LAND are easier to discover, as players may run into them wh
 
 Scenes published to LAND can use up to 15 MB of space per each parcel in the scene. The more parcels, the more room available. This is to prevent overloading the player's CPU, since players may be experiencing many nearby scenes at the same time. See [size limitations](../optimizing/scene-limitations.md).
 
-### Publish to WORLDs
+### How to get LAND
 
-Scenes published to a World must be accessed via a link.
+There are three ways to get permission to publish to LAND:
 
-These scenes are linked to NAME tokens. NAME tokens can be bought in the [Marketplace](https://decentraland.org/marketplace/names/claim). You can claim any name you want as long as it's not claimed yet. Alternatively, you can use an [ENS domain](https://ens.domains) to create a World.
+- **Rent LAND**: Purchase the right to deploy and keep your content on certain parcels for a fixed period of time. See [Rentals](https://docs.decentraland.org/player/marketplace/rentals/).
+- **Buy land**: Buy land parcels, and publish your content for as long as you wish. See [marketplace](https://docs.decentraland.org/player/marketplace/marketplace/).
+- **Get permissions from an owner**: Several land owners and districts manage large extensions of land and are willing to freely host content from others if it fits their theme and the kind of environment they want to create. Connect with them in the [Decentraland Discord server](https://dcl.gg/discord).
+
+### How LAND permissions work
+
+LAND tokens can manage permissions that allow the following different kinds of roles to deploy to a particular parcel or estate.
+
+- **LAND owner**: The person that owns the token in their Ethereum wallet. This user can always deploy, assign other roles, or transfer the token (unless the land is currently rented by someone else).
+- **LAND operator**: The operator is only able to deploy, as long as they hold this role. The operator's address is referenced by the token, without needing to own anything. The owner can assign and revoke operator permissions to any number of addresses. See [Give permissions](https://docs.decentraland.org/player/marketplace/land-manager/#give-permissions).
+
+When renting a land, the tenant who pays for the rent gets to chose a single address that will hold a **LAND Operator** role for the duration of the rent (this can be their own address, or someone else's). While the rent is active, none of the original holders of roles can interfere with the content on that LAND or transfer the token.
+
+## Decentraland Worlds
+
+Decentraland Worlds are your own personal 3D space in the Decentraland ecosystem, separate from Genesis City's public map of LAND parcels.
+
+A World can be kept private or shared with anyone with just a link. Able to host up to 100 concurrent users, you can use your World to:
+
+- Host events
+- Build new experiences
+- Share a portfolio of scenes
+- Test scenes before deploying them to Genesis City LAND
 
 Scenes published to a World can be up to 100x100 parcels, like any other scene. The same [size limitations](../optimizing/scene-limitations.md) per parcel apply as in scenes published to LAND parcels, but you can add more parcels to your scene without any cost.
 
 If it's a Multi-Scene WORLD, different Collaborators (addresses) can have publishing rights to specific parcels of the WORLD, defined by the World Owner (the address that claimed the World NAME). Also, access to a World can be **Public** or **Private**. More information in [Manage LANDs and Worlds](../../scene-editor/publish/manage-lands-and-worlds.md#manage-a-world).
 
-A World can be **Public** or **Private**
+### How to get a World
 
-#### Size Limits
+There are two ways to get a Decentraland World:
 
-The maximum file size you can upload to your World depends on whether you're using a Decentraland NAME or an ENS domain.
+- **Get a Decentraland NAME (recommended).**  
+  You can get your own Decentraland World by getting a [Decentraland NAME](https://builder.decentraland.org/names), which are NAME NFTs within the DCL ecosystem. A NAME costs 100 MANA and immediately gives you a World with that name. You can [buy a new NAME](https://decentraland.org/shop/items?category=names) as long as it's not claimed yet, or buy an existing one from a previous owner in the [Marketplace](https://decentraland.org/marketplace/names).
 
-**Worlds from Decentraland NAMEs**
+- **Buy an ENS domain.**  
+  You can also get a World by buying an [ENS domain](https://ens.domains/), a decentralized name that can be used across both Web2 & 3. Worlds granted from ENS domains have a fixed maximum scene file size of 36 MB per World, regardless of your other Decentraland holdings. It's a good first step if you already own a domain.
 
-Decentraland NAME holders enjoy dynamic storage capacity within the Foundation Worlds Content Server, which depends on their wallet holdings. The following rules govern this allocation:
+Once you have a NAME or ENS domain, you can publish scenes to that World from the [Creator Hub](../../scene-editor/publish/publish-scene.md) or the [command line](../publishing/publishing.md#publishing-to-worlds).  
+You can also let others publish to your Decentraland World. See [Manage LANDs and Worlds](../../scene-editor/publish/manage-lands-and-worlds.md#manage-a-world) to add collaborators or make a World private, and [Multi-Scene Worlds](../../scene-editor/publish/publish-scene.md#multi-scene-worlds) to publish several scenes in one World.
 
-- Each Decentraland NAME you own grants 100 MB of storage capacity (as well as a World).
-- Each Decentraland LAND parcel you own grants an additional 100 MB of storage capacity.
-- For every 2,000 MANA held in your wallet, an additional 100 MB of storage capacity is granted.
+### World storage
 
-Each upload may use what's left of your budget after everything you have deployed in all your Worlds, not counting the scenes the upload replaces. If your Worlds already use the whole budget, every upload is refused, see [Publishing to a World fails with 0 bytes](../debugging/troubleshooting.md#issue-publishing-to-a-world-fails-with-a-size-limit-of-0-bytes).
+The size limit of the scenes in your Worlds depends on the NAMEs, LAND and MANA you own, and is fixed for ENS domains. See [World storage budget](../../scene-editor/publish/manage-lands-and-worlds.md#world-storage-budget) for how it's calculated, and how to check what you have left.
 
-The space in the Foundation Worlds Content Server can be used to host scenes as large as users want, utilizing the Decentraland NAMEs they own and the combined space granted by their collective Decentraland assets. For instance, a user with multiple Worlds (granted by owning multiple NAMES) and a combined storage capacity of 500 MB can choose to deploy one World with a 200 MB scene file, another with a 200 MB scene file, and a third with a 100 MB scene file. Alternatively, they could opt to deploy one World with a 300 MB scene file and another with a 200 MB scene file.
-
-You can check how much of your storage budget is used and how much remains in two places:
-
-- The **Manage** section of the Creator Hub. Click **View Details** for a breakdown of how your MANA, LAND, and NAME holdings add up.
-- The **Worlds** tab of the [Builder](https://decentraland.org/builder/worlds), which also shows how much space each of your Worlds is using.
-
-**Worlds from ENS Domains**
-
-In contrast, Worlds granted from ENS domains have a fixed maximum scene file size of 36 MB per World, regardless of the user's other Decentraland holdings. Users with Worlds from ENS domains cannot increase their ENS World scene size limit by purchasing additional MANA or LAND.
-
-However, Worlds granted by ENS domain ownership serve as the perfect first step into realizing the creative freedom offered by Decentraland.
-
-#### Differences from LAND Scenes
+### Differences from LAND scenes
 
 Worlds offer several advantages over LAND scenes:
 
@@ -71,8 +92,6 @@ Worlds offer several advantages over LAND scenes:
 - Access via link - players can visit your World directly via URL
 - More storage capacity - especially for Decentraland NAME holders
 - Access control - you can allow only certain players to access your World
-
-See [Worlds](../publishing/publishing-options.md#decentraland-worlds) for more info, or learn about [publishing to Worlds](../publishing/publishing.md#publishing-to-worlds) and [configuring World settings](../projects/scene-metadata.md#world-configuration).
 
 ## Global Scenes
 
@@ -88,7 +107,7 @@ A portable experience is linked to a NAME token. NAME tokens can be bought in th
 
 Portable experiences can be activated as part of the interactive code of a scene (either in LAND or a World).
 
-Players are prompted asking if they want to run this portable experience, and if they do they'll carry it with them wherever they go for the rest of their session. [Learn more](../projects/portable-experiences.md). -->
+Players are prompted asking if they want to run this portable experience, and if they do they'll carry it with them wherever they go for the rest of their session. [Learn more](portable-experiences.md). -->
 
 ### Smart Wearables
 
@@ -97,4 +116,11 @@ Smart wearables are linked to Wearable tokens. These are sold as NFTs and purcha
 Smart Wearables are activated whenever the player puts on the associated wearable item. They are turned off if the player takes off the item, or they can also turn off the global scene manually via the UI. Also, the scene that the player is standing in is able to suspend any Smart Wearables that are active in the scene.
 
 - Learn everything about [Creating wearables](../../wearables-and-emotes/wearables/creating-wearables.md).
-- Learn about [smart wearables](../projects/smart-wearables.md)
+- Learn about [smart wearables](smart-wearables.md)
+
+## Next steps
+
+- [Publish your scene](../../scene-editor/publish/publish-scene.md) from the Creator Hub, or [from the command line](../publishing/publishing.md).
+- [World configuration](scene-metadata.md#world-configuration): configure skybox, communication settings, and more.
+- [Manage LANDs and Worlds](../../scene-editor/publish/manage-lands-and-worlds.md): manage collaborators, access and storage.
+- [World FAQs](../../scene-editor/faq/README.md): common questions about Worlds.

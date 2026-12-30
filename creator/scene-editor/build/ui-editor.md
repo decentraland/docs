@@ -10,7 +10,7 @@ The UI Editor lets you build your scene's on-screen interface by dragging widget
 
 Use the **2D** / **3D** switch at the top of the editor's left panel. **3D** is the scene canvas you already know. **2D** is the UI Editor.
 
-![The 2D and 3D tab switch, with 3D selected.](../../images/editor/ui-editor-mode-switch.webp)
+![The 2D and 3D tab switch, with 2D selected](../../images/editor/ui-editor-mode-switch.webp)
 
 {% hint style="warning" %}
 **📔 Note**: The UI Editor needs `@dcl/sdk` version 7.26.0 or newer in your scene. On an older scene the **2D** tab shows a **UI Editor Unavailable** notice instead of the canvas, with an **Update SDK** button that upgrades the scene for you and a **Maybe later** button to dismiss it.
@@ -29,7 +29,11 @@ With the Bevy scene renderer, the default, switching to **2D** pauses the runnin
 
 There is no save button. The editor writes your changes to disk as you go, and the badge at the left of the toolbar reads **All changes saved**.
 
-![The UI Editor in 2D mode: the GUIs and Nodes panels on the left list a GUI named MainUI with a Container holding a Label and a Button, the canvas in the middle shows the container with the Button selected and resize handles around it, the Properties tab on the right shows the Button's position and layout, and the widget palette runs along the bottom.](../../images/editor/ui-editor-overview.webp)
+![The UI Editor in 2D mode: the GUIs and Nodes panels on the left, the canvas with a welcome panel and its Start button selected in the middle, the Properties tab with the button's position and layout on the right, and the widget palette along the bottom.](../../images/editor/ui-editor-overview.webp)
+
+To see the UI as players do, switch to **3D** and [run the scene](../get-started/about-editor.md#run-the-scene-in-the-editor):
+
+![The scene running in the canvas, with the welcome panel and its Start button on screen above the avatar.](../../images/editor/ui-running.webp)
 
 ## The panels
 
@@ -43,7 +47,7 @@ Two floating groups of controls sit in the bottom-right corner of the canvas:
 * The **preview** group toggles the mobile HUD guides and the safe-area guides, and switches between **Desktop preview** and **Mobile preview**.
 * The **zoom** group has a minus and a plus button, and a percentage field. Click the percentage to type an exact zoom level between 10 and 200, then press Enter or click away to apply it, or Escape to cancel. The plus button turns off once you reach 200%.
 
-<div align="left"><img src="../../images/editor/ui-editor-left-panel.webp" alt="The left panel of the UI Editor, with the 2D and 3D tabs, a search box, the GUIs list containing MainUI, and the Nodes tree showing a Container with a Label and a Button, the Button row showing lock, hide and delete icons." width="220"> <img src="../../images/editor/ui-editor-properties.webp" alt="The Properties tab of the UI Editor for a selected Button, with Visibility, Interaction States, a Position section with Constraints, Position and Z-Index, and a Layout section with Size, Min Size, Max Size, Padding and Margin." width="360"></div>
+<div align="left"><img src="../../images/editor/ui-editor-left-panel.webp" alt="The left panel of the UI Editor, with the 2D and 3D tabs, a search box, the GUIs list containing MobileHUD and MainUI, and the Nodes tree showing a Container with a panel that holds a title, a hint and a Start button." width="220"> <img src="../../images/editor/ui-editor-properties.webp" alt="The Properties tab of the UI Editor for the Start button, with its constraints, position, size, padding and margin." width="360"></div>
 
 ## Widgets
 
@@ -107,6 +111,8 @@ If you give a GUI's root a width and a height in fixed pixels, the canvas frames
 
 The controls in the bottom-right corner of the canvas switch the preview between a desktop screen and a phone. In mobile preview the canvas is drawn inside a phone frame, complete with a notch, so you can see where the screen edges actually fall.
 
+![A GUI in mobile preview, inside a phone frame. The guides show the joystick and the action buttons, and the welcome panel overlaps the buttons on the right.](../../images/editor/ui-mobile.webp)
+
 Two sets of guides help you place things where players can see and reach them:
 
 * **Safe-area guides** outline the part of the screen your GUI is confined to, matching the **Scene Inset** you picked. While the Scene Inset is **Device Safe Area** or **Interactable Safe Area** the outline is always on, because it is what the GUI is clipped to. Set the Scene Inset to **Full Screen** and you can turn the outline on or off with the frame icon button.
@@ -117,7 +123,7 @@ Content placed outside the safe area is not hidden, it is drawn past the outline
 **Interactable Safe Area** clears the mobile client's left-hand column of controls, but it shares its right edge with the device area, so the action buttons in the bottom-right corner are drawn over it by design. Keep those corners free. See [Where the client controls live](../../build-for-mobile/develop/safe-area.md#where-the-client-controls-live).
 
 {% hint style="warning" %}
-**📔 Note**: These guides are an approximation for the editor only. The real areas are reported by the client at runtime and vary by device, so always confirm on a real phone. See [Preview on mobile](../../build-for-mobile/develop/preview-on-mobile.md).
+**📔 Note**: These guides are an approximation for the editor only. The real areas are reported by the client at runtime and vary by device, so always confirm on a real phone. See [Preview on mobile](../../sdk7/getting-started/preview-scene.md#preview-on-a-phone).
 {% endhint %}
 
 ## Customize the mobile controls
@@ -203,7 +209,7 @@ If your scene has a single `src/ui.tsx` file, the editor removes it every time i
 
 To keep UI that you write in code in a scene that also has editor UIs, put it in its own module outside `src/ui/`, and never in `src/ui.tsx`. The generated `src/ui/index.tsx` already uses the scene's main UI renderer, so register your coded UI as an extra one with `ReactEcsRenderer.addUiRenderer()`. See [Multiple UI modules](../../sdk7/2d-ui/onscreen-ui.md#multiple-ui-modules).
 
-Because these are ordinary files, you can open them in your [code editor](../code/overview.md) at any time. See [UI](../../sdk7/2d-ui/) for what the underlying code does.
+Because these are ordinary files, you can open them in your [code editor](../code/overview.md) at any time. See [UI](../../create-a-scene/ui.md) for what the underlying code does.
 
 ## Code the editor can't edit
 
@@ -213,6 +219,6 @@ The rest of the GUI around it keeps working normally.
 
 ## Related pages
 
-* [UI](../../sdk7/2d-ui/): writing scene UI in code.
+* [UI](../../create-a-scene/ui.md): writing scene UI in code.
 * [Combine with code](../code/overview.md): open your scene in a code editor.
 * [Entities and Components](components.md): the 3D side of the editor.

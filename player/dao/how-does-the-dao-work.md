@@ -56,7 +56,7 @@ Initiating the addition or removal of a member of the SAB can be done by kicksta
 
 ## Wearables Curation Committee
 
-The Curation Committee is responsible for reviewing and approving wearables and emotes submitted by the Decentraland community.
+The Curation Committee is responsible for reviewing and approving wearables and emotes submitted by the Decentraland community. Submissions first go through an [automatic review](../../creator/wearables-and-emotes/publishing/automatic-review.md) that checks the technical rules, except Linked Wearables, which a curator reviews. A collection that passes is approved automatically, and a curator reviews the ones that need a person to decide.
 
 ![Wearables Curation Committee](https://github.com/decentraland/documentation/blob/main/static/images/DAO%20Organizational%20Chart/Wearables%20Curation%20Last.png?raw=true)
 

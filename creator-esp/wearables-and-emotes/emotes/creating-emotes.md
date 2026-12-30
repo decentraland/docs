@@ -16,15 +16,19 @@ Esta documentación cubrirá las especificaciones del archivo, los conceptos bá
 | ---------------------- | -------------------------------- |
 | Frame Rate             | 30 fps                           |
 | Max Length             | 10 segundos (300 frames)         |
-| Animations per File    | 1                                |
+| Animations per File    | 1 (2 si el emote tiene un prop: una para el avatar y una para el prop) |
 | Export Format          | .glb                             |
 | Sampling Rate          | 2 o 3 (si es necesario)          |
-| Max File Size          | 1 MB                             |
+| Max File Size          | 3 MB, con la miniatura incluida  |
 | Max Animation Distance | 1 metro (en cualquier dirección) |
-| Max Animation Height   | 1 metro                          |
+| Max Animation Height   | 4 metros                         |
 | Max Texture Size       | 1024 pixels                      |
 
-Puedes encontrar una explicación más detallada de las especificaciones de animación [**abajo**](creating-emotes.md#las-especificaciones-de-animacion).
+{% hint style="info" %}
+**El Builder revisa estas especificaciones por ti.** Cada emote se mide cuando lo subes y otra vez cuando publicas su colección. Un **error** se debe corregir antes de poder publicar el emote. Una **advertencia** no detiene el ítem ni su aprobación, pero conviene revisarla. Para ver la lista completa de verificaciones, consulta [Revisión automática](../publishing/automatic-review.md).
+{% endhint %}
+
+Puedes encontrar una explicación más detallada de las especificaciones de animación [**abajo**](creating-emotes.md#the-animation-specifications).
 
 ### **Recursos**
 
@@ -86,13 +90,29 @@ Si quieres hacer una animación en bucle, no tienes que comenzar la animación d
 
 ### **Ground Reference and Animation Area**
 
-Para evitar la penetración del suelo durante la animación, se ha agregado un plano al archivo como referencia del suelo. Junto con la referencia del área de animación, también ayuda a identificar el área que se puede usar para la animación. Para referencia, el círculo más pequeño en el plano tiene un radio de 2 metros y el más grande, 4 metros.
+En el archivo del avatar hay una colección llamada ***Animation_Area_Reference***. Tiene tres objetos que ayudan a ver los límites de la animación:
+
+- **Animation_Area_Reference** es un cubo de 4 metros de lado. La malla del avatar y los props deben quedar dentro de este cubo durante toda la animación.
+- **Ground_Reference** es un plano que sirve para ver si algo atraviesa el suelo. Su círculo más pequeño tiene 2 metros de diámetro y marca hasta dónde se puede mover la raíz del avatar: 1 metro en cada dirección (frente, atrás, izquierda y derecha).
+- **Root_Animation_Area** es un cilindro que marca dónde se puede mover la raíz o centro de gravedad del avatar (CTRL_Avatar_UpperBody o Avatar_Hips). Mide 4 metros de alto. Los brazos, las piernas y otras partes del cuerpo pueden salir del cilindro, siempre que no salgan del cubo.
 
 ![Ground and animation area reference.](https://raw.githubusercontent.com/decentraland/documentation-creators/main/images/emotes/animation_area_reference.png)
 
 Referencia de suelo y área de animación.
 
-El centro de gravedad del avatar es el CTRL_Avatar_UpperBody. El límite para moverlo es 1 metro (izquierda, derecha, frente, atrás), así que intenta mantenerlo dentro del círculo más pequeño durante la animación. Los brazos y piernas pueden exceder el círculo pequeño hasta el más grande. En cuanto a la altura, siempre que el cuerpo del avatar no esté fuera de la caja y la raíz esté dentro del área proporcionada en el archivo, debería estar bien.
+En resumen, el avatar se puede mover a la derecha, a la izquierda, al frente y atrás mientras la raíz quede dentro del cilindro, es decir, 1 metro en cada dirección. En altura puede subir hasta 4 metros, siempre que todo el cuerpo quede dentro del cubo.
+
+El Builder mide cuánto se alejan las caderas (`Avatar_Hips`) del centro del área de animación, así que también cuenta el lugar donde empieza el emote:
+
+| Movimiento de las caderas                                   | Resultado                                                       |
+| ----------------------------------------------------------- | --------------------------------------------------------------- |
+| Hasta 1 m del centro                                        | Aceptado                                                        |
+| Entre 1 m y 1.5 m del centro                                | Advertencia: verifica que el movimiento sea intencional         |
+| Más de 1.5 m del centro                                     | Error                                                           |
+| Más de 1 m hacia arriba o hacia abajo desde el primer frame | Advertencia: verifica que el movimiento sea intencional         |
+| Más de 4 m hacia arriba o hacia abajo desde el primer frame | Error                                                           |
+
+El Builder también sigue cada prop durante todo el emote. Un prop que sale hasta 25 cm del cubo de 4 x 4 x 4 m recibe una advertencia, y uno que sale más recibe un error.
 
 ![Avatar centered.](https://raw.githubusercontent.com/decentraland/documentation-creators/main/images/emotes/animation_area_center.png)
 
@@ -163,6 +183,10 @@ No edites siempre la misma pista de animación. Antes de hacer cambios important
 - Throw_Money
 - Talk_To_Hand
 
+Un nombre que no empieza con mayúscula, o que tiene espacios o caracteres especiales, es un error. Una palabra en minúscula después de un \_ (por ejemplo _Rainbow\_dance_) es una advertencia.
+
+Si el emote tiene un prop, la animación del avatar debe terminar en **\_Avatar** y la del prop en **\_Prop**, por ejemplo _Throw\_Money\_Avatar_ y _Throw\_Money\_Prop_. Consulta [Props and Sounds](props-and-sounds.md).
+
 ### **Emote Overrides**
 
 Los emote overrides ocurren cuando los huesos de deformación no tienen un keyframe establecido en uno de los parámetros. Sin un keyframe, ese hueso no tendrá la información de dónde debe estar, cuánto ha sido rotado y escalado, dejando ese canal abierto. La consecuencia es que si reproduces un emote en el mundo y luego activas el tuyo mientras el anterior aún se estaba reproduciendo, la información de ubicación, rotación y escala será sobrescrita por el emote anterior, lo que causará una combinación de ambos. A menos que esto se haga a propósito, afectará tu animación, a veces con un resultado divertido, pero otras con el emote completamente desordenado. A continuación hay un ejemplo de un emote override.
@@ -173,11 +197,19 @@ Para evitar eso, selecciona todas las capas con huesos en ellas (que se pueden e
 
 &#x20;Establecer keyframes en todos los huesos en los primeros y últimos frames previene emote overrides.
 
-## **Las Especificaciones de Animación**
+## **Las Especificaciones de Animación** {#the-animation-specifications}
 
-### **La Longitud de la Animación**
+El Builder revisa cada una de las especificaciones de abajo. También revisa que:
 
-La longitud máxima de una animación es **10 segundos** o **300 frames**. Recuerda hacer keyframe de las propiedades de cada control en el primer y último frames.
+- **Solo se animen huesos.** Cada pista de animación debe apuntar a un hueso de la armature del avatar, a un spring bone o a un hueso de la armature del prop. Una pista que apunta a una malla o a cualquier otro objeto es un error.
+- **Los bucles cierren.** En un emote configurado en loop, el último frame debería tener la misma pose que el primero. Si no es así, el emote recibe una advertencia que lista los huesos que saltan.
+- **El avatar y los props se queden dentro del área de animación.** Consulta [Animation Area](#ground-reference-and-animation-area).
+
+### **La Longitud de la Animación** {#the-animation-length}
+
+La longitud máxima de una animación es **10 segundos** o **300 frames**. Una animación más larga es un error. Recuerda hacer keyframe de las propiedades de cada control en el primer y último frames.
+
+Anima a **30 fps**. Una animación exportada a menos de 25 fps o a más de 35 fps recibe una advertencia. Un sampling rate de 2 o 3 también puede generar esta advertencia, porque los keyframes quedan más separados.
 
 {% hint style="warning" %}
 ⚠️ Los canales con visibilidad desactivada en el Graph Editor no tendrán keyframe, serán eliminados, ni siquiera se mostrarán en el Action Editor. A menos que se haya hecho intencionalmente de esa manera, presta especial atención a la visibilidad.
@@ -185,9 +217,11 @@ La longitud máxima de una animación es **10 segundos** o **300 frames**. Recue
 
 ¡Haz los canales visibles antes de hacer keyframe!
 
-### **Número de Animaciones**
+### **Número de Animaciones** {#number-of-animations}
 
 Si es un emote estándar (sin prop), el archivo exportado solo puede tener una animación. Para emotes 2.0 puedes tener un clip para el avatar y un clip para el prop. Si se duplicaron animaciones durante el proceso, asegúrate de eliminar todas antes de exportar. Mantén solo la versión final. Los emotes de secuencia que necesitan muchas animaciones para funcionar (action start, action loop y action end) no están soportados ahora mismo.
+
+Un emote social puede definir hasta **3 outcomes**, y cada outcome debe apuntar a una animación que exista en el archivo. Más de 3 outcomes, o un outcome que apunta a una animación que falta, es un error.
 
 ### **Format**
 
@@ -211,7 +245,7 @@ Si el número de frames de la animación puede dividirse por la tasa de sampling
 
 ### **File Size**
 
-El tamaño máximo de archivo es **3 MB**. Si el archivo está por encima de eso después de exportar, intenta verificar si la malla no se exportó por accidente o si la animación no supera los 10 segundos. Si todavía está por encima de 3 MB, intenta experimentar con el Sampling Rate, ya que valores más altos mejorarán la optimización.
+El tamaño máximo de archivo es **3 MB**, contando la miniatura del emote. Si el archivo está por encima de eso después de exportar, intenta verificar si la malla no se exportó por accidente o si la animación no supera los 10 segundos. Si todavía está por encima de 3 MB, intenta experimentar con el Sampling Rate, ya que valores más altos mejorarán la optimización.
 
 Si el emote contiene cualquier modelo 3D adicional, las texturas en estos modelos no pueden exceder un tamaño de 1024 pixels.
 
@@ -236,6 +270,17 @@ Si necesitas samplear la animación, expande la pestaña Animation, expande Samp
 |               |           |
 
 ¡Eso es todo para exportar la animación!
+
+## Qué Busca la Revisión Visual {#best-practices}
+
+Después de que publicas una colección, el Builder reproduce cada emote en los dos body shapes y mira el inicio, la mitad y el final de la animación, de frente y de lado. Busca los problemas que los curadores devuelven con más frecuencia:
+
+- **Poses rotas:** extremidades que se doblan hacia el lado equivocado o que atraviesan el cuerpo.
+- **Pies que flotan o se hunden:** mantén los pies sobre el plano del suelo, salvo que el avatar deje el suelo a propósito.
+- **Un salto al final:** un emote en loop debería terminar en la pose con la que empieza. Un emote que se reproduce una vez debería terminar cerca de la pose de reposo.
+- **Un avatar que casi no se mueve:** un emote debería tener una animación visible.
+
+Cada uno de estos casos es una advertencia. Recorre la animación en Blender con el rig de avatar de Decentraland antes de exportar.
 
 ## Referencias
 

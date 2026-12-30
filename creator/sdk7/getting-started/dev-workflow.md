@@ -4,14 +4,14 @@ description: >-
   from ideation through testing and publishing.
 ---
 
-# Development Workflow
+# From Idea to Launch
 
 This document outlines the steps recommended for developing a scene for Decentraland, from ideation to publishing and beyond.
 
 ## How do I create a Decentraland scene?
 
 1. **Install the [Creator Hub](https://decentraland.org/download/creator-hub)**, the official desktop app for creating, previewing, and publishing scenes. It's the recommended tool for creators of all skill levels.
-2. **If you use an AI coding assistant** (like Claude Code, Cursor, or Copilot), install the official [Decentraland SDK Skills](vibe-coding.md) so it knows verified SDK7 patterns: `npx skills add decentraland/sdk-skills`
+2. **If you use an AI coding assistant** (like Claude Code, ChatGPT, Cursor, or Copilot), install the official [Decentraland SDK Skills](vibe-coding.md) so it knows verified SDK7 patterns: `npx skills add decentraland/sdk-skills`
 3. **The [CLI](using-the-cli.md)** is an alternative for advanced users and automated workflows.
 
 The sections below expand on each stage of that workflow.
@@ -30,7 +30,22 @@ If you intend to work with code, also make sure you install [Visual Studio Code]
 
 ## Design your experience
 
-Think about how much space you need to take up, what kind of distribution, what kinds of mechanics you want players to be able to carry out, etc. The following documents can serve as a guide:
+A little planning before you build saves a lot of rework. The Creator Hub's [AI Assistant](vibe-coding.md#ai-assistant) can plan with you:
+
+1. Open your scene in the Creator Hub and start a new chat with the AI Assistant.
+2. Click **Plan Game**, one of the quick actions under the message box. It fills the message box with questions about your game: the idea, what the player does most of the time, the goal, whether they play solo or with others, the feeling you want, and who it's for.
+3. Answer what you can and send it. The assistant asks about what's missing, one question at a time, without building anything yet.
+
+The result is a game design document, saved as `design/gdd.md` in your project. Come back to it as your game grows: ask the assistant to update it, to question your idea, or to help you cut the first version down to size.
+
+This works through two game design skills:
+
+* `dcl-gdd` helps you find the core of your game, think about your audience, and write the plan down.
+* `dcl-prototype` builds small playable tests, to find out if an idea is fun before you make all of it. For example, ask: "Make a quick prototype to test if the jumping feels good".
+
+The Creator Hub installs these skills in your scene for you. To use them in another AI tool, see [Vibe Coding with AI](vibe-coding.md#install-skills-for-any-ai-agent).
+
+Think also about how much space you need to take up, what kind of distribution, what kinds of mechanics you want players to be able to carry out, etc. The following documents can serve as a guide:
 
 * [UX & UI Guide](../design-experience/ux-ui-guide.md)
 * [Design constraints for games](../design-experience/design-games.md)
@@ -42,16 +57,9 @@ In Decentraland, content is published to adjacent plots of land in a finite amou
 
 Permission to publish to each of these is controlled via tokens. You don't need land to develop a scene, but you will need access to land once you're ready to publish.
 
-Alternatively, you have the option to publish to Decentraland [Worlds](../publishing/publishing-options.md#decentraland-worlds), which are self-contained and isolated scenes.
+Alternatively, you have the option to publish to Decentraland [Worlds](../projects/kinds-of-project.md#decentraland-worlds), which are self-contained and isolated scenes.
 
-The following options are available:
-
-* Rent LAND
-* Purchase LAND
-* Obtain permissions from a land owner
-* Publish to a Decentraland World, see [worlds](../publishing/publishing-options.md#decentraland-worlds) to learn more.
-
-See [Publishing options](../publishing/publishing-options.md) for more details.
+See [LAND or World](../projects/kinds-of-project.md) for the ways to rent, buy or borrow LAND, or to get a World.
 
 ## Templates and examples
 
@@ -82,19 +90,31 @@ To run a preview of your scene, open it in the Creator Hub and click the **Play*
 
 Once you're happy with your scene, it's time to publish to Decentraland. For this, you need to own LAND, a Decentraland NAME, or an ETH ENS name, or have permissions given by someone that does.
 
-See [publishing](../publishing/publishing.md) for instructions on how to do that.
+See [Publish your scene](../../scene-editor/publish/publish-scene.md) for instructions on how to do that.
 
-Alternatively, you can publish to [Worlds](../publishing/publishing-options.md#decentraland-worlds), a personal 3D space that doesn't require LAND.
+Alternatively, you can publish to [Worlds](../projects/kinds-of-project.md#decentraland-worlds), a personal 3D space that doesn't require LAND.
 
 ## Promote
 
-Now that your scene is out there, spread the voice! Here are a few ways to do that:
+Now that your scene is out there, spread the word! The AI Assistant can help you write the posts:
+
+1. Start a new chat with the [AI Assistant](vibe-coding.md#ai-assistant) and click **Promote Game** under the message box.
+2. Fill in who your game is for and where they hang out online, games or films it's like, whether it's published already, any event you're planning, and what to keep secret, like the ending.
+3. Send it. The assistant uses the `promote-scene` skill to work out your audience, and writes posts for places like X, Instagram, Reddit and YouTube Shorts, each in its own style. It asks you before it makes images or video.
+
+The result is a page in your project, `promote/index.html`, with everything ready to review and copy. The assistant doesn't post anything for you. If you have a game design document, it uses that too, so you have fewer questions to answer.
+
+You don't need to wait until you publish: use it to announce that your scene is coming soon. And if you change your scene later, ask the assistant to update the posts.
+
+Here are more ways to bring players in:
 
 * Share it on social media (#DCL)
 * Announce it on [Discord](https://dcl.gg/discord)
 * Submit it to be featured on [events.decentraland.org](https://events.decentraland.org/)
 * Organize an event in your scene
 * Add a spawn point on a high-traffic area that links to your scene
+
+See [Get discovered](../publishing/make-discoverable.md) for more, including how to be featured in the mobile app.
 
 ## Iterate
 

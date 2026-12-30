@@ -350,6 +350,8 @@ VirtualCamera.create(myCustomCamera1, {
 
 If an entity is being followed by the camera, this will only change the rotation, not the position of the camera.
 
+The entity you follow must already have a `Transform` when the camera becomes active, or when you set `lookAtEntity`. Otherwise the camera doesn't follow it, even if you add the `Transform` later.
+
 As the camera rotates, the Transform of the entity with the `VirtualCamera` component does not change. However, you can read the camera's rotation from the Transform on `engine.CameraEntity`. The rotation and position of this entity will be absolute, it won't be conditioned by that of the entity with the `VirtualCamera` component. The rotation of this transform is affected as by the `lookAtEntity` behavior.
 
 {% hint style="warning" %}
@@ -451,7 +453,7 @@ InputModifier.createOrReplace(engine.PlayerEntity, {
 
 ### Camera bounds
 
-The engine disables `VirtualCamera` entities that move outside your scene's parcel bounds. If the camera leaves the scene footprint, it stops working silently. Clamp the camera position to stay inside the scene's axis-aligned bounding box (AABB) every frame, with a small margin.
+A `VirtualCamera` can't leave the sides of your scene. If its position goes past the scene's parcels, the desktop client holds the view at the nearest edge, so it no longer matches the position in the camera's `Transform`. The client doesn't hold the camera at the scene's height limit, so it can go above it. To stay within the scene in every direction, clamp the position yourself every frame, with a small margin inside the scene's bounds.
 
 ```ts
 // Example bounds for a 1x1 parcel scene (16m x 16m)
@@ -460,7 +462,7 @@ const BOUNDS_MAX = Vector3.create(16, 20, 16)
 const BOUNDS_MARGIN = 0.5
 ```
 
-For larger scenes, set the bounds to match your `scene.json` parcels. The scene height limit is 330 metres regardless of parcel count. A 4x4 parcel scene could use `Vector3.create(64, 330, 64)`.
+For larger scenes, set the bounds to match your `scene.json` parcels. The [height limit](../optimizing/scene-limitations.md#height) depends on where you publish. A 4x4 parcel scene could use `Vector3.create(64, 81, 64)` in Genesis City, or `Vector3.create(64, 330, 64)` in a World.
 
 ### Following players
 

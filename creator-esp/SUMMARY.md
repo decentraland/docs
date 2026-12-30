@@ -27,6 +27,7 @@
 * [Publicar](wearables-and-emotes/publishing/README.md)
   * [Comité de Curación](wearables-and-emotes/publishing/curation-committee.md)
   * [Publicar Colecciones](wearables-and-emotes/publishing/publishing-collections.md)
+  * [Revisión automática](wearables-and-emotes/publishing/automatic-review.md)
 
 ## Scene Editor
 

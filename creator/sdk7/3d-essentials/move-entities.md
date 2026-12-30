@@ -8,9 +8,34 @@ description: >-
 
 To move, rotate or resize an entity in your scene over a period of time, use the `Tween` component. The engine carries out the desired transformation smoothly, showing updates on every frame until the specified duration is over. Also the `Transform` component values of the affected entity gets updated in real time in case it's needed to make proximity checks in the scene code.
 
+## In the Scene Editor
+
+Add a **Tween** component to an entity to move it without code. See [Add Components](../../scene-editor/build/components.md#add-components). You can also move entities via **Actions**, see [Make any item smart](../../scene-editor/interactivity/make-any-item-smart.md).
+
+<img src="../../images/editor/tween-component.webp" alt="The Tween component set to Move Item, with a start and an end position, a duration of 3, a linear easing function and Playing checked." width="400">
+
+**Tween Type** offers five modes:
+
+| Mode | What it does |
+| --- | --- |
+| **Move Item**, **Rotate Item**, **Scale Item** | Animate from a start value to an end value over the **Duration**. |
+| **Move Continuous** | Keep moving in a fixed direction, forever, at a constant speed. |
+| **Rotate Continuous** | Keep spinning around a fixed axis, forever, at a constant speed. |
+
+The two continuous modes have no end value, so **Start**, **End**, **Duration**, **Easing Function** and **Loop** are hidden for them. Instead you get:
+
+* **Move Continuous**: a **Direction** vector and a **Speed (meters/sec)**. Use a direction of length 1 so the speed is exactly meters per second. A negative speed moves the opposite way.
+* **Rotate Continuous**: a **Rotation Axis (degrees)** and a **Speed (degrees/sec)**. Only the direction of the axis matters, not how large the angles are.
+
+Switching **Tween Type** resets these values to sensible defaults for the new mode, because the numbers mean different things in each one.
+
+The **Playing** checkbox decides whether the tween runs as soon as the scene loads. With it off, the tween is created paused at its start value and only runs once your code sets it to play.
+
 {% hint style="info" %}
-**💡 Tip**: In the [Scene Editor in Creator Hub](../../scene-editor/get-started/about-editor.md), you can move entities in a no-code way via **Actions**, see [Make any item smart](../../scene-editor/interactivity/make-any-item-smart.md).
+**💡 Tip**: Some component properties can only be set from code. Editing an entity in the inspector no longer discards them, so you can set a value in your scene's code, then keep using the editor on that entity without losing it.
 {% endhint %}
+
+## In code
 
 The Tween component has the following functions:
 
@@ -340,7 +365,7 @@ To make an entity play a series of tweens in sequence, use the `TweenSequence` c
 * `sequence`: An array with multiple tween definitions, that will be carried out sequentially. The array can be empty, in which case it only plays the current tween.
 * `loop` _(optional)_: If not provided, the sequence is only played once. If the field is present, the value must be a value of the `TweenLoop` enum. Accepted values are:
   * `TL_RESTART`: When the sequence ends, it restarts. If the last state doesn't match the first state, the entity instantly jumps from one to the other.
-  * `TL_YOYO`: When the sequence ends, the it goes backwards, doing all tweens in reverse until it reaches the start again. Then it begins once more.
+  * `TL_YOYO`: When the sequence ends, it goes backwards, doing all tweens in reverse until it reaches the start again. Then it begins once more.
 
 ### Move back and forth
 
@@ -435,6 +460,10 @@ engine.addSystem(() => {
 	}
 })
 ```
+
+{% hint style="warning" %}
+**📔 Note**: Don't use `tweenCompleted` to detect the end of each step in a [tween sequence](#tween-sequences). On desktop it only reports the end of the whole sequence, and a sequence that loops never ends. On the mobile app it reports the end of each step. If you need to run code after each step, don't add a `TweenSequence`: start the next tween yourself each time `tweenCompleted` returns `true`.
+{% endhint %}
 
 ## Simultaneous tweens
 
@@ -563,7 +592,7 @@ In this example we're moving an entity by 0.05 meters per tick of the game loop.
 
 `Vector3.Forward()` returns a vector that faces forward and measures 1 meter in length. In this example we're then scaling this vector down to 1/20 of its length with `Vector3.scale()`. The resulting speed depends on the frame rate: at 60 frames per second, the entity moves at 3 meters per second, but on a machine running at 30 frames per second it only moves 1.5 meters per second.
 
-![](../../images/media/gifs/move.webp)
+![](../../images/media/gifs/move.webp)
 
 ### Rotate via system
 
@@ -595,7 +624,7 @@ In this example, we're rotating the entity by 1 degree in an upwards direction i
 **💡 Tip**: To make an entity always rotate to face the player, you can add a [`Billboard` component](../3d-essentials/entity-positioning.md#face-the-player).
 {% endhint %}
 
-![](../../images/media/gifs/rotate.webp)
+![](../../images/media/gifs/rotate.webp)
 
 ### Rotate via system over a pivot point
 
@@ -629,7 +658,7 @@ MeshRenderer.setBox(childEntity)
 
 Note that in this example, the system is rotating the `pivotEntity` entity, that's a parent of the `childEntity` entity.
 
-![](../../images/media/gifs/pivot-rotate.webp)
+![](../../images/media/gifs/pivot-rotate.webp)
 
 ### Adjust movement to delay time
 
@@ -729,7 +758,7 @@ LerpTransformComponent.create(myEntity, {
 })
 ```
 
-![](../../images/media/gifs/lerp-move.webp)
+![](../../images/media/gifs/lerp-move.webp)
 
 ### Smoothly follow a moving target via system
 
@@ -826,7 +855,7 @@ SlerpData.create(myEntity, {
 **📔 Note**: You could instead represent the rotation with euler angles as `Vector3` values and use a `Lerp()` function, but that would imply a conversion from `Vector3` to `Quaternion` on each frame. Rotation values are internally stored as quaternions in the `Transform` component, so it's more efficient for the scene to work with quaternions.
 {% endhint %}
 
-![](../../images/media/gifs/lerp-rotate.webp)
+![](../../images/media/gifs/lerp-rotate.webp)
 
 A simpler but less efficient approach to this takes advantage of the `Quaternion.rotateTowards` function, and avoids using any custom components.
 
@@ -928,7 +957,7 @@ ScaleTransformComponent.create(myEntity, {
 Vector3.create(1, 1, 1)
 ```
 
-![](../../images/media/gifs/lerp-scale.webp)
+![](../../images/media/gifs/lerp-scale.webp)
 
 ### Move at irregular speeds between two points via system
 
@@ -991,7 +1020,7 @@ The example above is just like the linear lerp example we've shown before, but t
 
 You can also map a transition in rotation or in scale in the same way as shown above, by mapping a linear transition to a curve.
 
-![](../../images/media/gifs/lerp-speed-up.webp)
+![](../../images/media/gifs/lerp-speed-up.webp)
 
 ### Follow a path via system
 
@@ -1063,7 +1092,7 @@ The example above defines a 3D path that's made up of four 3D vectors. The `Path
 
 The system is very similar to the system in the _lerp_ example, but when a lerp action is completed, it sets the `target` and `origin` fields to new values. If we reach the end of the path, we return to the first value in the path.
 
-![](../../images/media/gifs/lerp-path.webp)
+![](../../images/media/gifs/lerp-path.webp)
 
 ## Texture tweens
 

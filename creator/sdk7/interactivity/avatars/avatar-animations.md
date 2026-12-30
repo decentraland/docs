@@ -16,7 +16,11 @@ While a player is performing an animation, they are not affected by collisions, 
 
 ### Use the Scene Editor
 
-The easiest way to make a player perform an animation is to use the Scene Editor. Use the no-code **Play Emote** action to play a default animation, or the **Play Custom Emote** action to play an animation from a file. See [Make any item smart](../../../scene-editor/interactivity/make-any-item-smart.md).
+The easiest way to make a player perform an animation is to select an item and tell the [AI Assistant](../../getting-started/vibe-coding.md#ai-assistant) what should happen, for example: "When a player clicks this, make them dance".
+
+To see what animations you can use, open the **Avatar Animations** pack in the **Asset Packs** tab.
+
+![The Avatar Animations pack open in the Asset Packs tab, showing sitting poses, some of them marked Built-in.](../../../images/editor/avatar-animations-pack.webp)
 
 ### Default animations
 

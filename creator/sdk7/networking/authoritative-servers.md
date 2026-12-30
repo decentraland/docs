@@ -80,7 +80,7 @@ import { initServer } from "./server/server"
 import { initClient } from "./client/setup"
 import { setupUi } from "./client/ui"
 
-function main() {
+export function main() {
   if (isServer()) {
     // Server-only: game logic, validation, state management
     initServer()
@@ -93,6 +93,10 @@ function main() {
 }
 ```
 
+{% hint style="danger" %}
+**❗Warning**: Only call `isServer()` inside `main()`, or in code that runs after it, like a system. At the top level of a file, outside any function, it always returns _false_, even on the server, because the answer hasn't arrived yet. Any validation you set up there is never installed, and players can cheat without you seeing any error.
+{% endhint %}
+
 The server runs your scene headlessly with no rendering. It has verified access to all player positions, wearables and other data via `PlayerIdentityData` and is the sole authority over game state.
 
 ## Synced Components and Validation
@@ -104,12 +108,14 @@ Use `syncEntity` to broadcast any changes in the indicated components of that en
 ```typescript
 import { isServer, syncEntity } from "@dcl/sdk/network"
 
-if (isServer()) {
-  syncEntity(
-    entity,
-    [Transform.componentId, GameState.componentId],
-    /* enumId */ 1
-  )
+export function main() {
+  if (isServer()) {
+    syncEntity(
+      entity,
+      [Transform.componentId, GameState.componentId],
+      /* enumId */ 1
+    )
+  }
 }
 ```
 
@@ -134,14 +140,16 @@ import { engine, Transform } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const entity = engine.addEntity()
-Transform.create(entity, { position: Vector3.create(10, 2, 10) })
+export function main() {
+  const entity = engine.addEntity()
+  Transform.create(entity, { position: Vector3.create(10, 2, 10) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(entity, (value) => {
-    // Reject any update that would place the entity at or below Y = 0
-    return value.newValue.position.y > 0
-  })
+  if (isServer()) {
+    Transform.validateBeforeChange(entity, (value) => {
+      // Reject any update that would place the entity at or below Y = 0
+      return value.newValue.position.y > 0
+    })
+  }
 }
 ```
 
@@ -158,37 +166,39 @@ import { engine, Transform, PlayerIdentityData } from "@dcl/sdk/ecs"
 import { Vector3 } from "@dcl/sdk/math"
 import { isServer } from "@dcl/sdk/network"
 
-const pickableEntity = engine.addEntity()
-Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
+export function main() {
+  const pickableEntity = engine.addEntity()
+  Transform.create(pickableEntity, { position: Vector3.create(8, 1, 8) })
 
-if (isServer()) {
-  Transform.validateBeforeChange(pickableEntity, (value) => {
-    // Find the player who sent this change
-    for (const [playerEntity, identity] of engine.getEntitiesWith(
-      PlayerIdentityData
-    )) {
-      if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
-        continue
+  if (isServer()) {
+    Transform.validateBeforeChange(pickableEntity, (value) => {
+      // Find the player who sent this change
+      for (const [playerEntity, identity] of engine.getEntitiesWith(
+        PlayerIdentityData
+      )) {
+        if (identity.address.toLowerCase() !== value.senderAddress.toLowerCase())
+          continue
 
-      const playerTransform = Transform.getOrNull(playerEntity)
-      if (!playerTransform) return false
+        const playerTransform = Transform.getOrNull(playerEntity)
+        if (!playerTransform) return false
 
-      // Get the current position of the object, before the change
-      const objectTransform = Transform.getOrNull(pickableEntity)
-      if (!objectTransform) return false
+        // Get the current position of the object, before the change
+        const objectTransform = Transform.getOrNull(pickableEntity)
+        if (!objectTransform) return false
 
-      const distance = Vector3.distance(
-        playerTransform.position,
-        objectTransform.position
-      )
+        const distance = Vector3.distance(
+          playerTransform.position,
+          objectTransform.position
+        )
 
-      // Only allow the change if the player is within 5 meters
-      return distance <= 5
-    }
+        // Only allow the change if the player is within 5 meters
+        return distance <= 5
+      }
 
-    // Sender not found among connected players — reject
-    return false
-  })
+      // Sender not found among connected players, so reject
+      return false
+    })
+  }
 }
 ```
 
@@ -297,12 +307,14 @@ function protectServerEntity(
   }
 }
 
-if (isServer()) {
-  // After creating a server-managed entity:
-  const entity = engine.addEntity()
-  Transform.create(entity, { position: Vector3.create(10, 5, 10) })
-  GltfContainer.create(entity, { src: "assets/model.glb" })
-  protectServerEntity(entity, [Transform, GltfContainer])
+export function main() {
+  if (isServer()) {
+    // After creating a server-managed entity:
+    const entity = engine.addEntity()
+    Transform.create(entity, { position: Vector3.create(10, 5, 10) })
+    GltfContainer.create(entity, { src: "assets/model.glb" })
+    protectServerEntity(entity, [Transform, GltfContainer])
+  }
 }
 ```
 
@@ -312,9 +324,10 @@ if (isServer()) {
 
 #### Custom Components
 
-You can also apply `validateBeforeChange()` on custom components defined by the scene.
+You can also apply `validateBeforeChange()` on custom components defined by the scene. Export a function that sets up the validation from the file that defines the component:
 
 ```typescript
+// src/shared/schemas.ts
 import { engine, Schemas } from "@dcl/sdk/ecs"
 import { isServer } from "@dcl/sdk/network"
 import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
@@ -326,12 +339,28 @@ export const GameState = engine.defineComponent("game:State", {
 })
 
 // Only the server can modify this component
-if (isServer()) {
+export function protectGameState() {
+  if (!isServer()) return
   GameState.validateBeforeChange((value) => {
     return value.senderAddress === AUTH_SERVER_PEER_ID
   })
 }
 ```
+
+Then call it from `main()`:
+
+```typescript
+// src/index.ts
+import { protectGameState } from "./shared/schemas"
+
+export function main() {
+  protectGameState()
+}
+```
+
+{% hint style="warning" %}
+**📔 Note**: Only the `main()` of `index.ts` runs. If you write the validation in a `main()` of another file, it's never installed, and you don't see any error.
+{% endhint %}
 
 ## Messages
 
@@ -382,8 +411,10 @@ room.send("gameStarted", { roundNumber: 1 })
 room.send("gameEnded", { winnerId: "Alice" }, { to: [playerAddress] })
 ```
 
+An empty list sends to everyone: `{ to: [] }` is the same as leaving `to` out. If you build the list in code, check that it isn't empty before you send.
+
 {% hint style="warning" %}
-**📔 Note**: Messages have a maximum size of around 13 KB. Larger messages are silently dropped by the transport, without producing any error. Keep payloads small; if you need to share larger data, split it into multiple messages or use synced components.
+**📔 Note**: A message can be up to about 13 KB. Larger messages are dropped, and your code doesn't get an error. An update to a synced component has a similar limit of 12 KB, so moving the data to a component doesn't avoid it. Keep payloads small, and split larger data into several messages.
 {% endhint %}
 
 ### Receive Messages
@@ -428,7 +459,7 @@ engine.addSystem(() => {
 While `isStateSyncronized()` returns _false_, show the player a waiting state, such as a **Connecting…** label, instead of an empty screen. That way players know the game is loading rather than broken.
 
 {% hint style="info" %}
-**💡 Tip**: `isStateSyncronized()` only tells you that the client's state is synced, it doesn't guarantee that the server has finished initializing. For a more robust readiness check, have the server broadcast a "ready" or heartbeat message, and have clients wait for it before sending gameplay messages.
+**💡 Tip**: In a scene with a Multiplayer Server, `isStateSyncronized()` returns _true_ once the server has replied to the client, so it also tells you that the server is running. It doesn't tell you if the server stops later. To detect that, see [Wait for the server to start up](#wait-for-the-server-to-start-up).
 {% endhint %}
 
 ### Available Schema Types
@@ -513,7 +544,7 @@ During local development, storage is written to `node_modules/@dcl/sdk-commands/
 {% hint style="warning" %}
 **📔 Note**: How Storage calls report problems:
 
-- `Storage.set()` and `Storage.player.set()` resolve to a **boolean**. `false` means the value was **not** persisted, for example after a network error or when too many requests run at once (see below). Always check the result: a discarded `false` is a silently lost save.
+- `Storage.set()` and `Storage.player.set()` resolve to a **boolean**. `false` means the value was **not** persisted, for example after a network error. Always check the result: a discarded `false` is a silently lost save.
 - `set()` throws a `TypeError` when the value can't be stored as JSON unchanged: `undefined`, `NaN` or `Infinity`, a function, a `Map` or a `Set`, among others. To remove a key, use `delete()`.
 - `get()` resolves to the stored value, or to `null` only when the key doesn't exist. When the read fails, it throws, so a failure is never mistaken for a missing key.
 - The `delete()` variants throw when the request fails. They resolve to `false` only when the key didn't exist.
@@ -524,7 +555,7 @@ During local development, storage is written to `node_modules/@dcl/sdk-commands/
 Storage is durable persistence for data that must survive server restarts and redeploys. It is not a live datastore. Keep your working game state in memory on the server. That's faster and it's the right pattern for a server. Write to Storage only when you really need to, at meaningful checkpoints.
 
 {% hint style="warning" %}
-**⚠️ Warning**: The server runtime allows a maximum of **40 in-flight host calls** at once, shared across _everything_ the scene asks the runtime to do: every storage request, `signedFetch`, and other runtime APIs all count against the same limit. Excess calls are **not queued**. They reject immediately with a `too many concurrent host calls` error. The SDK catches the rejection and resolves the `Storage.set` promise to `false` instead of throwing. If your code discards that boolean, the failed save is invisible, and your persisted data ends up stale or lost. Check the result of every write (see the Note above).
+**⚠️ Warning**: The server runs at most **5 requests at once**, shared between Storage, `fetch` and `signedFetch`. Any extra request waits in a queue until another one finishes. A burst of Storage writes, or a few slow calls to an external API, therefore delays every save behind them. Always check the result of each write (see the Note above).
 {% endhint %}
 
 Good moments to persist:
@@ -679,7 +710,7 @@ npx sdk-commands storage player clear --confirm
 Each scene value can be up to 512 KB, and all the scene values of a World share 10 MB. Each player value can be up to 100 KB, with 1 MB per player.
 
 {% hint style="warning" %}
-**📔 Note**: There's no way to list which players have stored data. `Storage.player.getValues(address, { prefix, offset })` lists the keys of one player you already know, but neither the SDK, the `storage player` commands nor the [storage UI](#access-stored-data) list player addresses. If you may ever need to go through all your players, for example to migrate their saves or build a leaderboard from them, also keep your own index of addresses in a scene key.
+**📔 Note**: Your code has no way to list which players have stored data. `Storage.player.getValues(address, { prefix, offset })` lists the keys of one player you already know, but neither the SDK nor the `storage player` commands list player addresses. Only the [storage UI](#access-stored-data) does. If you may ever need to go through all your players, for example to migrate their saves or build a leaderboard from them, also keep your own index of addresses in a scene key.
 {% endhint %}
 
 ### Load a save without overwriting it
@@ -782,13 +813,13 @@ For a World, you can also reach this page via the Creator Hub. Open the **Manage
 
 There you can see a list of all the worlds and land where you can publish scenes.
 
-Open your scene and then the **Scene** or **Player** tab.
+Open your scene and then the **Scene** or **Players** tab.
 
-In the **Scene** tab you'll see a list of all the stored variables. From here you can edit or remove any of these variables by clicking the pencil or trash icon.
+In the **Scene** tab you'll see a list of all the stored variables. Click **Edit** to change one, or tick the ones you want to remove and click **Delete selected**.
 
 <img src="../../images/scene-data.webp" alt="Activate stream"/>
 
-In the **Player** tab you'll see a list of all the players who have any data stored on your server. You can search them by address or name, and then see all their associated data. You can also edit or remove this data by clicking the pencil or trash icon.
+In the **Players** tab you'll see the addresses of all the players who have any data stored on your server. Click one to see and change its data in the same way. See [Server Data](../../scene-editor/live-ops/server-data.md) for everything the storage UI can do.
 
 ### Changing the data structure
 
@@ -916,7 +947,7 @@ Open your scene and then the **Environment** tab. You should see all of the envi
 
  <img src="../../images/environment-variables.webp" alt="Activate stream"/>
 
-Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Simply click the pencil or trash-can icon.
+Note that you cannot read the values of any of these environment variables (that's to protect sensitive data) but you can delete or overwrite any of them. Click **Replace** to overwrite one, or tick the ones to remove and click **Delete selected**.
 
 You can also manage environment variables via the command line, using `npx sdk-commands storage env`:
 
@@ -957,7 +988,7 @@ src/
 │   ├── server.ts         # Game loop, message handlers, state mutations
 │   └── gameState.ts      # Helper functions for server state
 └── shared/
-    ├── schemas.ts        # Component definitions + validateBeforeChange
+    ├── schemas.ts        # Component definitions + functions that set up their validation
     └── messages.ts       # registerMessages() — imported by both sides
 ```
 
@@ -1024,37 +1055,35 @@ For example if the server controls a countdown timer, it's not necessary to send
 
 ## Server Resource Limits
 
-The Multiplayer Server runs each scene in a sandboxed isolate with hard resource caps. Hitting these limits can silently drop data or terminate the server for everyone in the scene, so design your scene to stay well within them.
+The Multiplayer Server has hard limits that a scene can't raise. Going over them can drop data or stop the server for everyone in the scene, so design your scene to stay well within them.
 
 ### Memory
 
-The isolate has a **256 MB** memory ceiling. If exceeded, the isolate is disposed and the server shuts down for all connected players. Keep working state lean and prune per-player data when players leave.
+The server has **512 MB** of memory for JavaScript objects, plus **512 MB** for `ArrayBuffer` data. If your scene goes over either limit, the server stops for all connected players, and anything you only kept in memory is lost. Keep working state lean and remove per-player data when players leave.
 
 ### CPU
 
-Each execution turn has a wall-clock budget:
-
-- **Synchronous execution**: 10 seconds per turn. An unbounded loop that exceeds this kills the isolate.
-- **Async turn settle**: 60 seconds. If a `Promise` chain or `await` takes longer than this to resolve, the isolate is terminated.
-
-Spread heavy work across multiple ticks using a `dt` accumulator in `engine.addSystem()`. Never run unbounded synchronous loops on the server.
+A long loop that runs without pausing freezes the scene for every player. If a single tick takes longer than **10 seconds**, the server stops, and anything you only kept in memory is lost. Spread heavy work across multiple ticks using a `dt` accumulator in `engine.addSystem()`.
 
 ### Inbound message rate
 
-Each connected peer can send up to approximately **300 messages per 1,000 ms**. Excess data frames are dropped (not queued). Never send messages on every frame from the client. See [Performance Best Practices](#performance-best-practices) for throttling patterns.
+Each connected peer can send up to **300 messages per 1,000 ms**. Excess messages are dropped, not queued. Never send messages on every frame from the client. See [Performance Best Practices](#performance-best-practices) for throttling patterns.
 
-### Message size
+### Outbound messages
 
-- Inbound packets are capped at **128 KB** per packet. Oversized packets are dropped entirely.
-- Scene-to-comms messages are capped at approximately **30 KB**. For the practical transport layer, keep synced messages well under **13 KB** (see the [Messages](#messages) section).
+The server can send up to **512 messages per tick**, counting room messages and component updates together. Any others from that tick are dropped, not sent later.
 
-### External fetch
+For the size limit of each message, see [Send Messages](#send-messages).
 
-Concurrent `signedFetch` calls are capped at **32** in-flight. Additional fetches queue until a slot opens. Each fetch attempt has a **15-second** timeout. Fetch responses are capped at **10 MB**. WebSocket connections are limited to **32** concurrent sockets, with a maximum message size of **1 MB** per message.
+### External requests
 
-### In-flight host calls
+- The server runs up to **5** requests at once, shared between `fetch`, `signedFetch` and Storage. Extra requests wait in a queue.
+- Each request has a **15-second** timeout, and fails if the whole response hasn't arrived by then.
+- Responses are capped at **10 MB**.
+- `fetch` doesn't follow redirects on the server, so request the final URL.
+- You can have up to **32** WebSocket connections open. A socket closes if it receives a message larger than **1 MB**.
 
-The 40-call cap described in [Data Storage](#data-storage) applies to all host calls isolate-wide, including Storage, `signedFetch`, and other runtime APIs. Excess calls reject immediately and are not queued.
+A request that times out may still have reached the other service. Only retry it if repeating it is safe: retrying a call that grants a reward could grant it twice.
 
 ## Common Pitfalls
 
@@ -1070,9 +1099,11 @@ import { AUTH_SERVER_PEER_ID } from "@dcl/sdk/network/message-bus-sync"
 // ❌ BAD — clients can cheat
 const Score = engine.defineComponent("Score", { value: Schemas.Int })
 
-// ✅ GOOD — server-only
-if (isServer()) {
-  Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+export function main() {
+  // ✅ GOOD: only the server can write
+  if (isServer()) {
+    Score.validateBeforeChange((v) => v.senderAddress === AUTH_SERVER_PEER_ID)
+  }
 }
 ```
 
@@ -1170,10 +1201,10 @@ Also decide what the game falls back to when something fails, for example sendin
 
 The server is only active while at least one player is in the scene. After the last player leaves, the server stays up for roughly two minutes, then shuts down. The next visit cold-starts a fresh instance, which takes approximately **15 seconds in production**. Local preview starts the server instantly, so cold-start issues almost always surface only after publishing.
 
-Your scene's code should be prepared to wait for the server to come online. Messages sent before the server finishes starting are silently lost. Show a "server waking up" message to the player while waiting, and add retry logic to initial server requests.
+Your scene's code should be prepared to wait for the server to come online. Messages sent before the server is ready are queued, and go out once it is. Show a "server waking up" message to the player until `isStateSyncronized()` returns _true_, and don't start counting a timeout for the server's reply before then.
 
 {% hint style="info" %}
-**Tip:** A reliable way to detect server readiness is a heartbeat: have the server write `Date.now()` to a synced component field every 2 seconds, and have the client track when it last saw the value change. If no change arrives within 6 seconds, treat the server as offline. This is more robust than `isStateSyncronized()`, which only confirms the transport is connected, not that the server is running.
+**Tip:** `isStateSyncronized()` doesn't notice if the server stops while the player is still connected. To detect that, use a heartbeat: have the server write a new value to a synced component field every 2 seconds, and have the client track when it last saw the value change. If no change arrives within 6 seconds, treat the server as offline.
 {% endhint %}
 
 ## Complete Example
@@ -1287,10 +1318,12 @@ As an alternative, you can open a second Decentraland explorer window by writing
   ```typescript
   import { isServer } from "@dcl/sdk/network"
 
-  if (isServer()) {
-    console.log("[SERVER] Starting...")
-  } else {
-    console.log("[CLIENT] Starting...")
+  export function main() {
+    if (isServer()) {
+      console.log("[SERVER] Starting...")
+    } else {
+      console.log("[CLIENT] Starting...")
+    }
   }
   ```
 
